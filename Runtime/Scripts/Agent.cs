@@ -20,6 +20,11 @@ namespace i5.VirtualAgents
         /// The animator component which controls the agent's animations
         /// </summary>
         public Animator Animator { get; private set; }
+        
+        /// <summary>
+        /// The animator override controller used to dynamically override clips without resetting the animator
+        /// </summary>
+        public AnimatorOverrideController OverrideController { get; private set; }
 
         /// <summary>
         /// Initialize the agent
@@ -27,10 +32,24 @@ namespace i5.VirtualAgents
         private void Awake()
         {
             Animator = GetComponent<Animator>();
+            // Override the standard animator controller with an override controller to allow dynamic clip overrides without resetting the animator
+            if (Animator != null && Animator.runtimeAnimatorController != null)
+            {
+                if (Animator.runtimeAnimatorController is AnimatorOverrideController existingOverride)
+                {
+                    OverrideController = existingOverride;
+                }
+                else
+                {
+                    OverrideController = new AnimatorOverrideController(Animator.runtimeAnimatorController);
+                    Animator.runtimeAnimatorController = OverrideController;
+                }
+            }
+            
             TaskSystem = GetComponent<TaskSystem>();
             // Since there are multiple TaskSystems, enforcing one with RequireComponent is not advisable.
-            // If the parent class TaskSystem is enforced, an agent will automatically get a component that implemenets no own functionallity, that can not easily be deleted and that can be confused with the actual task system.
-            // If one of its implementations is enforced, it is harder to use one of the other implemetations.
+            // If the parent class TaskSystem is enforced, an agent will automatically get a component that implements no own functionality, that can not easily be deleted and that can be confused with the actual task system.
+            // If one of its implementations is enforced, it is harder to use one of the other implementations.
             if (TaskSystem == null)
             {
                 Debug.LogWarning("Agent has no TaskSystem attached. Attach a component that inherits the TaskSystem class. For example the standard component called \"ScheduledBasedTaskSystem\".");

@@ -18,6 +18,11 @@ namespace i5.VirtualAgents
         private AgentTaskManager taskManager = new AgentTaskManager();
 
         /// <summary>
+        /// TaskManager that manages the subtasks in this bundle
+        /// </summary>
+        public AgentTaskManager TaskManager => taskManager;
+
+        /// <summary>
         /// List of conditions to be met before execution of tasks
         /// </summary>
         public List<Func<bool>> Preconditions { get; private set; }
