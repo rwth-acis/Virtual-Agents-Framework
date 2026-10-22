@@ -27,25 +27,51 @@ namespace i5.VirtualAgents.AgentTasks
         /// The chair the agent should sit on
         /// </summary>
         public Chair Chair{ get; protected set; }
-
+        
         private bool sitting = false;
-        private float _animationDuration = 2.233f;
+        
+        private const string animationSitDownStateName = "Sit Down";
+        private const string animationStandUpStateName = "Stand Up";
+
+        private float _animationDurationSitDown = 2.917f;
         /// <summary>
-        /// How long the sitting down / standing up animation takes, to synchronize the IK fade and task length with the animation (in seconds).
+        /// How long the sitting down animation takes, to synchronize the IK fade and task length with the animation (in seconds).
         /// </summary>
-        public float animationDuration
+        public float animationDurationSitDown
         {
-            get => _animationDuration;
-            set => _animationDuration = Mathf.Max(0f, value);
+            get => _animationDurationSitDown;
+            set => _animationDurationSitDown = Mathf.Max(0f, value);
         }
-        private float _animationSitReached = 0.70f;
+        
+        private float _animationDurationStandup = 2.917f;
+        /// <summary>
+        /// How long the standing up animation takes, to synchronize the IK fade and task length with the animation (in seconds).
+        /// </summary>
+        public float animationDurationStandup
+        {
+            get => _animationDurationStandup;
+            set => _animationDurationStandup = Mathf.Max(0f, value);
+        }
+        
+        
+        private float _animationSitDownHipStableReached = 0.55f;
         /// <summary>
         /// When does the animation reach the sitting pose i.e. the hip is stable (in percent).
         /// </summary>
-        public float animationSitReached
+        public float animationSitDownHipStableReached
         {
-            get => _animationSitReached;
-            set => _animationSitReached = Mathf.Clamp01(value);
+            get => _animationSitDownHipStableReached;
+            set => _animationSitDownHipStableReached = Mathf.Clamp01(value);
+        }
+        
+        private float _animationStandUpHipMovingReached = 0.65f;
+        /// <summary>
+        /// When does the animation reach the standing pose i.e. the hip is starting to move (in percent).
+        /// </summary>
+        public float animationStandUpHipMovingReached
+        {
+            get => _animationStandUpHipMovingReached;
+            set => _animationStandUpHipMovingReached = Mathf.Clamp01(value);
         }
         private bool finished = false;
         private bool failed = false;
@@ -79,6 +105,7 @@ namespace i5.VirtualAgents.AgentTasks
         {
             finished = false;
             failed = false;
+            
             if (Chair == null)
             {
                   Debug.LogWarning("No Chair assigned to AgentSittingTask. Aborting sitting task.");
@@ -157,13 +184,13 @@ namespace i5.VirtualAgents.AgentTasks
 
                     animator.SetBool(Sitting, sitting);
 
-                    agent.StartCoroutine(FadeIK(agent, true));
+                    agent.StartCoroutine(FadeIK(agent, true, animator));
                 }
                 // case: standing up
                 else
                 {
                     animator.SetBool(Sitting, false);
-                    agent.StartCoroutine(FadeIK(agent, false));
+                    agent.StartCoroutine(FadeIK(agent, false, animator));
                 }
 
             }
@@ -180,28 +207,35 @@ namespace i5.VirtualAgents.AgentTasks
         /// </summary>
         /// <param name="agent">The agent</param>
         /// <param name="fadeIn">Whether to fade in or fade out the IK, etc. In other words: whether the agent sits down (true) or stands up (false)</param>
+        /// <param name="animator">The animator of the agent</param>
         /// <returns></returns>
-        private IEnumerator FadeIK(Agent agent, bool fadeIn)
+        private IEnumerator FadeIK(Agent agent, bool fadeIn, Animator animator)
         {
-            float fadeDuration = animationDuration * animationSitReached;
-            float waitBeforeFade = fadeIn ? 0f : animationDuration * (1f - animationSitReached);
+            float animationDuration = fadeIn ? animationDurationSitDown : animationDurationStandup;
+            float hipReached = fadeIn
+                ? animationSitDownHipStableReached
+                : animationStandUpHipMovingReached;
+            float fadeStart = fadeIn ? 0f : hipReached;
+            float fadeEnd = fadeIn ? hipReached : 1f;
+            float waitBeforeFade = animationDuration * fadeStart;
+            float fadeDuration = animationDuration * (fadeEnd - fadeStart);
             float waitAfterFade = Mathf.Max(0f, animationDuration - waitBeforeFade - fadeDuration);
             float elapsed = 0f;
             float startWeight = fadeIn ? 0f : 1f;
             float endWeight = fadeIn ? 1f : 0f;
             Vector3 ikPosition = fadeIn ? Chair.SeatedFeetPosition.position : Chair.StandingFeetPosition.position;
             
-            // When standing up, wait for the hip to leave the chair before starting to fade
             while (elapsed < waitBeforeFade)
             {
                 elapsed += Time.deltaTime;
                 yield return null;
             }
+            
             elapsed = 0f;
             while (elapsed < fadeDuration)
             {
                 elapsed += Time.deltaTime;
-                float fadeProgress = fadeDuration > 0f ? elapsed / fadeDuration : 1f;
+                float fadeProgress = fadeDuration > 0f ? Mathf.Clamp01(elapsed / fadeDuration) : 1f;
                 leftLegIK.weight = Mathf.SmoothStep(startWeight, endWeight, fadeProgress);
                 rightLegIK.weight = Mathf.SmoothStep(startWeight, endWeight, fadeProgress);
 
@@ -210,25 +244,43 @@ namespace i5.VirtualAgents.AgentTasks
                     fadeIn ? ikPosition : Vector3.Lerp(Chair.SeatedFeetPosition.position, Chair.StandingFeetPosition.position, fadeProgress);
                 leftLegIKTarget.position = curIkPosition - Chair.SeatedFeetPosition.right * Chair.distanceBetweenFeet/2;
                 rightLegIKTarget.position = curIkPosition + Chair.SeatedFeetPosition.right * Chair.distanceBetweenFeet/2;
-
-                spineAim.weight = Mathf.SmoothStep(startWeight, endWeight, fadeProgress);
+                
                 hipConstraint.weight = Mathf.SmoothStep(startWeight, endWeight, fadeProgress);
                 hipIKTarget.position = Chair.SeatedHipPosition.position;
                 yield return null;
             }
             leftLegIK.weight = endWeight;
             rightLegIK.weight = endWeight;
-            spineAim.weight = endWeight;
             hipConstraint.weight = endWeight;
             leftLegIKTarget.position = ikPosition - Chair.SeatedFeetPosition.right * Chair.distanceBetweenFeet/2;
             rightLegIKTarget.position = ikPosition + Chair.SeatedFeetPosition.right * Chair.distanceBetweenFeet/2;
             hipIKTarget.position = Chair.SeatedHipPosition.position;
             
-            // When sitting down, wait for the animation to finish completely
+            // Wait for the animation to finish completely
             elapsed = 0f;
-            while (fadeIn && elapsed < waitAfterFade)
+            while (elapsed < waitAfterFade)
             {
                 elapsed += Time.deltaTime;
+                yield return null;
+            }
+
+            // Ensure the task does not finish while the sit-down/stand-up animation is
+            // still playing (< 100%) or transitioning to the next state.
+            int stateHash = Animator.StringToHash(fadeIn ? animationSitDownStateName : animationStandUpStateName);
+
+            while (true)
+            {
+                AnimatorStateInfo currentInfo = animator.GetCurrentAnimatorStateInfo(0);
+                bool isInTransition = animator.IsInTransition(0);
+
+                // Still playing the target animation clip
+                bool isPlayingTarget = currentInfo.shortNameHash == stateHash && currentInfo.normalizedTime < 1.0f;
+
+                if (!isPlayingTarget && !isInTransition)
+                {
+                    break;
+                }
+
                 yield return null;
             }
 
