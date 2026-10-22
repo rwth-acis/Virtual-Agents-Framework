@@ -15,6 +15,11 @@ namespace i5.VirtualAgents.ScheduleBasedExecution
 
         // task queue of this manager
         private AgentTaskQueue queue = new AgentTaskQueue();
+        
+        /// <summary>
+        /// Task queue of the agent
+        /// </summary>
+        public AgentTaskQueue Queue => queue;
 
         // the state of the task manager
         private TaskManagerState currentState;
