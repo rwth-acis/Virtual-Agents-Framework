@@ -81,10 +81,32 @@ namespace i5.VirtualAgents
 
         Dictionary<Item, SocketId> itemSocketMap = new();
 
+        /// <summary>
+        /// Returns all items currently attached to sockets and their corresponding socket IDs.
+        /// </summary>
+        public IReadOnlyDictionary<Item, SocketId> ItemSocketMap => itemSocketMap;
+
+        private void Awake()
+        {
+            InitializeSocketMap();
+        }
+
         // Initializes the component and collects the MeshSockets
         private void Start()
         {
-            // Collect all the MeshSockets in the agent
+            InitializeSocketMap();
+        }
+
+        /// <summary>
+        /// Collects all MeshSocket child components on the agent and maps them by socket ID.
+        /// </summary>
+        public void InitializeSocketMap()
+        {
+            if (socketMap.Count > 0)
+            {
+                return;
+            }
+
             MeshSocket[] sockets = GetComponentsInChildren<MeshSocket>();
             foreach (MeshSocket socket in sockets)
             {
@@ -96,6 +118,58 @@ namespace i5.VirtualAgents
 
                 socketMap[socket.SocketId] = socket;
             }
+        }
+
+        /// <summary>
+        /// Checks if the specified item is attached to any socket on this agent.
+        /// </summary>
+        /// <param name="item">The item to check</param>
+        /// <param name="socketId">The socket ID where the item is attached, if found</param>
+        /// <returns>True if the item is currently attached; otherwise false</returns>
+        public bool TryGetSocket(Item item, out SocketId socketId)
+        {
+            if (item != null && itemSocketMap.TryGetValue(item, out socketId))
+            {
+                return true;
+            }
+            socketId = default;
+            return false;
+        }
+
+        /// <summary>
+        /// Attempts to find any item currently attached to the agent.
+        /// Prioritizes hand sockets (RightHand then LeftHand) before checking any other sockets.
+        /// </summary>
+        /// <param name="item">The attached item found</param>
+        /// <param name="socketId">The socket ID where the item is attached</param>
+        /// <returns>True if any item is currently attached; otherwise false</returns>
+        public bool TryGetAnyAttachedItem(out Item item, out SocketId socketId)
+        {
+            // First check for items attached to the hands
+            foreach (var kvp in itemSocketMap)
+            {
+                if (kvp.Key != null && (kvp.Value == SocketId.RightHand || kvp.Value == SocketId.LeftHand))
+                {
+                    item = kvp.Key;
+                    socketId = kvp.Value;
+                    return true;
+                }
+            }
+
+            // Fallback to any attached item
+            foreach (var kvp in itemSocketMap)
+            {
+                if (kvp.Key != null)
+                {
+                    item = kvp.Key;
+                    socketId = kvp.Value;
+                    return true;
+                }
+            }
+
+            item = null;
+            socketId = default;
+            return false;
         }
 
         /// <summary>

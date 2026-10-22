@@ -15,11 +15,24 @@ namespace i5.VirtualAgents
 			get => isPickedUp;
 			set
 			{
+				bool wasPickedUp = isPickedUp;
 				isPickedUp = value;
 
 				if (adaptiveGazeTarget)
 				{
 					adaptiveGazeTarget.canCurrentlyBeLookedAt = !isPickedUp;
+				}
+				
+				// Trigger pickUpEvent when transitioning from not picked up to picked up (as soon as an agent reaches for the item, it is considered picked up)
+				if (!wasPickedUp && isPickedUp)
+				{
+					pickUpEvent.Invoke();
+				}
+				
+				// Trigger dropEvent when transitioning from picked up to not picked up
+				if (wasPickedUp && !isPickedUp)
+				{
+					dropEvent.Invoke();
 				}
 			}
 		}
@@ -32,16 +45,30 @@ namespace i5.VirtualAgents
 		public bool CanBePickedUp { get; set; } = false;
 
 		/// <summary>
+		/// This event can be listened to, to get notified when the item is picked up
+		/// </summary>
+		[Tooltip("This event can be listened to, to get notified when the item is picked up")]
+		public UnityEvent pickUpEvent = new();
+		
+		/// <summary>
 		/// This event can be listened to, to get notified when the item is dropped
 		/// </summary>
+		[Tooltip("This event can be listened to, to get notified when the item is dropped")]
 		public UnityEvent dropEvent = new();
 
 		/// <summary>
-		/// grab is where IK of the Hand will be applied to, for example a handle of a cup. Initially it is the same as the object itself.
+		/// Grab target is where IK of the Hand will be applied to, for example a handle of a cup. Initially it is the same as the object itself.
 		/// </summary>
-		[field: Tooltip("grab is where IK of the Hand will be applied to, for example a handle of a cup. Initially it is the same as the object itself.")]
+		[field: Tooltip("Grab target is where IK of the Hand will be applied to, for example a handle of a cup. Initially it is the same as the object itself.")]
 		[field: SerializeField]
-		public Transform GrabTarget { get; private set; }
+		public Transform GrabTarget { get; set; }
+
+		/// <summary>
+		/// Optional position where the agent should stand to interact with this item.
+		/// </summary>
+		[field: Tooltip("Optional position where the agent should stand to interact with this item.")]
+		[field: SerializeField]
+		public Transform ApproachPosition { get; set; }
 
 		private AdaptiveGazeTarget adaptiveGazeTarget;
 
@@ -60,7 +87,6 @@ namespace i5.VirtualAgents
 		public void IsDropped()
 		{
 			IsPickedUp = false;
-			dropEvent.Invoke();
 		}
 	}
 }

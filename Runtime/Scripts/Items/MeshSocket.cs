@@ -21,28 +21,39 @@ namespace i5.VirtualAgents
         private Dictionary<Item, Transform> offsetMap = new();
 
         /// <summary>
-        /// Attaches an item to the mesh socket based on the definition which is encoded in hte item
+        /// Attaches an item to the mesh socket based on the definition which is encoded in the item
         /// </summary>
         /// <param name="item">The item to attach to the socket</param>
         public void Attach(Item item)
         {
+            if (item == null)
+            {
+                Debug.LogWarning($"[MeshSocket] Cannot attach null item to socket {SocketId}.", this);
+                return;
+            }
+
             // Create new offset for the new item
             Transform attachPointOffset = new GameObject().transform;
             attachPointOffset.name = "AttachPointOffsetBasedOnGrabTargetOf" + item.name;
-            // Add rigTransform component to the offset object
-            RigTransform rigTransform = attachPointOffset.gameObject.AddComponent<RigTransform>();
 
             offsetMap[item] = attachPointOffset;
-            attachPointOffset.SetParent(this.transform);
-            // item.grapTarget should be at the same position as the attachPoint
+
+            // Parent to socket and reset local pose to socket origin
+            attachPointOffset.SetParent(this.transform, false);
+            attachPointOffset.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
+
+            // Parent item to offset anchor and reset local pose
             item.transform.SetParent(attachPointOffset, false);
             item.transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
 
-            // Calculate the diffrerence between the attachPoint and the item's grapTarget
-            Vector3 offsetPosition = item.GrabTarget.transform.position - attachPointOffset.position;
-            Quaternion offsetRotation = Quaternion.Inverse(attachPointOffset.transform.rotation) * item.GrabTarget.transform.rotation;
-            // Move the attachPointOffset so that the attachPoint allignes with the attachPoint
-            attachPointOffset.transform.SetLocalPositionAndRotation(offsetPosition, offsetRotation);
+            // Invert GrabTarget's local transform relative to attachPointOffset so GrabTarget aligns with socket origin
+            Transform grabTarget = item.GrabTarget != null ? item.GrabTarget : item.transform;
+            Vector3 grabPosInOffset = attachPointOffset.InverseTransformPoint(grabTarget.position);
+            Quaternion grabRotInOffset = Quaternion.Inverse(attachPointOffset.rotation) * grabTarget.rotation;
+
+            Quaternion invRot = Quaternion.Inverse(grabRotInOffset);
+            Vector3 invPos = -(invRot * grabPosInOffset);
+            attachPointOffset.SetLocalPositionAndRotation(invPos, invRot);
 
             StartCoroutine(StopFurtherMovement(item.transform));
         }
@@ -53,9 +64,21 @@ namespace i5.VirtualAgents
         /// <param name="item">Detaches the item from the socket</param>
         public void Detach(Item item)
         {
-            // Destroy the offset
-            Destroy(offsetMap[item].gameObject);
-            offsetMap.Remove(item);
+            if (item == null)
+            {
+                Debug.LogWarning($"[MeshSocket] Cannot detach null item from socket {SocketId}.", this);
+                return;
+            }
+
+            if (offsetMap.TryGetValue(item, out Transform offsetTransform))
+            {
+                offsetMap.Remove(item);
+                if (offsetTransform != null)
+                {
+                    Destroy(offsetTransform.gameObject);
+                }
+            }
+
             item.transform.SetParent(null, true);
             item.IsDropped();
         }
@@ -65,7 +88,7 @@ namespace i5.VirtualAgents
         {
             //a wait time of 0.025 seconds is used to avoid edge cases where the object doesn't move on every frame or not on the same frame as the coroutine is executed
             yield return new WaitForSeconds(0.025f);
-            while (objectTransform.localPosition != Vector3.zero)
+            while (objectTransform != null && objectTransform.localPosition != Vector3.zero)
             {
                 objectTransform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
                 yield return new WaitForSeconds(0.025f);

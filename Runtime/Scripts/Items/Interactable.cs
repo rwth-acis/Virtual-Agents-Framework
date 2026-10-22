@@ -40,7 +40,7 @@ namespace i5.VirtualAgents
         [SerializeField] private Transform interactionTarget;
         [Tooltip("The maximum IK weight applied during the interaction (0 to 1).")]
         [Range(0f, 1f)]
-        [SerializeField] private float maxWeight = 1.0f;
+        [SerializeField] private float maxWeight = 0.5f;
         [Tooltip("Optional humanoid bone on the agent to use as the IK tip/touch point during Reach (e.g., RightIndexDistal). If set to LastBone, uses touchBoneName, touchBone, or the default arm tip.")]
         [SerializeField] private HumanBodyBones touchHumanBone = HumanBodyBones.LastBone;
 

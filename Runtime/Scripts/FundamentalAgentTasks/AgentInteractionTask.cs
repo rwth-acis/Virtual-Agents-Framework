@@ -166,7 +166,6 @@ namespace i5.VirtualAgents.AgentTasks
                     Debug.LogWarning($"Animator layer '{LayerName}' not found on agent.");
                 }
             }
-
             // 3. Setup IK Targeting
             if (TargetObject != null)
             {
@@ -231,6 +230,11 @@ namespace i5.VirtualAgents.AgentTasks
                                 if (rigBuilder != null)
                                 {
                                     rigBuilder.Build();
+                                    rigBuilder.SyncLayers();
+                                    if (animator != null)
+                                    {
+                                        animator.Update(0f);
+                                    }
                                 }
                             }
 
@@ -483,6 +487,11 @@ namespace i5.VirtualAgents.AgentTasks
                     if (rigBuilder != null)
                     {
                         rigBuilder.Build();
+                        rigBuilder.SyncLayers();
+                        if (animator != null)
+                        {
+                            animator.Update(0f);
+                        }
                     }
                 }
             }

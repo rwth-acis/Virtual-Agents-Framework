@@ -1,66 +1,66 @@
-using i5.VirtualAgents.ScheduleBasedExecution;
-using System.Collections.Generic;
-using i5.VirtualAgents.AgentTasks;
 using UnityEngine;
-using UnityEngine.AI;
+using i5.VirtualAgents.AgentTasks;
+using i5.VirtualAgents.ScheduleBasedExecution;
 
 namespace i5.VirtualAgents.Examples
 {
     public class InteractionSampleController : SampleScheduleController
     {
-        /// <summary>
-        /// The button which the agent should interact with.
-        /// </summary>
         public Interactable button1;
         public Interactable button2;
         public Interactable plant;
-
+        public Chair chair;
+        public Interactable keyboard;
+        public Interactable screen;
         public GameObject water;
-
+        public Transform waterPutTarget;
         public GameObject waypoint;
         public GameObject waypoint2;
+
+        public bool pressButtons = true;
+
         protected override void Start()
         {
             base.Start();
-            AgentMovementTask walkTask1 = (AgentMovementTask) taskSystem.Tasks.GoTo(waypoint);
-            
-            //AgentRotationTask rotationTask = new AgentRotationTask(180f,true,30);
-            
-            //AgentBaseTask task = taskSystem.Tasks.PointAt(button.gameObject, false, true);
-            
-            AgentBaseTask taskButton1 = taskSystem.Tasks.Interact(button1);
-            taskButton1.DependsOnTasks.Add(walkTask1);
-            AgentBaseTask waitTask = taskSystem.Tasks.WaitForSeconds(0.25f,default,"Left Arm");
-            waitTask.DependsOnTasks.Add(taskButton1);
-            AgentBaseTask taskButton2 = taskSystem.Tasks.Interact(button2);
-            taskButton2.DependsOnTasks.Add(waitTask);
-            
-            taskButton2.OnTaskFinished += () =>
+
+            // 1. Initial walk to waypoints (Base Layer)
+            AgentBaseTask walkTask1 = taskSystem.Tasks.GoTo(waypoint);
+
+            // 2. Button interactions
+            AgentBaseTask lastArmTask = null;
+            if (pressButtons)
             {
-                AgentBaseTask itemPick = taskSystem.Tasks.GoToAndPickUp(water);
-                AgentMovementTask walkTask2 = (AgentMovementTask) taskSystem.Tasks.GoTo(waypoint2);
-                walkTask2.DependsOnTasks.Add(itemPick);
-            
-                AgentRotationTask rotationTask = new AgentRotationTask(plant.gameObject);
-                rotationTask.DependsOnTasks.Add(walkTask2);
-                taskSystem.ScheduleTask(rotationTask);
-            
-                AgentBaseTask taskPlant = taskSystem.Tasks.Interact(plant);
-                taskPlant.DependsOnTasks.Add(rotationTask);
-            };
-           
-            
-            
-            
-            
-            walkTask1.OnTaskFinished += () =>
+                // Cross-layer: Left Arm waits for Base Layer movement
+                AgentBaseTask taskButton1 = taskSystem.Tasks.Interact(button1);
+                taskButton1.WaitFor(walkTask1);
+
+                // Same layer (Left Arm): waitTask automatically follows taskButton1 via FIFO
+                AgentBaseTask waitTask = taskSystem.Tasks.WaitForSeconds(0.25f, default, "Left Arm");
+
+                // Cross-layer: Right Arm waits for Left Arm pause
+                AgentBaseTask taskButton2 = taskSystem.Tasks.Interact(button2);
+                taskButton2.WaitFor(waitTask);
+
+                lastArmTask = taskButton2;
+            }
+
+            // 3. Water bottle & plant sequence (All scheduled on Base Layer - FIFO executes sequentially)
+            AgentBaseTask itemPick = taskSystem.Tasks.GoToAndPickUp(water);
+            if (lastArmTask != null)
             {
-                Debug.Log("Task finished");
-                //taskSystem.ScheduleTask(rotationTask);
-                
-            };
-            
-            
+                // Cross-layer: Base Layer movement waits for button pressing to complete
+                itemPick.WaitFor(lastArmTask);
+            }
+
+            taskSystem.Tasks.GoTo(waypoint2);                                  // Walk near plant
+            taskSystem.ScheduleTask(new AgentRotationTask(plant.gameObject)); // Rotate to plant
+            taskSystem.Tasks.Interact(plant);                                  // Water plant (Base Layer)
+            taskSystem.Tasks.GoToAndPutItemDown(waterPutTarget);               // Put water down
+            AgentBaseTask chairTask = taskSystem.Tasks.GoToAndSit(chair);      // Sit on chair
+
+            // 4. Desk interactions (Parallel across layers once seated)
+            taskSystem.Tasks.Interact(keyboard).WaitFor(chairTask); // Right Arm waits for sitting
+            taskSystem.Tasks.Interact(screen).WaitFor(chairTask);   // Head waits for sitting
         }
     }
 }
