@@ -453,7 +453,11 @@ namespace i5.VirtualAgents
                 meshSockets.TwoBoneIKConstraintLeftLeg.data.mid =
                     animator.GetBoneTransform(HumanBodyBones.LeftLowerLeg);
                 meshSockets.TwoBoneIKConstraintLeftLeg.data.tip = animator.GetBoneTransform(HumanBodyBones.LeftFoot);
-
+                
+                // Set the default target position and rotation for the left leg IK constraint to match the left foot bone
+                meshSockets.TwoBoneIKConstraintLeftLeg.data.target.position = animator.GetBoneTransform(HumanBodyBones.LeftFoot).position;
+                meshSockets.TwoBoneIKConstraintLeftLeg.data.target.rotation = animator.GetBoneTransform(HumanBodyBones.LeftFoot).rotation;
+                
                 // Right Leg
                 meshSockets.TwoBoneIKConstraintRightLeg.data.root =
                     animator.GetBoneTransform(HumanBodyBones.RightUpperLeg);
@@ -461,13 +465,22 @@ namespace i5.VirtualAgents
                     animator.GetBoneTransform(HumanBodyBones.RightLowerLeg);
                 meshSockets.TwoBoneIKConstraintRightLeg.data.tip = animator.GetBoneTransform(HumanBodyBones.RightFoot);
                 
+                // Set the default target position and rotation for the right leg IK constraint to match the right foot bone
+                meshSockets.TwoBoneIKConstraintRightLeg.data.target.position = animator.GetBoneTransform(HumanBodyBones.RightFoot).position;
+                meshSockets.TwoBoneIKConstraintRightLeg.data.target.rotation = animator.GetBoneTransform(HumanBodyBones.RightFoot).rotation;
                 // Hips
                 meshSockets.MultiParentConstraintHip.data.constrainedObject =
                     animator.GetBoneTransform(HumanBodyBones.Hips);
-                
+                Transform hipIKTarget = meshSockets.MultiParentConstraintHip.data.sourceObjects[0].transform;
+                hipIKTarget.position = animator.GetBoneTransform(HumanBodyBones.Hips).position;
+                hipIKTarget.rotation = animator.GetBoneTransform(HumanBodyBones.Hips).rotation;
+
                 // Spine
                 meshSockets.MultiAimConstraintSpine.data.constrainedObject =
                     animator.GetBoneTransform(HumanBodyBones.Spine);
+                Transform spineAimTarget = meshSockets.MultiAimConstraintSpine.data.sourceObjects[0].transform;
+                spineAimTarget.position = animator.GetBoneTransform(HumanBodyBones.Spine).position;
+                spineAimTarget.rotation = animator.GetBoneTransform(HumanBodyBones.Spine).rotation;
             }
 
             EditorUtility.SetDirty(selectedObject);
