@@ -112,10 +112,12 @@ namespace i5.VirtualAgents.ScheduleBasedExecution
         /// <param name="pickupObject">Object that should be picked up. Needs to have an item component and be near to the agent.</param>
         /// <param name="priority">Priority of the task. Tasks with high importance should get a positive value, less important tasks a negative value. Default tasks have a priority of 0.</param>
         /// <param name="bodyAttachPoint">Agent socket that the object should be attached to, standard is the right Hand</param>
+        /// <param name="minDistance">Minimum distance to the object for pickup</param>
+        /// <param name="animationSpeed">Speed of the pickup IK animation</param>
         /// <returns></returns>
-        public AgentBaseTask PickUp(GameObject pickupObject, int priority = 0, SocketId bodyAttachPoint = SocketId.RightHand)
+        public AgentBaseTask PickUp(GameObject pickupObject, int priority = 0, SocketId bodyAttachPoint = SocketId.RightHand, float minDistance = 1f, float animationSpeed = 2f)
         {
-            AgentPickUpTask pickUpTask = new AgentPickUpTask(pickupObject, bodyAttachPoint);
+            AgentPickUpTask pickUpTask = new AgentPickUpTask(pickupObject, bodyAttachPoint, minDistance, animationSpeed);
             scheduleTaskSystem.ScheduleTask(pickUpTask, priority);
             return pickUpTask;
         }
@@ -128,15 +130,30 @@ namespace i5.VirtualAgents.ScheduleBasedExecution
         /// <param name="priority">Priority of the task. Tasks with high importance should get a positive value, less important tasks a negative value. Default tasks have a priority of 0.</param>
         /// <param name="bodyAttachPoint">Agent socket that the object should be attached to, standard is the right Hand</param>
         /// <param name="minDistance">Distance at which the agent will try to pick up the object</param>
-        /// <returns></returns>
-        public AgentBaseTask GoToAndPickUp(GameObject destinationObject, int priority = 0, SocketId bodyAttachPoint = SocketId.RightHand, float minDistance = 0.3f)
+        /// <param name="animationSpeed">Speed of the pickup IK animation</param>
+        /// <param name="approachTransform">Transform to approach before picking up the object</param>
+        /// <returns>The scheduled task bundle</returns>
+        public AgentBaseTask GoToAndPickUp(GameObject destinationObject, int priority = 0, SocketId bodyAttachPoint = SocketId.RightHand, float minDistance = 0.5f, float animationSpeed = 2f, Transform approachTransform = null)
         {
-            AgentMovementTask movementTask = new AgentMovementTask(destinationObject, default, true);
+            if (destinationObject == null)
+            {
+                Debug.LogWarning("Cannot schedule GoToAndPickUp: destinationObject is null.");
+                return null;
+            }
+
+            Item item = destinationObject.GetComponent<Item>();
+            Transform walkTarget = approachTransform != null
+                ? approachTransform
+                : (item != null && item.ApproachPosition != null ? item.ApproachPosition : destinationObject.transform);
+
+            AgentMovementTask movementTask = new AgentMovementTask(walkTarget.gameObject, default, true);
             movementTask.MinDistance = minDistance;
-            AgentPickUpTask pickUpTask = new AgentPickUpTask(destinationObject, bodyAttachPoint);
+            AgentRotationTask rotationTask = new AgentRotationTask(destinationObject);
+            AgentPickUpTask pickUpTask = new AgentPickUpTask(destinationObject, bodyAttachPoint, 1f, animationSpeed);
 
             TaskBundle PickUpBundle = new TaskBundle();
             PickUpBundle.AddTask(movementTask);
+            PickUpBundle.AddTask(rotationTask);
             PickUpBundle.AddTask(pickUpTask);
 
             scheduleTaskSystem.ScheduleTask(PickUpBundle, priority);
@@ -198,6 +215,61 @@ namespace i5.VirtualAgents.ScheduleBasedExecution
         }
 
         /// <summary>
+        /// Places the item currently carried by the agent (or a specified item) at the target transform using IK animation.
+        /// If the agent is not carrying any item, the task completes gracefully.
+        /// Shortcut queue management function
+        /// </summary>
+        /// <param name="targetTransform">Target transform where the item should be placed</param>
+        /// <param name="itemToPutDown">Optional specific item to put down. If null, any currently carried item is put down</param>
+        /// <param name="priority">Priority of the task. Tasks with high importance should get a positive value, less important tasks a negative value. Default tasks have a priority of 0.</param>
+        /// <param name="minDistance">Minimum distance from the agent to the target transform to execute the task</param>
+        /// <param name="animationSpeed">Speed of the placement IK animation</param>
+        /// <returns>The created AgentPutItemDownTask</returns>
+        public AgentBaseTask PutItemDown(Transform targetTransform, GameObject itemToPutDown = null, int priority = 0, float minDistance = 1f, float animationSpeed = 2f)
+        {
+            AgentPutItemDownTask putDownTask = new AgentPutItemDownTask(targetTransform, itemToPutDown, minDistance, animationSpeed);
+            scheduleTaskSystem.ScheduleTask(putDownTask, priority);
+            return putDownTask;
+        }
+
+        /// <summary>
+        /// Navigates to a target transform and puts down the item currently carried by the agent (or a specified item) using IK animation.
+        /// Shortcut queue management function
+        /// </summary>
+        /// <param name="destinationTransform">Target transform where the agent should walk to and place the item</param>
+        /// <param name="itemToPutDown">Optional specific item to put down. If null, any currently carried item is put down</param>
+        /// <param name="priority">Priority of the task bundle. Tasks with high importance should get a positive value, less important tasks a negative value. Default tasks have a priority of 0.</param>
+        /// <param name="minDistance">Distance to the destination at which the agent finishes walking and begins putting down the item</param>
+        /// <param name="animationSpeed">Speed of the placement IK animation</param>
+        /// <returns>The created TaskBundle</returns>
+        public AgentBaseTask GoToAndPutItemDown(Transform destinationTransform, GameObject itemToPutDown = null, int priority = 0, float minDistance = 0.3f, float animationSpeed = 2f, Transform approachTransform = null)
+        {
+            if (destinationTransform == null)
+            {
+                Debug.LogWarning("Cannot schedule GoToAndPutItemDown: destinationTransform is null.");
+                return null;
+            }
+
+            Item targetItem = destinationTransform.GetComponent<Item>();
+            Transform walkTarget = approachTransform != null
+                ? approachTransform
+                : (targetItem != null && targetItem.ApproachPosition != null ? targetItem.ApproachPosition : destinationTransform);
+
+            AgentMovementTask movementTask = new AgentMovementTask(walkTarget.gameObject, default, true);
+            movementTask.MinDistance = minDistance;
+            AgentRotationTask rotationTask = new AgentRotationTask(destinationTransform);
+            AgentPutItemDownTask putDownTask = new AgentPutItemDownTask(destinationTransform, itemToPutDown, 1f, animationSpeed);
+
+            TaskBundle putDownBundle = new TaskBundle();
+            putDownBundle.AddTask(movementTask);
+            putDownBundle.AddTask(rotationTask);
+            putDownBundle.AddTask(putDownTask);
+
+            scheduleTaskSystem.ScheduleTask(putDownBundle, priority);
+            return putDownBundle;
+        }
+
+        /// <summary>
         /// Schedules a task to go to a chair and sit down on that chair
         /// This composes a movement task to the chair's StandingFeetPosition and an AgentSittingTask for the chair.
         /// Shortcut queue management function
@@ -223,7 +295,7 @@ namespace i5.VirtualAgents.ScheduleBasedExecution
             
             AgentMovementTask movementTask = new AgentMovementTask(destination.gameObject);
             movementTask.MinDistance = minDistance;
-
+            // Rotate the agent away from the chair before sitting down
             AgentSittingTask sittingTask = new AgentSittingTask(chair, SittingDirection.SITDOWN);
 
             TaskBundle sitBundle = new TaskBundle();

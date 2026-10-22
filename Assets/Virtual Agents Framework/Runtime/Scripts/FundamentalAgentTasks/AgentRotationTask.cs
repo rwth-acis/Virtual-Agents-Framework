@@ -68,6 +68,19 @@ namespace i5.VirtualAgents.AgentTasks
         }
 
         /// <summary>
+        /// Create an AgentRotationTask using a target transform to turn towards, position will be evaluated when task is started
+        /// </summary>
+        /// <param name="target">Target transform of the rotation task</param>
+        /// <param name="angularSpeed">Angular speed in degrees per second</param>
+        public AgentRotationTask(Transform target, float angularSpeed = 110f)
+        {
+            TargetTransform = target;
+            IsRotationByAngle = false;
+            AngularSpeed = angularSpeed;
+            TargetPosition = null;
+        }
+
+        /// <summary>
         /// Create an AgentRotationTask using the destination coordinates
         /// </summary>
         /// <param name="coordinates">Coordinates of the rotation task</param>

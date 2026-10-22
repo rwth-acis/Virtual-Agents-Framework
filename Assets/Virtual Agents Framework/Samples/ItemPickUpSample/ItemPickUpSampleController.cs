@@ -15,6 +15,12 @@ namespace i5.VirtualAgents.Examples
         /// The position where the first item should be dropped.
         /// </summary>
         [Tooltip("The position where the first item should be dropped.")]
+        [SerializeField] private Transform dropSwordHere;
+        
+        /// <summary>
+        /// The position where the first item should be dropped.
+        /// </summary>
+        [Tooltip("The position where the first item should be dropped.")]
         [SerializeField] private Transform dropFirstItemHere;
 
         /// <summary>
@@ -33,7 +39,8 @@ namespace i5.VirtualAgents.Examples
             {
                 if(i == 0)
                 {
-                    taskSystem.Tasks.GoToAndPickUp(pickUpObjects[i], default);
+                    taskSystem.Tasks.GoToAndPickUp(pickUpObjects[i], default, MeshSockets.SocketId.RightHand);
+                    taskSystem.Tasks.GoToAndPutItemDown(dropSwordHere, pickUpObjects[i]);
                 }
                 else if(i == 1)
                 {
@@ -45,12 +52,12 @@ namespace i5.VirtualAgents.Examples
                 }
                 else 
                 {
-                    taskSystem.Tasks.GoToAndPickUp(pickUpObjects[i], default, MeshSockets.SocketId.LeftHand);
+                    taskSystem.Tasks.GoToAndPickUp(pickUpObjects[i], default, MeshSockets.SocketId.RightHand);
                 }   
             }
 
             // add a task to go to the start an drop the first item
-            taskSystem.Tasks.GoToAndDropItem(dropFirstItemHere, pickUpObjects[0]);
+            taskSystem.Tasks.GoToAndDropItem(dropFirstItemHere, pickUpObjects[1]);
 
             // add a task to move a bit and then drop all item
             taskSystem.Tasks.GoToAndDropItem(dropAllOtherItemsHere);
