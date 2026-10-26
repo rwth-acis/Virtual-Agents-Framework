@@ -923,7 +923,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   <GrabTarget>k__BackingField: {fileID: 1935516703}
-  <ApproachPosition>k__BackingField: {fileID: 0}
+  <ApproachPosition>k__BackingField: {fileID: 1609381034}
 --- !u!114 &211100408
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -962,6 +962,7 @@ Transform:
   - {fileID: 1374996946}
   - {fileID: 1960036158}
   - {fileID: 9102710}
+  - {fileID: 1609381034}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: -184.741, y: -90, z: 90}
 --- !u!114 &211100410
@@ -7582,6 +7583,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1581204865}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1609381033
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1609381034}
+  m_Layer: 6
+  m_Name: Approch Position
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1609381034
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1609381033}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.072, y: 0, z: 0.749}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 211100409}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1644641973
 GameObject:
   m_ObjectHideFlags: 0
@@ -7634,7 +7666,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   doesMove: 1
-  WaitTime: 4
+  WaitTime: 8
   MoveDistance: 3
   moveDuration: 1
   rotatingObjects:

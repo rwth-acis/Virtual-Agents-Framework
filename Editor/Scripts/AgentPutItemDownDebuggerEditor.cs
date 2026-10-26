@@ -37,7 +37,7 @@ namespace i5.VirtualAgents.Editor
             switch (debugger.TaskStatus)
             {
                 case AgentPutItemDownDebugger.TaskDebugState.FrozenAtPeak:
-                    EditorGUILayout.HelpBox("FROZEN AT PEAK: Modify settings above (Max Hip Drop, Max Spine Weight, Ground Reach Threshold) or move the Target Transform in Scene View to adjust the peak IK pose in real time.", MessageType.Warning);
+                    EditorGUILayout.HelpBox("FROZEN AT PEAK: Modify settings above (Hip Drop/Shift, Spine Weight, Arm Reach, Trajectory Arc) or move the Target Transform in Scene View to adjust the peak IK pose in real time.", MessageType.Warning);
                     break;
                 case AgentPutItemDownDebugger.TaskDebugState.ReachingTarget:
                     EditorGUILayout.HelpBox("Task running: Agent reaching towards target...", MessageType.Info);

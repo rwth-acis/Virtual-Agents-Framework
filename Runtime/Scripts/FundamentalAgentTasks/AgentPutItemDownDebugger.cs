@@ -53,6 +53,23 @@ namespace i5.VirtualAgents.AgentTasks
         [Tooltip("Height threshold above ground (in meters) below which the agent starts adjusting hips and spine.")]
         [SerializeField] private float groundReachThreshold = 2f;
 
+        [Header("Horizontal Reach & Trajectory Settings")]
+        [Tooltip("Maximum distance in meters the hips can shift horizontally forward towards distant targets.")]
+        [Range(0f, 1f)]
+        [SerializeField] private float maxHipForwardShift = 0.25f;
+
+        [Tooltip("Maximum distance in meters the hips can shift backward (counterbalance) for close, low targets.")]
+        [Range(0f, 1f)]
+        [SerializeField] private float maxHipBackwardShift = 0.15f;
+
+        [Tooltip("Horizontal distance from the agent within which the arm can reach without requiring torso leaning.")]
+        [Range(0.05f, 1.5f)]
+        [SerializeField] private float comfortableArmReach = 0.5f;
+
+        [Tooltip("Maximum vertical elevation of the reach trajectory arc for horizontal clearance.")]
+        [Range(0f, 0.5f)]
+        [SerializeField] private float maxArcHeight = 0.12f;
+
         [Header("Debug & Freeze Controls")]
         [Tooltip("When enabled, the task will freeze at the peak of the IK animation so values can be adjusted live in the Inspector.")]
         [SerializeField] private bool freezeAtPeak = true;
@@ -147,6 +164,42 @@ namespace i5.VirtualAgents.AgentTasks
         }
 
         /// <summary>
+        /// Maximum distance in meters the hips can shift horizontally forward towards distant targets
+        /// </summary>
+        public float MaxHipForwardShift
+        {
+            get => maxHipForwardShift;
+            set => maxHipForwardShift = Mathf.Max(0f, value);
+        }
+
+        /// <summary>
+        /// Maximum distance in meters the hips can shift backward (counterbalance) for close, low targets
+        /// </summary>
+        public float MaxHipBackwardShift
+        {
+            get => maxHipBackwardShift;
+            set => maxHipBackwardShift = Mathf.Max(0f, value);
+        }
+
+        /// <summary>
+        /// Horizontal distance from the agent within which the arm can reach without requiring torso leaning
+        /// </summary>
+        public float ComfortableArmReach
+        {
+            get => comfortableArmReach;
+            set => comfortableArmReach = Mathf.Max(0.01f, value);
+        }
+
+        /// <summary>
+        /// Maximum vertical elevation of the reach trajectory arc for horizontal clearance
+        /// </summary>
+        public float MaxArcHeight
+        {
+            get => maxArcHeight;
+            set => maxArcHeight = Mathf.Max(0f, value);
+        }
+
+        /// <summary>
         /// When enabled, the task will freeze at the peak of the IK animation
         /// </summary>
         public bool FreezeAtPeak
@@ -212,6 +265,10 @@ namespace i5.VirtualAgents.AgentTasks
             maxHipDrop = Mathf.Max(0f, maxHipDrop);
             maxSpineWeight = Mathf.Clamp01(maxSpineWeight);
             groundReachThreshold = Mathf.Max(0f, groundReachThreshold);
+            maxHipForwardShift = Mathf.Max(0f, maxHipForwardShift);
+            maxHipBackwardShift = Mathf.Max(0f, maxHipBackwardShift);
+            comfortableArmReach = Mathf.Max(0.01f, comfortableArmReach);
+            maxArcHeight = Mathf.Max(0f, maxArcHeight);
         }
 
         /// <summary>
@@ -260,7 +317,11 @@ namespace i5.VirtualAgents.AgentTasks
                 animationSpeed,
                 maxHipDrop,
                 maxSpineWeight,
-                groundReachThreshold
+                groundReachThreshold,
+                maxHipForwardShift,
+                maxHipBackwardShift,
+                comfortableArmReach,
+                maxArcHeight
             );
 
             task.Debugger = this;
@@ -393,6 +454,10 @@ namespace i5.VirtualAgents.AgentTasks
             maxHipDrop = task.MaxHipDrop;
             maxSpineWeight = task.MaxSpineWeight;
             groundReachThreshold = task.GroundReachThreshold;
+            maxHipForwardShift = task.MaxHipForwardShift;
+            maxHipBackwardShift = task.MaxHipBackwardShift;
+            comfortableArmReach = task.ComfortableArmReach;
+            maxArcHeight = task.MaxArcHeight;
         }
 
         /// <summary>

@@ -56,6 +56,10 @@ namespace i5.VirtualAgents.AgentTasks
         /// <param name="maxHipDrop">Maximum distance in meters the hips can drop to reach low targets</param>
         /// <param name="maxSpineWeight">Maximum weight of the spine aim constraint when bending</param>
         /// <param name="groundReachThreshold">Height threshold above ground below which body adjustment begins</param>
+        /// <param name="maxHipForwardShift">Maximum distance in meters the hips can shift horizontally forward towards distant targets</param>
+        /// <param name="maxHipBackwardShift">Maximum distance in meters the hips can shift backward (counterbalance) for close, low targets</param>
+        /// <param name="comfortableArmReach">Horizontal distance from the agent within which the arm can reach without requiring torso leaning</param>
+        /// <param name="maxArcHeight">Maximum vertical elevation of the reach trajectory arc for horizontal clearance</param>
         public AgentPickUpTask(
             GameObject pickupObject,
             SocketId socketId = SocketId.RightHand,
@@ -63,8 +67,12 @@ namespace i5.VirtualAgents.AgentTasks
             float animationSpeed = 2f,
             float maxHipDrop = 0.5f,
             float maxSpineWeight = 0.6f,
-            float groundReachThreshold = 0.8f)
-            : base(animationSpeed, maxHipDrop, maxSpineWeight, groundReachThreshold)
+            float groundReachThreshold = 0.8f,
+            float maxHipForwardShift = 0.25f,
+            float maxHipBackwardShift = 0.15f,
+            float comfortableArmReach = 0.5f,
+            float maxArcHeight = 0.12f)
+            : base(animationSpeed, maxHipDrop, maxSpineWeight, groundReachThreshold, maxHipForwardShift, maxHipBackwardShift, comfortableArmReach, maxArcHeight)
         {
             PickupObject = pickupObject;
             SocketId = socketId;
@@ -153,29 +161,29 @@ namespace i5.VirtualAgents.AgentTasks
                 }
             }
 
-            // Calculate initial ground reach factors
-            CalculateGroundFactors(agent.transform.position, grabTarget.position, out float desiredHipDrop, out float desiredHipWeight, out float desiredSpineWeight);
+            // Calculate initial body IK factors
+            CalculateBodyIKFactors(agent.transform.position, grabTarget.position, out Vector3 desiredHipOffset, out float desiredHipWeight, out float desiredSpineWeight);
 
             if (hipIKTarget != null)
             {
-                hipIKTarget.SetPositionAndRotation(initialHipPos - (Vector3.up * desiredHipDrop), initialHipRot);
+                hipIKTarget.SetPositionAndRotation(initialHipPos + desiredHipOffset, initialHipRot);
             }
 
             float maxReachDuration = Mathf.Max(5f, 10f / Mathf.Max(0.1f, AnimationSpeed));
             float reachTimer = 0f;
 
-            // Phase 1: Reaching towards the target object with dynamic full-body crouching and spine bending
+            // Phase 1: Reaching towards the target object with dynamic full-body crouching, leaning, and spine bending
             while (item != null && grabTarget != null && reachTimer < maxReachDuration)
             {
                 reachTimer += Time.deltaTime;
                 Vector3 currentGrabPos = grabTarget.position;
 
-                // Dynamically re-calculate ground reach factors
-                CalculateGroundFactors(agent.transform.position, currentGrabPos, out desiredHipDrop, out desiredHipWeight, out desiredSpineWeight);
+                // Dynamically re-calculate body IK factors
+                CalculateBodyIKFactors(agent.transform.position, currentGrabPos, out desiredHipOffset, out desiredHipWeight, out desiredSpineWeight);
 
                 if (hipIKTarget != null)
                 {
-                    hipIKTarget.SetPositionAndRotation(initialHipPos - (Vector3.up * desiredHipDrop), initialHipRot);
+                    hipIKTarget.SetPositionAndRotation(initialHipPos + desiredHipOffset, initialHipRot);
                 }
 
                 // Update spine, hip, and leg constraints
@@ -195,7 +203,7 @@ namespace i5.VirtualAgents.AgentTasks
                     direction = grabTarget.rotation;
                 }
 
-                // Smoothly interpolate arm target towards the object
+                // Smoothly interpolate arm target directly towards the object
                 armConstraint.data.target.position = Vector3.Lerp(armConstraint.data.target.position, currentGrabPos, Time.deltaTime * AnimationSpeed);
                 armConstraint.data.target.rotation = Quaternion.Lerp(armConstraint.data.target.rotation, direction, Time.deltaTime * AnimationSpeed);
 
@@ -233,11 +241,11 @@ namespace i5.VirtualAgents.AgentTasks
                 while (FreezeAtPeak && grabTarget != null)
                 {
                     Vector3 currentGrabPos = grabTarget.position;
-                    CalculateGroundFactors(agent.transform.position, currentGrabPos, out desiredHipDrop, out desiredHipWeight, out desiredSpineWeight);
+                    CalculateBodyIKFactors(agent.transform.position, currentGrabPos, out desiredHipOffset, out desiredHipWeight, out desiredSpineWeight);
 
                     if (hipIKTarget != null)
                     {
-                        hipIKTarget.SetPositionAndRotation(initialHipPos - (Vector3.up * desiredHipDrop), initialHipRot);
+                        hipIKTarget.SetPositionAndRotation(initialHipPos + desiredHipOffset, initialHipRot);
                     }
                     if (hipConstraint != null)
                     {
@@ -326,7 +334,11 @@ namespace i5.VirtualAgents.AgentTasks
             float animationSpeed = 2f,
             float maxHipDrop = 0.5f,
             float maxSpineWeight = 0.6f,
-            float groundReachThreshold = 0.8f)
-            : base(pickupObject, socketId, minDistanceForPickup, animationSpeed, maxHipDrop, maxSpineWeight, groundReachThreshold) { }
+            float groundReachThreshold = 0.8f,
+            float maxHipForwardShift = 0.25f,
+            float maxHipBackwardShift = 0.15f,
+            float comfortableArmReach = 0.5f,
+            float maxArcHeight = 0.12f)
+            : base(pickupObject, socketId, minDistanceForPickup, animationSpeed, maxHipDrop, maxSpineWeight, groundReachThreshold, maxHipForwardShift, maxHipBackwardShift, comfortableArmReach, maxArcHeight) { }
     }
 }

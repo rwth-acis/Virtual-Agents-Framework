@@ -395,10 +395,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: i5.VirtualAgents.Runtime::i5.VirtualAgents.Chair
   <CanBePickedUp>k__BackingField: 0
+  pickUpEvent:
+    m_PersistentCalls:
+      m_Calls: []
   dropEvent:
     m_PersistentCalls:
       m_Calls: []
   <GrabTarget>k__BackingField: {fileID: 0}
+  <ApproachPosition>k__BackingField: {fileID: 0}
   distanceBetweenFeet: 0.16
   <StandingFeetPosition>k__BackingField: {fileID: 1335537875}
   seatedFeetPosition: {fileID: 1422085818}
@@ -1366,6 +1370,11 @@ Transform:
   - {fileID: 346661448}
   m_Father: {fileID: 336108638}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &443895810 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 212402951927973884, guid: 8be091792ac4c874f998ce44e44408fc, type: 3}
+  m_PrefabInstance: {fileID: 610690150}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &445983556
 GameObject:
   m_ObjectHideFlags: 0
@@ -2555,6 +2564,18 @@ PrefabInstance:
       propertyPath: m_Data.m_SourceObjects.m_Item0.transform
       value: 
       objectReference: {fileID: 413910309}
+    - target: {fileID: 7933979335725132812, guid: 8be091792ac4c874f998ce44e44408fc, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.584
+      objectReference: {fileID: 0}
+    - target: {fileID: 7933979335725132812, guid: 8be091792ac4c874f998ce44e44408fc, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 7933979335725132812, guid: 8be091792ac4c874f998ce44e44408fc, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.479
+      objectReference: {fileID: 0}
     - target: {fileID: 8060292591041421140, guid: 8be091792ac4c874f998ce44e44408fc, type: 3}
       propertyPath: m_Data.m_SourceObjects.m_Item0.transform
       value: 
@@ -2623,7 +2644,10 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 700674713753034054, guid: 8be091792ac4c874f998ce44e44408fc, type: 3}
       insertIndex: -1
       addedObject: {fileID: 562230663}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 212402951927973884, guid: 8be091792ac4c874f998ce44e44408fc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1089986705}
   m_SourcePrefab: {fileID: 100100000, guid: 8be091792ac4c874f998ce44e44408fc, type: 3}
 --- !u!1 &618396238
 GameObject:
@@ -4312,7 +4336,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 718444495650295341, guid: 8be091792ac4c874f998ce44e44408fc, type: 3}
   m_PrefabInstance: {fileID: 610690150}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 443895810}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2eb11c02fcaa7fa40861161120bf3b98, type: 3}
@@ -4323,6 +4347,38 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 700674713753034054, guid: 8be091792ac4c874f998ce44e44408fc, type: 3}
   m_PrefabInstance: {fileID: 610690150}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1089986705
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 443895810}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3f961ff8e3b8c534fa6bc32def7fbb03, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: i5.VirtualAgents.Runtime::i5.VirtualAgents.AgentTasks.AgentPutItemDownDebugger
+  targetTransform: {fileID: 0}
+  itemObject: {fileID: 0}
+  minDistanceForPutDown: 1
+  animationSpeed: 2.5
+  maxHipDrop: 0.5
+  maxSpineWeight: 0.5
+  groundReachThreshold: 2
+  maxHipForwardShift: 0.25
+  maxHipBackwardShift: 0.15
+  comfortableArmReach: 0.5
+  maxArcHeight: 0.12
+  freezeAtPeak: 1
+  instantReach: 1
+  overrideTaskSettings: 1
+  executeOnStart: 0
+  autoAttachItem: 1
+  autoAttachSocket: 0
+  autoCreateTargetIfNone: 1
+  defaultTargetOffset: {x: 0.2, y: 0.1, z: 0.5}
+  taskStatus: 0
 --- !u!1 &1098311554
 GameObject:
   m_ObjectHideFlags: 0
@@ -7602,6 +7658,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: i5.VirtualAgents.Runtime::i5.VirtualAgents.Item
   <CanBePickedUp>k__BackingField: 1
+  pickUpEvent:
+    m_PersistentCalls:
+      m_Calls: []
   dropEvent:
     m_PersistentCalls:
       m_Calls:
@@ -7618,6 +7677,7 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   <GrabTarget>k__BackingField: {fileID: 1438352169}
+  <ApproachPosition>k__BackingField: {fileID: 0}
 --- !u!136 &1755214478
 CapsuleCollider:
   m_ObjectHideFlags: 0
