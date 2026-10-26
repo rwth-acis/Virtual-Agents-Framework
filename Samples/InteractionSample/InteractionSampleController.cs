@@ -23,13 +23,13 @@ namespace i5.VirtualAgents.Examples
         {
             base.Start();
 
-            // 1. Initial walk to waypoints (Base Layer)
-            AgentBaseTask walkTask1 = taskSystem.Tasks.GoTo(waypoint);
-
-            // 2. Button interactions
+            // 1. Initial walk to waypoint & button interactions (optional)
             AgentBaseTask lastArmTask = null;
             if (pressButtons)
             {
+                // Initial walk to waypoint (Base Layer)
+                AgentBaseTask walkTask1 = taskSystem.Tasks.GoTo(waypoint);
+
                 // Cross-layer: Left Arm waits for Base Layer movement
                 AgentBaseTask taskButton1 = taskSystem.Tasks.Interact(button1);
                 taskButton1.WaitFor(walkTask1);
@@ -44,7 +44,7 @@ namespace i5.VirtualAgents.Examples
                 lastArmTask = taskButton2;
             }
 
-            // 3. Water bottle & plant sequence (All scheduled on Base Layer - FIFO executes sequentially)
+            // 2. Water bottle & plant sequence (All scheduled on Base Layer - FIFO executes sequentially)
             AgentBaseTask itemPick = taskSystem.Tasks.GoToAndPickUp(water);
             if (lastArmTask != null)
             {
@@ -58,7 +58,7 @@ namespace i5.VirtualAgents.Examples
             taskSystem.Tasks.GoToAndPutItemDown(waterPutTarget);               // Put water down
             AgentBaseTask chairTask = taskSystem.Tasks.GoToAndSit(chair);      // Sit on chair
 
-            // 4. Desk interactions (Parallel across layers once seated)
+            // 3. Desk interactions (Parallel across layers once seated)
             taskSystem.Tasks.Interact(keyboard).WaitFor(chairTask); // Right Arm waits for sitting
             taskSystem.Tasks.Interact(screen).WaitFor(chairTask);   // Head waits for sitting
         }

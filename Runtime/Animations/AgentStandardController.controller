@@ -1188,7 +1188,7 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: -623603649343465320, guid: c6ee46fe8363f8b4690d98076b6083ad, type: 3}
+  m_Motion: {fileID: -4646348500681454183, guid: 7068b1601249e6046b5d8a08e0044cc0, type: 3}
   m_Tag: 
   m_SpeedParameter: 
   m_MirrorParameter: 
@@ -1386,7 +1386,7 @@ AnimatorState:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: pointAt
-  m_Speed: 1
+  m_Speed: 0.83
   m_CycleOffset: 0
   m_Transitions:
   - {fileID: 6140808918287341354}
@@ -1399,7 +1399,7 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: -8403311609349054113, guid: 0f7bc2fe23830ac48aeeee7c79943c6c, type: 3}
+  m_Motion: {fileID: 7400000, guid: 822b546bf0ebee04fa56b11fd6b4b993, type: 2}
   m_Tag: 
   m_SpeedParameter: 
   m_MirrorParameter: 
