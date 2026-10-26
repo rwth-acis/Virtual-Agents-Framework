@@ -77,6 +77,10 @@ namespace i5.VirtualAgents.AgentTasks
         /// <param name="maxHipDrop">Maximum distance in meters the hips can drop to reach low targets</param>
         /// <param name="maxSpineWeight">Maximum weight of the spine aim constraint when bending</param>
         /// <param name="groundReachThreshold">Height threshold above ground below which body adjustment begins</param>
+        /// <param name="maxHipForwardShift">Maximum distance in meters the hips can shift horizontally forward towards distant targets</param>
+        /// <param name="maxHipBackwardShift">Maximum distance in meters the hips can shift backward (counterbalance) for close, low targets</param>
+        /// <param name="comfortableArmReach">Horizontal distance from the agent within which the arm can reach without requiring torso leaning</param>
+        /// <param name="maxArcHeight">Maximum vertical elevation of the reach trajectory arc for horizontal clearance</param>
         public AgentPutItemDownTask(
             Transform targetTransform,
             GameObject itemObject = null,
@@ -84,8 +88,12 @@ namespace i5.VirtualAgents.AgentTasks
             float animationSpeed = 2.5f,
             float maxHipDrop = 0.5f,
             float maxSpineWeight = 0.5f,
-            float groundReachThreshold = 2f)
-            : base(animationSpeed, maxHipDrop, maxSpineWeight, groundReachThreshold)
+            float groundReachThreshold = 2f,
+            float maxHipForwardShift = 0.25f,
+            float maxHipBackwardShift = 0.15f,
+            float comfortableArmReach = 0.5f,
+            float maxArcHeight = 0.12f)
+            : base(animationSpeed, maxHipDrop, maxSpineWeight, groundReachThreshold, maxHipForwardShift, maxHipBackwardShift, comfortableArmReach, maxArcHeight)
         {
             TargetTransform = targetTransform;
             ItemObject = itemObject;
@@ -134,6 +142,10 @@ namespace i5.VirtualAgents.AgentTasks
                     MaxHipDrop = Debugger.MaxHipDrop;
                     MaxSpineWeight = Debugger.MaxSpineWeight;
                     GroundReachThreshold = Debugger.GroundReachThreshold;
+                    MaxHipForwardShift = Debugger.MaxHipForwardShift;
+                    MaxHipBackwardShift = Debugger.MaxHipBackwardShift;
+                    ComfortableArmReach = Debugger.ComfortableArmReach;
+                    MaxArcHeight = Debugger.MaxArcHeight;
                 }
                 else
                 {
@@ -270,11 +282,11 @@ namespace i5.VirtualAgents.AgentTasks
                 }
             }
 
-            CalculateGroundFactors(agent.transform.position, initialTargetHandPos, out float desiredHipDrop, out float desiredHipWeight, out float desiredSpineWeight);
+            CalculateBodyIKFactors(agent.transform.position, initialTargetHandPos, out Vector3 desiredHipOffset, out float desiredHipWeight, out float desiredSpineWeight);
 
             if (hipIKTarget != null)
             {
-                hipIKTarget.SetPositionAndRotation(initialHipPos - (Vector3.up * desiredHipDrop), initialHipRot);
+                hipIKTarget.SetPositionAndRotation(initialHipPos + desiredHipOffset, initialHipRot);
             }
 
             float maxReachDuration = Mathf.Max(5f, 10f / Mathf.Max(0.1f, AnimationSpeed));
@@ -285,22 +297,23 @@ namespace i5.VirtualAgents.AgentTasks
                 reachTimer = maxReachDuration;
             }
 
-            // Phase 1: Reach out smoothly to place item at TargetTransform, dynamically crouching and bending as necessary
+            // Phase 1: Reach out smoothly to place item at TargetTransform, dynamically crouching, leaning, and bending as necessary
             while (TargetTransform != null && reachTimer < maxReachDuration)
             {
                 reachTimer += Time.deltaTime;
                 Vector3 targetHandPos = TargetTransform.position + (TargetTransform.rotation * localHandOffset);
                 Quaternion targetHandRot = TargetTransform.rotation * localHandRot;
 
-                CalculateGroundFactors(agent.transform.position, targetHandPos, out desiredHipDrop, out desiredHipWeight, out desiredSpineWeight);
+                CalculateBodyIKFactors(agent.transform.position, targetHandPos, out desiredHipOffset, out desiredHipWeight, out desiredSpineWeight);
 
                 if (hipIKTarget != null)
                 {
-                    hipIKTarget.SetPositionAndRotation(initialHipPos - (Vector3.up * desiredHipDrop), initialHipRot);
+                    hipIKTarget.SetPositionAndRotation(initialHipPos + desiredHipOffset, initialHipRot);
                 }
 
                 UpdateBodyConstraints(TargetTransform.position, desiredHipWeight, desiredSpineWeight, Time.deltaTime * AnimationSpeed);
 
+                // Smoothly interpolate arm target towards the placement target
                 armConstraint.data.target.position = Vector3.Lerp(armConstraint.data.target.position, targetHandPos, Time.deltaTime * AnimationSpeed);
                 armConstraint.data.target.rotation = Quaternion.Lerp(armConstraint.data.target.rotation, targetHandRot, Time.deltaTime * AnimationSpeed);
 
@@ -350,6 +363,10 @@ namespace i5.VirtualAgents.AgentTasks
                         MaxHipDrop = Debugger.MaxHipDrop;
                         MaxSpineWeight = Debugger.MaxSpineWeight;
                         GroundReachThreshold = Debugger.GroundReachThreshold;
+                        MaxHipForwardShift = Debugger.MaxHipForwardShift;
+                        MaxHipBackwardShift = Debugger.MaxHipBackwardShift;
+                        ComfortableArmReach = Debugger.ComfortableArmReach;
+                        MaxArcHeight = Debugger.MaxArcHeight;
                         if (Debugger.TargetTransform != null)
                         {
                             TargetTransform = Debugger.TargetTransform;
@@ -359,11 +376,11 @@ namespace i5.VirtualAgents.AgentTasks
                     Vector3 targetHandPos = TargetTransform.position + (TargetTransform.rotation * localHandOffset);
                     Quaternion targetHandRot = TargetTransform.rotation * localHandRot;
 
-                    CalculateGroundFactors(agent.transform.position, targetHandPos, out desiredHipDrop, out desiredHipWeight, out desiredSpineWeight);
+                    CalculateBodyIKFactors(agent.transform.position, targetHandPos, out desiredHipOffset, out desiredHipWeight, out desiredSpineWeight);
 
                     if (hipIKTarget != null)
                     {
-                        hipIKTarget.SetPositionAndRotation(initialHipPos - (Vector3.up * desiredHipDrop), initialHipRot);
+                        hipIKTarget.SetPositionAndRotation(initialHipPos + desiredHipOffset, initialHipRot);
                     }
                     if (hipConstraint != null)
                     {

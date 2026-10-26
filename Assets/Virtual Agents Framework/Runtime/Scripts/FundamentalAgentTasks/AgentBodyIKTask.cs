@@ -17,6 +17,10 @@ namespace i5.VirtualAgents.AgentTasks
         private float maxHipDrop = 0.5f;
         private float maxSpineWeight = 0.6f;
         private float groundReachThreshold = 0.8f;
+        private float maxHipForwardShift = 0.25f;
+        private float maxHipBackwardShift = 0.15f;
+        private float comfortableArmReach = 0.5f;
+        private float maxArcHeight = 0.12f;
 
         /// <summary>
         /// Speed of IK reaching and retracting animations
@@ -82,6 +86,42 @@ namespace i5.VirtualAgents.AgentTasks
         }
 
         /// <summary>
+        /// Maximum distance in meters the hips can shift horizontally forward towards distant targets.
+        /// </summary>
+        public float MaxHipForwardShift
+        {
+            get => maxHipForwardShift;
+            set => maxHipForwardShift = Mathf.Max(0f, value);
+        }
+
+        /// <summary>
+        /// Maximum distance in meters the hips can shift backward (counterbalance) for close, low targets.
+        /// </summary>
+        public float MaxHipBackwardShift
+        {
+            get => maxHipBackwardShift;
+            set => maxHipBackwardShift = Mathf.Max(0f, value);
+        }
+
+        /// <summary>
+        /// Horizontal distance from the agent within which the arm can reach without requiring torso leaning.
+        /// </summary>
+        public float ComfortableArmReach
+        {
+            get => comfortableArmReach;
+            set => comfortableArmReach = Mathf.Max(0.01f, value);
+        }
+
+        /// <summary>
+        /// Maximum vertical elevation of the reach trajectory arc for horizontal clearance.
+        /// </summary>
+        public float MaxArcHeight
+        {
+            get => maxArcHeight;
+            set => maxArcHeight = Mathf.Max(0f, value);
+        }
+
+        /// <summary>
         /// Whether the task is currently frozen at the peak of the IK animation.
         /// </summary>
         public bool IsFrozenAtPeak { get; protected set; }
@@ -116,12 +156,20 @@ namespace i5.VirtualAgents.AgentTasks
             float animationSpeed = 2f,
             float maxHipDrop = 0.5f,
             float maxSpineWeight = 0.6f,
-            float groundReachThreshold = 0.8f) : base()
+            float groundReachThreshold = 0.8f,
+            float maxHipForwardShift = 0.25f,
+            float maxHipBackwardShift = 0.15f,
+            float comfortableArmReach = 0.5f,
+            float maxArcHeight = 0.12f) : base()
         {
             AnimationSpeed = animationSpeed;
             MaxHipDrop = maxHipDrop;
             MaxSpineWeight = maxSpineWeight;
             GroundReachThreshold = groundReachThreshold;
+            MaxHipForwardShift = maxHipForwardShift;
+            MaxHipBackwardShift = maxHipBackwardShift;
+            ComfortableArmReach = comfortableArmReach;
+            MaxArcHeight = maxArcHeight;
         }
 
         /// <summary>
@@ -333,7 +381,64 @@ namespace i5.VirtualAgents.AgentTasks
         }
 
         /// <summary>
+        /// Dynamically calculates desired 3D hip offset, hip constraint weight, and spine aim weight
+        /// incorporating both vertical height and planar horizontal distance.
+        /// </summary>
+        /// <param name="agentPosition">The world position of the agent.</param>
+        /// <param name="targetHandPos">The target position for the hand.</param>
+        /// <param name="desiredHipOffset">The combined 3D translation offset for the hip IK target.</param>
+        /// <param name="desiredHipWeight">The target weight for the hip multi-parent constraint.</param>
+        /// <param name="desiredSpineWeight">The target weight for the spine multi-aim constraint.</param>
+        protected void CalculateBodyIKFactors(
+            Vector3 agentPosition,
+            Vector3 targetHandPos,
+            out Vector3 desiredHipOffset,
+            out float desiredHipWeight,
+            out float desiredSpineWeight)
+        {
+            // 1. Vertical factors
+            float targetHeight = targetHandPos.y - agentPosition.y;
+            float threshold = Mathf.Max(0.01f, GroundReachThreshold);
+            float heightLinearFactor = Mathf.Clamp01((threshold - targetHeight) / threshold);
+            float heightCurvedFactor = Mathf.Pow(heightLinearFactor, 0.65f);
+            float verticalHipDrop = MaxHipDrop * heightCurvedFactor;
+
+            // 2. Horizontal (Planar) factors
+            Vector3 planarDelta = targetHandPos - agentPosition;
+            planarDelta.y = 0f;
+            float horizontalDist = planarDelta.magnitude;
+            Vector3 planarDir = horizontalDist > 0.001f ? planarDelta / horizontalDist : Vector3.forward;
+
+            // Extension factor beyond natural comfortable arm reach
+            float maxReachRange = Mathf.Max(ComfortableArmReach + 0.01f, 1.0f);
+            float horizontalStretchFactor = Mathf.Clamp01(
+                (horizontalDist - ComfortableArmReach) / (maxReachRange - ComfortableArmReach)
+            );
+
+            // 3. Pelvis horizontal displacement
+            Vector3 horizontalHipShift;
+            if (horizontalDist < 0.3f && heightLinearFactor > 0.4f)
+            {
+                // Counterbalance shift backwards for close ground items to avoid knee collisions
+                float backwardFactor = (0.3f - horizontalDist) / 0.3f;
+                horizontalHipShift = -planarDir * (backwardFactor * MaxHipBackwardShift);
+            }
+            else
+            {
+                // Forward lean shift towards distant targets
+                horizontalHipShift = planarDir * (horizontalStretchFactor * MaxHipForwardShift);
+            }
+
+            desiredHipOffset = -(Vector3.up * verticalHipDrop) + horizontalHipShift;
+
+            // 4. Combined weights
+            desiredHipWeight = Mathf.Clamp01(Mathf.Max(heightLinearFactor * 2.5f, horizontalStretchFactor * 1.5f));
+            desiredSpineWeight = Mathf.Clamp01(Mathf.Max(heightCurvedFactor, horizontalStretchFactor)) * MaxSpineWeight;
+        }
+
+        /// <summary>
         /// Dynamically calculates desired hip drop, hip weight, and spine weight based on target hand height relative to the agent.
+        /// Preserved for backwards compatibility; delegates to CalculateBodyIKFactors.
         /// </summary>
         protected void CalculateGroundFactors(
             Vector3 agentPosition,
@@ -342,19 +447,21 @@ namespace i5.VirtualAgents.AgentTasks
             out float desiredHipWeight,
             out float desiredSpineWeight)
         {
-            float targetHeight = targetHandPos.y - agentPosition.y;
-            float threshold = Mathf.Max(0.01f, GroundReachThreshold);
-    
-            // Linear 0..1 factor below threshold
-            float linearFactor = Mathf.Clamp01((threshold - targetHeight) / threshold);
+            CalculateBodyIKFactors(agentPosition, targetHandPos, out Vector3 desiredHipOffset, out desiredHipWeight, out desiredSpineWeight);
+            desiredHipDrop = -desiredHipOffset.y;
+        }
 
-            // Concave curve (Pow < 1) boosts bending at mid/knee heights
-            float curvedFactor = Mathf.Pow(linearFactor, 0.65f);
-
-            desiredHipDrop = MaxHipDrop * curvedFactor;
-            // Set weight to 1 (or smoothly ramp in quickly) so hipIKTarget position isn't multiplied by groundFactor twice
-            desiredHipWeight = Mathf.Clamp01(linearFactor * 2.5f);
-            desiredSpineWeight = curvedFactor * MaxSpineWeight;
+        /// <summary>
+        /// Calculates the vertical arc clearance offset for arm trajectories based on progress and horizontal distance.
+        /// </summary>
+        /// <param name="progress">Normalized reach progress (0 to 1).</param>
+        /// <param name="horizontalDist">Planar horizontal distance from agent to target.</param>
+        /// <returns>Vertical offset in meters to lift the hand above obstacles and body parts.</returns>
+        protected float CalculateArcOffset(float progress, float horizontalDist)
+        {
+            float maxReachThreshold = Mathf.Max(0.1f, ComfortableArmReach + MaxHipForwardShift);
+            float normalizedDist = Mathf.Clamp01(horizontalDist / maxReachThreshold);
+            return Mathf.Sin(Mathf.Clamp01(progress) * Mathf.PI) * (MaxArcHeight * normalizedDist);
         }
 
         /// <summary>
@@ -508,6 +615,10 @@ namespace i5.VirtualAgents.AgentTasks
             serializer.AddSerializedData("Max Hip Drop", MaxHipDrop);
             serializer.AddSerializedData("Max Spine Weight", MaxSpineWeight);
             serializer.AddSerializedData("Ground Reach Threshold", GroundReachThreshold);
+            serializer.AddSerializedData("Max Hip Forward Shift", MaxHipForwardShift);
+            serializer.AddSerializedData("Max Hip Backward Shift", MaxHipBackwardShift);
+            serializer.AddSerializedData("Comfortable Arm Reach", ComfortableArmReach);
+            serializer.AddSerializedData("Max Arc Height", MaxArcHeight);
         }
 
         /// <summary>
@@ -530,6 +641,22 @@ namespace i5.VirtualAgents.AgentTasks
             if (serializer.serializedFloats.KeyExists("Ground Reach Threshold"))
             {
                 GroundReachThreshold = serializer.GetSerializedFloat("Ground Reach Threshold");
+            }
+            if (serializer.serializedFloats.KeyExists("Max Hip Forward Shift"))
+            {
+                MaxHipForwardShift = serializer.GetSerializedFloat("Max Hip Forward Shift");
+            }
+            if (serializer.serializedFloats.KeyExists("Max Hip Backward Shift"))
+            {
+                MaxHipBackwardShift = serializer.GetSerializedFloat("Max Hip Backward Shift");
+            }
+            if (serializer.serializedFloats.KeyExists("Comfortable Arm Reach"))
+            {
+                ComfortableArmReach = serializer.GetSerializedFloat("Comfortable Arm Reach");
+            }
+            if (serializer.serializedFloats.KeyExists("Max Arc Height"))
+            {
+                MaxArcHeight = serializer.GetSerializedFloat("Max Arc Height");
             }
         }
 

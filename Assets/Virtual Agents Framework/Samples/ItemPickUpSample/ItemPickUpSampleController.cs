@@ -48,11 +48,11 @@ namespace i5.VirtualAgents.Examples
                 }
                 else if (i == 2)
                 {
-                    taskSystem.Tasks.GoToAndPickUp(pickUpObjects[i], default, MeshSockets.SocketId.RightLowerArm);
+                    taskSystem.Tasks.GoToAndPickUp(pickUpObjects[i], default, MeshSockets.SocketId.RightLowerArm, minDistance: 0.1f);
                 }
                 else 
                 {
-                    taskSystem.Tasks.GoToAndPickUp(pickUpObjects[i], default, MeshSockets.SocketId.RightHand);
+                    taskSystem.Tasks.GoToAndPickUp(pickUpObjects[i], default, MeshSockets.SocketId.RightHand, minDistance: 0.2f);
                 }   
             }
 
