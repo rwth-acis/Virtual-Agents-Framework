@@ -142,6 +142,11 @@ namespace i5.VirtualAgents.AgentTasks
         protected Vector3 initialHipPos;
         protected Quaternion initialHipRot;
         protected bool isInitialHipPoseSaved;
+        protected bool isSitting;
+        protected float initialHipWeight;
+        protected float initialLeftLegWeight;
+        protected float initialRightLegWeight;
+        private static readonly int sittingHash = Animator.StringToHash("Sitting");
         protected Vector3 leftFootPinnedPos = Vector3.zero;
         protected Quaternion leftFootPinnedRot = Quaternion.identity;
         protected Vector3 rightFootPinnedPos = Vector3.zero;
@@ -332,9 +337,12 @@ namespace i5.VirtualAgents.AgentTasks
                 }
             }
 
-            // Cache initial hip position and rotation
+            // Cache initial hip position, rotation, and sitting state
             if (hipConstraint != null && hipIKTarget != null)
             {
+                initialHipWeight = hipConstraint.weight;
+                isSitting = (animator != null && IsSitting(animator)) || initialHipWeight > 0.01f;
+
                 Transform hipsBone = hipConstraint.data.constrainedObject != null
                     ? hipConstraint.data.constrainedObject
                     : (animator != null ? animator.GetBoneTransform(HumanBodyBones.Hips) : null);
@@ -343,10 +351,40 @@ namespace i5.VirtualAgents.AgentTasks
                 initialHipRot = hipsBone != null ? hipsBone.rotation : hipIKTarget.rotation;
                 isInitialHipPoseSaved = true;
                 hipIKTarget.SetPositionAndRotation(initialHipPos, initialHipRot);
-                hipConstraint.weight = 0f;
+
+                if (!isSitting)
+                {
+                    hipConstraint.weight = 0f;
+                }
+            }
+            else
+            {
+                initialHipWeight = 0f;
+                isSitting = animator != null && IsSitting(animator);
             }
 
+            initialLeftLegWeight = leftLegIK != null ? leftLegIK.weight : 0f;
+            initialRightLegWeight = rightLegIK != null ? rightLegIK.weight : 0f;
+
             return true;
+        }
+
+        private static bool IsSitting(Animator animator)
+        {
+            if (animator == null)
+            {
+                return false;
+            }
+
+            foreach (var parameter in animator.parameters)
+            {
+                if (parameter.nameHash == sittingHash && parameter.type == AnimatorControllerParameterType.Bool)
+                {
+                    return animator.GetBool(sittingHash);
+                }
+            }
+
+            return false;
         }
 
         /// <summary>
@@ -401,7 +439,7 @@ namespace i5.VirtualAgents.AgentTasks
             float threshold = Mathf.Max(0.01f, GroundReachThreshold);
             float heightLinearFactor = Mathf.Clamp01((threshold - targetHeight) / threshold);
             float heightCurvedFactor = Mathf.Pow(heightLinearFactor, 0.65f);
-            float verticalHipDrop = MaxHipDrop * heightCurvedFactor;
+            float verticalHipDrop = isSitting ? 0f : MaxHipDrop * heightCurvedFactor;
 
             // 2. Horizontal (Planar) factors
             Vector3 planarDelta = targetHandPos - agentPosition;
@@ -416,23 +454,26 @@ namespace i5.VirtualAgents.AgentTasks
             );
 
             // 3. Pelvis horizontal displacement
-            Vector3 horizontalHipShift;
-            if (horizontalDist < 0.3f && heightLinearFactor > 0.4f)
+            Vector3 horizontalHipShift = Vector3.zero;
+            if (!isSitting)
             {
-                // Counterbalance shift backwards for close ground items to avoid knee collisions
-                float backwardFactor = (0.3f - horizontalDist) / 0.3f;
-                horizontalHipShift = -planarDir * (backwardFactor * MaxHipBackwardShift);
-            }
-            else
-            {
-                // Forward lean shift towards distant targets
-                horizontalHipShift = planarDir * (horizontalStretchFactor * MaxHipForwardShift);
+                if (horizontalDist < 0.3f && heightLinearFactor > 0.4f)
+                {
+                    // Counterbalance shift backwards for close ground items to avoid knee collisions
+                    float backwardFactor = (0.3f - horizontalDist) / 0.3f;
+                    horizontalHipShift = -planarDir * (backwardFactor * MaxHipBackwardShift);
+                }
+                else
+                {
+                    // Forward lean shift towards distant targets
+                    horizontalHipShift = planarDir * (horizontalStretchFactor * MaxHipForwardShift);
+                }
             }
 
             desiredHipOffset = -(Vector3.up * verticalHipDrop) + horizontalHipShift;
 
             // 4. Combined weights
-            desiredHipWeight = Mathf.Clamp01(Mathf.Max(heightLinearFactor * 2.5f, horizontalStretchFactor * 1.5f));
+            desiredHipWeight = isSitting ? initialHipWeight : Mathf.Clamp01(Mathf.Max(heightLinearFactor * 2.5f, horizontalStretchFactor * 1.5f));
             desiredSpineWeight = Mathf.Clamp01(Mathf.Max(heightCurvedFactor, horizontalStretchFactor)) * MaxSpineWeight;
         }
 
@@ -503,7 +544,7 @@ namespace i5.VirtualAgents.AgentTasks
         }
 
         /// <summary>
-        /// Smoothly interpolates arm, hip, spine, and leg constraint weights back to 0.
+        /// Smoothly interpolates arm and spine constraint weights back to 0, and restores hip and leg constraint weights.
         /// </summary>
         protected IEnumerator RetractBodyIKRoutine(float speed)
         {
@@ -514,6 +555,10 @@ namespace i5.VirtualAgents.AgentTasks
             float startSpineWeight = spineConstraint != null ? spineConstraint.weight : 0f;
             float startLeftLegWeight = leftLegIK != null ? leftLegIK.weight : 0f;
             float startRightLegWeight = rightLegIK != null ? rightLegIK.weight : 0f;
+
+            float targetHipWeight = isSitting ? initialHipWeight : 0f;
+            float targetLeftLegWeight = isSitting ? initialLeftLegWeight : 0f;
+            float targetRightLegWeight = isSitting ? initialRightLegWeight : 0f;
 
             while (retractTime < retractDuration)
             {
@@ -527,7 +572,7 @@ namespace i5.VirtualAgents.AgentTasks
 
                 if (hipConstraint != null)
                 {
-                    hipConstraint.weight = Mathf.Lerp(startHipWeight, 0f, progress);
+                    hipConstraint.weight = Mathf.Lerp(startHipWeight, targetHipWeight, progress);
                 }
 
                 if (spineConstraint != null)
@@ -537,12 +582,12 @@ namespace i5.VirtualAgents.AgentTasks
 
                 if (leftLegIK != null)
                 {
-                    leftLegIK.weight = Mathf.Lerp(startLeftLegWeight, 0f, progress);
+                    leftLegIK.weight = Mathf.Lerp(startLeftLegWeight, targetLeftLegWeight, progress);
                 }
 
                 if (rightLegIK != null)
                 {
-                    rightLegIK.weight = Mathf.Lerp(startRightLegWeight, 0f, progress);
+                    rightLegIK.weight = Mathf.Lerp(startRightLegWeight, targetRightLegWeight, progress);
                 }
 
                 yield return null;
@@ -552,7 +597,7 @@ namespace i5.VirtualAgents.AgentTasks
         }
 
         /// <summary>
-        /// Resets all constraint weights to zero and restores the initial hip pose.
+        /// Resets temporary constraint weights and restores initial poses and weights.
         /// </summary>
         protected void ResetConstraintWeights()
         {
@@ -563,7 +608,7 @@ namespace i5.VirtualAgents.AgentTasks
 
             if (hipConstraint != null)
             {
-                hipConstraint.weight = 0f;
+                hipConstraint.weight = isSitting ? initialHipWeight : 0f;
                 if (hipIKTarget != null && isInitialHipPoseSaved)
                 {
                     hipIKTarget.SetPositionAndRotation(initialHipPos, initialHipRot);
@@ -577,12 +622,12 @@ namespace i5.VirtualAgents.AgentTasks
 
             if (leftLegIK != null)
             {
-                leftLegIK.weight = 0f;
+                leftLegIK.weight = isSitting ? initialLeftLegWeight : 0f;
             }
 
             if (rightLegIK != null)
             {
-                rightLegIK.weight = 0f;
+                rightLegIK.weight = isSitting ? initialRightLegWeight : 0f;
             }
 
             isInitialHipPoseSaved = false;
