@@ -481,12 +481,97 @@ namespace i5.VirtualAgents
                 Transform spineAimTarget = meshSockets.MultiAimConstraintSpine.data.sourceObjects[0].transform;
                 spineAimTarget.position = animator.GetBoneTransform(HumanBodyBones.Spine).position;
                 spineAimTarget.rotation = animator.GetBoneTransform(HumanBodyBones.Spine).rotation;
+
+                // Auto-configure MeshSockets Body IK limits based on humanoid bone dimensions
+                ConfigureDefaultBodyIKLimits(meshSockets, animator);
             }
 
             EditorUtility.SetDirty(selectedObject);
             EditorUtility.SetDirty(meshSockets);
 
             Debug.Log("Successfully set up Animation Rigging based on the Animator's Avatar.");
+        }
+
+        /// <summary>
+        /// Automatically measures humanoid bone dimensions and assigns proportional Body IK limits to MeshSockets.
+        /// </summary>
+        private static void ConfigureDefaultBodyIKLimits(MeshSockets meshSockets, Animator animator)
+        {
+            if (meshSockets == null || animator == null)
+            {
+                return;
+            }
+
+            Transform hips = animator.GetBoneTransform(HumanBodyBones.Hips);
+            Transform foot = animator.GetBoneTransform(HumanBodyBones.RightFoot) ?? animator.GetBoneTransform(HumanBodyBones.LeftFoot);
+            Transform upperLeg = animator.GetBoneTransform(HumanBodyBones.RightUpperLeg) ?? animator.GetBoneTransform(HumanBodyBones.LeftUpperLeg);
+            Transform lowerLeg = animator.GetBoneTransform(HumanBodyBones.RightLowerLeg) ?? animator.GetBoneTransform(HumanBodyBones.LeftLowerLeg);
+            Transform upperArm = animator.GetBoneTransform(HumanBodyBones.RightUpperArm) ?? animator.GetBoneTransform(HumanBodyBones.LeftUpperArm);
+            Transform lowerArm = animator.GetBoneTransform(HumanBodyBones.RightLowerArm) ?? animator.GetBoneTransform(HumanBodyBones.LeftLowerArm);
+            Transform hand = animator.GetBoneTransform(HumanBodyBones.RightHand) ?? animator.GetBoneTransform(HumanBodyBones.LeftHand);
+            Transform chest = animator.GetBoneTransform(HumanBodyBones.Chest)
+                           ?? animator.GetBoneTransform(HumanBodyBones.UpperChest)
+                           ?? animator.GetBoneTransform(HumanBodyBones.Spine);
+
+            if (hips == null)
+            {
+                return;
+            }
+
+            // 1. Measure Hip Height above ground/feet
+            float hipHeight = foot != null
+                ? Mathf.Abs(hips.position.y - foot.position.y)
+                : Mathf.Abs(hips.position.y - animator.transform.position.y);
+
+            if (hipHeight < 0.1f)
+            {
+                hipHeight = 0.9f;
+            }
+
+            // 2. Measure Chest Height above ground/feet (threshold below which crouching and spine leaning begins)
+            float chestHeight = chest != null
+                ? (foot != null ? Mathf.Abs(chest.position.y - foot.position.y) : Mathf.Abs(chest.position.y - animator.transform.position.y))
+                : hipHeight * 1.45f;
+
+            if (chestHeight < 0.2f)
+            {
+                chestHeight = hipHeight * 1.45f;
+            }
+
+            // 3. Measure Leg Length
+            float legLength = hipHeight;
+            if (upperLeg != null && lowerLeg != null && foot != null)
+            {
+                legLength = Vector3.Distance(upperLeg.position, lowerLeg.position) + Vector3.Distance(lowerLeg.position, foot.position);
+            }
+            if (legLength < 0.1f)
+            {
+                legLength = hipHeight;
+            }
+
+            // 4. Measure Arm Length
+            float armLength = 0.6f;
+            if (upperArm != null && lowerArm != null && hand != null)
+            {
+                armLength = Vector3.Distance(upperArm.position, lowerArm.position) + Vector3.Distance(lowerArm.position, hand.position);
+            }
+            if (armLength < 0.1f)
+            {
+                armLength = 0.6f;
+            }
+
+            // Assign anatomically scaled defaults
+            meshSockets.DefaultGroundReachThreshold = (float)System.Math.Round(chestHeight, 2);
+            meshSockets.DefaultMaxHipDrop = (float)System.Math.Round(legLength * 0.55f, 2);
+            meshSockets.DefaultComfortableArmReach = (float)System.Math.Round(armLength * 0.8f, 2);
+            meshSockets.DefaultMaxHipForwardShift = (float)System.Math.Round(legLength * 0.28f, 2);
+            meshSockets.DefaultMaxHipBackwardShift = (float)System.Math.Round(legLength * 0.17f, 2);
+            meshSockets.DefaultMaxArcHeight = (float)System.Math.Round(armLength * 0.2f, 2);
+            meshSockets.DefaultMaxSpineWeight = 0.6f;
+
+            Debug.Log($"[AgentImport] Auto-configured Body IK limits on MeshSockets for {meshSockets.name}: " +
+                      $"HipDrop={meshSockets.DefaultMaxHipDrop}m, GroundThreshold={meshSockets.DefaultGroundReachThreshold}m, " +
+                      $"ArmReach={meshSockets.DefaultComfortableArmReach}m, ArcHeight={meshSockets.DefaultMaxArcHeight}m");
 
         }
 

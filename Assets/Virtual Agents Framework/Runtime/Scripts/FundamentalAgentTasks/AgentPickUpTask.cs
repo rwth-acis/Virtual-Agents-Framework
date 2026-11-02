@@ -67,7 +67,7 @@ namespace i5.VirtualAgents.AgentTasks
             float animationSpeed = 2f,
             float maxHipDrop = 0.5f,
             float maxSpineWeight = 0.6f,
-            float groundReachThreshold = 0.8f,
+            float groundReachThreshold = 1.3f,
             float maxHipForwardShift = 0.25f,
             float maxHipBackwardShift = 0.15f,
             float comfortableArmReach = 0.5f,
@@ -172,7 +172,7 @@ namespace i5.VirtualAgents.AgentTasks
             float maxReachDuration = Mathf.Max(5f, 10f / Mathf.Max(0.1f, AnimationSpeed));
             float reachTimer = 0f;
 
-            // Phase 1: Reaching towards the target object with dynamic full-body crouching, leaning, and spine bending
+            // Reaching towards the target object with dynamic full-body crouching, leaning, and spine bending
             while (item != null && grabTarget != null && reachTimer < maxReachDuration)
             {
                 reachTimer += Time.deltaTime;
@@ -191,21 +191,26 @@ namespace i5.VirtualAgents.AgentTasks
 
                 // Calculate direction from which grabTarget is approached
                 Vector3 toTarget = currentGrabPos - armConstraint.data.tip.position;
-                Quaternion direction;
+                Quaternion approachDirection;
                 if (toTarget.sqrMagnitude > 0.0001f)
                 {
-                    direction = Quaternion.LookRotation(toTarget);
+                    approachDirection = Quaternion.LookRotation(toTarget);
                     // Adjust direction so that the hand is rotated correctly: formulation preserved for compatibility
-                    direction = Quaternion.Euler(direction.eulerAngles.x + ((315f - direction.eulerAngles.x) * 2f), direction.eulerAngles.y - 180f, direction.eulerAngles.z);
+                    approachDirection = Quaternion.Euler(approachDirection.eulerAngles.x + ((315f - approachDirection.eulerAngles.x) * 2f), approachDirection.eulerAngles.y - 180f, approachDirection.eulerAngles.z);
                 }
                 else
                 {
-                    direction = grabTarget.rotation;
+                    approachDirection = grabTarget.rotation;
                 }
+
+                // Smoothly blend from approach direction to grab target rotation as the hand gets closer
+                float distToTarget = Vector3.Distance(armConstraint.data.target.position, currentGrabPos);
+                float rotationBlend = Mathf.Clamp01(1f - (distToTarget / Mathf.Max(0.01f, ComfortableArmReach)));
+                Quaternion targetHandRotation = Quaternion.Slerp(approachDirection, grabTarget.rotation, rotationBlend);
 
                 // Smoothly interpolate arm target directly towards the object
                 armConstraint.data.target.position = Vector3.Lerp(armConstraint.data.target.position, currentGrabPos, Time.deltaTime * AnimationSpeed);
-                armConstraint.data.target.rotation = Quaternion.Lerp(armConstraint.data.target.rotation, direction, Time.deltaTime * AnimationSpeed);
+                armConstraint.data.target.rotation = Quaternion.Lerp(armConstraint.data.target.rotation, targetHandRotation, Time.deltaTime * AnimationSpeed);
 
                 float currentDist = Vector3.Distance(armConstraint.data.target.position, currentGrabPos);
                 if (currentDist <= ProximityThreshold)
@@ -234,7 +239,7 @@ namespace i5.VirtualAgents.AgentTasks
                 }
             }
 
-            // Phase 1.5: Freeze at peak if requested (for live Inspector tweaking and debugging)
+            // Freeze at peak if requested (for live Inspector tweaking and debugging)
             if (FreezeAtPeak && grabTarget != null)
             {
                 IsFrozenAtPeak = true;
@@ -260,7 +265,7 @@ namespace i5.VirtualAgents.AgentTasks
                         spineConstraint.weight = desiredSpineWeight;
                     }
 
-                    armConstraint.data.target.SetPositionAndRotation(currentGrabPos, armConstraint.data.target.rotation);
+                    armConstraint.data.target.SetPositionAndRotation(currentGrabPos, grabTarget.rotation);
                     armConstraint.weight = 1f;
 
                     if (leftLegIK != null && leftLegIK.data.target != null)
@@ -278,11 +283,16 @@ namespace i5.VirtualAgents.AgentTasks
                 }
                 IsFrozenAtPeak = false;
             }
+            else
+            {
+                // Yield one frame so Animation Rigging solver evaluates IK and aligns hand bone and socket before attachment
+                yield return null;
+            }
 
-            // Phase 2: Attach object to mesh socket
+            // Attach object to mesh socket
             PickUpObject(agent, item);
 
-            // Phase 3: Smooth retraction routine back to idle carrying pose
+            // Smooth retraction routine back to idle carrying pose
             yield return RetractBodyIKRoutine(AnimationSpeed);
 
             FinishTask();
@@ -334,7 +344,7 @@ namespace i5.VirtualAgents.AgentTasks
             float animationSpeed = 2f,
             float maxHipDrop = 0.5f,
             float maxSpineWeight = 0.6f,
-            float groundReachThreshold = 0.8f,
+            float groundReachThreshold = 1.3f,
             float maxHipForwardShift = 0.25f,
             float maxHipBackwardShift = 0.15f,
             float comfortableArmReach = 0.5f,
