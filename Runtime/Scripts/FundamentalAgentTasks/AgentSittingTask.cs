@@ -83,6 +83,8 @@ namespace i5.VirtualAgents.AgentTasks
         private MultiParentConstraint hipConstraint;
         private Transform hipIKTarget;
         private Vector3 prevPosition;
+        private Coroutine rotateCoroutine;
+        private Coroutine fadeIKCoroutine;
 
         // For serialization purposes
         public AgentSittingTask()
@@ -92,10 +94,9 @@ namespace i5.VirtualAgents.AgentTasks
         /// <summary>
         /// Enables the agent to sit on a prepared chair GameObject
         /// </summary>
-        /// <param name="chair">The chair to be sat on. Needs to have at least "FeetPosition" and "SitPosition" child objects.</param>
+        /// <param name="chair">The chair to be sat on. Needs to have at least "FeetPosition" and "SitPosition" child objects. If null, resolves from the agent's current chair.</param>
         /// <param name="direction">Either SITDOWN, STANDUP or TOGGLE. TOGGLE is equivalent to SITDOWN while standing and STANDUP while sitting.</param>
-
-        public AgentSittingTask(Chair chair, SittingDirection direction = SittingDirection.TOGGLE)
+        public AgentSittingTask(Chair chair = null, SittingDirection direction = SittingDirection.TOGGLE)
         {
             Direction = direction;
             Chair = chair;
@@ -103,19 +104,25 @@ namespace i5.VirtualAgents.AgentTasks
 
         public override void StartExecution(Agent agent)
         {
+            base.StartExecution(agent);
             finished = false;
             failed = false;
-            
-            if (Chair == null)
+
+            if (Chair == null && agent.CurrentChair != null)
             {
-                  Debug.LogWarning("No Chair assigned to AgentSittingTask. Aborting sitting task.");
-                  failed = true;
-                 return;
+                Chair = agent.CurrentChair;
             }
 
-            if(Chair.SeatedHipPosition == null || Chair.StandingFeetPosition == null)
+            if (Chair == null)
             {
-                Debug.LogWarning("The chair "+ Chair.name +" assigned to the AgentSittingTask does not have all necessary alignment points (SeatedHipPosition and StandingFeetPosition) assigned. Aborting sitting task.");
+                Debug.LogWarning($"[AgentSittingTask] No Chair assigned to AgentSittingTask on agent {agent.name}. Aborting sitting task.");
+                failed = true;
+                return;
+            }
+
+            if (!Chair.HasValidConfiguration)
+            {
+                Debug.LogWarning($"[AgentSittingTask] The chair {Chair.name} assigned to agent {agent.name} does not have all necessary alignment points (SeatedHipPosition and StandingFeetPosition) assigned. Aborting sitting task.");
                 failed = true;
                 return;
             }
@@ -123,19 +130,19 @@ namespace i5.VirtualAgents.AgentTasks
             Animator animator = agent.GetComponent<Animator>();
             if (animator == null)
             {
-                Debug.LogWarning($"No Animator component found on agent {agent.name}. Aborting sitting task.");
+                Debug.LogWarning($"[AgentSittingTask] No Animator component found on agent {agent.name}. Aborting sitting task.");
                 failed = true;
                 return;
             }
             sitting = animator.GetBool(Sitting);
             bool oldState = sitting;
 
-            if (Direction==SittingDirection.TOGGLE)
+            if (Direction == SittingDirection.TOGGLE)
             {
                 // toggle the sitting state
                 sitting = !sitting;
             }
-            else if(Direction==SittingDirection.SITDOWN)
+            else if (Direction == SittingDirection.SITDOWN)
             {
                 // if no toggle set, sit down if not already sitting
                 sitting = true;
@@ -147,6 +154,13 @@ namespace i5.VirtualAgents.AgentTasks
             }
 
             bool currentState = sitting;
+
+            if (currentState && Chair.IsOccupied && Chair.CurrentOccupant != agent)
+            {
+                Debug.LogWarning($"[AgentSittingTask] Chair {Chair.name} is already occupied by agent {Chair.CurrentOccupant.name}. Agent {agent.name} cannot sit down.");
+                failed = true;
+                return;
+            }
             // check if animation is needed
             if (oldState != currentState)
             {
@@ -154,13 +168,13 @@ namespace i5.VirtualAgents.AgentTasks
 
                 if (!agentSockets)
                 {
-                    Debug.LogWarning("No MeshSockets component found on agent. Aborting sitting task.");
+                    Debug.LogWarning($"[AgentSittingTask] No MeshSockets component found on agent {agent.name}. Aborting sitting task.");
                     failed = true;
                     return;
                 }
-                if(!agentSockets.VerifySetUpOfAllConstraints(false, true, true))
+                if (!agentSockets.VerifySetUpOfAllConstraints(false, true, true))
                 {
-                    Debug.LogWarning("The agent's MeshSockets component is not set up properly. Aborting sitting task.");
+                    Debug.LogWarning($"[AgentSittingTask] The agent {agent.name}'s MeshSockets component is not set up properly. Aborting sitting task.");
                     failed = true;
                     return;
                 }
@@ -173,24 +187,25 @@ namespace i5.VirtualAgents.AgentTasks
                 spineAim = agentSockets.MultiAimConstraintSpine;
                 hipConstraint = agentSockets.MultiParentConstraintHip;
                 hipIKTarget = hipConstraint.data.sourceObjects.GetTransform(0);
-                
-                
 
                 // case: sitting down
                 if (currentState)
                 {
-                    agent.StartCoroutine(RotateOverTime(agent, Chair.SeatedHipPosition.transform.rotation));
+                    agent.CurrentChair = Chair;
+                    Chair.CurrentOccupant = agent;
+
+                    rotateCoroutine = agent.StartCoroutine(RotateOverTime(agent, Chair.SeatedHipPosition.transform.rotation));
                     hipIKTarget.transform.position = Chair.SeatedHipPosition.position;
 
                     animator.SetBool(Sitting, sitting);
 
-                    agent.StartCoroutine(FadeIK(agent, true, animator));
+                    fadeIKCoroutine = agent.StartCoroutine(FadeIK(agent, true, animator));
                 }
                 // case: standing up
                 else
                 {
                     animator.SetBool(Sitting, false);
-                    agent.StartCoroutine(FadeIK(agent, false, animator));
+                    fadeIKCoroutine = agent.StartCoroutine(FadeIK(agent, false, animator));
                 }
 
             }
@@ -284,6 +299,26 @@ namespace i5.VirtualAgents.AgentTasks
                 yield return null;
             }
 
+            if (fadeIn)
+            {
+                if (Chair != null && Chair.CanMove && Chair.AutoParentToAgent)
+                {
+                    Chair.transform.SetParent(agent.transform);
+                }
+            }
+            else
+            {
+                if (Chair != null)
+                {
+                    if (Chair.CanMove && Chair.AutoParentToAgent && Chair.transform.parent == agent.transform)
+                    {
+                        Chair.transform.SetParent(null);
+                    }
+                    Chair.CurrentOccupant = null;
+                }
+                agent.CurrentChair = null;
+            }
+
             finished = true;
 
         }
@@ -324,6 +359,36 @@ namespace i5.VirtualAgents.AgentTasks
                 return TaskState.Failure;
             }
             return TaskState.Running;
+        }
+
+        public override void StopExecution()
+        {
+            base.StopExecution();
+            if (rotateCoroutine != null && executingAgent != null)
+            {
+                executingAgent.StopCoroutine(rotateCoroutine);
+                rotateCoroutine = null;
+            }
+            if (fadeIKCoroutine != null && executingAgent != null)
+            {
+                executingAgent.StopCoroutine(fadeIKCoroutine);
+                fadeIKCoroutine = null;
+            }
+        }
+
+        public override void Abort()
+        {
+            StopExecution();
+            State = TaskState.Aborted;
+        }
+
+        public override void Reset()
+        {
+            base.Reset();
+            finished = false;
+            failed = false;
+            rotateCoroutine = null;
+            fadeIKCoroutine = null;
         }
         
         public void Serialize(SerializationDataContainer serializer)

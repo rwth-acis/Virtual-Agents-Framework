@@ -323,14 +323,15 @@ namespace i5.VirtualAgents.ScheduleBasedExecution
         /// <param name="chair"></param>
         /// <param name="priority"></param>
         /// <returns></returns>
-        public AgentBaseTask StandUp(Chair chair, int priority = 0)
+        public AgentBaseTask StandUp(Chair chair = null, int priority = 0)
         {
             if (chair == null)
             {
-                Debug.LogWarning("Cannot schedule StandUp: The chair is null.");
-                return null;
+                chair = scheduleTaskSystem.GetAgent() != null ? scheduleTaskSystem.GetAgent().CurrentChair : null;
             }
-            if (!chair.HasValidConfiguration)
+
+            if (chair != null && !chair.HasValidConfiguration)
+
             {
                 Debug.LogWarning($"Cannot schedule StandUp: chair {chair.name} is missing StandingFeetPosition or SeatedHipPosition.");
                 return null;

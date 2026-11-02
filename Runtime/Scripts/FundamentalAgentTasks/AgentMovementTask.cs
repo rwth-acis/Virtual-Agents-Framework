@@ -1,7 +1,6 @@
 using i5.Toolkit.Core.Utilities;
 using UnityEngine;
 using UnityEngine.AI;
-using UnityEngine.UIElements;
 
 namespace i5.VirtualAgents.AgentTasks
 {
@@ -62,6 +61,14 @@ namespace i5.VirtualAgents.AgentTasks
 		/// </summary>
 		public float FollowRepathDistanceThreshold { get; set; } = 0.1f;
 
+		/// <summary>
+		/// Determines whether the agent should automatically stand up from a non-mobile chair before beginning movement.
+		/// </summary>
+		public bool AutoStandUpIfSeated { get; set; } = true;
+
+		private bool isStandingUp;
+		private AgentSittingTask standUpTask;
+
 		private Vector3 lastFollowDestination;
 		private bool hasLastFollowDestination;
 
@@ -81,13 +88,14 @@ namespace i5.VirtualAgents.AgentTasks
 			TargetSpeed = targetSpeed;
 			followGameObject = false;
 		}
-        /// <summary>
-        /// Create an AgentMovementTask using a destination object
-        /// </summary>
-        /// <param name="destinationObject">The object that the agent should move to or follow</param>
-        /// <param name="targetSpeed">The target speed of the agent, e.g. to set running or walking; if not set, the default value in the NavMeshAgent is taken</param>
+
+		/// <summary>
+		/// Create an AgentMovementTask using a destination object
+		/// </summary>
+		/// <param name="destinationObject">The object that the agent should move to or follow</param>
+		/// <param name="targetSpeed">The target speed of the agent, e.g. to set running or walking; if not set, the default value in the NavMeshAgent is taken</param>
 		/// <param name="followGameObject">Determines if the agent should follow the DestinationObject automatically, even when path is noncomplete</param>
-        public AgentMovementTask(GameObject destinationObject, float targetSpeed = -1, bool followGameObject = false)
+		public AgentMovementTask(GameObject destinationObject, float targetSpeed = -1, bool followGameObject = false)
 		{
 			DestinationObject = destinationObject;
 			TargetSpeed = targetSpeed;
@@ -121,7 +129,15 @@ namespace i5.VirtualAgents.AgentTasks
 				i5Debug.LogError($"The agent {agent.name} does not have a NavMeshAgent component. " +
 					$"Therefore, it cannot move. Skipping this task.",
 					this);
-                FinishTaskAsFailed();
+				FinishTaskAsFailed();
+				return;
+			}
+
+			if (AutoStandUpIfSeated && agent.CurrentChair != null && !agent.CurrentChair.CanMove)
+			{
+				isStandingUp = true;
+				standUpTask = new AgentSittingTask(agent.CurrentChair, SittingDirection.STANDUP);
+				standUpTask.StartExecution(agent);
 				return;
 			}
 
@@ -133,6 +149,27 @@ namespace i5.VirtualAgents.AgentTasks
 		/// </summary>
 		public override TaskState EvaluateTaskState()
 		{
+			if (isStandingUp)
+			{
+				TaskState standUpState = standUpTask.EvaluateTaskState();
+				if (standUpState == TaskState.Running)
+				{
+					return TaskState.Running;
+				}
+
+				if (standUpState == TaskState.Failure)
+				{
+					i5Debug.LogWarning($"[AgentMovementTask] Automatic stand-up failed on agent {executingAgent.name}. Movement task aborted.", this);
+					FinishTaskAsFailed();
+					return TaskState.Failure;
+				}
+
+				isStandingUp = false;
+				standUpTask = null;
+				StartMovement();
+				return TaskState.Running;
+			}
+
 			// Only recalculate the path if we are following a GameObject
 			if (followGameObject)
 			{
@@ -161,7 +198,7 @@ namespace i5.VirtualAgents.AgentTasks
 					Vector3[] corners = navMeshAgent.path.corners;
 					string lastCorner = corners[^1].ToString();
 
-                    Debug.LogWarning("Path calculation to " + Destination.ToString() + " failed because only a partial path could be generated. Use an DestinationObject instead of Destination coordinates and activate follow to allow partial paths. " +
+					Debug.LogWarning("Path calculation to " + Destination.ToString() + " failed because only a partial path could be generated. Use an DestinationObject instead of Destination coordinates and activate follow to allow partial paths. " +
 						"The closest point was: " + lastCorner);
 					return TaskState.Failure; // The navmesh agent couldn't generate a complete and valid path
 				}
@@ -172,10 +209,8 @@ namespace i5.VirtualAgents.AgentTasks
 				return TaskState.Success;
 			}
 			// The agent moves on a valid path and hasn't reached its destination yet. Give all control about movement und rotation to the navmesh agent
-            navMeshAgent.isStopped = false;
+			navMeshAgent.isStopped = false;
 			return TaskState.Running;
-
-
 		}
 
 		// Sets the destination on the NavMesh and lets the agent walk on the NavMesh
@@ -233,13 +268,16 @@ namespace i5.VirtualAgents.AgentTasks
 			return DestinationObject != null ? DestinationObject.transform.position + DestinationOffset : Destination;
 		}
 
-        /// <summary>
-        /// Finish the task
-        /// </summary>
-        public override void StopExecution()
-        {
-            navMeshAgent.isStopped = true;
-        }
+		/// <summary>
+		/// Finish the task
+		/// </summary>
+		public override void StopExecution()
+		{
+			if (navMeshAgent != null && navMeshAgent.isOnNavMesh)
+			{
+				navMeshAgent.isStopped = true;
+			}
+		}
 
 		public void Serialize(SerializationDataContainer serializer)
 		{
@@ -247,21 +285,16 @@ namespace i5.VirtualAgents.AgentTasks
 			serializer.AddSerializedData("Destination Object", DestinationObject);
 			serializer.AddSerializedData("Destination", Destination);
 			serializer.AddSerializedData("Target Speed", TargetSpeed);
-            serializer.AddSerializedData("Follow GameObject?", followGameObject);
-        }
+			serializer.AddSerializedData("Follow GameObject?", followGameObject);
+		}
 
 		public void Deserialize(SerializationDataContainer serializer)
 		{
-            // Replace old names, to update old tree files
-			// Methods left as comments for documentation purposes
-            //serializer.Replace("TargetSpeed", "Target Speed");
-            //serializer.Replace("FollowGameObject", "Follow GameObject?");
-
 			// Deserialize the attributes of the AgentMovementTask
-            DestinationObject = serializer.GetSerializedGameobjects("Destination Object");
+			DestinationObject = serializer.GetSerializedGameobjects("Destination Object");
 			Destination = serializer.GetSerializedVector("Destination");
 			TargetSpeed = serializer.GetSerializedFloat("Target Speed");
-            followGameObject = serializer.GetSerializedBool("Follow GameObject?");
+			followGameObject = serializer.GetSerializedBool("Follow GameObject?");
 		}
 
 		/// <summary>
@@ -269,11 +302,27 @@ namespace i5.VirtualAgents.AgentTasks
 		/// </summary>
 		public override void Abort()
 		{
+			if (isStandingUp && standUpTask != null)
+			{
+				standUpTask.Abort();
+			}
 			if (navMeshAgent != null)
 			{
 				StopExecution();
 			}
 			State = TaskState.Aborted;
+		}
+
+		/// <summary>
+		/// Resets the movement task
+		/// </summary>
+		public override void Reset()
+		{
+			base.Reset();
+			isStandingUp = false;
+			standUpTask = null;
+			timeOnCurrentPath = 0;
+			hasLastFollowDestination = false;
 		}
 	}
 }

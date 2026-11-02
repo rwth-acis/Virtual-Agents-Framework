@@ -27,6 +27,21 @@ namespace i5.VirtualAgents
         public AnimatorOverrideController OverrideController { get; private set; }
 
         /// <summary>
+        /// The chair the agent is currently sitting on, or null if standing.
+        /// </summary>
+        public Chair CurrentChair { get; set; }
+
+        /// <summary>
+        /// Indicates whether the agent is currently sitting on a chair.
+        /// </summary>
+        public bool IsSitting => CurrentChair != null;
+
+        /// <summary>
+        /// Indicates whether the agent is seated on an immovable chair that cannot move.
+        /// </summary>
+        public bool IsSeatedOnImmovableChair => CurrentChair != null && !CurrentChair.CanMove;
+
+        /// <summary>
         /// Initialize the agent
         /// </summary>
         private void Awake()
