@@ -1,6 +1,7 @@
 using System;
 using System.Text;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using i5.VirtualAgents.AgentTasks;
 using i5.VirtualAgents.ScheduleBasedExecution;
@@ -40,7 +41,16 @@ namespace i5.VirtualAgents.Examples
         public GameObject waypoint;
         public GameObject waypoint2;
 
-        public bool playAutomatically = true;
+        [Header("Active Agent Indicator")]
+        [Tooltip("A GameObject indicator that hovers/floats above the active agent and flies to the next agent upon switching.")]
+        [SerializeField] private GameObject activeAgentIndicator;
+        private readonly Vector3 indicatorOffset = new Vector3(0, 2.2f, 0);
+        private const float indicatorFlySpeed = 5f;
+        private const float indicatorBobbingAmplitude = 0.08f;
+        private const float indicatorBobbingFrequency = 2f;
+        private const float indicatorRotationSpeed = 90f;
+
+         public bool playAutomatically = true;
         public bool pressButtons = true;
 
         [Header("UI Buttons")]
@@ -88,6 +98,11 @@ namespace i5.VirtualAgents.Examples
             if (activeAgent != null)
             {
                 taskSystem = activeAgent.TaskSystem as ScheduleBasedTaskSystem;
+
+                if (activeAgentIndicator != null)
+                {
+                    activeAgentIndicator.transform.position = activeAgent.transform.position + indicatorOffset;
+                }
             }
 
             if (playAutomatically)
@@ -333,6 +348,9 @@ namespace i5.VirtualAgents.Examples
 
         public void Update()
         {
+            HandleInput();
+            UpdateActiveAgentIndicator();
+
             if (queuedTasksText != null)
             {
                 if (taskSystem == null || taskSystem.TaskManagers == null)
@@ -425,6 +443,36 @@ namespace i5.VirtualAgents.Examples
                     }
                 }
             }
+        }
+
+        private void HandleInput()
+        {
+            if (Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame)
+            {
+                SwitchAgent();
+            }
+        }
+
+        private void UpdateActiveAgentIndicator()
+        {
+            if (activeAgentIndicator == null || activeAgent == null)
+            {
+                return;
+            }
+
+            Vector3 targetPosition = activeAgent.transform.position + indicatorOffset;
+            if (indicatorBobbingAmplitude > 0f && indicatorBobbingFrequency > 0f)
+            {
+                targetPosition.y += Mathf.Sin(Time.time * indicatorBobbingFrequency) * indicatorBobbingAmplitude;
+            }
+
+            activeAgentIndicator.transform.position = Vector3.Lerp(
+                activeAgentIndicator.transform.position,
+                targetPosition,
+                Time.deltaTime * indicatorFlySpeed
+            );
+
+            activeAgentIndicator.transform.Rotate(Vector3.up, indicatorRotationSpeed * Time.deltaTime, Space.World);
         }
     }
 }
