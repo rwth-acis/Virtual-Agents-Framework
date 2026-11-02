@@ -114,7 +114,7 @@ namespace i5.VirtualAgents.ScheduleBasedExecution
         /// <param name="bodyAttachPoint">Agent socket that the object should be attached to, standard is the right Hand</param>
         /// <param name="minDistance">Minimum distance to the object for pickup</param>
         /// <param name="animationSpeed">Speed of the pickup IK animation</param>
-        /// <returns></returns>
+        /// <returns>The created AgentPickUpTask</returns>
         public AgentBaseTask PickUp(GameObject pickupObject, int priority = 0, SocketId bodyAttachPoint = SocketId.RightHand, float minDistance = 1f, float animationSpeed = 2f)
         {
             AgentPickUpTask pickUpTask = new AgentPickUpTask(pickupObject, bodyAttachPoint, minDistance, animationSpeed);
@@ -122,16 +122,15 @@ namespace i5.VirtualAgents.ScheduleBasedExecution
             return pickUpTask;
         }
         /// <summary>
-        /// Go to an object with the Item component and pick it up when near enough.
-        /// Might fail, when object is moving too fast.
+        /// Navigates to an object with the Item component (or its designated approach position) and picks it up using IK animation.
         /// Shortcut queue management function
         /// </summary>
         /// <param name="destinationObject">Object the agent should go to and pick up. Needs to have an item component and be reachable by the agent.</param>
         /// <param name="priority">Priority of the task. Tasks with high importance should get a positive value, less important tasks a negative value. Default tasks have a priority of 0.</param>
         /// <param name="bodyAttachPoint">Agent socket that the object should be attached to, standard is the right Hand</param>
-        /// <param name="minDistance">Distance at which the agent will try to pick up the object</param>
+        /// <param name="minDistance">Distance to the destination or approach transform at which the agent finishes walking and begins picking up the object</param>
         /// <param name="animationSpeed">Speed of the pickup IK animation</param>
-        /// <param name="approachTransform">Transform to approach before picking up the object</param>
+        /// <param name="approachTransform">Optional transform to approach before picking up the object. If null, item.ApproachPosition or destinationObject is used.</param>
         /// <returns>The scheduled task bundle</returns>
         public AgentBaseTask GoToAndPickUp(GameObject destinationObject, int priority = 0, SocketId bodyAttachPoint = SocketId.RightHand, float minDistance = 0.5f, float animationSpeed = 2f, Transform approachTransform = null)
         {
@@ -149,7 +148,19 @@ namespace i5.VirtualAgents.ScheduleBasedExecution
             AgentMovementTask movementTask = new AgentMovementTask(walkTarget.gameObject, default, true);
             movementTask.MinDistance = minDistance;
             AgentRotationTask rotationTask = new AgentRotationTask(destinationObject);
-            AgentPickUpTask pickUpTask = new AgentPickUpTask(destinationObject, bodyAttachPoint, 1f, animationSpeed);
+
+            // Expand pickup threshold when approaching a separate approach position so the task does not falsely fail
+            float pickupMinDistance = 1f;
+            if (walkTarget != destinationObject.transform)
+            {
+                Vector3 walkPos = walkTarget.position;
+                Vector3 destPos = destinationObject.transform.position;
+                walkPos.y = 0f;
+                destPos.y = 0f;
+                pickupMinDistance = Mathf.Max(1f, Vector3.Distance(walkPos, destPos) + minDistance + 0.5f);
+            }
+
+            AgentPickUpTask pickUpTask = new AgentPickUpTask(destinationObject, bodyAttachPoint, pickupMinDistance, animationSpeed);
 
             TaskBundle PickUpBundle = new TaskBundle();
             PickUpBundle.AddTask(movementTask);

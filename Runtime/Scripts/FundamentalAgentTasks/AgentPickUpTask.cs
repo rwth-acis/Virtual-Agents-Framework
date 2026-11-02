@@ -191,26 +191,21 @@ namespace i5.VirtualAgents.AgentTasks
 
                 // Calculate direction from which grabTarget is approached
                 Vector3 toTarget = currentGrabPos - armConstraint.data.tip.position;
-                Quaternion approachDirection;
+                Quaternion direction;
                 if (toTarget.sqrMagnitude > 0.0001f)
                 {
-                    approachDirection = Quaternion.LookRotation(toTarget);
+                    direction = Quaternion.LookRotation(toTarget);
                     // Adjust direction so that the hand is rotated correctly: formulation preserved for compatibility
-                    approachDirection = Quaternion.Euler(approachDirection.eulerAngles.x + ((315f - approachDirection.eulerAngles.x) * 2f), approachDirection.eulerAngles.y - 180f, approachDirection.eulerAngles.z);
+                    direction = Quaternion.Euler(direction.eulerAngles.x + ((315f - direction.eulerAngles.x) * 2f), direction.eulerAngles.y - 180f, direction.eulerAngles.z);
                 }
                 else
                 {
-                    approachDirection = grabTarget.rotation;
+                    direction = armConstraint.data.target.rotation;
                 }
-
-                // Smoothly blend from approach direction to grab target rotation as the hand gets closer
-                float distToTarget = Vector3.Distance(armConstraint.data.target.position, currentGrabPos);
-                float rotationBlend = Mathf.Clamp01(1f - (distToTarget / Mathf.Max(0.01f, ComfortableArmReach)));
-                Quaternion targetHandRotation = Quaternion.Slerp(approachDirection, grabTarget.rotation, rotationBlend);
 
                 // Smoothly interpolate arm target directly towards the object
                 armConstraint.data.target.position = Vector3.Lerp(armConstraint.data.target.position, currentGrabPos, Time.deltaTime * AnimationSpeed);
-                armConstraint.data.target.rotation = Quaternion.Lerp(armConstraint.data.target.rotation, targetHandRotation, Time.deltaTime * AnimationSpeed);
+                armConstraint.data.target.rotation = Quaternion.Lerp(armConstraint.data.target.rotation, direction, Time.deltaTime * AnimationSpeed);
 
                 float currentDist = Vector3.Distance(armConstraint.data.target.position, currentGrabPos);
                 if (currentDist <= ProximityThreshold)
@@ -223,7 +218,7 @@ namespace i5.VirtualAgents.AgentTasks
 
             if (grabTarget != null)
             {
-                armConstraint.data.target.SetPositionAndRotation(grabTarget.position, grabTarget.rotation);
+                armConstraint.data.target.position = grabTarget.position;
 
                 if (hipConstraint != null)
                 {
@@ -265,7 +260,7 @@ namespace i5.VirtualAgents.AgentTasks
                         spineConstraint.weight = desiredSpineWeight;
                     }
 
-                    armConstraint.data.target.SetPositionAndRotation(currentGrabPos, grabTarget.rotation);
+                    armConstraint.data.target.SetPositionAndRotation(currentGrabPos, armConstraint.data.target.rotation);
                     armConstraint.weight = 1f;
 
                     if (leftLegIK != null && leftLegIK.data.target != null)
@@ -282,11 +277,6 @@ namespace i5.VirtualAgents.AgentTasks
                     yield return null;
                 }
                 IsFrozenAtPeak = false;
-            }
-            else
-            {
-                // Yield one frame so Animation Rigging solver evaluates IK and aligns hand bone and socket before attachment
-                yield return null;
             }
 
             // Attach object to mesh socket

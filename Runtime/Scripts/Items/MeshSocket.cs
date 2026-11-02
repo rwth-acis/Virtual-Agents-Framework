@@ -9,7 +9,7 @@ namespace i5.VirtualAgents
     /// <summary>
     /// Socket on the agent to which items can be attached, e.g., for hands or item belts on the agent
     /// </summary>
-	public class MeshSocket : MonoBehaviour
+    public class MeshSocket : MonoBehaviour
     {
         /// <summary>
         /// The id of the socket
@@ -21,7 +21,7 @@ namespace i5.VirtualAgents
         private Dictionary<Item, Transform> offsetMap = new();
 
         /// <summary>
-        /// Attaches an item to the mesh socket based on the definition which is encoded in the item
+        /// Attaches an item to the mesh socket based on its GrabTarget definition, accounting for item scale and stabilizing physics.
         /// </summary>
         /// <param name="item">The item to attach to the socket</param>
         public void Attach(Item item)
@@ -42,6 +42,17 @@ namespace i5.VirtualAgents
             attachPointOffset.SetParent(this.transform, false);
             attachPointOffset.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
 
+            // Stabilize physics while attached to avoid physics simulation displacing the held object
+            if (item.TryGetComponent<Rigidbody>(out var rb))
+            {
+                if (!rb.isKinematic)
+                {
+                    rb.linearVelocity = Vector3.zero;
+                    rb.angularVelocity = Vector3.zero;
+                }
+                rb.isKinematic = true;
+            }
+
             // Parent item to offset anchor and reset local pose
             item.transform.SetParent(attachPointOffset, false);
             item.transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
@@ -59,9 +70,9 @@ namespace i5.VirtualAgents
         }
 
         /// <summary>
-        /// Detaches the given item from the socket
+        /// Detaches the given item from the socket and restores its physics simulation if applicable.
         /// </summary>
-        /// <param name="item">Detaches the item from the socket</param>
+        /// <param name="item">The item to detach from the socket</param>
         public void Detach(Item item)
         {
             if (item == null)
@@ -70,23 +81,38 @@ namespace i5.VirtualAgents
                 return;
             }
 
+            // Unparent item first before destroying the offset anchor
+            item.transform.SetParent(null, true);
+
             if (offsetMap.TryGetValue(item, out Transform offsetTransform))
             {
                 offsetMap.Remove(item);
                 if (offsetTransform != null)
                 {
-                    Destroy(offsetTransform.gameObject);
+                    if (Application.isPlaying)
+                    {
+                        Destroy(offsetTransform.gameObject);
+                    }
+                    else
+                    {
+                        DestroyImmediate(offsetTransform.gameObject);
+                    }
                 }
             }
 
-            item.transform.SetParent(null, true);
+            // Re-enable physics if the item has a Rigidbody
+            if (item.TryGetComponent<Rigidbody>(out var rb))
+            {
+                rb.isKinematic = false;
+            }
+
             item.IsDropped();
         }
 
         // In case there is any movement that hasn't stopped yet, local position and rotation will be set to zero as long as the object is moving
         private IEnumerator StopFurtherMovement(Transform objectTransform)
         {
-            //a wait time of 0.025 seconds is used to avoid edge cases where the object doesn't move on every frame or not on the same frame as the coroutine is executed
+            // A wait time of 0.025 seconds is used to avoid edge cases where the object doesn't move on every frame
             yield return new WaitForSeconds(0.025f);
             while (objectTransform != null && objectTransform.localPosition != Vector3.zero)
             {
