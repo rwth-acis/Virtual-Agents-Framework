@@ -146,6 +146,7 @@ namespace i5.VirtualAgents.AgentTasks
                     MaxHipBackwardShift = Debugger.MaxHipBackwardShift;
                     ComfortableArmReach = Debugger.ComfortableArmReach;
                     MaxArcHeight = Debugger.MaxArcHeight;
+                    HasCustomIKLimits = true;
                 }
                 else
                 {
@@ -367,6 +368,7 @@ namespace i5.VirtualAgents.AgentTasks
                         MaxHipBackwardShift = Debugger.MaxHipBackwardShift;
                         ComfortableArmReach = Debugger.ComfortableArmReach;
                         MaxArcHeight = Debugger.MaxArcHeight;
+                        HasCustomIKLimits = true;
                         if (Debugger.TargetTransform != null)
                         {
                             TargetTransform = Debugger.TargetTransform;

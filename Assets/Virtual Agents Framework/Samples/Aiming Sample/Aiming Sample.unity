@@ -256,6 +256,20 @@ MonoBehaviour:
   drawGreenY: 1
   drawRedX: 0
   drawBlueZ: 0
+  drawGreenMinusY: 0
+  drawRedMinusX: 0
+  drawBlueMinusZ: 0
+--- !u!114 &388513963 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8939769552589757569, guid: 0907f1986a2d090408230cb332151cc2, type: 3}
+  m_PrefabInstance: {fileID: 1119903268}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2eb11c02fcaa7fa40861161120bf3b98, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &422503669
 GameObject:
   m_ObjectHideFlags: 0
@@ -287,10 +301,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   <CanBePickedUp>k__BackingField: 1
+  pickUpEvent:
+    m_PersistentCalls:
+      m_Calls: []
   dropEvent:
     m_PersistentCalls:
       m_Calls: []
   <GrabTarget>k__BackingField: {fileID: 0}
+  <ApproachPosition>k__BackingField: {fileID: 0}
 --- !u!4 &422503671
 Transform:
   m_ObjectHideFlags: 0
@@ -347,6 +365,9 @@ MonoBehaviour:
   drawGreenY: 0
   drawRedX: 0
   drawBlueZ: 1
+  drawGreenMinusY: 0
+  drawRedMinusX: 0
+  drawBlueMinusZ: 0
 --- !u!1 &575424663 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2066191071297117152, guid: 2962848ab48f0e4459691ff3d6d1eed0, type: 3}
@@ -367,6 +388,32 @@ MonoBehaviour:
   drawGreenY: 1
   drawRedX: 0
   drawBlueZ: 0
+  drawGreenMinusY: 0
+  drawRedMinusX: 0
+  drawBlueMinusZ: 0
+--- !u!1 &625625508 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 583566657351229366, guid: 0907f1986a2d090408230cb332151cc2, type: 3}
+  m_PrefabInstance: {fileID: 1119903268}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &625625510
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 625625508}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59d4ce2ed44c36f4bb33117f0b23060c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  drawGreenY: 1
+  drawRedX: 0
+  drawBlueZ: 0
+  drawGreenMinusY: 0
+  drawRedMinusX: 0
+  drawBlueMinusZ: 0
 --- !u!1 &683335273
 GameObject:
   m_ObjectHideFlags: 0
@@ -495,6 +542,69 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1119903268
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 8229891078867211912, guid: 0907f1986a2d090408230cb332151cc2, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 3.049
+      objectReference: {fileID: 0}
+    - target: {fileID: 8229891078867211912, guid: 0907f1986a2d090408230cb332151cc2, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.000000014950302
+      objectReference: {fileID: 0}
+    - target: {fileID: 8229891078867211912, guid: 0907f1986a2d090408230cb332151cc2, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 1.751
+      objectReference: {fileID: 0}
+    - target: {fileID: 8229891078867211912, guid: 0907f1986a2d090408230cb332151cc2, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8229891078867211912, guid: 0907f1986a2d090408230cb332151cc2, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8229891078867211912, guid: 0907f1986a2d090408230cb332151cc2, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8229891078867211912, guid: 0907f1986a2d090408230cb332151cc2, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8229891078867211912, guid: 0907f1986a2d090408230cb332151cc2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8229891078867211912, guid: 0907f1986a2d090408230cb332151cc2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8229891078867211912, guid: 0907f1986a2d090408230cb332151cc2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8754332443201834034, guid: 0907f1986a2d090408230cb332151cc2, type: 3}
+      propertyPath: m_Name
+      value: AgentBasedOnhuman003
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 583566657351229366, guid: 0907f1986a2d090408230cb332151cc2, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 625625510}
+    - targetCorrespondingSourceObject: {fileID: 170380160069531094, guid: 0907f1986a2d090408230cb332151cc2, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1570272974}
+  m_SourcePrefab: {fileID: 100100000, guid: 0907f1986a2d090408230cb332151cc2, type: 3}
 --- !u!1 &1264251850
 GameObject:
   m_ObjectHideFlags: 0
@@ -596,7 +706,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 683ac3a9731b13a4894db1dd3a2b5130, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  agent: {fileID: 1023428232005854923}
+  agent: {fileID: 388513963}
   waypoints:
   - {fileID: 1735457799}
   - {fileID: 1644641974}
@@ -605,7 +715,7 @@ MonoBehaviour:
   useTaskShortcuts: 1
   walk: 0
   target: {fileID: 1749989800}
-  aimAtTime: 5
+  aimAtTime: 30
   aimHead: 1
   aimLeftArm: 1
   aimRightArm: 1
@@ -674,6 +784,29 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1570272972 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 170380160069531094, guid: 0907f1986a2d090408230cb332151cc2, type: 3}
+  m_PrefabInstance: {fileID: 1119903268}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1570272974
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1570272972}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59d4ce2ed44c36f4bb33117f0b23060c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  drawGreenY: 1
+  drawRedX: 0
+  drawBlueZ: 0
+  drawGreenMinusY: 0
+  drawRedMinusX: 0
+  drawBlueMinusZ: 0
 --- !u!1 &1644641973
 GameObject:
   m_ObjectHideFlags: 0
@@ -795,8 +928,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 31d7bedb9b213fb4398733e141bb9ec1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  waitTime: 0
-  moveDistance: 1
+  waitTime: 10
+  moveDistance: 0
 --- !u!1 &1787573991
 GameObject:
   m_ObjectHideFlags: 0
@@ -2993,17 +3126,6 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 372431932}
   m_SourcePrefab: {fileID: 100100000, guid: 2962848ab48f0e4459691ff3d6d1eed0, type: 3}
---- !u!114 &1023428232005854923 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 718444495650295341, guid: 2962848ab48f0e4459691ff3d6d1eed0, type: 3}
-  m_PrefabInstance: {fileID: 1023428232005854918}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2eb11c02fcaa7fa40861161120bf3b98, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -3020,3 +3142,4 @@ SceneRoots:
   - {fileID: 1482337910}
   - {fileID: 1749989802}
   - {fileID: 422503671}
+  - {fileID: 1119903268}

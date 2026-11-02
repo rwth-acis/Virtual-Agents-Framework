@@ -426,7 +426,8 @@ namespace i5.VirtualAgents.ScheduleBasedExecution
             Transform touchBone = null,
             HumanBodyBones touchHumanBone = HumanBodyBones.LastBone,
             string touchBoneName = "",
-            int priority = 0
+            int priority = 0,
+            bool useBodyIK = true
         )
         {
             AgentInteractionTask interactionTask = new AgentInteractionTask(
@@ -438,7 +439,8 @@ namespace i5.VirtualAgents.ScheduleBasedExecution
                 maxWeight: maxWeight,
                 touchBone: touchBone,
                 touchHumanBone: touchHumanBone,
-                touchBoneName: touchBoneName
+                touchBoneName: touchBoneName,
+                useBodyIK: useBodyIK
             );
             scheduleTaskSystem.ScheduleTask(interactionTask, priority, layerName);
             return interactionTask;
