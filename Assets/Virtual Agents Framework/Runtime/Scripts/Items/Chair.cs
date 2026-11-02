@@ -51,5 +51,39 @@ namespace i5.VirtualAgents
         /// Indicates whether this chair has the required alignment points configured.
         /// </summary>
         public bool HasValidConfiguration => StandingFeetPosition != null && SeatedHipPosition != null;
+
+        /// <summary>
+        /// Determines whether the agent can move while seated on this chair (e.g. a wheelchair or skateboard).
+        /// If false, the agent will automatically stand up before moving.
+        /// </summary>
+        [field: Tooltip("Determines whether the agent can move while seated on this chair (e.g. a wheelchair or skateboard). If false, the agent will automatically stand up before moving.")]
+        [field: SerializeField]
+        public bool CanMove { get; set; } = false;
+
+        /// <summary>
+        /// Lowercase alias for <see cref="CanMove"/>.
+        /// </summary>
+        public bool canMove
+        {
+            get => CanMove;
+            set => CanMove = value;
+        }
+
+        /// <summary>
+        /// Whether this chair should automatically parent to the agent upon sitting down when CanMove is true.
+        /// </summary>
+        [field: Tooltip("Whether this chair should automatically parent to the agent upon sitting down when CanMove is true.")]
+        [field: SerializeField]
+        public bool AutoParentToAgent { get; set; } = true;
+
+        /// <summary>
+        /// The agent currently seated on this chair, or null if unoccupied.
+        /// </summary>
+        public Agent CurrentOccupant { get; set; }
+
+        /// <summary>
+        /// Indicates whether this chair is currently occupied by an agent.
+        /// </summary>
+        public bool IsOccupied => CurrentOccupant != null;
     }
 }

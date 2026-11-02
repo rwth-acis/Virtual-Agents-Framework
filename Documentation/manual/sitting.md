@@ -10,70 +10,82 @@ The sitting implementation relies on the <xref:i5.VirtualAgents.Chair> component
 2. <xref:i5.VirtualAgents.Chair.SeatedHipPosition> - This is the position the agent will move its hips to when sitting down. Ideally it should be positioned slightly above the chair seat.
 
 Additional chair settings:
+- <xref:i5.VirtualAgents.Chair.CanMove> - Determines whether the agent can move while seated on this chair (e.g. a wheelchair or skateboard). When `false` (default for stationary chairs), the agent will automatically stand up from the chair before executing a movement or rotation task. When `true`, the agent moves with the chair.
+- <xref:i5.VirtualAgents.Chair.AutoParentToAgent> - When `true` and `CanMove` is `true`, the chair automatically parents to the agent upon sitting down and unparents upon standing up.
 - <xref:i5.VirtualAgents.Chair.SeatedFeetPosition> - Used as the seated foot target, this could be a footrest on the chair. When it is not set, the <xref:i5.VirtualAgents.Chair> falls back to <xref:i5.VirtualAgents.Chair.StandingFeetPosition>.
 - <xref:i5.VirtualAgents.Chair.distanceBetweenFeet> - Controls how far apart the left and right foot are placed apart while seated. The default value should work for most agents and chairs.
 
 ## Using <xref:i5.VirtualAgents.ScheduleBasedExecution.TaskActions.GoToAndSit*> (recommended)
 
-You can use two convenience shortcuts from <xref:i5.VirtualAgents.ScheduleBasedExecution.TaskActions> to easily schedule sitting tasks. If you want the agent to walk to the <xref:i5.VirtualAgents.Chair> before sitting, use <xref:i5.VirtualAgents.ScheduleBasedExecution.TaskActions.GoToAndSit*>. Similarly, you can use <xref:i5.VirtualAgents.ScheduleBasedExecution.TaskActions.StandUp*> to make the agent stand up from the chair.
+You can use convenience shortcuts from <xref:i5.VirtualAgents.ScheduleBasedExecution.TaskActions> to easily schedule sitting tasks. If you want the agent to walk to the <xref:i5.VirtualAgents.Chair> before sitting, use <xref:i5.VirtualAgents.ScheduleBasedExecution.TaskActions.GoToAndSit*>. Similarly, you can use <xref:i5.VirtualAgents.ScheduleBasedExecution.TaskActions.StandUp*> to make the agent stand up from the chair (passing the chair is optional if the agent is currently seated):
 
 ```csharp
-            taskSystem.Tasks.GoToAndSit(chair); // chair is a reference to a game object with the Chair component, see sample scene for an example
-            taskSystem.Tasks.WaitForSeconds(3);
-            taskSystem.Tasks.StandUp(chair);
+taskSystem.Tasks.GoToAndSit(chair); // chair is a reference to a game object with the Chair component, see sample scene for an example
+taskSystem.Tasks.WaitForSeconds(3);
+taskSystem.Tasks.StandUp(); // automatically uses the agent's current chair
+```
 
+### Contextual Reaction to Subsequent Tasks
+
+When an agent is seated on a chair with `CanMove == false` (e.g. a standard dining chair or stool) and receives a locomotion task like `GoTo(...)` or `AgentMovementTask`, the agent **automatically stands up** from the chair before walking to the destination. There is no need to manually schedule `StandUp()` before moving:
+
+```csharp
+taskSystem.Tasks.GoToAndSit(chair);
+taskSystem.Tasks.WaitForSeconds(3);
+taskSystem.Tasks.GoTo(waypoint); // Automatically stands up first because CanMove is false!
 ```
 
 ## Using <xref:i5.VirtualAgents.AgentTasks.AgentSittingTask>
 
-<xref:i5.VirtualAgents.AgentTasks.AgentSittingTask> takes a <xref:i5.VirtualAgents.Chair> instance and a <xref:i5.VirtualAgents.AgentTasks.SittingDirection>:
+<xref:i5.VirtualAgents.AgentTasks.AgentSittingTask> takes a <xref:i5.VirtualAgents.Chair> instance (optional when standing up while already seated) and a <xref:i5.VirtualAgents.AgentTasks.SittingDirection>:
 
 - <xref:i5.VirtualAgents.AgentTasks.SittingDirection.SITDOWN> makes the agent sit if it is standing.
 - <xref:i5.VirtualAgents.AgentTasks.SittingDirection.STANDUP> makes the agent stand if it is sitting.
 - <xref:i5.VirtualAgents.AgentTasks.SittingDirection.TOGGLE> switches between both states depending on the current animation state.
 
 ```csharp
-AgentSittingTask sittingTask = new AgentSittingTask(chair, SittingDirection.SITDOWN); // chair is a reference to a game object with the Chair component, see sample scene for an example
+AgentSittingTask sittingTask = new AgentSittingTask(chair, SittingDirection.SITDOWN);
 AgentSittingTask standingTask = new AgentSittingTask(chair, SittingDirection.STANDUP);
 
 taskSystem.ScheduleTask(sittingTask);
 taskSystem.Tasks.WaitForSeconds(3);
 taskSystem.ScheduleTask(standingTask);
-
 ```
+
+### Chair Occupancy & Mutual Exclusion
+
+When an agent attempts to sit down on a chair that is already occupied by another agent (`Chair.IsOccupied && Chair.CurrentOccupant != agent`), <xref:i5.VirtualAgents.AgentTasks.AgentSittingTask> logs an informative warning and fails gracefully, preventing character mesh overlap or state corruption.
 
 ## Interacting with Mobile Seats (e.g. Wheelchairs & Skateboards)
 
-You can combine sitting with agent movement to implement mobile seats such as wheelchairs or skateboards. You can subscribe to the `OnTaskFinished` event of the returned task of <xref:i5.VirtualAgents.ScheduleBasedExecution.TaskActions.GoToAndSit*> . Once the agent is seated, you can parent the vehicle/seat to the agent and activate relevant components (such as tire animations or custom movement parameters). You can find an example of how to do this for a wheelchair and a skateboard in the sitting example scene.
+You can combine sitting with agent movement to implement mobile seats such as wheelchairs or skateboards by setting <xref:i5.VirtualAgents.Chair.CanMove> to `true`. When `CanMove` is `true`, the agent does not stand up upon receiving movement tasks; instead, the agent remains seated and navigates using the chair.
+
+With `AutoParentToAgent` enabled (default for mobile chairs), the chair automatically parents to the agent upon sitting down. You can still subscribe to the task events of <xref:i5.VirtualAgents.ScheduleBasedExecution.TaskActions.GoToAndSit*> to activate custom components such as wheel animations or custom movement dynamics:
 
 > [!NOTE]
 > <xref:i5.VirtualAgents.AgentTasks.AgentMovementTask> relies on Unity's NavMesh system which allows in-place rotation. It is suitable for simple prototyping and works well for wheelchair movement, but not for realistic vehicle steering physics.
 
 ### Wheelchair Example
-For a wheelchair, once the sitting task completes, the wheelchair is parented to the agent and its wheel/tire animations are driven by the agent's movement:
+For a wheelchair, `CanMove` is set to `true`:
 
 ```csharp
 // Sit on the wheelchair
 TaskBundle wheelChairTask = (TaskBundle) taskSystem.Tasks.GoToAndSit(wheelchair);
 
-// Once seated, parent the wheelchair to the agent and connect the tire animation script
+// Connect custom wheel animation script when seated
 wheelChairTask.OnTaskFinished += () =>
 {
-    Wheelchair.transform.parent = agent.transform;
     Wheelchair.GetComponent<TireAnimation>().agent = agent.GetComponent<NavMeshAgent>();
-    // Other settings can also be modified here, such as the agent's movement speed or rotation speed to simulate wheelchair dynamics, see the sample scene for an example
 };
 
-// Instruct the agent to move to a waypoint (the wheelchair moves with it)
+// Instruct the agent to move to a waypoint (the agent remains seated and the wheelchair moves with it)
 taskSystem.Tasks.GoTo(waypoint1);
 
 // Stand up from/leave the wheelchair
 AgentBaseTask wheelChairTaskEnd = taskSystem.Tasks.StandUp(wheelchair);
 
-// Deparent the wheelchair once stood up
 wheelChairTaskEnd.OnTaskFinished += () =>
 {
-    Wheelchair.transform.parent = null;
     Wheelchair.GetComponent<TireAnimation>().agent = null;
 };
 ```
@@ -85,8 +97,8 @@ The framework contains an example scene that demonstrates sitting on different c
 During execution of the scene in the `AgentSittingController`:
 1. The agent walks to a static chair, sits down, waits for 3 seconds, and then stands up.
 2. The agent sits on a stool, waits, and stands up.
-3. The agent sits on a wheelchair, which is then parented to the agent to move with them to a waypoint, after which the agent leaves the wheelchair.
-4. The agent sits on a skateboard, which modifies the agent's velocity/rotation attributes to simulate skateboarding dynamics. The agent picks up an item, rides to another waypoint, and then steps off the skateboard (reverting the movement settings).
+3. The agent sits on a wheelchair (`CanMove == true`), moves with it to a waypoint while seated, and then leaves the wheelchair.
+4. The agent sits on a skateboard (`CanMove == true`), alters velocity/rotation attributes, picks up an item while riding, travels to a waypoint, and then steps off.
 
 Check out the `Chair`, `Stool`, `Wheelchair`, and `Skateboard` GameObjects in the scene to see how the <xref:i5.VirtualAgents.Chair> component is set up and how the different transforms are assigned.
 

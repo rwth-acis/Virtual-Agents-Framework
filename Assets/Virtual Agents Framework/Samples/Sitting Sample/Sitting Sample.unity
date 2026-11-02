@@ -951,6 +951,10 @@ PrefabInstance:
       propertyPath: distanceBetweenFeet
       value: 0.3
       objectReference: {fileID: 0}
+    - target: {fileID: 9106896588645506750, guid: aae9508f98a9c0c4fa06405abd498617, type: 3}
+      propertyPath: <AutoParentToAgent>k__BackingField
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1280,6 +1284,8 @@ MonoBehaviour:
   <StandingFeetPosition>k__BackingField: {fileID: 1779049544}
   seatedFeetPosition: {fileID: 1651691537}
   <SeatedHipPosition>k__BackingField: {fileID: 653219470}
+  <CanMove>k__BackingField: 0
+  <AutoParentToAgent>k__BackingField: 0
 --- !u!208 &148573337
 NavMeshObstacle:
   m_ObjectHideFlags: 0
@@ -3515,6 +3521,8 @@ MonoBehaviour:
   <StandingFeetPosition>k__BackingField: {fileID: 471645978}
   seatedFeetPosition: {fileID: 1313266857}
   <SeatedHipPosition>k__BackingField: {fileID: 717296191}
+  <CanMove>k__BackingField: 0
+  <AutoParentToAgent>k__BackingField: 0
 --- !u!208 &724669923
 NavMeshObstacle:
   m_ObjectHideFlags: 0
@@ -5631,7 +5639,7 @@ MonoBehaviour:
   waypoint2: {fileID: 1644641974}
   waypoint3: {fileID: 717973402}
   sitOnChairs: 0
-  sitOnWheelchair: 0
+  sitOnWheelchair: 1
   sitOnSkateboard: 1
 --- !u!1 &1374063539
 GameObject:

@@ -867,6 +867,8 @@ MonoBehaviour:
   <StandingFeetPosition>k__BackingField: {fileID: 4066170518028343531}
   seatedFeetPosition: {fileID: 5285122591998343427}
   <SeatedHipPosition>k__BackingField: {fileID: 5292304444174546883}
+  <CanMove>k__BackingField: 1
+  <AutoParentToAgent>k__BackingField: 1
 --- !u!114 &9156954486431017245
 MonoBehaviour:
   m_ObjectHideFlags: 0
