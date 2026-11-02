@@ -16,7 +16,7 @@ namespace i5.VirtualAgents.AgentTasks
         private float proximityThresholdValue = 0.05f;
         private float maxHipDrop = 0.5f;
         private float maxSpineWeight = 0.6f;
-        private float groundReachThreshold = 0.8f;
+        private float groundReachThreshold = 1.3f;
         private float maxHipForwardShift = 0.25f;
         private float maxHipBackwardShift = 0.15f;
         private float comfortableArmReach = 0.5f;
@@ -166,7 +166,7 @@ namespace i5.VirtualAgents.AgentTasks
             float animationSpeed = 2f,
             float maxHipDrop = 0.5f,
             float maxSpineWeight = 0.6f,
-            float groundReachThreshold = 0.8f,
+            float groundReachThreshold = 1.3f,
             float maxHipForwardShift = 0.25f,
             float maxHipBackwardShift = 0.15f,
             float comfortableArmReach = 0.5f,
@@ -464,7 +464,7 @@ namespace i5.VirtualAgents.AgentTasks
             float targetHeight = targetHandPos.y - agentPosition.y;
             float threshold = Mathf.Max(0.01f, GroundReachThreshold);
             float heightLinearFactor = Mathf.Clamp01((threshold - targetHeight) / threshold);
-            float heightCurvedFactor = Mathf.Pow(heightLinearFactor, 0.65f);
+            float heightCurvedFactor = Mathf.Pow(heightLinearFactor, 0.85f);
             float verticalHipDrop = isSitting ? 0f : MaxHipDrop * heightCurvedFactor;
 
             // 2. Horizontal (Planar) factors
@@ -473,8 +473,8 @@ namespace i5.VirtualAgents.AgentTasks
             float horizontalDist = planarDelta.magnitude;
             Vector3 planarDir = horizontalDist > 0.001f ? planarDelta / horizontalDist : Vector3.forward;
 
-            // Extension factor beyond natural comfortable arm reach
-            float maxReachRange = Mathf.Max(ComfortableArmReach + 0.01f, 1.0f);
+            // Extension factor beyond natural comfortable arm reach, scaling with agent arm and lean dimensions
+            float maxReachRange = ComfortableArmReach + MaxHipForwardShift + (ComfortableArmReach * 0.5f);
             float horizontalStretchFactor = Mathf.Clamp01(
                 (horizontalDist - ComfortableArmReach) / (maxReachRange - ComfortableArmReach)
             );

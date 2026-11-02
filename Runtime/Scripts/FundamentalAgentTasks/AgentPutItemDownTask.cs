@@ -88,7 +88,7 @@ namespace i5.VirtualAgents.AgentTasks
             float animationSpeed = 2.5f,
             float maxHipDrop = 0.5f,
             float maxSpineWeight = 0.5f,
-            float groundReachThreshold = 2f,
+            float groundReachThreshold = 1.3f,
             float maxHipForwardShift = 0.25f,
             float maxHipBackwardShift = 0.15f,
             float comfortableArmReach = 0.5f,
@@ -526,7 +526,7 @@ namespace i5.VirtualAgents.AgentTasks
             float animationSpeed = 2f,
             float maxHipDrop = 0.5f,
             float maxSpineWeight = 0.6f,
-            float groundReachThreshold = 0.8f)
+            float groundReachThreshold = 1.3f)
             : base(targetTransform, itemObject, minDistanceForPutDown, animationSpeed, maxHipDrop, maxSpineWeight, groundReachThreshold) { }
     }
 }

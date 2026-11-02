@@ -51,7 +51,7 @@ namespace i5.VirtualAgents.AgentTasks
         [SerializeField] private float maxSpineWeight = 0.5f;
 
         [Tooltip("Height threshold above ground (in meters) below which the agent starts adjusting hips and spine.")]
-        [SerializeField] private float groundReachThreshold = 2f;
+        [SerializeField] private float groundReachThreshold = 1.3f;
 
         [Header("Horizontal Reach & Trajectory Settings")]
         [Tooltip("Maximum distance in meters the hips can shift horizontally forward towards distant targets.")]

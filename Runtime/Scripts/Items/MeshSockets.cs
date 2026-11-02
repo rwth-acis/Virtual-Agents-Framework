@@ -86,7 +86,7 @@ namespace i5.VirtualAgents
         [SerializeField] private float defaultMaxSpineWeight = 0.6f;
 
         [Tooltip("Height threshold above ground (in meters) below which the agent starts adjusting hips and spine.")]
-        [SerializeField] private float defaultGroundReachThreshold = 0.8f;
+        [SerializeField] private float defaultGroundReachThreshold = 1.3f;
 
         [Tooltip("Maximum distance in meters the hips can shift horizontally forward towards distant targets.")]
         [SerializeField] private float defaultMaxHipForwardShift = 0.25f;
