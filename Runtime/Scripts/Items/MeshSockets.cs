@@ -77,6 +77,71 @@ namespace i5.VirtualAgents
         [field: SerializeField]
         public MultiAimConstraint MultiAimConstraintSpine { get; private set; }
 
+        [Header("Default Body IK Settings")]
+        [Tooltip("Maximum distance in meters the hips can drop to get closer to the ground when reaching down.")]
+        [SerializeField] private float defaultMaxHipDrop = 0.5f;
+
+        [Tooltip("Maximum weight of the Spine Multi-Aim Constraint when bending down towards the ground.")]
+        [Range(0f, 1f)]
+        [SerializeField] private float defaultMaxSpineWeight = 0.6f;
+
+        [Tooltip("Height threshold above ground (in meters) below which the agent starts adjusting hips and spine.")]
+        [SerializeField] private float defaultGroundReachThreshold = 0.8f;
+
+        [Tooltip("Maximum distance in meters the hips can shift horizontally forward towards distant targets.")]
+        [SerializeField] private float defaultMaxHipForwardShift = 0.25f;
+
+        [Tooltip("Maximum distance in meters the hips can shift backward (counterbalance) for close, low targets.")]
+        [SerializeField] private float defaultMaxHipBackwardShift = 0.15f;
+
+        [Tooltip("Horizontal distance from the agent within which the arm can reach without requiring torso leaning.")]
+        [SerializeField] private float defaultComfortableArmReach = 0.5f;
+
+        [Tooltip("Maximum vertical elevation of the reach trajectory arc for horizontal clearance.")]
+        [SerializeField] private float defaultMaxArcHeight = 0.12f;
+
+        public float DefaultMaxHipDrop
+        {
+            get => defaultMaxHipDrop;
+            set => defaultMaxHipDrop = Mathf.Max(0f, value);
+        }
+
+        public float DefaultMaxSpineWeight
+        {
+            get => defaultMaxSpineWeight;
+            set => defaultMaxSpineWeight = Mathf.Clamp01(value);
+        }
+
+        public float DefaultGroundReachThreshold
+        {
+            get => defaultGroundReachThreshold;
+            set => defaultGroundReachThreshold = Mathf.Max(0f, value);
+        }
+
+        public float DefaultMaxHipForwardShift
+        {
+            get => defaultMaxHipForwardShift;
+            set => defaultMaxHipForwardShift = Mathf.Max(0f, value);
+        }
+
+        public float DefaultMaxHipBackwardShift
+        {
+            get => defaultMaxHipBackwardShift;
+            set => defaultMaxHipBackwardShift = Mathf.Max(0f, value);
+        }
+
+        public float DefaultComfortableArmReach
+        {
+            get => defaultComfortableArmReach;
+            set => defaultComfortableArmReach = Mathf.Max(0.01f, value);
+        }
+
+        public float DefaultMaxArcHeight
+        {
+            get => defaultMaxArcHeight;
+            set => defaultMaxArcHeight = Mathf.Max(0f, value);
+        }
+
         Dictionary<SocketId, MeshSocket> socketMap = new();
 
         Dictionary<Item, SocketId> itemSocketMap = new();

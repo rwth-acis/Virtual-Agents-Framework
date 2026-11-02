@@ -131,6 +131,11 @@ namespace i5.VirtualAgents.AgentTasks
         /// </summary>
         public bool FreezeAtPeak { get; set; }
 
+        /// <summary>
+        /// Whether custom body IK limits were explicitly assigned, bypassing MeshSockets defaults.
+        /// </summary>
+        public bool HasCustomIKLimits { get; set; } = false;
+
         protected MeshSockets meshSockets;
         protected TwoBoneIKConstraint armConstraint;
         protected TwoBoneIKConstraint leftLegIK;
@@ -195,6 +200,7 @@ namespace i5.VirtualAgents.AgentTasks
             }
 
             meshSockets.InitializeSocketMap();
+            ApplyMeshSocketsDefaults(meshSockets);
 
             if (socketId == SocketId.LeftHand)
             {
@@ -416,6 +422,26 @@ namespace i5.VirtualAgents.AgentTasks
                 rightLegIK.data.target.SetPositionAndRotation(rightFootPinnedPos, rightFootPinnedRot);
                 rightLegIK.weight = 1f;
             }
+        }
+
+        /// <summary>
+        /// Synchronizes body IK limits and thresholds from the agent's MeshSockets component if custom limits were not explicitly assigned.
+        /// </summary>
+        /// <param name="sockets">The MeshSockets component to read defaults from.</param>
+        public virtual void ApplyMeshSocketsDefaults(MeshSockets sockets)
+        {
+            if (sockets == null || HasCustomIKLimits)
+            {
+                return;
+            }
+
+            MaxHipDrop = sockets.DefaultMaxHipDrop;
+            MaxSpineWeight = sockets.DefaultMaxSpineWeight;
+            GroundReachThreshold = sockets.DefaultGroundReachThreshold;
+            MaxHipForwardShift = sockets.DefaultMaxHipForwardShift;
+            MaxHipBackwardShift = sockets.DefaultMaxHipBackwardShift;
+            ComfortableArmReach = sockets.DefaultComfortableArmReach;
+            MaxArcHeight = sockets.DefaultMaxArcHeight;
         }
 
         /// <summary>

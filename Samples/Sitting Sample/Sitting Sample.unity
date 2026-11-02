@@ -1268,10 +1268,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: i5.VirtualAgents.Runtime::i5.VirtualAgents.Chair
   <CanBePickedUp>k__BackingField: 0
+  pickUpEvent:
+    m_PersistentCalls:
+      m_Calls: []
   dropEvent:
     m_PersistentCalls:
       m_Calls: []
   <GrabTarget>k__BackingField: {fileID: 0}
+  <ApproachPosition>k__BackingField: {fileID: 0}
   distanceBetweenFeet: 0.16
   <StandingFeetPosition>k__BackingField: {fileID: 1779049544}
   seatedFeetPosition: {fileID: 1651691537}
@@ -1886,10 +1890,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   <CanBePickedUp>k__BackingField: 1
+  pickUpEvent:
+    m_PersistentCalls:
+      m_Calls: []
   dropEvent:
     m_PersistentCalls:
       m_Calls: []
   <GrabTarget>k__BackingField: {fileID: 78836230}
+  <ApproachPosition>k__BackingField: {fileID: 0}
 --- !u!114 &278353057
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1905,6 +1913,13 @@ MonoBehaviour:
   doesMove: 0
   WaitTime: 1
   MoveDistance: 0.5
+  moveDuration: 1
+  rotatingObjects: []
+  rotateX: 0
+  rotateY: 0
+  rotateZ: 0
+  rotationSpeed: 90
+  movementTiltAngle: 8
 --- !u!4 &278353058
 Transform:
   m_ObjectHideFlags: 0
@@ -3488,10 +3503,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: i5.VirtualAgents.Runtime::i5.VirtualAgents.Chair
   <CanBePickedUp>k__BackingField: 0
+  pickUpEvent:
+    m_PersistentCalls:
+      m_Calls: []
   dropEvent:
     m_PersistentCalls:
       m_Calls: []
   <GrabTarget>k__BackingField: {fileID: 0}
+  <ApproachPosition>k__BackingField: {fileID: 0}
   distanceBetweenFeet: 0.16
   <StandingFeetPosition>k__BackingField: {fileID: 471645978}
   seatedFeetPosition: {fileID: 1313266857}
@@ -5611,8 +5630,8 @@ MonoBehaviour:
   waypoint1: {fileID: 1735457799}
   waypoint2: {fileID: 1644641974}
   waypoint3: {fileID: 717973402}
-  sitOnChairs: 1
-  sitOnWheelchair: 1
+  sitOnChairs: 0
+  sitOnWheelchair: 0
   sitOnSkateboard: 1
 --- !u!1 &1374063539
 GameObject:

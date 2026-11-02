@@ -61,6 +61,45 @@ namespace i5.VirtualAgents
         public string TouchBoneName => touchBoneName;
         public Transform TouchBone => touchBone;
 
+        [Space(3)]
+        [Header("Body IK Settings")]
+        [Tooltip("Whether to use full-body IK (spine bending, hip drop/lean, and leg pinning) during Reach mode. If false, only arm IK is used.")]
+        [SerializeField] private bool useBodyIK = true;
+
+        [Tooltip("Whether this interactable overrides the agent's default body IK parameters (e.g., custom arc height or spine bending).")]
+        [SerializeField] private bool overrideBodyIK = false;
+
+        [Tooltip("Custom vertical arc clearance height for reaching towards this interactable.")]
+        [SerializeField] private float customArcHeight = 0.12f;
+
+        [Tooltip("Custom spine bending weight for reaching towards this interactable.")]
+        [Range(0f, 1f)]
+        [SerializeField] private float customSpineWeight = 0.6f;
+
+        public bool UseBodyIK
+        {
+            get => useBodyIK;
+            set => useBodyIK = value;
+        }
+
+        public bool OverrideBodyIK
+        {
+            get => overrideBodyIK;
+            set => overrideBodyIK = value;
+        }
+
+        public float CustomArcHeight
+        {
+            get => customArcHeight;
+            set => customArcHeight = Mathf.Max(0f, value);
+        }
+
+        public float CustomSpineWeight
+        {
+            get => customSpineWeight;
+            set => customSpineWeight = Mathf.Clamp01(value);
+        }
+
 
         [Space(3)]
         [Header("Events")]

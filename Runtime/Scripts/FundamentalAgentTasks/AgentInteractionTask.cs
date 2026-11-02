@@ -1,14 +1,16 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.Animations.Rigging;
+using static i5.VirtualAgents.MeshSockets;
 
 namespace i5.VirtualAgents.AgentTasks
 {
     /// <summary>
     /// Enables an agent to interact with objects in its proximity in the background.
-    /// Supports custom animations via AnimatorOverrideController and IK targeting (Reach or LookAt).
+    /// Supports custom animations via AnimatorOverrideController, full-body IK targeting (spine bending, hip drop/lean, leg pinning),
+    /// lightweight arm-only IK, or LookAt targeting.
     /// </summary>
-    public class AgentInteractionTask : AgentBaseTask, ISerializable
+    public class AgentInteractionTask : AgentBodyIKTask
     {
         public Interactable AssociatedInteractable { get; protected set; }
         public AnimationClip InteractionClip { get; protected set; }
@@ -18,11 +20,21 @@ namespace i5.VirtualAgents.AgentTasks
         public string StateName { get; protected set; }
         public InteractionIKMode IkMode { get; protected set; }
         public float Duration { get; protected set; }
-        public float AnimationSpeed { get; protected set; }
         public float MaxWeight { get; protected set; } = 1.0f;
         public Transform TouchBone { get; protected set; }
         public HumanBodyBones TouchHumanBone { get; protected set; } = HumanBodyBones.LastBone;
         public string TouchBoneName { get; protected set; }
+
+        /// <summary>
+        /// Whether to utilize full-body IK (spine bending, hip drop/lean, and leg pinning) during Reach mode.
+        /// If false, only the arm constraint is used.
+        /// </summary>
+        public bool UseBodyIK { get; set; } = true;
+
+        /// <summary>
+        /// Whether this task overrides the agent's baseline body IK parameters.
+        /// </summary>
+        public bool OverrideBodyIK { get; set; } = false;
 
         private bool finished = false;
         private bool contactTriggered = false;
@@ -30,7 +42,6 @@ namespace i5.VirtualAgents.AgentTasks
         private AnimatorOverrideController overrideController;
         private RuntimeAnimatorController originalController;
         private MonoBehaviour activeAimScript;
-        private TwoBoneIKConstraint armConstraint;
         private Vector3 originalIKTargetPosition;
         private Quaternion originalIKTargetRotation;
         private Transform originalTip;
@@ -53,13 +64,13 @@ namespace i5.VirtualAgents.AgentTasks
             };
         }
 
-        public AgentInteractionTask() { }
+        public AgentInteractionTask() : base() { }
 
         /// <summary>
         /// Creates an AgentInteractionTask based on an Interactable component.
         /// </summary>
         /// <param name="interactable">The interactable object in the scene.</param>
-        public AgentInteractionTask(Interactable interactable)
+        public AgentInteractionTask(Interactable interactable) : base()
         {
             AssociatedInteractable = interactable;
             InteractionClip = interactable.InteractionClip;
@@ -74,6 +85,15 @@ namespace i5.VirtualAgents.AgentTasks
             TouchBone = interactable.TouchBone;
             TouchHumanBone = interactable.TouchHumanBone;
             TouchBoneName = interactable.TouchBoneName;
+            UseBodyIK = interactable.UseBodyIK;
+            OverrideBodyIK = interactable.OverrideBodyIK;
+
+            if (OverrideBodyIK)
+            {
+                MaxArcHeight = interactable.CustomArcHeight;
+                MaxSpineWeight = interactable.CustomSpineWeight;
+                HasCustomIKLimits = true;
+            }
         }
 
         /// <summary>
@@ -91,8 +111,9 @@ namespace i5.VirtualAgents.AgentTasks
             float maxWeight = 1.0f,
             Transform touchBone = null,
             HumanBodyBones touchHumanBone = HumanBodyBones.LastBone,
-            string touchBoneName = ""
-        )
+            string touchBoneName = "",
+            bool useBodyIK = true
+        ) : base()
         {
             InteractionClip = interactionClip;
             TargetObject = targetObject;
@@ -106,16 +127,24 @@ namespace i5.VirtualAgents.AgentTasks
             TouchBone = touchBone;
             TouchHumanBone = touchHumanBone;
             TouchBoneName = touchBoneName;
+            UseBodyIK = useBodyIK;
         }
 
         public override void StartExecution(Agent agent)
         {
             base.StartExecution(agent);
 
+            if (agent == null)
+            {
+                Debug.LogWarning("[AgentInteractionTask] Cannot execute task: agent is null.");
+                FinishTaskAsFailed();
+                return;
+            }
+
             animator = agent.GetComponent<Animator>();
             if (animator == null)
             {
-                Debug.LogError("Agent has no Animator component.");
+                Debug.LogError($"[AgentInteractionTask] Agent {agent.name} has no Animator component.");
                 FinishTaskAsFailed();
                 return;
             }
@@ -163,96 +192,68 @@ namespace i5.VirtualAgents.AgentTasks
                 }
                 else
                 {
-                    Debug.LogWarning($"Animator layer '{LayerName}' not found on agent.");
+                    Debug.LogWarning($"[AgentInteractionTask] Animator layer '{LayerName}' not found on agent {agent.name}.");
                 }
             }
+
             // 3. Setup IK Targeting
             if (TargetObject != null)
             {
                 if (IkMode == InteractionIKMode.Reach)
                 {
-                    MeshSockets meshSockets = agent.GetComponent<MeshSockets>();
-                    if (meshSockets != null)
+                    SocketId socketId = LayerName == "Left Arm" ? SocketId.LeftHand : SocketId.RightHand;
+
+                    if (UseBodyIK)
                     {
-                        if (LayerName == "Left Arm")
+                        if (!SetupBodyRig(agent, socketId, out armConstraint))
                         {
-                            armConstraint = meshSockets.TwoBoneIKConstraintLeftArm;
+                            Debug.LogWarning($"[AgentInteractionTask] Unable to configure full-body IK constraints on agent {agent.name}.");
                         }
                         else
                         {
-                            armConstraint = meshSockets.TwoBoneIKConstraintRightArm;
-                        }
-
-                        if (armConstraint != null)
-                        {
-                            // Resolve Touch Bone if configured
-                            Transform resolvedTouchBone = TouchBone;
-                            if (resolvedTouchBone == null && TouchHumanBone != HumanBodyBones.LastBone)
-                            {
-                                if (animator != null && animator.isHuman)
-                                {
-                                    resolvedTouchBone = animator.GetBoneTransform(TouchHumanBone);
-                                }
-                            }
-                            if (resolvedTouchBone == null && !string.IsNullOrEmpty(TouchBoneName))
-                            {
-                                Transform[] allTransforms = agent.GetComponentsInChildren<Transform>();
-                                foreach (Transform t in allTransforms)
-                                {
-                                    if (t.name.Equals(TouchBoneName, System.StringComparison.OrdinalIgnoreCase))
-                                    {
-                                        resolvedTouchBone = t;
-                                        break;
-                                    }
-                                }
-                            }
-
-                            // If touch bone is assigned to another instance or hierarchy, find corresponding bone on this agent
-                            if (resolvedTouchBone != null && !resolvedTouchBone.IsChildOf(agent.transform))
-                            {
-                                Transform[] allTransforms = agent.GetComponentsInChildren<Transform>();
-                                foreach (Transform t in allTransforms)
-                                {
-                                    if (t.name.Equals(resolvedTouchBone.name, System.StringComparison.OrdinalIgnoreCase))
-                                    {
-                                        resolvedTouchBone = t;
-                                        break;
-                                    }
-                                }
-                            }
-
-                            originalTip = armConstraint.data.tip;
-                            if (resolvedTouchBone != null && resolvedTouchBone != originalTip)
-                            {
-                                armConstraint.data.tip = resolvedTouchBone;
-                                tipModified = true;
-                                RigBuilder rigBuilder = agent.GetComponent<RigBuilder>();
-                                if (rigBuilder != null)
-                                {
-                                    rigBuilder.Build();
-                                    rigBuilder.SyncLayers();
-                                    if (animator != null)
-                                    {
-                                        animator.Update(0f);
-                                    }
-                                }
-                            }
+                            ApplyTouchBoneOverride(agent);
+                            PinLegs(agent);
 
                             if (armConstraint.data.target != null)
                             {
                                 originalIKTargetPosition = armConstraint.data.target.position;
                                 originalIKTargetRotation = armConstraint.data.target.rotation;
                             }
-                            ikReachCoroutine = agent.StartCoroutine(RunIKReachCoroutine(agent));
-                        }
-                        else
-                        {
-                            Debug.LogWarning("Selected arm constraint is null on MeshSockets.");
+
+                            activeIKCoroutine = agent.StartCoroutine(RunFullBodyIKReachCoroutine(agent));
+                            ikReachCoroutine = activeIKCoroutine;
                         }
                     }
                     else
                     {
-                        Debug.LogWarning("Agent lacks MeshSockets component required for Reach IK.");
+                        MeshSockets sockets = agent.GetComponent<MeshSockets>();
+                        if (sockets != null)
+                        {
+                            armConstraint = socketId == SocketId.LeftHand
+                                ? sockets.TwoBoneIKConstraintLeftArm
+                                : sockets.TwoBoneIKConstraintRightArm;
+
+                            if (armConstraint != null)
+                            {
+                                ApplyTouchBoneOverride(agent);
+
+                                if (armConstraint.data.target != null)
+                                {
+                                    originalIKTargetPosition = armConstraint.data.target.position;
+                                    originalIKTargetRotation = armConstraint.data.target.rotation;
+                                }
+
+                                ikReachCoroutine = agent.StartCoroutine(RunArmOnlyIKReachCoroutine(agent));
+                            }
+                            else
+                            {
+                                Debug.LogWarning($"[AgentInteractionTask] Selected arm constraint is null on MeshSockets on {agent.name}.");
+                            }
+                        }
+                        else
+                        {
+                            Debug.LogWarning($"[AgentInteractionTask] Agent {agent.name} lacks MeshSockets component required for Reach IK.");
+                        }
                     }
                 }
                 else if (IkMode == InteractionIKMode.LookAt)
@@ -278,7 +279,7 @@ namespace i5.VirtualAgents.AgentTasks
                             activeAimScript = agent.gameObject.AddComponent<BaseLayerPreset>();
                             break;
                         default:
-                            Debug.LogWarning("No bone set preset available for the layer named: " + LayerName);
+                            Debug.LogWarning($"[AgentInteractionTask] No bone set preset available for layer '{LayerName}'.");
                             break;
                     }
 
@@ -287,6 +288,10 @@ namespace i5.VirtualAgents.AgentTasks
                         activeAimCoroutine = agent.StartCoroutine(WaitForCurrentAnimationToFinishAndStartAimScript(agent));
                     }
                 }
+            }
+            else if (IkMode == InteractionIKMode.Reach)
+            {
+                Debug.LogWarning($"[AgentInteractionTask] Reach IK mode requested on agent {agent.name}, but TargetObject is null. Playing animation without IK.");
             }
 
             // Start Contact Timer for non-Reach mode
@@ -299,13 +304,237 @@ namespace i5.VirtualAgents.AgentTasks
             timerCoroutine = agent.StartCoroutine(TimerCoroutine());
         }
 
-        private IEnumerator RunIKReachCoroutine(Agent agent)
+        private void ApplyTouchBoneOverride(Agent agent)
+        {
+            if (armConstraint == null)
+            {
+                return;
+            }
+
+            Transform resolvedTouchBone = TouchBone;
+            if (resolvedTouchBone == null && TouchHumanBone != HumanBodyBones.LastBone)
+            {
+                if (animator != null && animator.isHuman)
+                {
+                    resolvedTouchBone = animator.GetBoneTransform(TouchHumanBone);
+                }
+            }
+            if (resolvedTouchBone == null && !string.IsNullOrEmpty(TouchBoneName))
+            {
+                Transform[] allTransforms = agent.GetComponentsInChildren<Transform>();
+                foreach (Transform t in allTransforms)
+                {
+                    if (t.name.Equals(TouchBoneName, System.StringComparison.OrdinalIgnoreCase))
+                    {
+                        resolvedTouchBone = t;
+                        break;
+                    }
+                }
+            }
+
+            if (resolvedTouchBone != null && !resolvedTouchBone.IsChildOf(agent.transform))
+            {
+                Transform[] allTransforms = agent.GetComponentsInChildren<Transform>();
+                foreach (Transform t in allTransforms)
+                {
+                    if (t.name.Equals(resolvedTouchBone.name, System.StringComparison.OrdinalIgnoreCase))
+                    {
+                        resolvedTouchBone = t;
+                        break;
+                    }
+                }
+            }
+
+            originalTip = armConstraint.data.tip;
+            if (resolvedTouchBone != null && resolvedTouchBone != originalTip)
+            {
+                armConstraint.data.tip = resolvedTouchBone;
+                tipModified = true;
+                RigBuilder rigBuilder = agent.GetComponent<RigBuilder>();
+                if (rigBuilder != null)
+                {
+                    rigBuilder.Build();
+                    rigBuilder.SyncLayers();
+                    if (animator != null)
+                    {
+                        animator.Update(0f);
+                    }
+                }
+            }
+        }
+
+        /// <summary>
+        /// Full-body IK reach routine incorporating adaptive hip crouching/leaning, spine aiming, leg pinning, and arc clearance.
+        /// </summary>
+        private IEnumerator RunFullBodyIKReachCoroutine(Agent agent)
         {
             float transitionDuration = Mathf.Min(1.0f / AnimationSpeed, Duration / 2f);
-            float holdDuration = Duration - (2f * transitionDuration);
+            float holdDuration = Mathf.Max(0f, Duration - (2f * transitionDuration));
             float time = 0f;
 
-            if (armConstraint == null || armConstraint.data.target == null || armConstraint.data.tip == null)
+            if (armConstraint == null || armConstraint.data.target == null || armConstraint.data.tip == null || TargetObject == null)
+            {
+                yield break;
+            }
+
+            Vector3 tipPos = armConstraint.data.tip.position;
+            Quaternion tipRot = armConstraint.data.tip.rotation;
+
+            armConstraint.data.target.SetPositionAndRotation(tipPos, tipRot);
+            armConstraint.weight = 0f;
+
+            if (spineConstraint != null)
+            {
+                spineConstraint.weight = 0f;
+                if (spineAimTarget != null && TargetObject != null)
+                {
+                    spineAimTarget.position = TargetObject.transform.position;
+                }
+            }
+
+            CalculateBodyIKFactors(agent.transform.position, TargetObject.transform.position,
+                out Vector3 desiredHipOffset, out float desiredHipWeight, out float desiredSpineWeight);
+
+            if (hipIKTarget != null)
+            {
+                hipIKTarget.SetPositionAndRotation(initialHipPos + desiredHipOffset, initialHipRot);
+            }
+
+            Vector3 startPos = tipPos;
+            Quaternion startRot = tipRot;
+
+            // Phase 1: Reach Out with adaptive crouching, spine aiming, and arc trajectory
+            while (time < transitionDuration && TargetObject != null)
+            {
+                time += Time.deltaTime;
+                float progress = Mathf.Clamp01(time / transitionDuration);
+                Vector3 currentTargetPos = TargetObject.transform.position;
+                Quaternion currentTargetRot = TargetObject.transform.rotation;
+
+                CalculateBodyIKFactors(agent.transform.position, currentTargetPos,
+                    out desiredHipOffset, out desiredHipWeight, out desiredSpineWeight);
+
+                if (hipIKTarget != null)
+                {
+                    hipIKTarget.SetPositionAndRotation(initialHipPos + desiredHipOffset, initialHipRot);
+                }
+
+                UpdateBodyConstraints(currentTargetPos, desiredHipWeight, desiredSpineWeight, Time.deltaTime * AnimationSpeed);
+
+                Vector3 planarOffset = currentTargetPos - agent.transform.position;
+                planarOffset.y = 0f;
+                float arcOffset = CalculateArcOffset(progress, planarOffset.magnitude);
+
+                Vector3 interpolatedPos = Vector3.Lerp(startPos, currentTargetPos, progress) + (Vector3.up * arcOffset);
+                armConstraint.data.target.position = interpolatedPos;
+                armConstraint.data.target.rotation = Quaternion.Lerp(startRot, currentTargetRot, progress);
+                armConstraint.weight = progress * MaxWeight;
+
+                float currentDist = Vector3.Distance(armConstraint.data.target.position, currentTargetPos);
+                if (currentDist <= ProximityThreshold)
+                {
+                    break;
+                }
+
+                yield return null;
+            }
+
+            if (TargetObject != null)
+            {
+                armConstraint.data.target.SetPositionAndRotation(TargetObject.transform.position, TargetObject.transform.rotation);
+                armConstraint.weight = MaxWeight;
+
+                if (hipConstraint != null)
+                {
+                    hipConstraint.weight = desiredHipWeight;
+                }
+                if (spineConstraint != null)
+                {
+                    if (spineAimTarget != null)
+                    {
+                        spineAimTarget.position = TargetObject.transform.position;
+                    }
+                    spineConstraint.weight = desiredSpineWeight;
+                }
+            }
+
+            // Trigger Contact Event when peak reach is made
+            if (AssociatedInteractable != null && !contactTriggered)
+            {
+                contactTriggered = true;
+                AssociatedInteractable.OnInteractionContact?.Invoke();
+            }
+
+            // Phase 1.5: Freeze at peak if requested (for live Inspector tweaking and debugging)
+            if (FreezeAtPeak && TargetObject != null)
+            {
+                IsFrozenAtPeak = true;
+                while (FreezeAtPeak && TargetObject != null)
+                {
+                    Vector3 currentTargetPos = TargetObject.transform.position;
+                    CalculateBodyIKFactors(agent.transform.position, currentTargetPos, out desiredHipOffset, out desiredHipWeight, out desiredSpineWeight);
+
+                    if (hipIKTarget != null)
+                    {
+                        hipIKTarget.SetPositionAndRotation(initialHipPos + desiredHipOffset, initialHipRot);
+                    }
+                    if (hipConstraint != null)
+                    {
+                        hipConstraint.weight = desiredHipWeight;
+                    }
+                    if (spineConstraint != null)
+                    {
+                        if (spineAimTarget != null)
+                        {
+                            spineAimTarget.position = currentTargetPos;
+                        }
+                        spineConstraint.weight = desiredSpineWeight;
+                    }
+
+                    armConstraint.data.target.SetPositionAndRotation(currentTargetPos, TargetObject.transform.rotation);
+                    armConstraint.weight = MaxWeight;
+
+                    if (leftLegIK != null && leftLegIK.data.target != null)
+                    {
+                        leftLegIK.data.target.SetPositionAndRotation(leftFootPinnedPos, leftFootPinnedRot);
+                        leftLegIK.weight = 1f;
+                    }
+                    if (rightLegIK != null && rightLegIK.data.target != null)
+                    {
+                        rightLegIK.data.target.SetPositionAndRotation(rightFootPinnedPos, rightFootPinnedRot);
+                        rightLegIK.weight = 1f;
+                    }
+
+                    yield return null;
+                }
+                IsFrozenAtPeak = false;
+            }
+
+            // Phase 2: Hold (Interact)
+            time = 0f;
+            while (time < holdDuration && TargetObject != null)
+            {
+                time += Time.deltaTime;
+                armConstraint.weight = MaxWeight;
+                armConstraint.data.target.position = TargetObject.transform.position;
+                armConstraint.data.target.rotation = TargetObject.transform.rotation;
+                yield return null;
+            }
+
+            // Phase 3: Smooth coordinated body retraction back to baseline
+            yield return RetractBodyIKRoutine(AnimationSpeed);
+        }
+
+        /// <summary>
+        /// Lightweight arm-only IK reach routine (used when UseBodyIK is false).
+        /// </summary>
+        private IEnumerator RunArmOnlyIKReachCoroutine(Agent agent)
+        {
+            float transitionDuration = Mathf.Min(1.0f / AnimationSpeed, Duration / 2f);
+            float holdDuration = Mathf.Max(0f, Duration - (2f * transitionDuration));
+            float time = 0f;
+
+            if (armConstraint == null || armConstraint.data.target == null || armConstraint.data.tip == null || TargetObject == null)
             {
                 yield break;
             }
@@ -314,7 +543,7 @@ namespace i5.VirtualAgents.AgentTasks
             Quaternion startRot = armConstraint.data.tip.rotation;
 
             // Phase 1: Reach Out (Fade In)
-            while (time < transitionDuration)
+            while (time < transitionDuration && TargetObject != null)
             {
                 time += Time.deltaTime;
                 float progress = time / transitionDuration;
@@ -335,7 +564,7 @@ namespace i5.VirtualAgents.AgentTasks
 
             // Phase 2: Hold (Interact)
             time = 0f;
-            while (time < holdDuration)
+            while (time < holdDuration && TargetObject != null)
             {
                 time += Time.deltaTime;
                 armConstraint.weight = MaxWeight;
@@ -352,8 +581,8 @@ namespace i5.VirtualAgents.AgentTasks
                 float progress = time / transitionDuration;
 
                 armConstraint.weight = (1f - progress) * MaxWeight;
-                armConstraint.data.target.position = Vector3.Lerp(TargetObject.transform.position, originalIKTargetPosition, progress);
-                armConstraint.data.target.rotation = Quaternion.Lerp(TargetObject.transform.rotation, originalIKTargetRotation, progress);
+                armConstraint.data.target.position = Vector3.Lerp(TargetObject != null ? TargetObject.transform.position : startPos, originalIKTargetPosition, progress);
+                armConstraint.data.target.rotation = Quaternion.Lerp(TargetObject != null ? TargetObject.transform.rotation : startRot, originalIKTargetRotation, progress);
                 yield return null;
             }
 
@@ -385,18 +614,18 @@ namespace i5.VirtualAgents.AgentTasks
             int layerIndex = animator.GetLayerIndex(LayerName);
             if (layerIndex == -1)
             {
-                Debug.LogError("The layer " + LayerName + " does not exist in the animator of the agent.");
+                Debug.LogError($"[AgentInteractionTask] Layer '{LayerName}' does not exist in the animator of agent {agent.name}.");
                 yield break;
             }
 
             int endOfNextAnimation = (int)System.Math.Ceiling(animator.GetCurrentAnimatorStateInfo(layerIndex).normalizedTime);
-            while (animator.GetCurrentAnimatorStateInfo(layerIndex).normalizedTime < endOfNextAnimation && 
+            while (animator.GetCurrentAnimatorStateInfo(layerIndex).normalizedTime < endOfNextAnimation &&
                    !(animator.GetCurrentAnimatorStateInfo(layerIndex).normalizedTime < (endOfNextAnimation - 1)))
             {
                 yield return null;
             }
 
-            if (activeAimScript != null)
+            if (activeAimScript != null && TargetObject != null)
             {
                 AimAt aimAt = activeAimScript as AimAt;
                 if (aimAt != null)
@@ -421,6 +650,13 @@ namespace i5.VirtualAgents.AgentTasks
             return TaskState.Running;
         }
 
+        public override void Reset()
+        {
+            base.Reset();
+            finished = false;
+            contactTriggered = false;
+        }
+
         public override void StopExecution()
         {
             base.StopExecution();
@@ -437,18 +673,22 @@ namespace i5.VirtualAgents.AgentTasks
                 if (ikReachCoroutine != null)
                 {
                     executingAgent.StopCoroutine(ikReachCoroutine);
+                    ikReachCoroutine = null;
                 }
                 if (contactCoroutine != null)
                 {
                     executingAgent.StopCoroutine(contactCoroutine);
+                    contactCoroutine = null;
                 }
                 if (timerCoroutine != null)
                 {
                     executingAgent.StopCoroutine(timerCoroutine);
+                    timerCoroutine = null;
                 }
                 if (activeAimCoroutine != null)
                 {
                     executingAgent.StopCoroutine(activeAimCoroutine);
+                    activeAimCoroutine = null;
                 }
             }
 
@@ -502,7 +742,6 @@ namespace i5.VirtualAgents.AgentTasks
                 int layerIndex = animator.GetLayerIndex(LayerName);
                 if (layerIndex != -1)
                 {
-                    // Idle state is either called "Idle" or "Idle | Walk" depending on the layer
                     if (animator.HasState(layerIndex, Animator.StringToHash("Idle")))
                     {
                         animator.CrossFade("Idle", 0.25f, layerIndex);
@@ -513,36 +752,37 @@ namespace i5.VirtualAgents.AgentTasks
                     }
                     else
                     {
-                        Debug.LogWarning($"No Idle state found in layer '{LayerName}' of the animator. Could not exit interaction animation.");
+                        Debug.LogWarning($"[AgentInteractionTask] No Idle state found in layer '{LayerName}' of agent {animator.name}. Could not exit interaction animation.");
                     }
                 }
             }
         }
 
-        public void Serialize(SerializationDataContainer serializer)
+        public override void Serialize(SerializationDataContainer serializer)
         {
             serializer.AddSerializedData("Layer Name", LayerName);
             serializer.AddSerializedData("Clip to Override", ClipToOverride);
             serializer.AddSerializedData("State Name", StateName);
             serializer.AddSerializedData("IK Mode", (int)IkMode);
             serializer.AddSerializedData("Duration", Duration);
-            serializer.AddSerializedData("Animation Speed", AnimationSpeed);
             serializer.AddSerializedData("Max Weight", MaxWeight);
             serializer.AddSerializedData("Touch Human Bone", (int)TouchHumanBone);
             serializer.AddSerializedData("Touch Bone Name", TouchBoneName);
             serializer.AddSerializedData("Touch Bone", TouchBone != null ? TouchBone.gameObject : null);
             serializer.AddSerializedData("Target Object", TargetObject);
             serializer.AddSerializedData("Interactable Object", AssociatedInteractable != null ? AssociatedInteractable.gameObject : null);
+            serializer.AddSerializedData("Use Body IK", UseBodyIK);
+            serializer.AddSerializedData("Override Body IK", OverrideBodyIK);
+            SerializeBodyIK(serializer);
         }
 
-        public void Deserialize(SerializationDataContainer serializer)
+        public override void Deserialize(SerializationDataContainer serializer)
         {
             LayerName = serializer.GetSerializedString("Layer Name");
             ClipToOverride = serializer.GetSerializedString("Clip to Override");
             StateName = serializer.GetSerializedString("State Name");
             IkMode = (InteractionIKMode)serializer.GetSerializedInt("IK Mode");
             Duration = serializer.GetSerializedFloat("Duration");
-            AnimationSpeed = serializer.GetSerializedFloat("Animation Speed");
             MaxWeight = serializer.GetSerializedFloat("Max Weight");
             if (MaxWeight <= 0f && serializer.GetSerializedString("Max Weight") == null)
             {
@@ -562,6 +802,16 @@ namespace i5.VirtualAgents.AgentTasks
             {
                 AssociatedInteractable = interactableGo.GetComponent<Interactable>();
             }
+
+            if (serializer.serializedBools.KeyExists("Use Body IK"))
+            {
+                UseBodyIK = serializer.GetSerializedBool("Use Body IK");
+            }
+            if (serializer.serializedBools.KeyExists("Override Body IK"))
+            {
+                OverrideBodyIK = serializer.GetSerializedBool("Override Body IK");
+            }
+            DeserializeBodyIK(serializer);
         }
     }
 }
