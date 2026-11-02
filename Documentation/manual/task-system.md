@@ -21,6 +21,7 @@ Currently, the following tasks exist and can already be used:
 - <xref:i5.VirtualAgents.AgentTasks.AgentWaitTask>: Let the agent wait for a specific amount of time
 - <xref:i5.VirtualAgents.AgentTasks.AgentRotationTask>: Let the agent rotate to a specific angle, towards a specific object or towards coordinates
 - <xref:i5.VirtualAgents.AgentTasks.AgentPickUpTask>: Let the agent pickup an object next to them
+- <xref:i5.VirtualAgents.AgentTasks.AgentPutItemDownTask>: Let the agent put down a held item onto a target transform
 - <xref:i5.VirtualAgents.AgentTasks.AgentDropTask>: Let the agent drop an object or all objects that the agent is holding
 - <xref:i5.VirtualAgents.AgentTasks.AgentAdaptiveGazeTask>: Starts or stops the [adaptive gaze](adaptive-gaze.md) feature.
 
@@ -74,9 +75,11 @@ Specify a start and stop trigger which will cause the animation to start and sto
 If you add you own animations, set them up in a way that there are transitions in and out of your animation with the start and stop triggers set as conditions for entering the transition.
 Specifying a GameObject as an `aimTarget` for the animation, will start inverse kinematics (IK) on the specified layer. This can be used with `NoAnimation` as a start trigger to start the IK with no animation or with animations that benefit from the IK, for example the provided `pointingLeft` and `pointingRight` animation. 
 - <xref:i5.VirtualAgents.ScheduleBasedExecution.TaskActions.PickUp*>: Pick up an item that is currently in reach of the agent, see [items](items.md) for more information
-- <xref:i5.VirtualAgents.ScheduleBasedExecution.TaskActions.GoToAndPickUp*>: Schedules an GoTo Task that makes the agent walk to the item before trying to pick it up
-- <xref:i5.VirtualAgents.ScheduleBasedExecution.TaskActions.DropItem*>: Drop the specified item if it is currently hold be the agent, if no item is specified, all items are dropped.
-- <xref:i5.VirtualAgents.ScheduleBasedExecution.TaskActions.GoToAndDropItem*>: Schedules an GoTo Task that makes the agent walk to the specified coordinates or transform before dropping the specified item or all items, if no item is specified.
+- <xref:i5.VirtualAgents.ScheduleBasedExecution.TaskActions.GoToAndPickUp*>: Schedules a movement task that makes the agent walk to the item (or its approach position) before picking it up
+- <xref:i5.VirtualAgents.ScheduleBasedExecution.TaskActions.PutItemDown*>: Places down a held item at a target transform using inverse kinematics (IK) animation
+- <xref:i5.VirtualAgents.ScheduleBasedExecution.TaskActions.GoToAndPutItemDown*>: Schedules a movement task to walk to the target transform (or approach position) and place down the held item
+- <xref:i5.VirtualAgents.ScheduleBasedExecution.TaskActions.DropItem*>: Drop the specified item if it is currently held by the agent; if no item is specified, all items are dropped.
+- <xref:i5.VirtualAgents.ScheduleBasedExecution.TaskActions.GoToAndDropItem*>: Schedules a movement task that makes the agent walk to the specified coordinates or transform before dropping the specified item or all items, if no item is specified.
 - <xref:i5.VirtualAgents.ScheduleBasedExecution.TaskActions.ActivateOrDeactivateAdaptiveGaze*>: Start or stops adaptive gazing until it is stopped or started again. This is realized with a task that only runs once. This also automatically adds a <xref:i5.VirtualAgents.AdaptiveGaze> component if the agent doesn't have one.
 - <xref:i5.VirtualAgents.ScheduleBasedExecution.TaskActions.StartAdaptiveGazeForTime*>: Schedule a task that starts adaptive gazing for the specified time and then deactivates it by scheduling a wait task between a start and stop task.
 - <xref:i5.VirtualAgents.ScheduleBasedExecution.TaskActions.PointAt*>: Point at the specified object with the left or right arm. If the object is behind the agent, the agent will turn around to point at it.

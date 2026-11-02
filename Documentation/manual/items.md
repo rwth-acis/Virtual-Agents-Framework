@@ -4,9 +4,9 @@ Objects that an agent can interact with in any way, should get the <xref:i5.Virt
 Currently, this allows items to be picked up and dropped.
 
 ## Picking Up and Dropping Items
-Items can be picked up with a <xref:i5.VirtualAgents.AgentTasks.AgentPickUpTask> or <xref:i5.VirtualAgents.ScheduleBasedExecution.TaskActions.PickUp*> when they are close enough, the task will fail if the object is not near enough or if <xref:i5.VirtualAgents.Item.CanBePickedUp> of the items return false.
-To bring an agent easily in the reach of an item the shortcut <xref:i5.VirtualAgents.ScheduleBasedExecution.TaskActions.GoToAndPickUp*> can be used.
-With all methods a socket can be specified to which the item will be attached when after it is picked up.
+Items can be picked up with a <xref:i5.VirtualAgents.AgentTasks.AgentPickUpTask> or <xref:i5.VirtualAgents.ScheduleBasedExecution.TaskActions.PickUp*> when they are close enough; the task will fail if the object is not near enough or if <xref:i5.VirtualAgents.Item.CanBePickedUp> of the item returns false.
+To bring an agent easily in reach of an item, the shortcut <xref:i5.VirtualAgents.ScheduleBasedExecution.TaskActions.GoToAndPickUp*> can be used. If the item defines an <xref:i5.VirtualAgents.Item.ApproachPosition> (or an `approachTransform` is specified), the agent walks to that designated position and automatically adjusts the pickup proximity threshold to avoid false distance failures.
+With all methods, a socket can be specified to which the item will be attached after it is picked up.
 Currently, the following sockets are supported:
 
 1. `MeshSockets.SocketId.RightHand`
@@ -26,20 +26,27 @@ Currently, the following sockets are supported:
 The position and rotation of existing sockets can be changed by modifying the corresponding game objects in the Agent Prefab under `Agent > AnimationRigging > MeshSockets`. Up to 10 additional Sockets can also be added there, by creating a new game object with a `Multi-Parent Constraint` and the <xref:i5.VirtualAgents.MeshSocket> component. In the <xref:i5.VirtualAgents.MeshSocket> component one of the 10 `MeshSockets.SocketId.AdditionalSocketX` can be selected and then also be used in the code.
 
 
-When the LeftHand or RightHand socket is selected a simple [inverse kinematics](https://docs.unity3d.com/Packages/com.unity.animation.rigging@1.3/manual/constraints/TwoBoneIKConstraint.html) (IK) animation on the hand will be played, for all other sockets the animation will be played on the right hand.
-The item can also specify a <xref:i5.VirtualAgents.Item.GrabTarget>, this is where the IK animation will aim for and also what will we placed at the socket.
-The hand of the agent will also automatically be rotated towards the <xref:i5.VirtualAgents.Item.GrabTarget>.
+When the LeftHand or RightHand socket is selected, a full-body [inverse kinematics](https://docs.unity3d.com/Packages/com.unity.animation.rigging@1.3/manual/constraints/TwoBoneIKConstraint.html) (IK) animation will be played using arm IK, leg pinning, hip dropping, and spine aiming to naturally reach objects at any height; for all other sockets the arm animation will be played on the right hand.
+The item can also specify a <xref:i5.VirtualAgents.Item.GrabTarget>; this is where the reach IK animation will aim for and how the item is aligned with the socket. The socket attachment deterministically aligns the <xref:i5.VirtualAgents.Item.GrabTarget> to the socket in position and orientation while correctly accounting for non-uniform object scale, and upon grasping the object, the agent smoothly retracts its arm and posture back to the resting pose.
 
 Items can be dropped with a <xref:i5.VirtualAgents.AgentTasks.AgentDropTask> or the shortcut <xref:i5.VirtualAgents.ScheduleBasedExecution.TaskActions.DropItem*>.
 This will detach the item from the agent and invoke the <xref:i5.VirtualAgents.Item.dropEvent> of the Item.
-As seen in the [example](items.md#example-scenes) this could be used to reactivate physics on the item.
+When an item with a `Rigidbody` is attached or detached, <xref:i5.VirtualAgents.MeshSocket> automatically manages its kinematic state (`isKinematic = true` with zeroed velocities while held, `isKinematic = false` upon detachment).
+
+Items can also be placed specifically at a target transform using <xref:i5.VirtualAgents.AgentTasks.AgentPutItemDownTask> or the shortcuts <xref:i5.VirtualAgents.ScheduleBasedExecution.TaskActions.PutItemDown*> and <xref:i5.VirtualAgents.ScheduleBasedExecution.TaskActions.GoToAndPutItemDown*>.
+This acts as the reverse of the pickup task: the agent smoothly reaches with inverse kinematics (IK) to position the carried item at the target transform, detaches it, and retracts the arm back to the resting pose. If the agent is not currently holding an item, the task completes gracefully without failing.
+
+### Debugging Put Down Tasks
+To interactively test and tune inverse kinematics parameters (`MaxHipDrop`, `MaxSpineWeight`, `GroundReachThreshold`, etc.), attach the <xref:i5.VirtualAgents.AgentTasks.AgentPutItemDownDebugger> component to an agent. When this component is present on the agent, <xref:i5.VirtualAgents.AgentTasks.AgentPutItemDownTask> freezes at the peak of the IK animation, allowing live tweaking of all parameters and target positions in the Inspector in real time. Clicking **Unfreeze & Complete Task** in the Inspector resumes execution to place the item and smoothly retract.
+
 
 ## Requirements
 1. The agent needs the `MeshSockets` and `RigBuilder` components, as well as everything that is part of the `AnimationRigging` child object in the agent prefab, in which the Sockets for the item positions are defined as well as the inverse kinematics animation for the grab animation.
    For more information on the used Unity Package see [animation rigging package](https://docs.unity3d.com/Packages/com.unity.animation.rigging@1.3/manual/index.html).
 2. Items that should be picked up need the <xref:i5.VirtualAgents.Item> component.
-    1. The Items <xref:i5.VirtualAgents.Item.CanBePickedUp> method needs to return true.
-    2. (optional) A <xref:i5.VirtualAgents.Item.GrabTarget> can be defined, that's where the agent will move its hand position and rotation wise and what attaches to the specified socked when picking the object up. The default is the local zero coordinates of the item.
+    1. The Item's <xref:i5.VirtualAgents.Item.CanBePickedUp> method needs to return true.
+    2. (optional) A <xref:i5.VirtualAgents.Item.GrabTarget> can be defined; that's where the agent will aim its reach IK and what attaches to the specified socket when picking the object up. The default is the local zero coordinates of the item.
+    3. (optional) An <xref:i5.VirtualAgents.Item.ApproachPosition> can be defined; when using <xref:i5.VirtualAgents.ScheduleBasedExecution.TaskActions.GoToAndPickUp*>, the agent will navigate to this transform instead of walking directly to the item.
 
 
 ## Example Scenes
