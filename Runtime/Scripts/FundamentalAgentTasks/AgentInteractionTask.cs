@@ -188,7 +188,7 @@ namespace i5.VirtualAgents.AgentTasks
                 int layerIndex = animator.GetLayerIndex(LayerName);
                 if (layerIndex != -1)
                 {
-                    animator.Play(StateName, layerIndex, 0f);
+                    animator.CrossFade(StateName, 0.25f, layerIndex);
                 }
                 else
                 {
