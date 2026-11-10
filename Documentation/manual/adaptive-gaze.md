@@ -55,6 +55,7 @@ The <xref:i5.VirtualAgents.AdaptiveGaze> component has several options that can 
   If the `Importance` increases since the agent last looked at it, the `novelty` for that target will also be increased for that agent.
 - `CanCurrentlyBeLookedAt` can be used to switch the objects perceivability off.
   This is used by the `Item` component when the item is picked up or dropped.
+- `targetObject` optional object or transform where the gaze should be directed (e.g. an agent's head). If not set, the object's root transform is used.
 
 ## Example Scenes
 

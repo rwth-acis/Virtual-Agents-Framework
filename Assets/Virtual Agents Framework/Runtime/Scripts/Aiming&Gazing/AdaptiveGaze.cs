@@ -253,7 +253,7 @@ namespace i5.VirtualAgents
             }
             else if (currentTargetOfInterest != null)
             {
-                aimScript.SetTargetTransform(currentTargetOfInterest.lookAtTarget.transform);
+                aimScript.SetTargetTransform(currentTargetOfInterest.lookAtTarget.Target);
             }
             else
             {
@@ -294,14 +294,19 @@ namespace i5.VirtualAgents
 
             for (int i = 0; i < count; i++)
             {
+                if (colliders[i].transform.IsChildOf(transform))
+                {
+                    continue;
+                }
+
                 AdaptiveGazeTarget target = colliders[i].GetComponent<AdaptiveGazeTarget>();
-                // Check that the object has an AdaptiveGazeTarget component and that it is not picked up
-                if (!target || !target.canCurrentlyBeLookedAt)
+                // Check that the object has an AdaptiveGazeTarget component, is not picked up, and is not this agent
+                if (!target || !target.canCurrentlyBeLookedAt || IsSelf(target))
                 {
                     continue;
                 }
                 // Check if the target is in sight
-                if (!IsInSight(target.gameObject))
+                if (!IsInSight(target.Target.gameObject))
                 {
                     continue;
                 }
@@ -311,7 +316,7 @@ namespace i5.VirtualAgents
                     AdaptiveGazeTargetInfo targetInfo = new AdaptiveGazeTargetInfo
                     {
                         lookAtTarget = target,
-                        distance = Vector3.Distance(transform.position, target.transform.position),
+                        distance = Vector3.Distance(transform.position, target.Target.position),
                         importance = target.importance,
                         timeLookedAt = 0f,
                         novelty = 0f,
@@ -324,7 +329,7 @@ namespace i5.VirtualAgents
                 {
                     // If the target is already in the array, update info
                     AdaptiveGazeTargetInfo targetInfo = nearbyLookAtTargets.Find(x => x.lookAtTarget == target);
-                    targetInfo.distance = Vector3.Distance(transform.position, target.transform.position);
+                    targetInfo.distance = Vector3.Distance(transform.position, target.Target.position);
 
                     // If importance of the target increased, reset time looked at
                     if (targetInfo.importance < target.importance)
@@ -389,6 +394,11 @@ namespace i5.VirtualAgents
             Debug.DrawLine(origin, dest, Color.green, 2f);
 #endif
             return true;
+        }
+
+        private bool IsSelf(AdaptiveGazeTarget target)
+        {
+            return target.transform.IsChildOf(transform) || (target.Target != null && target.Target.IsChildOf(transform));
         }
 
         private AdaptiveGazeTargetInfo SelectFromListWithProbability()

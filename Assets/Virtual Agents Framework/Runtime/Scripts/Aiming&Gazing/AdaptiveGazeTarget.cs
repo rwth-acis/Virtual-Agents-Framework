@@ -14,6 +14,17 @@ namespace i5.VirtualAgents
         /// Can be used to switch the object's perceivability off. This is de/activated by the item component, when the item is dropped/picked up.
         /// </summary>
         public bool canCurrentlyBeLookedAt = true;
+
+        /// <summary>
+        /// Optional object to which the gaze should be directed. If not set, this object's transform is used.
+        /// </summary>
+        [Tooltip("Optional object to which the gaze should be directed. If not set, this object's transform is used.")]
+        public Transform targetObject;
+
+        /// <summary>
+        /// The transform to which the gaze is directed. Returns targetObject if set, otherwise this object's transform.
+        /// </summary>
+        public Transform Target => targetObject != null ? targetObject : transform;
         
         private void Start()
         {
