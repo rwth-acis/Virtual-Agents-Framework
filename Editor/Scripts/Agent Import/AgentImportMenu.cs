@@ -487,9 +487,42 @@ namespace i5.VirtualAgents
             }
 
             EditorUtility.SetDirty(selectedObject);
-            EditorUtility.SetDirty(meshSockets);
+            if (meshSockets != null)
+            {
+                EditorUtility.SetDirty(meshSockets);
+            }
+
+            // Auto-configure AdaptiveGazeTarget if present on the agent
+            ConfigureAdaptiveGazeTarget(selectedObject, animator);
 
             Debug.Log("Successfully set up Animation Rigging based on the Animator's Avatar.");
+        }
+
+        /// <summary>
+        /// Automatically assigns the Animator's Head bone transform to the AdaptiveGazeTarget component if present.
+        /// </summary>
+        private static void ConfigureAdaptiveGazeTarget(GameObject selectedObject, Animator animator)
+        {
+            if (selectedObject == null || animator == null)
+            {
+                return;
+            }
+
+            AdaptiveGazeTarget gazeTarget = selectedObject.GetComponentInChildren<AdaptiveGazeTarget>();
+            if (gazeTarget != null)
+            {
+                Transform headBone = animator.GetBoneTransform(HumanBodyBones.Head);
+                if (headBone != null)
+                {
+                    gazeTarget.targetObject = headBone;
+                    EditorUtility.SetDirty(gazeTarget);
+                    Debug.Log($"Assigned Head bone '{headBone.name}' to AdaptiveGazeTarget on {selectedObject.name}.");
+                }
+                else
+                {
+                    Debug.LogWarning($"Head bone not found in Animator for {selectedObject.name}. AdaptiveGazeTarget targetObject could not be set.");
+                }
+            }
         }
 
         /// <summary>
