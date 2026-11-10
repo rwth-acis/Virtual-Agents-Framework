@@ -216,6 +216,11 @@ namespace i5.VirtualAgents.AgentTasks
 		// Sets the destination on the NavMesh and lets the agent walk on the NavMesh
 		private void StartMovement()
 		{
+			if (executingAgent != null && executingAgent.HasSavedNavMeshSettings)
+			{
+				executingAgent.RestoreNavMeshAfterSitting();
+			}
+
 			// Give all control about the movement to the navmesh agent
 			navMeshAgent.enabled = true;
 			navMeshAgent.updatePosition = true;

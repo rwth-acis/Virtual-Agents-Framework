@@ -310,6 +310,37 @@ namespace i5.VirtualAgents.ScheduleBasedExecution
             AgentSittingTask sittingTask = new AgentSittingTask(chair, SittingDirection.SITDOWN);
 
             TaskBundle sitBundle = new TaskBundle();
+
+            sitBundle.AddPrecondition(() =>
+            {
+                Agent currentAgent = scheduleTaskSystem.GetAgent();
+                if (!chair.IsAvailable(currentAgent))
+                {
+                    string reason = chair.IsOccupied ? $"occupied by {chair.CurrentOccupant.name}" : $"reserved by {chair.ReservedBy.name}";
+                    Debug.LogWarning($"[GoToAndSit] Chair {chair.name} is {reason}. Agent {(currentAgent != null ? currentAgent.name : "unknown")} cannot sit down.");
+                    return false;
+                }
+                return true;
+            });
+
+            sitBundle.OnTaskStarted += () =>
+            {
+                Agent currentAgent = scheduleTaskSystem.GetAgent();
+                if (chair != null && chair.IsAvailable(currentAgent))
+                {
+                    chair.ReservedBy = currentAgent;
+                }
+            };
+
+            sitBundle.OnTaskFinished += () =>
+            {
+                Agent currentAgent = scheduleTaskSystem.GetAgent();
+                if (chair != null && chair.ReservedBy == currentAgent)
+                {
+                    chair.ReservedBy = null;
+                }
+            };
+
             sitBundle.AddTask(movementTask);
             sitBundle.AddTask(sittingTask);
 

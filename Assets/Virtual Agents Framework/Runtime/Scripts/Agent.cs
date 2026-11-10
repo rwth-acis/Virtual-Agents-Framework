@@ -42,6 +42,55 @@ namespace i5.VirtualAgents
         public bool IsSeatedOnImmovableChair => CurrentChair != null && !CurrentChair.CanMove;
 
         /// <summary>
+        /// Stores the original updatePosition setting of the NavMeshAgent before sitting down.
+        /// </summary>
+        public bool SavedNavMeshUpdatePosition { get; set; } = true;
+
+        /// <summary>
+        /// Stores the original avoidancePriority setting of the NavMeshAgent before sitting down.
+        /// </summary>
+        public int SavedNavMeshAvoidancePriority { get; set; } = 50;
+
+        /// <summary>
+        /// Indicates whether NavMeshAgent settings were saved when sitting down.
+        /// </summary>
+        public bool HasSavedNavMeshSettings { get; set; } = false;
+
+        /// <summary>
+        /// Saves the agent's current NavMeshAgent updatePosition and avoidancePriority,
+        /// then sets updatePosition to false and avoidancePriority to 0 so the seated agent
+        /// is not physically displaced by other agents on the NavMesh.
+        /// </summary>
+        public void LockNavMeshForSitting()
+        {
+            if (TryGetComponent(out NavMeshAgent navAgent))
+            {
+                if (!HasSavedNavMeshSettings)
+                {
+                    SavedNavMeshUpdatePosition = navAgent.updatePosition;
+                    SavedNavMeshAvoidancePriority = navAgent.avoidancePriority;
+                    HasSavedNavMeshSettings = true;
+                }
+                navAgent.updatePosition = false;
+                navAgent.avoidancePriority = 0;
+            }
+        }
+
+        /// <summary>
+        /// Restores the agent's NavMeshAgent updatePosition and avoidancePriority to the values
+        /// they had before LockNavMeshForSitting was called.
+        /// </summary>
+        public void RestoreNavMeshAfterSitting()
+        {
+            if (HasSavedNavMeshSettings && TryGetComponent(out NavMeshAgent navAgent))
+            {
+                navAgent.updatePosition = SavedNavMeshUpdatePosition;
+                navAgent.avoidancePriority = SavedNavMeshAvoidancePriority;
+                HasSavedNavMeshSettings = false;
+            }
+        }
+
+        /// <summary>
         /// Initialize the agent
         /// </summary>
         private void Awake()

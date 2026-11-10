@@ -155,9 +155,10 @@ namespace i5.VirtualAgents.AgentTasks
 
             bool currentState = sitting;
 
-            if (currentState && Chair.IsOccupied && Chair.CurrentOccupant != agent)
+            if (currentState && !Chair.IsAvailable(agent))
             {
-                Debug.LogWarning($"[AgentSittingTask] Chair {Chair.name} is already occupied by agent {Chair.CurrentOccupant.name}. Agent {agent.name} cannot sit down.");
+                string reason = Chair.IsOccupied ? $"occupied by {Chair.CurrentOccupant.name}" : $"reserved by {Chair.ReservedBy.name}";
+                Debug.LogWarning($"[AgentSittingTask] Chair {Chair.name} is {reason}. Agent {agent.name} cannot sit down.");
                 failed = true;
                 return;
             }
@@ -193,6 +194,11 @@ namespace i5.VirtualAgents.AgentTasks
                 {
                     agent.CurrentChair = Chair;
                     Chair.CurrentOccupant = agent;
+                    if (Chair.ReservedBy == agent)
+                    {
+                        Chair.ReservedBy = null;
+                    }
+                    agent.LockNavMeshForSitting();
 
                     rotateCoroutine = agent.StartCoroutine(RotateOverTime(agent, Chair.SeatedHipPosition.transform.rotation));
                     hipIKTarget.transform.position = Chair.SeatedHipPosition.position;
@@ -301,9 +307,16 @@ namespace i5.VirtualAgents.AgentTasks
 
             if (fadeIn)
             {
-                if (Chair != null && Chair.CanMove && Chair.AutoParentToAgent)
+                if (Chair != null)
                 {
-                    Chair.transform.SetParent(agent.transform);
+                    if (Chair.CanMove && Chair.AutoParentToAgent)
+                    {
+                        Chair.transform.SetParent(agent.transform);
+                    }
+                    if (Chair.ReservedBy == agent)
+                    {
+                        Chair.ReservedBy = null;
+                    }
                 }
             }
             else
@@ -314,9 +327,17 @@ namespace i5.VirtualAgents.AgentTasks
                     {
                         Chair.transform.SetParent(null);
                     }
-                    Chair.CurrentOccupant = null;
+                    if (Chair.CurrentOccupant == agent)
+                    {
+                        Chair.CurrentOccupant = null;
+                    }
+                    if (Chair.ReservedBy == agent)
+                    {
+                        Chair.ReservedBy = null;
+                    }
                 }
                 agent.CurrentChair = null;
+                agent.RestoreNavMeshAfterSitting();
             }
 
             finished = true;
@@ -374,10 +395,39 @@ namespace i5.VirtualAgents.AgentTasks
                 executingAgent.StopCoroutine(fadeIKCoroutine);
                 fadeIKCoroutine = null;
             }
+            if (failed && executingAgent != null)
+            {
+                if (executingAgent.CurrentChair == Chair && !finished)
+                {
+                    executingAgent.CurrentChair = null;
+                    if (Chair != null && Chair.CurrentOccupant == executingAgent)
+                    {
+                        Chair.CurrentOccupant = null;
+                    }
+                    if (Chair != null && Chair.ReservedBy == executingAgent)
+                    {
+                        Chair.ReservedBy = null;
+                    }
+                    executingAgent.RestoreNavMeshAfterSitting();
+                }
+            }
         }
 
         public override void Abort()
         {
+            if (executingAgent != null && executingAgent.CurrentChair == Chair && !finished)
+            {
+                executingAgent.CurrentChair = null;
+                if (Chair != null && Chair.CurrentOccupant == executingAgent)
+                {
+                    Chair.CurrentOccupant = null;
+                }
+                if (Chair != null && Chair.ReservedBy == executingAgent)
+                {
+                    Chair.ReservedBy = null;
+                }
+                executingAgent.RestoreNavMeshAfterSitting();
+            }
             StopExecution();
             State = TaskState.Aborted;
         }

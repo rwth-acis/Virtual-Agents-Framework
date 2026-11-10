@@ -40,7 +40,7 @@ namespace i5.VirtualAgents
         /// Creates a TaskBundle with a list of tasks
         /// </summary>
         /// <param name="tasks"></param>
-        public TaskBundle(List <AgentBaseTask> tasks)
+        public TaskBundle(List<AgentBaseTask> tasks)
         {
             State = TaskState.Waiting;
             AddTasks(tasks);
@@ -51,7 +51,7 @@ namespace i5.VirtualAgents
         /// </summary>
         /// <param name="tasks"></param>
         /// <param name="preconditions"></param>
-        public TaskBundle(List <AgentBaseTask> tasks, List<Func <bool>> preconditions)
+        public TaskBundle(List<AgentBaseTask> tasks, List<Func<bool>> preconditions)
         {
             State = TaskState.Waiting;
             AddTasks(tasks);
@@ -87,7 +87,7 @@ namespace i5.VirtualAgents
         /// <param name="precondition">The precondition to be added to the list of preconditions</param>
         public void AddPrecondition(Func<bool> precondition)
         {
-            if(TaskState.Waiting != State)
+            if (TaskState.Waiting != State)
             {
                 Debug.LogWarning("Preconditions can only be checked before the TaskBundle is started");
             }
@@ -101,9 +101,11 @@ namespace i5.VirtualAgents
         public override void StartExecution(Agent executingAgent)
         {
             taskManager.AssociateAgent(executingAgent);
+            this.executingAgent = executingAgent;
             State = TaskState.Running;
             if (CheckPreconditions())
             {
+                base.StartExecution(executingAgent);
                 taskManager.IsActive = true;
             }
             else
@@ -123,7 +125,7 @@ namespace i5.VirtualAgents
 
             if (taskManager.IsActive)
             {
-                TaskState state =  taskManager.CheckTaskQueueStates();
+                TaskState state = taskManager.CheckTaskQueueStates();
                 if (state == TaskState.Failure)
                 {
                     Debug.LogWarning("Task bundle failed");
@@ -142,6 +144,18 @@ namespace i5.VirtualAgents
             }
 
             return State;
+        }
+
+        public override void StopExecution()
+        {
+            base.StopExecution();
+            taskManager.IsActive = false;
+        }
+
+        public override void Abort()
+        {
+            StopExecution();
+            State = TaskState.Aborted;
         }
 
         /// <summary>

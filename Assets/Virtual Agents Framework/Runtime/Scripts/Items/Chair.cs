@@ -85,5 +85,33 @@ namespace i5.VirtualAgents
         /// Indicates whether this chair is currently occupied by an agent.
         /// </summary>
         public bool IsOccupied => CurrentOccupant != null;
+
+        /// <summary>
+        /// The agent that has reserved this chair for an upcoming sitting task, or null if unreserved.
+        /// </summary>
+        public Agent ReservedBy { get; set; }
+
+        /// <summary>
+        /// Indicates whether this chair is currently reserved by an agent.
+        /// </summary>
+        public bool IsReserved => ReservedBy != null;
+
+        /// <summary>
+        /// Checks whether this chair is available for the specified agent.
+        /// </summary>
+        /// <param name="requester">The agent requesting to use the chair.</param>
+        /// <returns>True if the chair is not occupied and either unreserved or reserved by the requester.</returns>
+        public bool IsAvailable(Agent requester)
+        {
+            if (IsOccupied && CurrentOccupant != requester)
+            {
+                return false;
+            }
+            if (IsReserved && ReservedBy != requester)
+            {
+                return false;
+            }
+            return true;
+        }
     }
 }
