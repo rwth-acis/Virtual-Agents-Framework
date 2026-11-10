@@ -2490,7 +2490,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   OverwriteGazeTarget: {fileID: 0}
-  detectionRadius: 2.5
+  debugMode: 0
+  detectionRadius: 10
+  detectionAngle: 90
   maxNumberOfTargetsInRange: 50
   detectionIntervalWhenIdle: 3
   detectionIntervalWhenWalking: 0.5
@@ -2500,9 +2502,7 @@ MonoBehaviour:
   chanceRandomTarget: 0.05
   chanceIdleTarget: 0.25
   lookSpeed: 2
-  seeLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
+  seeCategories: []
   occlusionLayers:
     serializedVersion: 2
     m_Bits: 1
@@ -2627,6 +2627,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 600ff3911b75ade408172fdb8bfe3a70, type: 3}
   m_Name: 
   m_EditorClassIdentifier: i5.VirtualAgents.Runtime::i5.VirtualAgents.AdaptiveGazeTarget
+  gazeCategory: Default
   importance: 1
   canCurrentlyBeLookedAt: 1
   targetObject: {fileID: 5160154637942435408}
