@@ -1,9 +1,38 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace i5.VirtualAgents
 {
 	public class AdaptiveGazeTarget : MonoBehaviour
     {
+        /// <summary>
+        /// Central registry of all currently active gaze targets in the loaded scene(s).
+        /// </summary>
+        public static readonly HashSet<AdaptiveGazeTarget> ActiveTargets = new();
+
+#if UNITY_EDITOR
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStaticRegistry()
+        {
+            ActiveTargets.Clear();
+        }
+#endif
+
+        /// <summary>
+        /// The category of this gaze target (e.g. 'Default', 'Item', 'Agent').
+        /// </summary>
+        [Tooltip("The category of this gaze target (e.g. 'Default', 'Item', 'Agent').")]
+        [SerializeField] private string gazeCategory = "Default";
+
+        /// <summary>
+        /// Gets or sets the category of this gaze target.
+        /// </summary>
+        public string GazeCategory
+        {
+            get => gazeCategory;
+            set => gazeCategory = value;
+        }
+
         /// <summary>
         /// The importance of the item for the agent. The higher the value, the more likely it is the agent to look at it. Increases during runtime resets novelty for the agent
         /// </summary>
@@ -25,25 +54,15 @@ namespace i5.VirtualAgents
         /// The transform to which the gaze is directed. Returns targetObject if set, otherwise this object's transform.
         /// </summary>
         public Transform Target => targetObject != null ? targetObject : transform;
-        
-        private void Start()
+
+        private void OnEnable()
         {
-            EnsureStandardCollider();
+            ActiveTargets.Add(this);
         }
 
-        // Ensures that the object has some form of collider. If none is present, a box collider is added.
-        private void EnsureStandardCollider()
+        private void OnDisable()
         {
-			if (GetComponent<Collider>() == null)
-			{
-				Debug.Log("The item " + gameObject.name + " does not have a collider. To make it possible to look at it, a standard collider will be added.");
-				Vector3 objectSize = transform.localScale;
-
-				// Add a collider based on the object's size
-				BoxCollider collider = gameObject.AddComponent<BoxCollider>();
-				collider.size = objectSize;
-				collider.center = Vector3.zero; // Set the collider's center to the object's center
-			}
+            ActiveTargets.Remove(this);
         }
     }
 }

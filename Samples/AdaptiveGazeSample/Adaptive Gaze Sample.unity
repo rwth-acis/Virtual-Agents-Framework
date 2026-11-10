@@ -188,6 +188,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 600ff3911b75ade408172fdb8bfe3a70, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  gazeCategory: Default
   importance: 1
   canCurrentlyBeLookedAt: 1
   targetObject: {fileID: 0}
@@ -1147,6 +1148,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 600ff3911b75ade408172fdb8bfe3a70, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  gazeCategory: Default
   importance: 1
   canCurrentlyBeLookedAt: 1
   targetObject: {fileID: 0}
@@ -2113,6 +2115,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 600ff3911b75ade408172fdb8bfe3a70, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  gazeCategory: Default
   importance: 1
   canCurrentlyBeLookedAt: 1
   targetObject: {fileID: 0}
@@ -2557,6 +2560,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 600ff3911b75ade408172fdb8bfe3a70, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  gazeCategory: Default
   importance: 1
   canCurrentlyBeLookedAt: 1
   targetObject: {fileID: 0}
@@ -2836,6 +2840,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 600ff3911b75ade408172fdb8bfe3a70, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  gazeCategory: Default
   importance: 1
   canCurrentlyBeLookedAt: 1
   targetObject: {fileID: 0}
@@ -3381,6 +3386,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2054765473159481603, guid: 2962848ab48f0e4459691ff3d6d1eed0, type: 3}
+      propertyPath: OverwriteGazeTarget
+      value: 
+      objectReference: {fileID: 1023428232005854988}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3568,6 +3577,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 600ff3911b75ade408172fdb8bfe3a70, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  gazeCategory: Default
   importance: 1
   canCurrentlyBeLookedAt: 1
   targetObject: {fileID: 0}
@@ -4018,6 +4028,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 600ff3911b75ade408172fdb8bfe3a70, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  gazeCategory: Default
   importance: 1
   canCurrentlyBeLookedAt: 1
   targetObject: {fileID: 0}
@@ -4818,6 +4829,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 600ff3911b75ade408172fdb8bfe3a70, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  gazeCategory: Default
   importance: 1
   canCurrentlyBeLookedAt: 1
   targetObject: {fileID: 0}
@@ -5154,6 +5166,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 600ff3911b75ade408172fdb8bfe3a70, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  gazeCategory: Default
   importance: 1
   canCurrentlyBeLookedAt: 1
   targetObject: {fileID: 0}
@@ -5721,6 +5734,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 600ff3911b75ade408172fdb8bfe3a70, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  gazeCategory: Default
   importance: 1
   canCurrentlyBeLookedAt: 1
   targetObject: {fileID: 0}
@@ -6727,6 +6741,11 @@ MonoBehaviour:
   defaultMaxHipBackwardShift: 0.15
   defaultComfortableArmReach: 0.5
   defaultMaxArcHeight: 0.12
+--- !u!4 &1023428232005854988 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 700674713753034054, guid: 2962848ab48f0e4459691ff3d6d1eed0, type: 3}
+  m_PrefabInstance: {fileID: 1023428232005854918}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

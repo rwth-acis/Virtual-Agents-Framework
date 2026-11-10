@@ -2380,9 +2380,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 26f8cd740528f3b469c4f32fe28b8306, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4204260238702964467}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 26f8cd740528f3b469c4f32fe28b8306, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2913244521254874735}
   m_SourcePrefab: {fileID: 100100000, guid: 26f8cd740528f3b469c4f32fe28b8306, type: 3}
 --- !u!1 &212402951927973884 stripped
 GameObject:
@@ -2495,7 +2492,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   OverwriteGazeTarget: {fileID: 0}
-  detectionRadius: 2.5
+  debugMode: 0
+  detectionRadius: 10
+  detectionAngle: 90
   maxNumberOfTargetsInRange: 50
   detectionIntervalWhenIdle: 3
   detectionIntervalWhenWalking: 0.5
@@ -2505,9 +2504,7 @@ MonoBehaviour:
   chanceRandomTarget: 0.05
   chanceIdleTarget: 0.25
   lookSpeed: 2
-  seeLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
+  seeCategories: []
   occlusionLayers:
     serializedVersion: 2
     m_Bits: 1
@@ -2632,32 +2629,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 600ff3911b75ade408172fdb8bfe3a70, type: 3}
   m_Name: 
   m_EditorClassIdentifier: i5.VirtualAgents.Runtime::i5.VirtualAgents.AdaptiveGazeTarget
+  gazeCategory: Default
   importance: 1
   canCurrentlyBeLookedAt: 1
   targetObject: {fileID: 0}
---- !u!136 &2913244521254874735
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 212402951927973884}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.3
-  m_Height: 2
-  m_Direction: 1
-  m_Center: {x: 0, y: 1, z: 0}
 --- !u!4 &700674713753034054 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 26f8cd740528f3b469c4f32fe28b8306, type: 3}
