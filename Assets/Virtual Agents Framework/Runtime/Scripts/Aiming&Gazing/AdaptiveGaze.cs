@@ -56,6 +56,26 @@ namespace i5.VirtualAgents
         public Transform OverwriteGazeTarget = null;
 
         /// <summary>
+        /// Enables or disables debug console logs and visual debugging (gizmos) for the adaptive gaze component
+        /// </summary>
+        [Tooltip("Enables or disables debug console logs and visual debugging (gizmos) for the adaptive gaze component")]
+        [SerializeField] private bool debugMode = false;
+
+        /// <summary>
+        /// Enables or disables debug console logs and visual debugging (gizmos) for the adaptive gaze component
+        /// </summary>
+        public bool DebugMode
+        {
+            get => debugMode;
+            set
+            {
+                debugMode = value;
+                if (aimScript != null)
+                    aimScript.DebugMode = value;
+            }
+        }
+
+        /// <summary>
         /// The radius in which the agent looks for gaze targets
         /// </summary>
         [Tooltip("The radius in which the agent looks for gaze targets")]
@@ -163,11 +183,11 @@ namespace i5.VirtualAgents
                 // Check if scene is not one of the sample or test scenes
                 if (!(SceneManager.GetActiveScene().name.ToLower().Contains("sample") || SceneManager.GetActiveScene().name.ToLower().Contains("test")))
                 {
-                    Debug.LogWarning("The seeLayers of AdaptiveGaze component of the agent are still set to Everything. This might cause performance issues. Please set the seeLayers to a more specific layer mask or deactivate the AdaptiveGaze component. See AdaptiveGaze in the documentation manual.");
+                    Debug.LogWarning("[Adaptive Gaze] The seeLayers of AdaptiveGaze component of the agent are still set to Everything. This might cause performance issues. Please set the seeLayers to a more specific layer mask or deactivate the AdaptiveGaze component. See AdaptiveGaze in the documentation manual.");
                 }
             }
             aimScript = this.gameObject.AddComponent<HeadPreset>();
-            aimScript.Setup(false,lookSpeed);
+            aimScript.Setup(false,lookSpeed, debugMode);
             
             // Normalize chances
             float sum = chanceHighestRankedTarget + chanceSecondHighestTarget + chanceThirdHighestTarget + chanceRandomTarget + chanceIdleTarget;
@@ -182,7 +202,7 @@ namespace i5.VirtualAgents
             chanceIdleTarget += chanceRandomTarget;
             if (!Mathf.Approximately(chanceIdleTarget, 1f))
             {
-                Debug.LogWarning("Normalisation of gaze chances went wrong");
+                Debug.LogWarning("[Adaptive Gaze] Normalisation of gaze chances went wrong");
             }
         }
         /// <summary>
@@ -218,7 +238,11 @@ namespace i5.VirtualAgents
             }
 
             if (aimScript != null)
+            {
                 aimScript.LookSpeed = lookSpeed;
+                aimScript.DebugMode = debugMode;
+            }
+                
         }
 
         private void Update()
@@ -289,7 +313,7 @@ namespace i5.VirtualAgents
             // Use Window > Analysis > Physics Debug > Queries to see the detection radius, decrease detection Interval to see the cube on every frame
             if (count == maxNumberOfTargetsInRange)
             {
-                Debug.LogWarning("Max number of targets in range reached. Increase the max number of targets in range or decrease the detection radius");
+                Debug.LogWarning("[Adaptive Gaze] Max number of targets in range reached. Increase the max number of targets in range or decrease the detection radius");
             }
 
             for (int i = 0; i < count; i++)
@@ -383,15 +407,34 @@ namespace i5.VirtualAgents
             Vector3 origin = transform.position + transform.forward;
             origin.y += 1.5f;
             Vector3 dest = obj.transform.position;
-            if (Physics.Linecast(origin, dest, occlusionLayers))
+            if (Physics.Linecast(origin, dest, out RaycastHit hit, occlusionLayers))
             {
+                // If the collider hit is the target itself or a child of the target, it's not occluded
+                if (hit.collider.gameObject == obj || hit.collider.transform.IsChildOf(obj.transform))
+                {
 #if UNITY_EDITOR
-                Debug.DrawLine(origin, dest, Color.red, 2f);
+                    if (debugMode)
+                    {
+                        Debug.DrawLine(origin, dest, Color.green, 2f);
+                    }
+#endif
+                    return true;
+                }
+
+#if UNITY_EDITOR
+                if (debugMode)
+                {
+                    Debug.DrawLine(origin, dest, Color.red, 2f);
+                    Debug.Log($"Gaze target is occluded: {obj.name} blocked by {hit.collider.name}", hit.collider);
+                }
 #endif
                 return false;
             }
 #if UNITY_EDITOR
-            Debug.DrawLine(origin, dest, Color.green, 2f);
+            if (debugMode)
+            {
+                Debug.DrawLine(origin, dest, Color.green, 2f);
+            }
 #endif
             return true;
         }

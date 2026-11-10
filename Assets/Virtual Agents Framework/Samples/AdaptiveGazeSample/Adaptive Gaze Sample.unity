@@ -190,6 +190,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   importance: 1
   canCurrentlyBeLookedAt: 1
+  targetObject: {fileID: 0}
 --- !u!1 &31265745
 GameObject:
   m_ObjectHideFlags: 0
@@ -1148,6 +1149,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   importance: 1
   canCurrentlyBeLookedAt: 1
+  targetObject: {fileID: 0}
 --- !u!1 &327141058
 GameObject:
   m_ObjectHideFlags: 0
@@ -2113,6 +2115,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   importance: 1
   canCurrentlyBeLookedAt: 1
+  targetObject: {fileID: 0}
 --- !u!1 &767250290
 GameObject:
   m_ObjectHideFlags: 0
@@ -2556,6 +2559,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   importance: 1
   canCurrentlyBeLookedAt: 1
+  targetObject: {fileID: 0}
 --- !u!1 &957930905
 GameObject:
   m_ObjectHideFlags: 0
@@ -2834,6 +2838,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   importance: 1
   canCurrentlyBeLookedAt: 1
+  targetObject: {fileID: 0}
 --- !u!1 &1064405203
 GameObject:
   m_ObjectHideFlags: 0
@@ -3324,6 +3329,63 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1294797797}
   m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
+--- !u!1001 &1181290768
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 212402951927973884, guid: 2962848ab48f0e4459691ff3d6d1eed0, type: 3}
+      propertyPath: m_Name
+      value: AgentStandard (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 700674713753034054, guid: 2962848ab48f0e4459691ff3d6d1eed0, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 9.81252
+      objectReference: {fileID: 0}
+    - target: {fileID: 700674713753034054, guid: 2962848ab48f0e4459691ff3d6d1eed0, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.00000035762787
+      objectReference: {fileID: 0}
+    - target: {fileID: 700674713753034054, guid: 2962848ab48f0e4459691ff3d6d1eed0, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -2.375645
+      objectReference: {fileID: 0}
+    - target: {fileID: 700674713753034054, guid: 2962848ab48f0e4459691ff3d6d1eed0, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.42872593
+      objectReference: {fileID: 0}
+    - target: {fileID: 700674713753034054, guid: 2962848ab48f0e4459691ff3d6d1eed0, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 700674713753034054, guid: 2962848ab48f0e4459691ff3d6d1eed0, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.90343463
+      objectReference: {fileID: 0}
+    - target: {fileID: 700674713753034054, guid: 2962848ab48f0e4459691ff3d6d1eed0, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 700674713753034054, guid: 2962848ab48f0e4459691ff3d6d1eed0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 700674713753034054, guid: 2962848ab48f0e4459691ff3d6d1eed0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -129.227
+      objectReference: {fileID: 0}
+    - target: {fileID: 700674713753034054, guid: 2962848ab48f0e4459691ff3d6d1eed0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 2962848ab48f0e4459691ff3d6d1eed0, type: 3}
 --- !u!1 &1209996035
 GameObject:
   m_ObjectHideFlags: 0
@@ -3508,6 +3570,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   importance: 1
   canCurrentlyBeLookedAt: 1
+  targetObject: {fileID: 0}
 --- !u!1 &1251000458
 GameObject:
   m_ObjectHideFlags: 0
@@ -3957,6 +4020,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   importance: 1
   canCurrentlyBeLookedAt: 1
+  targetObject: {fileID: 0}
 --- !u!1 &1325811938
 GameObject:
   m_ObjectHideFlags: 0
@@ -4756,6 +4820,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   importance: 1
   canCurrentlyBeLookedAt: 1
+  targetObject: {fileID: 0}
 --- !u!1 &1423165099
 GameObject:
   m_ObjectHideFlags: 0
@@ -4950,6 +5015,9 @@ MonoBehaviour:
   drawGreenY: 0
   drawRedX: 0
   drawBlueZ: 1
+  drawGreenMinusY: 0
+  drawRedMinusX: 0
+  drawBlueMinusZ: 0
 --- !u!4 &1504322598 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5160154637942435408, guid: 2962848ab48f0e4459691ff3d6d1eed0, type: 3}
@@ -5088,6 +5156,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   importance: 1
   canCurrentlyBeLookedAt: 1
+  targetObject: {fileID: 0}
 --- !u!1 &1557151312
 GameObject:
   m_ObjectHideFlags: 0
@@ -5654,6 +5723,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   importance: 1
   canCurrentlyBeLookedAt: 1
+  targetObject: {fileID: 0}
 --- !u!1 &1747714758 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 212402951927973884, guid: 2962848ab48f0e4459691ff3d6d1eed0, type: 3}
@@ -6530,6 +6600,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2054765473159481603, guid: 2962848ab48f0e4459691ff3d6d1eed0, type: 3}
+      propertyPath: debug
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2054765473159481603, guid: 2962848ab48f0e4459691ff3d6d1eed0, type: 3}
+      propertyPath: debugMode
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6870636111335835452, guid: 2962848ab48f0e4459691ff3d6d1eed0, type: 3}
       propertyPath: m_WarningMessage
       value: 
@@ -6638,6 +6716,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <TwoBoneIKConstraintRightArm>k__BackingField: {fileID: 0}
   <TwoBoneIKConstraintLeftArm>k__BackingField: {fileID: 0}
+  <MultiParentConstraintHip>k__BackingField: {fileID: 0}
+  <TwoBoneIKConstraintLeftLeg>k__BackingField: {fileID: 0}
+  <TwoBoneIKConstraintRightLeg>k__BackingField: {fileID: 0}
+  <MultiAimConstraintSpine>k__BackingField: {fileID: 0}
+  defaultMaxHipDrop: 0.5
+  defaultMaxSpineWeight: 0.6
+  defaultGroundReachThreshold: 1.3
+  defaultMaxHipForwardShift: 0.25
+  defaultMaxHipBackwardShift: 0.15
+  defaultComfortableArmReach: 0.5
+  defaultMaxArcHeight: 0.12
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -6653,3 +6742,4 @@ SceneRoots:
   - {fileID: 1567253474}
   - {fileID: 1251000459}
   - {fileID: 312044499}
+  - {fileID: 1181290768}
