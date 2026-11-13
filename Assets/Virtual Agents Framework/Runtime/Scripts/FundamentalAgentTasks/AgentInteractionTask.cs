@@ -42,8 +42,8 @@ namespace i5.VirtualAgents.AgentTasks
         private AnimatorOverrideController overrideController;
         private RuntimeAnimatorController originalController;
         private MonoBehaviour activeAimScript;
-        private Vector3 originalIKTargetPosition;
-        private Quaternion originalIKTargetRotation;
+        private Vector3 originalIKTargetLocalPosition;
+        private Quaternion originalIKTargetLocalRotation;
         private Transform originalTip;
         private bool tipModified = false;
         private Coroutine ikReachCoroutine;
@@ -213,12 +213,7 @@ namespace i5.VirtualAgents.AgentTasks
                         {
                             ApplyTouchBoneOverride(agent);
                             PinLegs(agent);
-
-                            if (armConstraint.data.target != null)
-                            {
-                                originalIKTargetPosition = armConstraint.data.target.position;
-                                originalIKTargetRotation = armConstraint.data.target.rotation;
-                            }
+                            CacheOriginalIKTargetPose();
 
                             activeIKCoroutine = agent.StartCoroutine(RunFullBodyIKReachCoroutine(agent));
                             ikReachCoroutine = activeIKCoroutine;
@@ -236,12 +231,7 @@ namespace i5.VirtualAgents.AgentTasks
                             if (armConstraint != null)
                             {
                                 ApplyTouchBoneOverride(agent);
-
-                                if (armConstraint.data.target != null)
-                                {
-                                    originalIKTargetPosition = armConstraint.data.target.position;
-                                    originalIKTargetRotation = armConstraint.data.target.rotation;
-                                }
+                                CacheOriginalIKTargetPose();
 
                                 ikReachCoroutine = agent.StartCoroutine(RunArmOnlyIKReachCoroutine(agent));
                             }
@@ -302,6 +292,23 @@ namespace i5.VirtualAgents.AgentTasks
 
             // 4. Start Duration Timer
             timerCoroutine = agent.StartCoroutine(TimerCoroutine());
+        }
+
+        private void CacheOriginalIKTargetPose()
+        {
+            if (armConstraint == null || armConstraint.data.target == null)
+            {
+                return;
+            }
+
+            Transform restRef = armConstraint.data.tip != null ? armConstraint.data.tip : armConstraint.data.target;
+            Transform targetParent = armConstraint.data.target.parent;
+            originalIKTargetLocalPosition = targetParent != null
+                ? targetParent.InverseTransformPoint(restRef.position)
+                : restRef.position;
+            originalIKTargetLocalRotation = targetParent != null
+                ? Quaternion.Inverse(targetParent.rotation) * restRef.rotation
+                : restRef.rotation;
         }
 
         private void ApplyTouchBoneOverride(Agent agent)
@@ -400,8 +407,8 @@ namespace i5.VirtualAgents.AgentTasks
                 hipIKTarget.SetPositionAndRotation(initialHipPos + desiredHipOffset, initialHipRot);
             }
 
-            Vector3 startPos = tipPos;
-            Quaternion startRot = tipRot;
+            Vector3 startLocalPos = agent.transform.InverseTransformPoint(tipPos);
+            Quaternion startLocalRot = Quaternion.Inverse(agent.transform.rotation) * tipRot;
 
             // Phase 1: Reach Out with adaptive crouching, spine aiming, and arc trajectory
             while (time < transitionDuration && TargetObject != null)
@@ -425,6 +432,8 @@ namespace i5.VirtualAgents.AgentTasks
                 planarOffset.y = 0f;
                 float arcOffset = CalculateArcOffset(progress, planarOffset.magnitude);
 
+                Vector3 startPos = agent.transform.TransformPoint(startLocalPos);
+                Quaternion startRot = agent.transform.rotation * startLocalRot;
                 Vector3 interpolatedPos = Vector3.Lerp(startPos, currentTargetPos, progress) + (Vector3.up * arcOffset);
                 armConstraint.data.target.position = interpolatedPos;
                 armConstraint.data.target.rotation = Quaternion.Lerp(startRot, currentTargetRot, progress);
@@ -539,14 +548,16 @@ namespace i5.VirtualAgents.AgentTasks
                 yield break;
             }
 
-            Vector3 startPos = armConstraint.data.tip.position;
-            Quaternion startRot = armConstraint.data.tip.rotation;
+            Vector3 startLocalPos = agent.transform.InverseTransformPoint(armConstraint.data.tip.position);
+            Quaternion startLocalRot = Quaternion.Inverse(agent.transform.rotation) * armConstraint.data.tip.rotation;
 
             // Phase 1: Reach Out (Fade In)
             while (time < transitionDuration && TargetObject != null)
             {
                 time += Time.deltaTime;
                 float progress = time / transitionDuration;
+                Vector3 startPos = agent.transform.TransformPoint(startLocalPos);
+                Quaternion startRot = agent.transform.rotation * startLocalRot;
 
                 armConstraint.weight = progress * MaxWeight;
                 armConstraint.data.target.position = Vector3.Lerp(startPos, TargetObject.transform.position, progress);
@@ -575,20 +586,30 @@ namespace i5.VirtualAgents.AgentTasks
 
             // Phase 3: Retract (Fade Out)
             time = 0f;
+            Transform targetTransform = armConstraint.data.target;
+            Transform targetParent = targetTransform.parent;
             while (time < transitionDuration)
             {
                 time += Time.deltaTime;
                 float progress = time / transitionDuration;
+                Vector3 restWorldPos = targetParent != null
+                    ? targetParent.TransformPoint(originalIKTargetLocalPosition)
+                    : originalIKTargetLocalPosition;
+                Quaternion restWorldRot = targetParent != null
+                    ? targetParent.rotation * originalIKTargetLocalRotation
+                    : originalIKTargetLocalRotation;
+                Vector3 fromPos = TargetObject != null ? TargetObject.transform.position : agent.transform.TransformPoint(startLocalPos);
+                Quaternion fromRot = TargetObject != null ? TargetObject.transform.rotation : agent.transform.rotation * startLocalRot;
 
                 armConstraint.weight = (1f - progress) * MaxWeight;
-                armConstraint.data.target.position = Vector3.Lerp(TargetObject != null ? TargetObject.transform.position : startPos, originalIKTargetPosition, progress);
-                armConstraint.data.target.rotation = Quaternion.Lerp(TargetObject != null ? TargetObject.transform.rotation : startRot, originalIKTargetRotation, progress);
+                targetTransform.position = Vector3.Lerp(fromPos, restWorldPos, progress);
+                targetTransform.rotation = Quaternion.Lerp(fromRot, restWorldRot, progress);
                 yield return null;
             }
 
             armConstraint.weight = 0f;
-            armConstraint.data.target.position = originalIKTargetPosition;
-            armConstraint.data.target.rotation = originalIKTargetRotation;
+            targetTransform.localPosition = originalIKTargetLocalPosition;
+            targetTransform.localRotation = originalIKTargetLocalRotation;
         }
 
         private IEnumerator RunNonReachContactCoroutine()
@@ -715,8 +736,8 @@ namespace i5.VirtualAgents.AgentTasks
                 armConstraint.weight = 0f;
                 if (armConstraint.data.target != null)
                 {
-                    armConstraint.data.target.position = originalIKTargetPosition;
-                    armConstraint.data.target.rotation = originalIKTargetRotation;
+                    armConstraint.data.target.localPosition = originalIKTargetLocalPosition;
+                    armConstraint.data.target.localRotation = originalIKTargetLocalRotation;
                 }
 
                 if (tipModified && originalTip != null)
