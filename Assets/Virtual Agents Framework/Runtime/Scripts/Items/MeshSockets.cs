@@ -244,12 +244,30 @@ namespace i5.VirtualAgents
         /// <param name="socketId">The ID by which the socket can be found</param>
         public void Attach(Item item, SocketId socketId)
         {
-            if (socketMap.ContainsKey(socketId) && socketMap[socketId] != null)
+            if (item == null)
             {
+                Debug.LogWarning($"[MeshSockets] Cannot attach null item to socket {socketId}.", this);
+                return;
+            }
+
+            if (socketMap.TryGetValue(socketId, out MeshSocket targetSocket) && targetSocket != null)
+            {
+                // Detach from any previous holder or socket before re-attaching
+                MeshSockets previousSockets = item.GetComponentInParent<MeshSockets>();
+                if (previousSockets != null)
+                {
+                    previousSockets.Detach(item);
+                }
+                else if (itemSocketMap.ContainsKey(item))
+                {
+                    Detach(item);
+                }
+
                 // Attach the item to the socket
-                socketMap[socketId].Attach(item);
+                targetSocket.Attach(item);
                 // Add the item to the itemSocketMap, this is needed because the socketID can have multiple Items attached to it
                 itemSocketMap[item] = socketId;
+                item.IsPickedUp = true;
             }
             else
             {
@@ -263,8 +281,11 @@ namespace i5.VirtualAgents
         /// <param name="item">The item to detach</param>
         public void Detach(Item item)
         {
-            // Get the socketId of the socket that the item is attached to
-            SocketId socketId = itemSocketMap[item];
+            if (item == null || !itemSocketMap.TryGetValue(item, out SocketId socketId))
+            {
+                return;
+            }
+
             // Null check
             if (socketMap.ContainsKey(socketId) && socketMap[socketId] != null)
             {
