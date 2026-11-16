@@ -488,5 +488,121 @@ namespace i5.VirtualAgents.ScheduleBasedExecution
             scheduleTaskSystem.ScheduleTask(interactionTask, priority, layerName);
             return interactionTask;
         }
+
+        /// <summary>
+        /// Navigates to an interactable object (or its designated approach position), rotates towards it, and executes the interaction.
+        /// Shortcut queue management function
+        /// </summary>
+        /// <param name="interactable">The interactable component on the target object</param>
+        /// <param name="priority">Priority of the task bundle. Tasks with high importance should get a positive value, less important tasks a negative value. Default tasks have a priority of 0.</param>
+        /// <param name="minDistance">Distance to the destination or approach transform at which the agent finishes walking and begins interacting</param>
+        /// <param name="approachTransform">Optional transform to approach before interacting with the object. If null, interactable.ApproachPosition, item.ApproachPosition, or interactable.transform is used.</param>
+        /// <returns>The scheduled task bundle, or null if interactable is null</returns>
+        public AgentBaseTask GoToAndInteract(Interactable interactable, int priority = 0, float minDistance = 0.5f, Transform approachTransform = null)
+        {
+            if (interactable == null)
+            {
+                Debug.LogWarning("Cannot schedule GoToAndInteract: interactable is null.");
+                return null;
+            }
+
+            Transform walkTarget = ResolveInteractionWalkTarget(interactable.transform, interactable, approachTransform);
+            AgentInteractionTask interactionTask = new AgentInteractionTask(interactable);
+            return ScheduleGoToAndInteractBundle(walkTarget, interactable.transform, interactionTask, minDistance, priority);
+        }
+
+        /// <summary>
+        /// Navigates to a target object (or designated approach position), rotates towards it, and executes a custom interaction task.
+        /// Shortcut queue management function
+        /// </summary>
+        /// <param name="animationClip">The animation clip to play during the interaction</param>
+        /// <param name="targetObject">The target object to walk to, rotate towards, and interact with</param>
+        /// <param name="ikMode">The IK mode used during the interaction</param>
+        /// <param name="layerName">The Animator layer on which the interaction animation is played</param>
+        /// <param name="duration">The duration of the interaction in seconds</param>
+        /// <param name="maxWeight">The maximum IK weight applied during the interaction</param>
+        /// <param name="touchBone">Optional direct Transform reference on the agent to use as the IK tip</param>
+        /// <param name="touchHumanBone">Optional humanoid bone on the agent to use as the IK tip</param>
+        /// <param name="touchBoneName">Optional bone name on the agent hierarchy to use as the IK tip</param>
+        /// <param name="priority">Priority of the task bundle. Tasks with high importance should get a positive value, less important tasks a negative value. Default tasks have a priority of 0.</param>
+        /// <param name="useBodyIK">Whether to utilize full-body IK during Reach mode</param>
+        /// <param name="minDistance">Distance to the destination or approach transform at which the agent finishes walking and begins interacting</param>
+        /// <param name="approachTransform">Optional transform to approach before interacting. If null, ApproachPosition on the target or targetObject.transform is used.</param>
+        /// <returns>The scheduled task bundle, or null if both targetObject and approachTransform are null</returns>
+        public AgentBaseTask GoToAndInteract(
+            AnimationClip animationClip,
+            GameObject targetObject,
+            InteractionIKMode ikMode = InteractionIKMode.None,
+            string layerName = "Right Arm",
+            float duration = 2.0f,
+            float maxWeight = 1.0f,
+            Transform touchBone = null,
+            HumanBodyBones touchHumanBone = HumanBodyBones.LastBone,
+            string touchBoneName = "",
+            int priority = 0,
+            bool useBodyIK = true,
+            float minDistance = 0.5f,
+            Transform approachTransform = null
+        )
+        {
+            if (targetObject == null && approachTransform == null)
+            {
+                Debug.LogWarning("Cannot schedule GoToAndInteract: targetObject and approachTransform are both null.");
+                return null;
+            }
+
+            Transform targetTransform = targetObject != null ? targetObject.transform : null;
+            Interactable interactable = targetObject != null ? targetObject.GetComponent<Interactable>() : null;
+            Transform walkTarget = ResolveInteractionWalkTarget(targetTransform, interactable, approachTransform);
+
+            AgentInteractionTask interactionTask = new AgentInteractionTask(
+                animationClip,
+                targetObject,
+                ikMode,
+                layerName,
+                duration: duration,
+                maxWeight: maxWeight,
+                touchBone: touchBone,
+                touchHumanBone: touchHumanBone,
+                touchBoneName: touchBoneName,
+                useBodyIK: useBodyIK
+            );
+
+            return ScheduleGoToAndInteractBundle(walkTarget, targetTransform, interactionTask, minDistance, priority);
+        }
+
+        private Transform ResolveInteractionWalkTarget(Transform targetTransform, Interactable interactable, Transform approachTransform)
+        {
+            if (approachTransform != null)
+            {
+                return approachTransform;
+            }
+            if (interactable != null && interactable.ApproachPosition != null)
+            {
+                return interactable.ApproachPosition;
+            }
+            if (targetTransform != null && targetTransform.TryGetComponent(out Item item) && item.ApproachPosition != null)
+            {
+                return item.ApproachPosition;
+            }
+            return targetTransform;
+        }
+
+        private TaskBundle ScheduleGoToAndInteractBundle(Transform walkTarget, Transform rotationTarget, AgentInteractionTask interactionTask, float minDistance, int priority)
+        {
+            AgentMovementTask movementTask = new AgentMovementTask(walkTarget.gameObject, default, true);
+            movementTask.MinDistance = minDistance;
+
+            TaskBundle interactBundle = new TaskBundle();
+            interactBundle.AddTask(movementTask);
+            if (rotationTarget != null)
+            {
+                interactBundle.AddTask(new AgentRotationTask(rotationTarget));
+            }
+            interactBundle.AddTask(interactionTask);
+
+            scheduleTaskSystem.ScheduleTask(interactBundle, priority);
+            return interactBundle;
+        }
     }
 }
