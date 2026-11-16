@@ -618,15 +618,17 @@ namespace i5.VirtualAgents
                 return;
             }
 
-            float armLength = Vector3.Distance(armConstraint.data.root.position, armConstraint.data.mid.position)
-                            + Vector3.Distance(armConstraint.data.mid.position, armConstraint.data.tip.position);
+            float upperArmLength = Vector3.Distance(armConstraint.data.root.position, armConstraint.data.mid.position);
+            float forearmLength = Vector3.Distance(armConstraint.data.mid.position, armConstraint.data.tip.position);
+            float armLength = upperArmLength + forearmLength;
             if (armLength < 0.05f)
             {
                 armLength = 0.6f;
+                upperArmLength = 0.3f;
             }
 
             float sideSign = isLeft ? -1f : 1f;
-            Vector3 localOffset = new Vector3(sideSign * armLength * 0.17f, -armLength * 0.45f, -armLength * 0.45f);
+            Vector3 localOffset = new Vector3(sideSign * armLength * 0.25f, -upperArmLength, -armLength * 0.6f);
             armConstraint.data.hint.position = armConstraint.data.root.position + agentRoot.TransformDirection(localOffset);
             EditorUtility.SetDirty(armConstraint.data.hint);
         }
