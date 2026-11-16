@@ -290,6 +290,8 @@ namespace i5.VirtualAgents.AgentTasks
                 hipIKTarget.SetPositionAndRotation(initialHipPos + desiredHipOffset, initialHipRot);
             }
 
+            UpdateArmIKHint(agent);
+
             float maxReachDuration = Mathf.Max(5f, 10f / Mathf.Max(0.1f, AnimationSpeed));
             float reachTimer = 0f;
 
@@ -345,6 +347,7 @@ namespace i5.VirtualAgents.AgentTasks
                     }
                     spineConstraint.weight = desiredSpineWeight;
                 }
+                UpdateArmIKHint(agent);
             }
 
             // Phase 1.5: Freeze at peak if requested, allowing live dynamic adjustment of all settings
@@ -410,6 +413,8 @@ namespace i5.VirtualAgents.AgentTasks
                         rightLegIK.data.target.SetPositionAndRotation(rightFootPinnedPos, rightFootPinnedRot);
                         rightLegIK.weight = 1f;
                     }
+
+                    UpdateArmIKHint(agent);
 
                     yield return null;
                 }

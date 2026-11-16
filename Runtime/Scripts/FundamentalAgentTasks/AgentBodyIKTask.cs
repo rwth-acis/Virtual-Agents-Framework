@@ -157,6 +157,10 @@ namespace i5.VirtualAgents.AgentTasks
         protected Vector3 rightFootPinnedPos = Vector3.zero;
         protected Quaternion rightFootPinnedRot = Quaternion.identity;
         protected Coroutine activeIKCoroutine;
+        private Vector3 initialArmHintLocalPos;
+        private Quaternion initialArmHintLocalRot;
+        private bool isInitialArmHintPoseSaved;
+        private Vector3 armHintShoulderOffsetLocal;
 
         public AgentBodyIKTask() : base()
         {
@@ -372,7 +376,58 @@ namespace i5.VirtualAgents.AgentTasks
             initialLeftLegWeight = leftLegIK != null ? leftLegIK.weight : 0f;
             initialRightLegWeight = rightLegIK != null ? rightLegIK.weight : 0f;
 
+            CacheInitialArmHintPose(agent);
+
             return true;
+        }
+
+        private void CacheInitialArmHintPose(Agent agent)
+        {
+            isInitialArmHintPoseSaved = false;
+            if (agent == null || armConstraint == null || armConstraint.data.hint == null || armConstraint.data.root == null)
+            {
+                return;
+            }
+
+            initialArmHintLocalPos = armConstraint.data.hint.localPosition;
+            initialArmHintLocalRot = armConstraint.data.hint.localRotation;
+            isInitialArmHintPoseSaved = true;
+
+            Vector3 shoulderLocal = agent.transform.InverseTransformPoint(armConstraint.data.root.position);
+            Vector3 hintLocal = agent.transform.InverseTransformPoint(armConstraint.data.hint.position);
+            armHintShoulderOffsetLocal = hintLocal - shoulderLocal;
+
+            // When starting from a seated pose, the prefab hint sits at standing height above the lowered shoulder.
+            if (isSitting)
+            {
+                float armLength = 0.6f;
+                if (armConstraint.data.mid != null && armConstraint.data.tip != null)
+                {
+                    armLength = Vector3.Distance(armConstraint.data.root.position, armConstraint.data.mid.position)
+                              + Vector3.Distance(armConstraint.data.mid.position, armConstraint.data.tip.position);
+                }
+
+                float minShoulderDrop = Mathf.Max(0.15f, armLength * 0.45f);
+                if (armHintShoulderOffsetLocal.y > -minShoulderDrop)
+                {
+                    armHintShoulderOffsetLocal.y = -minShoulderDrop;
+                }
+            }
+        }
+
+        /// <summary>
+        /// Updates the active arm IK hint position so it follows the shoulder as the agent crouches and leans.
+        /// </summary>
+        /// <param name="agent">The agent executing the task.</param>
+        protected void UpdateArmIKHint(Agent agent)
+        {
+            if (agent == null || !isInitialArmHintPoseSaved || armConstraint == null || armConstraint.data.hint == null || armConstraint.data.root == null)
+            {
+                return;
+            }
+
+            Vector3 currentShoulderLocal = agent.transform.InverseTransformPoint(armConstraint.data.root.position);
+            armConstraint.data.hint.position = agent.transform.TransformPoint(currentShoulderLocal + armHintShoulderOffsetLocal);
         }
 
         private static bool IsSitting(Animator animator)
@@ -567,6 +622,8 @@ namespace i5.VirtualAgents.AgentTasks
                 }
                 spineConstraint.weight = Mathf.Lerp(spineConstraint.weight, desiredSpineWeight, speedDelta);
             }
+
+            UpdateArmIKHint(executingAgent);
         }
 
         /// <summary>
@@ -616,6 +673,8 @@ namespace i5.VirtualAgents.AgentTasks
                     rightLegIK.weight = Mathf.Lerp(startRightLegWeight, targetRightLegWeight, progress);
                 }
 
+                UpdateArmIKHint(executingAgent);
+
                 yield return null;
             }
 
@@ -630,6 +689,10 @@ namespace i5.VirtualAgents.AgentTasks
             if (armConstraint != null)
             {
                 armConstraint.weight = 0f;
+                if (armConstraint.data.hint != null && isInitialArmHintPoseSaved)
+                {
+                    armConstraint.data.hint.SetLocalPositionAndRotation(initialArmHintLocalPos, initialArmHintLocalRot);
+                }
             }
 
             if (hipConstraint != null)
@@ -657,6 +720,7 @@ namespace i5.VirtualAgents.AgentTasks
             }
 
             isInitialHipPoseSaved = false;
+            isInitialArmHintPoseSaved = false;
         }
 
         /// <summary>

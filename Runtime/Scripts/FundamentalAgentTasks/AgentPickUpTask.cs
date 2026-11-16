@@ -108,6 +108,14 @@ namespace i5.VirtualAgents.AgentTasks
                 FinishTaskAsFailed();
                 return;
             }
+            if (agent.TryGetComponent<MeshSockets>(out var agentSockets)
+                && agentSockets.TryGetSocket(item, out var currentSocket)
+                && currentSocket == SocketId)
+            {
+                Debug.Log($"[AgentPickUpTask] Agent {agent.name} is already holding {item.name} in socket {SocketId}. Skipping pickup.");
+                FinishTask();
+                return;
+            }
 
             Vector3 agentPosition = agent.transform.position;
             Vector3 pickupPosition = PickupObject.transform.position;
@@ -168,6 +176,8 @@ namespace i5.VirtualAgents.AgentTasks
             {
                 hipIKTarget.SetPositionAndRotation(initialHipPos + desiredHipOffset, initialHipRot);
             }
+
+            UpdateArmIKHint(agent);
 
             float maxReachDuration = Mathf.Max(5f, 10f / Mathf.Max(0.1f, AnimationSpeed));
             float reachTimer = 0f;
@@ -232,6 +242,7 @@ namespace i5.VirtualAgents.AgentTasks
                     }
                     spineConstraint.weight = desiredSpineWeight;
                 }
+                UpdateArmIKHint(agent);
             }
 
             // Freeze at peak if requested (for live Inspector tweaking and debugging)
@@ -273,6 +284,8 @@ namespace i5.VirtualAgents.AgentTasks
                         rightLegIK.data.target.SetPositionAndRotation(rightFootPinnedPos, rightFootPinnedRot);
                         rightLegIK.weight = 1f;
                     }
+
+                    UpdateArmIKHint(agent);
 
                     yield return null;
                 }
