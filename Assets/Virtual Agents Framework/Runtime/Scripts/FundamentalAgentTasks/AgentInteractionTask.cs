@@ -407,6 +407,8 @@ namespace i5.VirtualAgents.AgentTasks
                 hipIKTarget.SetPositionAndRotation(initialHipPos + desiredHipOffset, initialHipRot);
             }
 
+            UpdateArmIKHint(agent);
+
             Vector3 startLocalPos = agent.transform.InverseTransformPoint(tipPos);
             Quaternion startLocalRot = Quaternion.Inverse(agent.transform.rotation) * tipRot;
 
@@ -465,6 +467,7 @@ namespace i5.VirtualAgents.AgentTasks
                     }
                     spineConstraint.weight = desiredSpineWeight;
                 }
+                UpdateArmIKHint(agent);
             }
 
             // Trigger Contact Event when peak reach is made
@@ -514,6 +517,8 @@ namespace i5.VirtualAgents.AgentTasks
                         rightLegIK.weight = 1f;
                     }
 
+                    UpdateArmIKHint(agent);
+
                     yield return null;
                 }
                 IsFrozenAtPeak = false;
@@ -527,6 +532,7 @@ namespace i5.VirtualAgents.AgentTasks
                 armConstraint.weight = MaxWeight;
                 armConstraint.data.target.position = TargetObject.transform.position;
                 armConstraint.data.target.rotation = TargetObject.transform.rotation;
+                UpdateArmIKHint(agent);
                 yield return null;
             }
 

@@ -34,6 +34,9 @@ namespace i5.VirtualAgents
         [Tooltip("The default IK mode for this interaction.")]
         [SerializeField] private InteractionIKMode ikMode = InteractionIKMode.Reach;
 
+        [Tooltip("Optional position where the agent should stand to interact with this object.")]
+        [SerializeField] private Transform approachPosition;
+
         [Space(3)]
         [Header("IK-Mode Reach Settings")]
         [Tooltip("The precise position/rotation that the agent's hand/head should target during interaction.")]
@@ -60,6 +63,7 @@ namespace i5.VirtualAgents
         public HumanBodyBones TouchHumanBone => touchHumanBone;
         public string TouchBoneName => touchBoneName;
         public Transform TouchBone => touchBone;
+        public Transform ApproachPosition { get => approachPosition; set => approachPosition = value; }
 
         [Space(3)]
         [Header("Body IK Settings")]

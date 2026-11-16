@@ -439,13 +439,15 @@ namespace i5.VirtualAgents
                 meshSockets.TwoBoneIKConstraintLeftArm.data.mid =
                     animator.GetBoneTransform(HumanBodyBones.LeftLowerArm);
                 meshSockets.TwoBoneIKConstraintLeftArm.data.tip = animator.GetBoneTransform(HumanBodyBones.LeftHand);
-                
+                ConfigureArmIKHint(selectedObject.transform, meshSockets.TwoBoneIKConstraintLeftArm, isLeft: true);
+
                 // Right Arm
                 meshSockets.TwoBoneIKConstraintRightArm.data.root =
                     animator.GetBoneTransform(HumanBodyBones.RightUpperArm);
                 meshSockets.TwoBoneIKConstraintRightArm.data.mid =
                     animator.GetBoneTransform(HumanBodyBones.RightLowerArm);
                 meshSockets.TwoBoneIKConstraintRightArm.data.tip = animator.GetBoneTransform(HumanBodyBones.RightHand);
+                ConfigureArmIKHint(selectedObject.transform, meshSockets.TwoBoneIKConstraintRightArm, isLeft: false);
                 
                 // Left Leg
                 meshSockets.TwoBoneIKConstraintLeftLeg.data.root =
@@ -606,6 +608,27 @@ namespace i5.VirtualAgents
                       $"HipDrop={meshSockets.DefaultMaxHipDrop}m, GroundThreshold={meshSockets.DefaultGroundReachThreshold}m, " +
                       $"ArmReach={meshSockets.DefaultComfortableArmReach}m, ArcHeight={meshSockets.DefaultMaxArcHeight}m");
 
+        }
+
+        private static void ConfigureArmIKHint(Transform agentRoot, TwoBoneIKConstraint armConstraint, bool isLeft)
+        {
+            if (agentRoot == null || armConstraint == null || armConstraint.data.hint == null
+                || armConstraint.data.root == null || armConstraint.data.mid == null || armConstraint.data.tip == null)
+            {
+                return;
+            }
+
+            float armLength = Vector3.Distance(armConstraint.data.root.position, armConstraint.data.mid.position)
+                            + Vector3.Distance(armConstraint.data.mid.position, armConstraint.data.tip.position);
+            if (armLength < 0.05f)
+            {
+                armLength = 0.6f;
+            }
+
+            float sideSign = isLeft ? -1f : 1f;
+            Vector3 localOffset = new Vector3(sideSign * armLength * 0.17f, -armLength * 0.45f, -armLength * 0.45f);
+            armConstraint.data.hint.position = armConstraint.data.root.position + agentRoot.TransformDirection(localOffset);
+            EditorUtility.SetDirty(armConstraint.data.hint);
         }
 
         /// <summary>
