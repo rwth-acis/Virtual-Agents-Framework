@@ -11,6 +11,107 @@ namespace i5.VirtualAgents
     [RequireComponent(typeof(AgentAnimationUpdater))] // Responsible for the avatar's movement
     public class Agent : MonoBehaviour
     {
+        private const float unityDefaultAvoidancePredictionTime = 2f;
+        private const int minAutoMovingAvoidancePriority = 40;
+        private const int maxAutoMovingAvoidancePriority = 80;
+        private const int movingPriorityStride = 13;
+
+        private static bool hasConfiguredAvoidancePredictionTime;
+        private static int nextMovingPriorityIndex;
+        private static float defaultAvoidancePredictionTime = 4f;
+
+        [Header("Obstacle Avoidance")]
+        [Tooltip("When enabled, automatically switches NavMeshAgent.avoidancePriority between stationary and moving states.")]
+        [SerializeField] private bool useDynamicAvoidancePriority = true;
+
+        [Tooltip("NavMeshAgent.avoidancePriority while the agent is standing still (lower value = higher priority).")]
+        [Range(0, 99)]
+        [SerializeField] private int stationaryAvoidancePriority = 10;
+
+        [Tooltip("When enabled, assigns each agent a distinct moving avoidancePriority in the 40-80 range on Awake.")]
+        [SerializeField] private bool autoAssignMovingPriority = true;
+
+        [Tooltip("NavMeshAgent.avoidancePriority while moving (used directly when Auto Assign Moving Priority is disabled).")]
+        [Range(0, 99)]
+        [SerializeField] private int movingAvoidancePriority = 50;
+
+        private NavMeshAgent navMeshAgent;
+
+        /// <summary>
+        /// Global NavMesh.avoidancePredictionTime applied once when the first agent initializes,
+        /// provided the value is still at Unity's default (2.0s). Clamped to Unity's recommended [0.5, 5.0] range.
+        /// </summary>
+        public static float DefaultAvoidancePredictionTime
+        {
+            get => defaultAvoidancePredictionTime;
+            set => defaultAvoidancePredictionTime = Mathf.Clamp(value, 0.5f, 5f);
+        }
+
+        /// <summary>
+        /// When enabled, automatically switches NavMeshAgent.avoidancePriority between stationary and moving states.
+        /// </summary>
+        public bool UseDynamicAvoidancePriority
+        {
+            get => useDynamicAvoidancePriority;
+            set => useDynamicAvoidancePriority = value;
+        }
+
+        /// <summary>
+        /// NavMeshAgent.avoidancePriority applied while the agent is standing still (clamped to 0-99).
+        /// </summary>
+        public int StationaryAvoidancePriority
+        {
+            get => stationaryAvoidancePriority;
+            set => stationaryAvoidancePriority = Mathf.Clamp(value, 0, 99);
+        }
+
+        /// <summary>
+        /// When enabled, assigns each agent a distinct moving avoidancePriority in the 40-80 range on Awake.
+        /// </summary>
+        public bool AutoAssignMovingPriority
+        {
+            get => autoAssignMovingPriority;
+            set => autoAssignMovingPriority = value;
+        }
+
+        /// <summary>
+        /// NavMeshAgent.avoidancePriority applied while the agent is moving (clamped to 0-99).
+        /// </summary>
+        public int MovingAvoidancePriority
+        {
+            get => movingAvoidancePriority;
+            set => movingAvoidancePriority = Mathf.Clamp(value, 0, 99);
+        }
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStaticAvoidanceState()
+        {
+            hasConfiguredAvoidancePredictionTime = false;
+            nextMovingPriorityIndex = 0;
+        }
+
+        private static int GetNextMovingAvoidancePriority()
+        {
+            int range = maxAutoMovingAvoidancePriority - minAutoMovingAvoidancePriority + 1;
+            int offset = (nextMovingPriorityIndex * movingPriorityStride) % range;
+            nextMovingPriorityIndex++;
+            return minAutoMovingAvoidancePriority + offset;
+        }
+
+        private static void ConfigureGlobalAvoidancePredictionTime()
+        {
+            if (hasConfiguredAvoidancePredictionTime)
+            {
+                return;
+            }
+
+            hasConfiguredAvoidancePredictionTime = true;
+            if (Mathf.Approximately(NavMesh.avoidancePredictionTime, unityDefaultAvoidancePredictionTime))
+            {
+                NavMesh.avoidancePredictionTime = defaultAvoidancePredictionTime;
+            }
+        }
+
         /// <summary>
         /// The task system which manages the tasks of the agent
         /// </summary>
@@ -91,10 +192,59 @@ namespace i5.VirtualAgents
         }
 
         /// <summary>
+        /// Applies the agent's moving avoidancePriority if dynamic avoidance priority is enabled
+        /// and the agent is not locked for sitting.
+        /// </summary>
+        public void SetMovingAvoidancePriority()
+        {
+            if (!useDynamicAvoidancePriority || HasSavedNavMeshSettings)
+            {
+                return;
+            }
+
+            if (navMeshAgent == null && !TryGetComponent(out navMeshAgent))
+            {
+                return;
+            }
+
+            navMeshAgent.avoidancePriority = movingAvoidancePriority;
+        }
+
+        /// <summary>
+        /// Applies the agent's stationary avoidancePriority if dynamic avoidance priority is enabled
+        /// and the agent is not locked for sitting.
+        /// </summary>
+        public void SetStationaryAvoidancePriority()
+        {
+            if (!useDynamicAvoidancePriority || HasSavedNavMeshSettings)
+            {
+                return;
+            }
+
+            if (navMeshAgent == null && !TryGetComponent(out navMeshAgent))
+            {
+                return;
+            }
+
+            navMeshAgent.avoidancePriority = stationaryAvoidancePriority;
+        }
+
+        /// <summary>
         /// Initialize the agent
         /// </summary>
         private void Awake()
         {
+            ConfigureGlobalAvoidancePredictionTime();
+            navMeshAgent = GetComponent<NavMeshAgent>();
+            if (useDynamicAvoidancePriority)
+            {
+                if (autoAssignMovingPriority)
+                {
+                    movingAvoidancePriority = GetNextMovingAvoidancePriority();
+                }
+                SetStationaryAvoidancePriority();
+            }
+
             Animator = GetComponent<Animator>();
             // Override the standard animator controller with an override controller to allow dynamic clip overrides without resetting the animator
             if (Animator != null && Animator.runtimeAnimatorController != null)
