@@ -50,6 +50,7 @@ namespace i5.VirtualAgents.AgentTasks
         private Coroutine contactCoroutine;
         private Coroutine timerCoroutine;
         private Coroutine activeAimCoroutine;
+        private Coroutine crossFadeCoroutine;
 
         private string GetPlaceholderForLayer(string layer)
         {
@@ -188,7 +189,14 @@ namespace i5.VirtualAgents.AgentTasks
                 int layerIndex = animator.GetLayerIndex(LayerName);
                 if (layerIndex != -1)
                 {
-                    animator.CrossFade(StateName, 0.25f, layerIndex);
+                    if (animator.IsInTransition(layerIndex))
+                    {
+                        crossFadeCoroutine = agent.StartCoroutine(DeferredCrossFadeCoroutine(StateName, layerIndex));
+                    }
+                    else
+                    {
+                        animator.CrossFadeInFixedTime(StateName, 0.25f, layerIndex);
+                    }
                 }
                 else
                 {
@@ -629,6 +637,16 @@ namespace i5.VirtualAgents.AgentTasks
             }
         }
 
+        private IEnumerator DeferredCrossFadeCoroutine(string stateName, int layerIndex)
+        {
+            yield return null;
+            if (animator != null)
+            {
+                animator.CrossFadeInFixedTime(stateName, 0.25f, layerIndex);
+            }
+            crossFadeCoroutine = null;
+        }
+
         private IEnumerator TimerCoroutine()
         {
             yield return new WaitForSeconds(Duration);
@@ -716,6 +734,11 @@ namespace i5.VirtualAgents.AgentTasks
                 {
                     executingAgent.StopCoroutine(activeAimCoroutine);
                     activeAimCoroutine = null;
+                }
+                if (crossFadeCoroutine != null)
+                {
+                    executingAgent.StopCoroutine(crossFadeCoroutine);
+                    crossFadeCoroutine = null;
                 }
             }
 
