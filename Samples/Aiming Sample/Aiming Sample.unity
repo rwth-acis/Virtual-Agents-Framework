@@ -715,7 +715,7 @@ MonoBehaviour:
   useTaskShortcuts: 1
   walk: 0
   target: {fileID: 1749989800}
-  aimAtTime: 30
+  aimAtTime: 10
   aimHead: 1
   aimLeftArm: 1
   aimRightArm: 1

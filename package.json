@@ -92,6 +92,11 @@
       "displayName": "Behaviour Tree Samples",
       "description": "Samples which show the Behaviour Tree in action.",
       "path": "Samples~/BehaviourTree"
+    },
+    {
+      "displayName": "Framework Playground",
+      "description": "Interactive playground demonstrating Interactable objects, multi-layer task scheduling, item pickup, sitting, aiming, gaze, audio, and multi-agent switching.",
+      "path": "Samples~/FrameworkPlayground"
     }
   ]
 }
