@@ -231,6 +231,7 @@ namespace i5.VirtualAgents.AgentTasks
 				FinishTaskAsFailed();
 				return;
 			}
+			executingAgent?.SetMovingAvoidancePriority();
 			lastFollowDestination = destination;
 			hasLastFollowDestination = true;
 			navMeshAgent.isStopped = true;
@@ -281,6 +282,10 @@ namespace i5.VirtualAgents.AgentTasks
 			if (navMeshAgent != null && navMeshAgent.isOnNavMesh)
 			{
 				navMeshAgent.isStopped = true;
+			}
+			if (executingAgent != null)
+			{
+				executingAgent.SetStationaryAvoidancePriority();
 			}
 		}
 
