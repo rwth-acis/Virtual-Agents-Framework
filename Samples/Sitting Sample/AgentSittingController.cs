@@ -1,6 +1,7 @@
 using i5.VirtualAgents.AgentTasks;
 using UnityEngine;
 using UnityEngine.AI;
+using Unity.AI.Navigation;
 
 namespace i5.VirtualAgents.Examples
 {
@@ -32,6 +33,13 @@ namespace i5.VirtualAgents.Examples
         [Tooltip("The wheelchair used in the third example to show how a mobile seat moves with the agent.")]
         [SerializeField]
         private Chair wheelchair;
+
+        /// <summary>
+        /// The NavMeshSurface baked for the wheelchair agent type.
+        /// </summary>
+        [Tooltip("The NavMeshSurface baked for the wheelchair agent type.")]
+        [SerializeField]
+        private NavMeshSurface wheelchairNavMeshSurface;
 
         /// <summary>
         /// The skateboard used in the fourth example to show altering agent movement properties while on a moving seat.
@@ -79,7 +87,8 @@ namespace i5.VirtualAgents.Examples
         [SerializeField]
         private bool sitOnSkateboard = true;
 
-        // Store values to restore the NavMeshAgent's original parameters after riding the skateboard.
+        // Store values to restore the NavMeshAgent's original parameters after riding the wheelchair or skateboard.
+        private int originalAgentTypeId;
         private float originalSpeed;
         private float originalAngularSpeed;
         private float originalAcceleration;
@@ -110,12 +119,16 @@ namespace i5.VirtualAgents.Examples
 
                 // Once seated, the wheelchair is automatically parented to the agent via AutoParentToAgent.
                 // Connect the tire animation script to the agent's NavMeshAgent, disable obstacle,
-                // and switch the NavMeshAgent's agentTypeID to the "Wheelchair" agent type (which has a larger radius).
+                // and switch the NavMeshAgent's agentTypeID to match the wheelchair NavMeshSurface (which has a larger radius).
                 wheelChairTask.OnTaskFinished += () =>
                 {
                     wheelchair.GetComponent<TireAnimation>().agent = agent.GetComponent<NavMeshAgent>();
                     wheelchair.GetComponent<NavMeshObstacle>().enabled = false;
-                    navMeshAgent.agentTypeID = GetAgentTypeIDByName("Wheelchair");
+                    if (navMeshAgent.agentTypeID != wheelchairNavMeshSurface.agentTypeID)
+                    {
+                        originalAgentTypeId = navMeshAgent.agentTypeID;
+                        navMeshAgent.agentTypeID = wheelchairNavMeshSurface.agentTypeID;
+                    }
                 };
 
                 // Instruct the agent to move to the first waypoint (the agent remains seated and the wheelchair moves along).
@@ -125,12 +138,12 @@ namespace i5.VirtualAgents.Examples
                 AgentBaseTask wheelChairTaskEnd = taskSystem.Tasks.StandUp();
 
                 // Once stood up, the wheelchair is automatically deparented via AutoParentToAgent.
-                // Stop animating its tires, re-enable obstacle, and restore NavMeshAgent back to "Humanoid".
+                // Stop animating its tires, re-enable obstacle, and restore the agent's original NavMesh agentTypeID.
                 wheelChairTaskEnd.OnTaskFinished += () =>
                 {
                     wheelchair.GetComponent<TireAnimation>().agent = null;
                     wheelchair.GetComponent<NavMeshObstacle>().enabled = true;
-                    navMeshAgent.agentTypeID = GetAgentTypeIDByName("Humanoid");
+                    navMeshAgent.agentTypeID = originalAgentTypeId;
                 };
             }
 
@@ -182,21 +195,6 @@ namespace i5.VirtualAgents.Examples
                 // Go away from the skateboard
                 taskSystem.Tasks.GoTo(waypoint3);
             }
-        }
-
-        // Helper method to get the agent type ID by name. Used to switch between "Humanoid" and "Wheelchair" agent types.
-        private static int GetAgentTypeIDByName(string name)
-        {
-            int count = NavMesh.GetSettingsCount();
-            for (int i = 0; i < count; i++)
-            {
-                int id = NavMesh.GetSettingsByIndex(i).agentTypeID;
-                if (NavMesh.GetSettingsNameFromID(id) == name)
-                {
-                    return id;
-                }
-            }
-            return -1;
         }
     }
 }

@@ -5334,7 +5334,12 @@ MonoBehaviour:
 
     Checkout
     the Chair, Stool, Wheelchair, and Skateboard gameobjects in the scene to see
-    how the Chair component is set up and how the different transforms are assigned.'
+    how the Chair component is set up and how the different transforms are assigned.
+
+
+    Note: To re-bake ''NavMeshSurfaceWheelchair'' in a new project, first add a
+    ''Wheelchair'' Agent Type (Radius: 0.5) under Window > AI > Navigation > Agents,
+    assign it to ''NavMeshSurfaceWheelchair'', and click Bake.'
   type: 0
   url: https://rwth-acis.github.io/Virtual-Agents-Framework/latest/manual/sitting.html
 --- !u!4 &1264251852
@@ -5633,6 +5638,7 @@ MonoBehaviour:
   chair: {fileID: 724669922}
   stool: {fileID: 148573336}
   wheelchair: {fileID: 954662791}
+  wheelchairNavMeshSurface: {fileID: 533654174}
   skateboard: {fileID: 1813672061}
   item: {fileID: 278353056}
   waypoint1: {fileID: 1735457799}
