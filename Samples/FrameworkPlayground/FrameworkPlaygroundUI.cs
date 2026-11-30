@@ -55,6 +55,8 @@ namespace i5.VirtualAgents.Examples
         [SerializeField] private Button interactKeyboardButton;
         [SerializeField] private Button interactScreenButton;
         [SerializeField] private Button standUpFromChairButton;
+        [SerializeField] private Button sitOnWheelchairButton;
+        [SerializeField] private Button standUpFromWheelchairButton;
 
         [Header("Tab 2 - Move & Items")]
         [SerializeField] private Button goToWaypointButton;
@@ -246,6 +248,8 @@ namespace i5.VirtualAgents.Examples
             interactKeyboardButton.onClick.AddListener(controller.QueueInteractKeyboard);
             interactScreenButton.onClick.AddListener(controller.QueueInteractScreen);
             standUpFromChairButton.onClick.AddListener(controller.QueueStandUpFromChair);
+            sitOnWheelchairButton.onClick.AddListener(controller.QueueSitOnWheelchair);
+            standUpFromWheelchairButton.onClick.AddListener(controller.QueueStandUpFromWheelchair);
 
             goToWaypointButton.onClick.AddListener(controller.QueueGoToWaypoint);
             goToWaypoint2Button.onClick.AddListener(controller.QueueGoToWaypoint2);
