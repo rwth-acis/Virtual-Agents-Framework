@@ -2,8 +2,7 @@
     "name": "i5.VirtualAgents.Examples",
     "rootNamespace": "i5.VirtualAgents.Examples",
     "references": [
-        "i5.VirtualAgents.Runtime",
-        "GUID:75469ad4d38634e559750d17036d5f7c"
+        "i5.VirtualAgents.Runtime"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
