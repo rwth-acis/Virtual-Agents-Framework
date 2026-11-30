@@ -1,6 +1,5 @@
-using System;
-using UnityEngine;
 using System.Collections;
+using UnityEngine;
 using Random = UnityEngine.Random;
 
 namespace i5.VirtualAgents.Examples
@@ -18,35 +17,52 @@ namespace i5.VirtualAgents.Examples
         public float keyboardStrokeDepth = 0.02f;
         public Vector2 keyboardStrokeIntervalRange = new Vector2(0.08f, 0.2f);
         public float keyboardStrokeDuration = 0.08f;
-        
+
+        private Vector3 restingLocalPosition;
+        private Coroutine activeCoroutine;
+
+        private void Awake()
+        {
+            if (!movingPart)
+            {
+                movingPart = transform;
+            }
+            restingLocalPosition = movingPart.localPosition;
+        }
+
         private void Start()
         {
             if (startAutomatically)
             {
-                StartCoroutine(keyboardStrokes());
+                KeyboardStart();
             }
         }
-        public void startPressed()
+
+        public void StartPressed()
         {
-            Debug.Log("startPressed");
-            StartCoroutine(moveDownAndUp());
+            RestartAnimation(MoveDownAndUp());
         }
-        
-        public void keyboardStart()
+
+        public void KeyboardStart()
         {
-            StartCoroutine(keyboardStrokes());
+            RestartAnimation(KeyboardStrokes());
         }
-        
-        /// <summary>
-        /// When method is called object moves down for a second and then up again. The movement is in an S-curve
-        /// </summary>
-        public IEnumerator moveDownAndUp()
+
+        private void RestartAnimation(IEnumerator routine)
         {
-            if(!movingPart )
+            if (activeCoroutine != null)
             {
-                movingPart = transform;
+                StopCoroutine(activeCoroutine);
+                movingPart.localPosition = restingLocalPosition;
             }
-            // Wait for the specified time
+            activeCoroutine = StartCoroutine(routine);
+        }
+
+        /// <summary>
+        /// Moves the target part down (or up) and back to its resting position using an S-curve.
+        /// </summary>
+        public IEnumerator MoveDownAndUp()
+        {
             float elapsed = 0f;
             while (elapsed < waitBeforeClick)
             {
@@ -54,43 +70,36 @@ namespace i5.VirtualAgents.Examples
                 yield return null;
             }
 
-            Vector3 startPos = movingPart.transform.localPosition;
-            Vector3 newPos = startPos + (goingUp ? Vector3.up : Vector3.down) * 0.5f;
+            Vector3 targetPos = restingLocalPosition + (goingUp ? Vector3.up : Vector3.down) * 0.5f;
             float duration = 1f;
             float halfDuration = duration / 2f;
-            
-            // Move down with S-curve (first 0.5 seconds)
+
             elapsed = 0f;
             while (elapsed < halfDuration)
             {
                 elapsed += Time.deltaTime;
                 float t = Mathf.Clamp01(elapsed / halfDuration);
                 float eased = Mathf.SmoothStep(0f, 1f, t);
-                movingPart.transform.localPosition = Vector3.Lerp(startPos, newPos, eased);
+                movingPart.localPosition = Vector3.Lerp(restingLocalPosition, targetPos, eased);
                 yield return null;
             }
-            
-            // Move back up with S-curve (next 0.5 seconds)
+
             elapsed = 0f;
             while (elapsed < halfDuration)
             {
                 elapsed += Time.deltaTime;
                 float t = Mathf.Clamp01(elapsed / halfDuration);
                 float eased = Mathf.SmoothStep(0f, 1f, t);
-                movingPart.transform.localPosition = Vector3.Lerp(newPos, startPos, eased);
-               yield return null;
+                movingPart.localPosition = Vector3.Lerp(targetPos, restingLocalPosition, eased);
+                yield return null;
             }
-            
-            movingPart.transform.localPosition = startPos;
+
+            movingPart.localPosition = restingLocalPosition;
+            activeCoroutine = null;
         }
-        
-        public IEnumerator keyboardStrokes()
+
+        public IEnumerator KeyboardStrokes()
         {
-            if(!movingPart )
-            {
-                movingPart = transform;
-            }
-            // Wait for the specified time
             float elapsed = 0f;
             while (elapsed < waitBeforeClick)
             {
@@ -98,10 +107,9 @@ namespace i5.VirtualAgents.Examples
                 yield return null;
             }
 
-            Vector3 startPos = movingPart.transform.localPosition;
-            float strokeTimer = Random.Range(
-                Mathf.Min(keyboardStrokeIntervalRange.x, keyboardStrokeIntervalRange.y),
-                Mathf.Max(keyboardStrokeIntervalRange.x, keyboardStrokeIntervalRange.y));
+            float minInterval = Mathf.Min(keyboardStrokeIntervalRange.x, keyboardStrokeIntervalRange.y);
+            float maxInterval = Mathf.Max(keyboardStrokeIntervalRange.x, keyboardStrokeIntervalRange.y);
+            float strokeTimer = Random.Range(minInterval, maxInterval);
             float strokeProgress = 1f;
 
             elapsed = 0f;
@@ -115,9 +123,7 @@ namespace i5.VirtualAgents.Examples
                 strokeTimer -= Time.deltaTime;
                 if (strokeTimer <= 0f)
                 {
-                    strokeTimer = Random.Range(
-                        Mathf.Min(keyboardStrokeIntervalRange.x, keyboardStrokeIntervalRange.y),
-                        Mathf.Max(keyboardStrokeIntervalRange.x, keyboardStrokeIntervalRange.y));
+                    strokeTimer = Random.Range(minInterval, maxInterval);
                     strokeProgress = 0f;
                 }
 
@@ -130,11 +136,12 @@ namespace i5.VirtualAgents.Examples
                     strokeOffset = -tapCurve * keyboardStrokeDepth;
                 }
 
-                movingPart.transform.localPosition = startPos + new Vector3(x, y + strokeOffset, 0f);
+                movingPart.localPosition = restingLocalPosition + new Vector3(x, y + strokeOffset, 0f);
                 yield return null;
             }
 
-            movingPart.transform.localPosition = startPos;
+            movingPart.localPosition = restingLocalPosition;
+            activeCoroutine = null;
         }
     }
 }
