@@ -16,7 +16,7 @@ namespace i5.VirtualAgents.Examples
         [SerializeField] private float minDistance = 2.5f;
         [SerializeField] private float maxDistance = 18f;
         [SerializeField] private float orbitSpeed = 0.22f;
-        [SerializeField] private float zoomSpeed = 0.01f;
+        [SerializeField] private float zoomSpeed = 0.1f;
         [SerializeField] private float panSpeed = 6f;
         [SerializeField] private float smoothSpeed = 10f;
         [SerializeField] private Vector3 followOffset = new Vector3(0f, 1.2f, 0f);
@@ -31,6 +31,7 @@ namespace i5.VirtualAgents.Examples
         private float pitch;
         private float distance;
         private bool isFollowingAgent;
+        private bool isOrbiting;
 
         public bool IsFollowingAgent => isFollowingAgent;
 
@@ -96,22 +97,33 @@ namespace i5.VirtualAgents.Examples
                 return;
             }
 
-            if (EventSystem.current.IsPointerOverGameObject())
+            bool isPointerOverUI = EventSystem.current.IsPointerOverGameObject();
+            bool orbitButtonPressed = mouse.rightButton.isPressed || mouse.middleButton.isPressed;
+
+            if (!isPointerOverUI && (mouse.rightButton.wasPressedThisFrame || mouse.middleButton.wasPressedThisFrame))
             {
-                return;
+                isOrbiting = true;
             }
 
-            if (mouse.rightButton.isPressed || mouse.middleButton.isPressed)
+            if (!orbitButtonPressed)
+            {
+                isOrbiting = false;
+            }
+
+            if (isOrbiting)
             {
                 Vector2 delta = mouse.delta.ReadValue();
                 yaw += delta.x * orbitSpeed;
                 pitch = Mathf.Clamp(pitch - delta.y * orbitSpeed, 10f, 80f);
             }
 
-            float scroll = mouse.scroll.ReadValue().y;
-            if (Mathf.Abs(scroll) > 0.01f)
+            if (!isPointerOverUI)
             {
-                distance = Mathf.Clamp(distance - scroll * zoomSpeed, minDistance, maxDistance);
+                float scroll = mouse.scroll.ReadValue().y;
+                if (Mathf.Abs(scroll) > 0.01f)
+                {
+                    distance = Mathf.Clamp(distance - scroll * zoomSpeed, minDistance, maxDistance);
+                }
             }
         }
 
