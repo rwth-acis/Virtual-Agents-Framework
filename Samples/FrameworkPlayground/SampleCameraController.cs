@@ -1,6 +1,8 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
+#if ENABLE_INPUT_SYSTEM && INPUT_SYSTEM_INSTALLED
 using UnityEngine.InputSystem;
+#endif
 
 namespace i5.VirtualAgents.Examples
 {
@@ -32,6 +34,9 @@ namespace i5.VirtualAgents.Examples
         private float distance;
         private bool isFollowingAgent;
         private bool isOrbiting;
+#if !(ENABLE_INPUT_SYSTEM && INPUT_SYSTEM_INSTALLED) && ENABLE_LEGACY_INPUT_MANAGER
+        private Vector2 lastMousePosition;
+#endif
 
         public bool IsFollowingAgent => isFollowingAgent;
 
@@ -91,6 +96,7 @@ namespace i5.VirtualAgents.Examples
 
         private void HandlePointerOrbitAndZoom()
         {
+#if ENABLE_INPUT_SYSTEM && INPUT_SYSTEM_INSTALLED
             Mouse mouse = Mouse.current;
             if (mouse == null)
             {
@@ -125,21 +131,62 @@ namespace i5.VirtualAgents.Examples
                     distance = Mathf.Clamp(distance - scroll * zoomSpeed, minDistance, maxDistance);
                 }
             }
+#elif ENABLE_LEGACY_INPUT_MANAGER
+            bool isPointerOverUI = EventSystem.current.IsPointerOverGameObject();
+            bool orbitButtonPressed = Input.GetMouseButton(1) || Input.GetMouseButton(2);
+
+            if (!isPointerOverUI && (Input.GetMouseButtonDown(1) || Input.GetMouseButtonDown(2)))
+            {
+                isOrbiting = true;
+                lastMousePosition = Input.mousePosition;
+            }
+
+            if (!orbitButtonPressed)
+            {
+                isOrbiting = false;
+            }
+
+            if (isOrbiting)
+            {
+                Vector2 currentMousePosition = Input.mousePosition;
+                Vector2 delta = currentMousePosition - lastMousePosition;
+                lastMousePosition = currentMousePosition;
+                yaw += delta.x * orbitSpeed;
+                pitch = Mathf.Clamp(pitch - delta.y * orbitSpeed, 10f, 80f);
+            }
+
+            if (!isPointerOverUI)
+            {
+                float scroll = Input.mouseScrollDelta.y;
+                if (Mathf.Abs(scroll) > 0.01f)
+                {
+                    distance = Mathf.Clamp(distance - scroll * zoomSpeed * 10f, minDistance, maxDistance);
+                }
+            }
+#endif
         }
 
         private void HandleKeyboardPan()
         {
+            Vector2 move = Vector2.zero;
+
+#if ENABLE_INPUT_SYSTEM && INPUT_SYSTEM_INSTALLED
             Keyboard keyboard = Keyboard.current;
             if (keyboard == null)
             {
                 return;
             }
 
-            Vector2 move = Vector2.zero;
             if (keyboard.wKey.isPressed || keyboard.upArrowKey.isPressed) move.y += 1f;
             if (keyboard.sKey.isPressed || keyboard.downArrowKey.isPressed) move.y -= 1f;
             if (keyboard.dKey.isPressed || keyboard.rightArrowKey.isPressed) move.x += 1f;
             if (keyboard.aKey.isPressed || keyboard.leftArrowKey.isPressed) move.x -= 1f;
+#elif ENABLE_LEGACY_INPUT_MANAGER
+            if (Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.UpArrow)) move.y += 1f;
+            if (Input.GetKey(KeyCode.S) || Input.GetKey(KeyCode.DownArrow)) move.y -= 1f;
+            if (Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.RightArrow)) move.x += 1f;
+            if (Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.LeftArrow)) move.x -= 1f;
+#endif
 
             if (move.sqrMagnitude < 0.01f)
             {

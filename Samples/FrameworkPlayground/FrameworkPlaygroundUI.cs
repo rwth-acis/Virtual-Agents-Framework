@@ -2,7 +2,10 @@ using System.Text;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.EventSystems;
+#if ENABLE_INPUT_SYSTEM && INPUT_SYSTEM_INSTALLED
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.UI;
+#endif
 using UnityEngine.Rendering;
 using UnityEngine.UI;
 using i5.VirtualAgents.AgentTasks;
@@ -152,6 +155,19 @@ namespace i5.VirtualAgents.Examples
         private int introStepIndex;
         private bool isLeftPanelOpen;
         private bool isRightPanelOpen;
+
+        private void Awake()
+        {
+            EventSystem eventSystem = FindAnyObjectByType<EventSystem>();
+            if (eventSystem.GetComponent<BaseInputModule>() == null)
+            {
+#if ENABLE_INPUT_SYSTEM && INPUT_SYSTEM_INSTALLED
+                eventSystem.gameObject.AddComponent<InputSystemUIInputModule>();
+#elif ENABLE_LEGACY_INPUT_MANAGER
+                eventSystem.gameObject.AddComponent<StandaloneInputModule>();
+#endif
+            }
+        }
 
         private void OnEnable()
         {
@@ -401,19 +417,47 @@ namespace i5.VirtualAgents.Examples
 
         private void HandleShortcuts()
         {
+            bool switchAgentPressed = false;
+            bool leftClickPressed = false;
+            Vector2 pointerPosition = Vector2.zero;
+
+#if ENABLE_INPUT_SYSTEM && INPUT_SYSTEM_INSTALLED
             if (Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame)
+            {
+                switchAgentPressed = true;
+            }
+
+            if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
+            {
+                leftClickPressed = true;
+                pointerPosition = Mouse.current.position.ReadValue();
+            }
+#elif ENABLE_LEGACY_INPUT_MANAGER
+            if (Input.GetKeyDown(KeyCode.Space))
+            {
+                switchAgentPressed = true;
+            }
+
+            if (Input.GetMouseButtonDown(0))
+            {
+                leftClickPressed = true;
+                pointerPosition = Input.mousePosition;
+            }
+#endif
+
+            if (switchAgentPressed)
             {
                 controller.SwitchAgent();
             }
 
-            if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
+            if (leftClickPressed)
             {
                 if (EventSystem.current.IsPointerOverGameObject())
                 {
                     return;
                 }
 
-                Ray ray = Camera.main.ScreenPointToRay(Mouse.current.position.ReadValue());
+                Ray ray = Camera.main.ScreenPointToRay(pointerPosition);
                 if (Physics.Raycast(ray, out RaycastHit hit) && hit.collider.gameObject.name == "Ground")
                 {
                     if (NavMesh.SamplePosition(hit.point, out NavMeshHit navHit, 1f, NavMesh.AllAreas))
