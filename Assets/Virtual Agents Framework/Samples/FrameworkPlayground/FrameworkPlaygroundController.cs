@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.AI;
 using i5.VirtualAgents.AgentTasks;
 using i5.VirtualAgents.ScheduleBasedExecution;
 
@@ -32,6 +33,7 @@ namespace i5.VirtualAgents.Examples
         public Interactable button2;
         public Interactable plant;
         public Chair chair;
+        public Chair wheelchair;
         public Interactable keyboard;
         public Interactable screen;
         public GameObject water;
@@ -304,6 +306,48 @@ namespace i5.VirtualAgents.Examples
             taskSystem.Tasks.StandUp(chair);
             NotifyAction("Standing up from Chair",
                 "taskSystem.Tasks.StandUp(chair);");
+        }
+
+        public void QueueSitOnWheelchair()
+        {
+            NavMeshAgent navMeshAgent = activeAgent.GetComponent<NavMeshAgent>();
+            AgentBaseTask sitTask = taskSystem.Tasks.GoToAndSit(wheelchair);
+            sitTask.OnTaskFinished += () =>
+            {
+                wheelchair.GetComponent<TireAnimation>().agent = navMeshAgent;
+                wheelchair.GetComponent<NavMeshObstacle>().enabled = false;
+                navMeshAgent.agentTypeID = GetAgentTypeIDByName("Wheelchair");
+            };
+            NotifyAction("Walking to Wheelchair and sitting down",
+                "taskSystem.Tasks.GoToAndSit(wheelchair);");
+        }
+
+        public void QueueStandUpFromWheelchair()
+        {
+            NavMeshAgent navMeshAgent = activeAgent.GetComponent<NavMeshAgent>();
+            AgentBaseTask standUpTask = taskSystem.Tasks.StandUp(wheelchair);
+            standUpTask.OnTaskFinished += () =>
+            {
+                wheelchair.GetComponent<TireAnimation>().agent = null;
+                wheelchair.GetComponent<NavMeshObstacle>().enabled = true;
+                navMeshAgent.agentTypeID = GetAgentTypeIDByName("Humanoid");
+            };
+            NotifyAction("Standing up from Wheelchair",
+                "taskSystem.Tasks.StandUp(wheelchair);");
+        }
+
+        private static int GetAgentTypeIDByName(string name)
+        {
+            int count = NavMesh.GetSettingsCount();
+            for (int i = 0; i < count; i++)
+            {
+                int id = NavMesh.GetSettingsByIndex(i).agentTypeID;
+                if (NavMesh.GetSettingsNameFromID(id) == name)
+                {
+                    return id;
+                }
+            }
+            return -1;
         }
 
         // --- Aiming, Gaze, Emotes & Audio ---
