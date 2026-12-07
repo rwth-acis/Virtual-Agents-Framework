@@ -18179,7 +18179,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 201, y: -10.893251}
+  m_AnchoredPosition: {x: 201, y: -11}
   m_SizeDelta: {x: 402, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1556789070
@@ -18694,8 +18694,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 1, y: 1.36, z: 1}
+  m_Center: {x: 0, y: 0.13, z: 0.008845535}
 --- !u!23 &1621759649
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -19942,10 +19942,10 @@ GameObject:
   - component: {fileID: 1755214481}
   - component: {fileID: 1755214480}
   - component: {fileID: 1755214479}
-  - component: {fileID: 1755214478}
   - component: {fileID: 1755214477}
   - component: {fileID: 1755214482}
   - component: {fileID: 1755214483}
+  - component: {fileID: 1755214484}
   m_Layer: 0
   m_Name: WateringCan
   m_TagString: Untagged
@@ -19974,29 +19974,6 @@ MonoBehaviour:
       m_Calls: []
   <GrabTarget>k__BackingField: {fileID: 1438352169}
   <ApproachPosition>k__BackingField: {fileID: 0}
---- !u!136 &1755214478
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1755214476}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.5000001
-  m_Height: 2
-  m_Direction: 1
-  m_Center: {x: 0.000000059604645, y: 0, z: -0.00000008940697}
 --- !u!23 &1755214479
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -20118,6 +20095,27 @@ MonoBehaviour:
   importance: 1
   canCurrentlyBeLookedAt: 1
   targetObject: {fileID: 0}
+--- !u!65 &1755214484
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1755214476}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.0000002, y: 2, z: 1.0000002}
+  m_Center: {x: 0.00000005960465, y: 0, z: -0.00000008940697}
 --- !u!1 &1758326445 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5737139223852828013, guid: aae9508f98a9c0c4fa06405abd498617, type: 3}
