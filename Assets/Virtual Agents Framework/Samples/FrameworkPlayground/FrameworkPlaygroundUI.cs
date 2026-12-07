@@ -1,3 +1,4 @@
+using System;
 using System.Text;
 using UnityEngine;
 using UnityEngine.AI;
@@ -106,6 +107,10 @@ namespace i5.VirtualAgents.Examples
         [SerializeField] private GameObject sequenceBannerPanel;
         [SerializeField] private Text sequenceBannerText;
 
+        [Header("World Hover Label")]
+        [SerializeField] private RectTransform hoverLabelPanel;
+        [SerializeField] private Text hoverLabelText;
+
         private static readonly string[] categoryDescriptions =
         {
             "Use Interactables (buttons, plant, desk) and Chairs with dynamic animations and IK.",
@@ -124,7 +129,7 @@ namespace i5.VirtualAgents.Examples
         private static readonly string[] introBodies =
         {
             "Explore Virtual Agents Framework behaviors interactively in this 3D scene:\n\n" +
-            "  •  Left-Click Ground: Send the active agent to any NavMesh spot.\n" +
+            "  •  Left-Click 3D Scene: Walk to the ground, click objects to interact/sit/pick up, or click an agent to switch.\n" +
             "  •  Right-Drag / Scroll / WASD: Orbit, zoom, and pan the camera.\n" +
             "  •  Space (or Switch Agent): Toggle between AgentBasedOnhuman003 and AgentStandard.\n" +
             "  •  Cam: Overview / Follow: Switch between room overview and agent tracking.",
@@ -192,7 +197,8 @@ namespace i5.VirtualAgents.Examples
             SetLeftPanelOpen(false);
             SetRightPanelOpen(false);
             sequenceBannerPanel.SetActive(false);
-            codeHintText.text = "// Click any action or left-click ground";
+            hoverLabelPanel.gameObject.SetActive(false);
+            codeHintText.text = "// Click any action or interact directly with 3D objects";
 
             if (controller.playAutomatically)
             {
@@ -206,7 +212,7 @@ namespace i5.VirtualAgents.Examples
 
         private void Update()
         {
-            HandleShortcuts();
+            HandleWorldInput();
             UpdateAdaptiveGazeDisplay();
             UpdateTaskQueueDisplay();
             UpdateTabScrollHeight();
@@ -415,10 +421,11 @@ namespace i5.VirtualAgents.Examples
             cameraPresetLabel.text = cameraController.IsFollowingAgent ? "Cam: Follow" : "Cam: Overview";
         }
 
-        private void HandleShortcuts()
+        private void HandleWorldInput()
         {
             bool switchAgentPressed = false;
             bool leftClickPressed = false;
+            bool hasPointer = false;
             Vector2 pointerPosition = Vector2.zero;
 
 #if ENABLE_INPUT_SYSTEM && INPUT_SYSTEM_INSTALLED
@@ -427,10 +434,11 @@ namespace i5.VirtualAgents.Examples
                 switchAgentPressed = true;
             }
 
-            if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
+            if (Mouse.current != null)
             {
-                leftClickPressed = true;
+                hasPointer = true;
                 pointerPosition = Mouse.current.position.ReadValue();
+                leftClickPressed = Mouse.current.leftButton.wasPressedThisFrame;
             }
 #elif ENABLE_LEGACY_INPUT_MANAGER
             if (Input.GetKeyDown(KeyCode.Space))
@@ -438,11 +446,9 @@ namespace i5.VirtualAgents.Examples
                 switchAgentPressed = true;
             }
 
-            if (Input.GetMouseButtonDown(0))
-            {
-                leftClickPressed = true;
-                pointerPosition = Input.mousePosition;
-            }
+            hasPointer = true;
+            pointerPosition = Input.mousePosition;
+            leftClickPressed = Input.GetMouseButtonDown(0);
 #endif
 
             if (switchAgentPressed)
@@ -450,22 +456,157 @@ namespace i5.VirtualAgents.Examples
                 controller.SwitchAgent();
             }
 
-            if (leftClickPressed)
+            if (!hasPointer || EventSystem.current.IsPointerOverGameObject() || welcomePanel.activeSelf || cameraController.IsOrbiting)
             {
-                if (EventSystem.current.IsPointerOverGameObject())
+                HideHoverLabel();
+                return;
+            }
+
+            Ray ray = Camera.main.ScreenPointToRay(pointerPosition);
+            if (!Physics.Raycast(ray, out RaycastHit hit, Mathf.Infinity, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Collide)
+                || !TryResolveWorldTarget(hit, out string hoverLabel, out Action clickAction))
+            {
+                HideHoverLabel();
+                return;
+            }
+
+            if (!string.IsNullOrEmpty(hoverLabel))
+            {
+                UpdateHoverLabel(hoverLabel, pointerPosition);
+            }
+            else
+            {
+                HideHoverLabel();
+            }
+
+            if (leftClickPressed && clickAction != null)
+            {
+                clickAction.Invoke();
+            }
+        }
+
+        private bool TryResolveWorldTarget(RaycastHit hit, out string hoverLabel, out Action clickAction)
+        {
+            Interactable interactable = hit.collider.GetComponentInParent<Interactable>();
+            if (interactable != null)
+            {
+                hoverLabel = GetInteractableHoverLabel(interactable);
+                clickAction = () => controller.QueueInteractWith(interactable);
+                return true;
+            }
+
+            Chair targetChair = hit.collider.GetComponentInParent<Chair>();
+            if (targetChair != null)
+            {
+                if (controller.ActiveAgent.CurrentChair == targetChair)
                 {
-                    return;
+                    hoverLabel = $"Click to stand up from {targetChair.name}";
+                }
+                else if (!targetChair.IsAvailable(controller.ActiveAgent))
+                {
+                    hoverLabel = $"{targetChair.name} (Occupied)";
+                }
+                else
+                {
+                    hoverLabel = $"Click to sit on {targetChair.name}";
                 }
 
-                Ray ray = Camera.main.ScreenPointToRay(pointerPosition);
-                if (Physics.Raycast(ray, out RaycastHit hit) && hit.collider.gameObject.name == "Ground")
+                clickAction = () => controller.QueueSitOrStand(targetChair);
+                return true;
+            }
+
+            Item item = hit.collider.GetComponentInParent<Item>();
+            if (item != null && item.CanBePickedUp && !item.IsPickedUp)
+            {
+                hoverLabel = $"Click to pick up {item.name}";
+                clickAction = () => controller.QueuePickUpItem(item);
+                return true;
+            }
+
+            Agent clickedAgent = hit.collider.GetComponentInParent<Agent>();
+            if (clickedAgent != null)
+            {
+                if (clickedAgent == controller.ActiveAgent)
                 {
-                    if (NavMesh.SamplePosition(hit.point, out NavMeshHit navHit, 1f, NavMesh.AllAreas))
+                    hoverLabel = $"{clickedAgent.name} (Active)";
+                    clickAction = null;
+                }
+                else
+                {
+                    hoverLabel = $"Click to switch to {clickedAgent.name}";
+                    clickAction = () => controller.SelectAgent(clickedAgent);
+                }
+                return true;
+            }
+
+            if (hit.collider.gameObject.name == "Ground")
+            {
+                hoverLabel = null;
+                Vector3 hitPoint = hit.point;
+                clickAction = () =>
+                {
+                    if (NavMesh.SamplePosition(hitPoint, out NavMeshHit navHit, 1f, NavMesh.AllAreas))
                     {
                         controller.QueueGoToPosition(navHit.position);
                         SpawnGroundClickDot(navHit.position);
                     }
-                }
+                };
+                return true;
+            }
+
+            hoverLabel = null;
+            clickAction = null;
+            return false;
+        }
+
+        private string GetInteractableHoverLabel(Interactable target)
+        {
+            if (target == controller.button1) return "Click to press Button 1 (Left Arm)";
+            if (target == controller.button2) return "Click to press Button 2 (Right Arm, IK)";
+            if (target == controller.plant) return "Click to water Plant";
+            if (target == controller.keyboard)
+            {
+                return controller.ActiveAgent.CurrentChair == controller.chair
+                    ? "Click to type on Keyboard"
+                    : "Click to sit & type on Keyboard";
+            }
+            if (target == controller.screen)
+            {
+                return controller.ActiveAgent.CurrentChair == controller.chair
+                    ? "Click to look at Screen"
+                    : "Click to sit & look at Screen";
+            }
+            return $"Click to interact with {target.name}";
+        }
+
+        private void UpdateHoverLabel(string label, Vector2 screenPosition)
+        {
+            if (!hoverLabelPanel.gameObject.activeSelf)
+            {
+                hoverLabelPanel.gameObject.SetActive(true);
+            }
+
+            if (hoverLabelText.text != label)
+            {
+                hoverLabelText.text = label;
+                LayoutRebuilder.ForceRebuildLayoutImmediate(hoverLabelPanel);
+            }
+
+            RectTransform canvasTransform = (RectTransform)transform;
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(canvasTransform, screenPosition, null, out Vector2 localPoint);
+
+            Rect canvasRect = canvasTransform.rect;
+            Vector2 labelSize = hoverLabelPanel.rect.size;
+            float clampedX = Mathf.Clamp(localPoint.x + 16f, canvasRect.xMin + 8f, canvasRect.xMax - labelSize.x - 8f);
+            float clampedY = Mathf.Clamp(localPoint.y - 16f, canvasRect.yMin + labelSize.y + 8f, canvasRect.yMax - 8f);
+            hoverLabelPanel.anchoredPosition = new Vector2(clampedX, clampedY);
+        }
+
+        private void HideHoverLabel()
+        {
+            if (hoverLabelPanel.gameObject.activeSelf)
+            {
+                hoverLabelPanel.gameObject.SetActive(false);
             }
         }
 

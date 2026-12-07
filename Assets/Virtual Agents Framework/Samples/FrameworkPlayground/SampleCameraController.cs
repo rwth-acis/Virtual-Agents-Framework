@@ -39,6 +39,7 @@ namespace i5.VirtualAgents.Examples
 #endif
 
         public bool IsFollowingAgent => isFollowingAgent;
+        public bool IsOrbiting => isOrbiting;
 
         private void Start()
         {

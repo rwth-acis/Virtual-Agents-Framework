@@ -477,17 +477,98 @@ namespace i5.VirtualAgents.Examples
         }
 
         /// <summary>
-        /// Switches control to the next agent in the <see cref="agents"/> array.
+        /// Switches control to a specific agent in the <see cref="agents"/> array.
         /// </summary>
-        public void SwitchAgent()
+        public void SelectAgent(Agent targetAgent)
         {
-            currentAgentIndex = (currentAgentIndex + 1) % agents.Length;
-            activeAgent = agents[currentAgentIndex];
+            if (targetAgent == activeAgent)
+            {
+                return;
+            }
+
+            currentAgentIndex = Array.IndexOf(agents, targetAgent);
+            activeAgent = targetAgent;
             agent = activeAgent;
             taskSystem = activeAgent.TaskSystem as ScheduleBasedTaskSystem;
             OnAgentSwitched?.Invoke();
             NotifyAction($"Switched active agent to {activeAgent.name}",
                 "taskSystem = activeAgent.TaskSystem as ScheduleBasedTaskSystem;");
+        }
+
+        /// <summary>
+        /// Switches control to the next agent in the <see cref="agents"/> array.
+        /// </summary>
+        public void SwitchAgent()
+        {
+            SelectAgent(agents[(currentAgentIndex + 1) % agents.Length]);
+        }
+
+        public void QueueInteractWith(Interactable target)
+        {
+            if (target == button1) { QueueInteractButton1(); return; }
+            if (target == button2) { QueueInteractButton2(); return; }
+            if (target == plant) { QueueWaterPlant(); return; }
+            if (target == keyboard)
+            {
+                if (activeAgent.CurrentChair == chair) QueueInteractKeyboard();
+                else QueueSitAndUseKeyboard();
+                return;
+            }
+            if (target == screen)
+            {
+                if (activeAgent.CurrentChair == chair) QueueInteractScreen();
+                else QueueSitAndUseScreen();
+                return;
+            }
+
+            taskSystem.Tasks.GoToAndInteract(target);
+            NotifyAction($"Interacting with {target.name}",
+                $"taskSystem.Tasks.GoToAndInteract({target.name});");
+        }
+
+        public void QueueSitOrStand(Chair targetChair)
+        {
+            bool isSeatedOnTarget = activeAgent.CurrentChair == targetChair;
+
+            if (targetChair == wheelchair)
+            {
+                if (isSeatedOnTarget) QueueStandUpFromWheelchair();
+                else QueueSitOnWheelchair();
+                return;
+            }
+
+            if (targetChair == chair)
+            {
+                if (isSeatedOnTarget) QueueStandUpFromChair();
+                else QueueSitOnChair();
+                return;
+            }
+
+            if (isSeatedOnTarget)
+            {
+                taskSystem.Tasks.StandUp(targetChair);
+                NotifyAction($"Standing up from {targetChair.name}",
+                    "taskSystem.Tasks.StandUp();");
+            }
+            else
+            {
+                taskSystem.Tasks.GoToAndSit(targetChair);
+                NotifyAction($"Walking to {targetChair.name} and sitting down",
+                    $"taskSystem.Tasks.GoToAndSit({targetChair.name});");
+            }
+        }
+
+        public void QueuePickUpItem(Item targetItem)
+        {
+            if (targetItem.gameObject == water)
+            {
+                QueuePickUpWater();
+                return;
+            }
+
+            taskSystem.Tasks.GoToAndPickUp(targetItem.gameObject);
+            NotifyAction($"Picking up {targetItem.name}",
+                $"taskSystem.Tasks.GoToAndPickUp({targetItem.name});");
         }
 
         private void NotifyAction(string description, string codeSnippet)
