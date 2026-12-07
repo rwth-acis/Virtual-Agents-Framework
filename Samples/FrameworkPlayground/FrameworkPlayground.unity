@@ -2733,9 +2733,9 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 3
   m_Size: {x: 0.99, y: 0.94, z: 0.8}
   m_Center: {x: 0, y: -0.54, z: 0.01}
@@ -4301,7 +4301,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 718444495650295341, guid: 8be091792ac4c874f998ce44e44408fc, type: 3}
   m_PrefabInstance: {fileID: 1632621204}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1632621205}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2eb11c02fcaa7fa40861161120bf3b98, type: 3}
@@ -4732,6 +4732,7 @@ RectTransform:
   - {fileID: 267245187}
   - {fileID: 122830214}
   - {fileID: 510850511}
+  - {fileID: 782040219}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -4750,7 +4751,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 614c8ab779883954e8562100df008375, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: i5.VirtualAgents.Examples::i5.VirtualAgents.Examples.InteractionSampleUI
+  m_EditorClassIdentifier: i5.VirtualAgents.Examples.FrameworkPlayground::i5.VirtualAgents.Examples.FrameworkPlaygroundUI
   controller: {fileID: 1351748440}
   cameraController: {fileID: 1165018413}
   activeAgentText: {fileID: 1566569469}
@@ -4826,6 +4827,8 @@ MonoBehaviour:
   welcomeNextLabel: {fileID: 1990596839}
   sequenceBannerPanel: {fileID: 973294387}
   sequenceBannerText: {fileID: 1795470100}
+  hoverLabelPanel: {fileID: 782040219}
+  hoverLabelText: {fileID: 1432769784}
 --- !u!1 &460500730
 GameObject:
   m_ObjectHideFlags: 0
@@ -8288,6 +8291,124 @@ Transform:
   - {fileID: 248553442}
   m_Father: {fileID: 520557660}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &782040218
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 782040219}
+  - component: {fileID: 782040223}
+  - component: {fileID: 782040222}
+  - component: {fileID: 782040221}
+  - component: {fileID: 782040220}
+  m_Layer: 5
+  m_Name: HoverLabel
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!224 &782040219
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 782040218}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1432769783}
+  m_Father: {fileID: 458772344}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0, y: 1}
+--- !u!114 &782040220
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 782040218}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3245ec927659c4140ac4f8d17403cc18, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.ContentSizeFitter
+  m_HorizontalFit: 2
+  m_VerticalFit: 2
+--- !u!114 &782040221
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 782040218}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30649d3a9faa99c48a7b1166b86bf2a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.HorizontalLayoutGroup
+  m_Padding:
+    m_Left: 12
+    m_Right: 12
+    m_Top: 6
+    m_Bottom: 6
+  m_ChildAlignment: 4
+  m_Spacing: 0
+  m_ChildForceExpandWidth: 0
+  m_ChildForceExpandHeight: 0
+  m_ChildControlWidth: 1
+  m_ChildControlHeight: 1
+  m_ChildScaleWidth: 0
+  m_ChildScaleHeight: 0
+  m_ReverseArrangement: 0
+--- !u!114 &782040222
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 782040218}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.1, g: 0.13, b: 0.18, a: 0.92}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+  m_Type: 1
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &782040223
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 782040218}
+  m_CullTransparentMesh: 1
 --- !u!1 &799683762
 GameObject:
   m_ObjectHideFlags: 0
@@ -13171,7 +13292,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8263ee035f7ea594b880767705d5642b, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: i5.VirtualAgents.Examples::i5.VirtualAgents.Examples.SampleCameraController
+  m_EditorClassIdentifier: i5.VirtualAgents.Examples.FrameworkPlayground::i5.VirtualAgents.Examples.SampleCameraController
   controller: {fileID: 1351748440}
   defaultDistance: 7.5
   minDistance: 2.5
@@ -14161,39 +14282,43 @@ MonoBehaviour:
     What this
     scene demonstrates:
 
-    - Interactable objects & GoToAndInteract (Buttons, Plant,
-    Keyboard, Screen)
+    - Direct 3D click-to-interact with hover labels (click
+    objects, chairs, items, agents, or ground)
 
-    - Multi-layer task scheduling, WaitFor dependencies, and
-    TaskBundles
+    - Interactable objects & GoToAndInteract
+    (Buttons, Plant, Keyboard, Screen)
 
-    - Item pickup/placement, Sitting on chairs & mobile seats (Wheelchair),
-    Aiming, Adaptive Gaze, Audio, and Multi-Agent switching
+    - Multi-layer task scheduling, WaitFor
+    dependencies, and TaskBundles
 
-
-    Play-Mode Controls:
-
-    -
-    Follow the 4-step introduction or click ''Show'' on Action Playground / Task
-    Queue
-
-    - Click ''Run Full Sequence'' in the top bar for a multi-layer demonstration
-
-    -
-    Left-Click the ground to walk the active agent there
-
-    - Press Space to switch
-    between AgentBasedOnhuman003 and AgentStandard
-
-    - Right-Drag / Scroll / WASD
-    to orbit, zoom, and pan the camera
+    - Item pickup/placement, Sitting on chairs
+    & mobile seats (Wheelchair), Aiming, Adaptive Gaze, Audio, and Multi-Agent switching
 
 
-    Note: If you move obstacles or floor
-    geometry, select ''NavMesh Surface'' and click Bake. To re-bake ''NavMesh Surface
-    Wheelchair'' in a new project, first add a ''Wheelchair'' Agent Type (Radius:
-    0.5) under Window > AI > Navigation > Agents, assign it to ''NavMesh Surface
-    Wheelchair'', and click Bake.'
+    Play-Mode
+    Controls:
+
+    - Follow the 4-step introduction or click ''Show'' on Action Playground
+    / Task Queue
+
+    - Click ''Run Full Sequence'' in the top bar for a multi-layer
+    demonstration
+
+    - Left-Click 3D objects to interact/sit/pick up, agents to
+    switch control, or the ground to walk there
+
+    - Press Space to switch between
+    AgentBasedOnhuman003 and AgentStandard
+
+    - Right-Drag / Scroll / WASD to orbit,
+    zoom, and pan the camera
+
+
+    Note: If you move obstacles or floor geometry,
+    select ''NavMesh Surface'' and click Bake. To re-bake ''NavMesh Surface Wheelchair''
+    in a new project, first add a ''Wheelchair'' Agent Type (Radius: 0.5) under Window
+    > AI > Navigation > Agents, assign it to ''NavMesh Surface Wheelchair'', and
+    click Bake.'
   type: 0
   url: https://rwth-acis.github.io/Virtual-Agents-Framework/1.4.0/manual/interaction.html
 --- !u!4 &1264251852
@@ -15255,7 +15380,6 @@ GameObject:
   - component: {fileID: 1332512783}
   - component: {fileID: 1332512786}
   - component: {fileID: 1332512785}
-  - component: {fileID: 1332512784}
   m_Layer: 0
   m_Name: Current Agent
   m_TagString: Untagged
@@ -15278,27 +15402,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 234155826}
   m_LocalEulerAnglesHint: {x: 45, y: 0, z: 45}
---- !u!65 &1332512784
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1332512782}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!23 &1332512785
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -15498,7 +15601,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 62f86c1b9da16fb479c7ae5247e8cf5b, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: i5.VirtualAgents.Examples::i5.VirtualAgents.Examples.AgentInteractionController
+  m_EditorClassIdentifier: i5.VirtualAgents.Examples.FrameworkPlayground::i5.VirtualAgents.Examples.FrameworkPlaygroundController
   agent: {fileID: 407037357}
   agents:
   - {fileID: 407037357}
@@ -16088,6 +16191,85 @@ CanvasRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1431908868}
+  m_CullTransparentMesh: 1
+--- !u!1 &1432769782
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1432769783}
+  - component: {fileID: 1432769785}
+  - component: {fileID: 1432769784}
+  m_Layer: 5
+  m_Name: HoverLabelText
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1432769783
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1432769782}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 782040219}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1432769784
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1432769782}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.95, g: 0.96, b: 0.98, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_FontData:
+    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_FontSize: 16
+    m_FontStyle: 0
+    m_BestFit: 0
+    m_MinSize: 10
+    m_MaxSize: 40
+    m_Alignment: 3
+    m_AlignByGeometry: 0
+    m_RichText: 1
+    m_HorizontalOverflow: 1
+    m_VerticalOverflow: 1
+    m_LineSpacing: 1
+  m_Text: Hover Label
+--- !u!222 &1432769785
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1432769782}
   m_CullTransparentMesh: 1
 --- !u!1 &1435338364
 GameObject:
@@ -17038,14 +17220,14 @@ CapsuleCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.1
-  m_Height: 0.1
+  m_Radius: 0.35
+  m_Height: 1.8
   m_Direction: 1
-  m_Center: {x: 0, y: 1.63, z: -0.01}
+  m_Center: {x: 0, y: 0.9, z: 0}
 --- !u!1 &1477112893
 GameObject:
   m_ObjectHideFlags: 0
@@ -17997,7 +18179,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 201, y: -11.22843}
+  m_AnchoredPosition: {x: 201, y: -10.893251}
   m_SizeDelta: {x: 402, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1556789070
@@ -18995,8 +19177,39 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 700674713753034054, guid: 8be091792ac4c874f998ce44e44408fc, type: 3}
       insertIndex: -1
       addedObject: {fileID: 765038579}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 212402951927973884, guid: 8be091792ac4c874f998ce44e44408fc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1632621206}
   m_SourcePrefab: {fileID: 100100000, guid: 8be091792ac4c874f998ce44e44408fc, type: 3}
+--- !u!1 &1632621205 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 212402951927973884, guid: 8be091792ac4c874f998ce44e44408fc, type: 3}
+  m_PrefabInstance: {fileID: 1632621204}
+  m_PrefabAsset: {fileID: 0}
+--- !u!136 &1632621206
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1632621205}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.35
+  m_Height: 1.8
+  m_Direction: 1
+  m_Center: {x: 0, y: 0.9, z: 0}
 --- !u!1 &1644641973
 GameObject:
   m_ObjectHideFlags: 0
@@ -19905,6 +20118,11 @@ MonoBehaviour:
   importance: 1
   canCurrentlyBeLookedAt: 1
   targetObject: {fileID: 0}
+--- !u!1 &1758326445 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5737139223852828013, guid: aae9508f98a9c0c4fa06405abd498617, type: 3}
+  m_PrefabInstance: {fileID: 2054835769}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1761481804
 GameObject:
   m_ObjectHideFlags: 0
@@ -24326,19 +24544,43 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5737139223852828013, guid: aae9508f98a9c0c4fa06405abd498617, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2054835774}
   m_SourcePrefab: {fileID: 100100000, guid: aae9508f98a9c0c4fa06405abd498617, type: 3}
 --- !u!114 &2054835770 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 9106896588645506750, guid: aae9508f98a9c0c4fa06405abd498617, type: 3}
   m_PrefabInstance: {fileID: 2054835769}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1758326445}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dde39c82cea287a44bfdabfa77e49baf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: i5.VirtualAgents.Runtime::i5.VirtualAgents.Chair
+--- !u!65 &2054835774
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1758326445}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.96, y: 0.96, z: 0.78}
+  m_Center: {x: -0.1, y: 0.48, z: 0.34}
 --- !u!1 &2056382339
 GameObject:
   m_ObjectHideFlags: 0
