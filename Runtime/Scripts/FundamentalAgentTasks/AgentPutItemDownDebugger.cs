@@ -449,7 +449,7 @@ namespace i5.VirtualAgents.AgentTasks
             if (task == null) return;
             if (task.TargetTransform != null) targetTransform = task.TargetTransform;
             if (task.ItemObject != null) itemObject = task.ItemObject;
-            minDistanceForPutDown = task.minDistanceForPutDown;
+            minDistanceForPutDown = task.MinDistanceForPutDown;
             animationSpeed = task.animationSpeed;
             maxHipDrop = task.MaxHipDrop;
             maxSpineWeight = task.MaxSpineWeight;

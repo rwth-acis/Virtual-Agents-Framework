@@ -515,14 +515,14 @@ namespace i5.VirtualAgents.AgentTasks
             out float desiredHipWeight,
             out float desiredSpineWeight)
         {
-            // 1. Vertical factors
+            // Vertical factors
             float targetHeight = targetHandPos.y - agentPosition.y;
             float threshold = Mathf.Max(0.01f, GroundReachThreshold);
             float heightLinearFactor = Mathf.Clamp01((threshold - targetHeight) / threshold);
             float heightCurvedFactor = Mathf.Pow(heightLinearFactor, 0.85f);
             float verticalHipDrop = isSitting ? 0f : MaxHipDrop * heightCurvedFactor;
 
-            // 2. Horizontal (Planar) factors
+            // Horizontal (Planar) factors
             Vector3 planarDelta = targetHandPos - agentPosition;
             planarDelta.y = 0f;
             float horizontalDist = planarDelta.magnitude;
@@ -534,7 +534,7 @@ namespace i5.VirtualAgents.AgentTasks
                 (horizontalDist - ComfortableArmReach) / (maxReachRange - ComfortableArmReach)
             );
 
-            // 3. Pelvis horizontal displacement
+            // Pelvis horizontal displacement
             Vector3 horizontalHipShift = Vector3.zero;
             if (!isSitting)
             {
@@ -553,7 +553,7 @@ namespace i5.VirtualAgents.AgentTasks
 
             desiredHipOffset = -(Vector3.up * verticalHipDrop) + horizontalHipShift;
 
-            // 4. Combined weights
+            // Combined weights
             desiredHipWeight = isSitting ? initialHipWeight : Mathf.Clamp01(Mathf.Max(heightLinearFactor * 2.5f, horizontalStretchFactor * 1.5f));
             desiredSpineWeight = Mathf.Clamp01(Mathf.Max(heightCurvedFactor, horizontalStretchFactor)) * MaxSpineWeight;
         }
