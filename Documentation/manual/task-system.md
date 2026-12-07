@@ -23,6 +23,7 @@ Currently, the following tasks exist and can already be used:
 - <xref:i5.VirtualAgents.AgentTasks.AgentPickUpTask>: Let the agent pickup an object next to them
 - <xref:i5.VirtualAgents.AgentTasks.AgentPutItemDownTask>: Let the agent put down a held item onto a target transform
 - <xref:i5.VirtualAgents.AgentTasks.AgentDropTask>: Let the agent drop an object or all objects that the agent is holding
+- <xref:i5.VirtualAgents.AgentTasks.AgentInteractionTask>: Let the agent interact with scene objects or play dynamic interaction animations with optional IK targeting
 - <xref:i5.VirtualAgents.AgentTasks.AgentAdaptiveGazeTask>: Starts or stops the [adaptive gaze](adaptive-gaze.md) feature.
 
 ### Adding Own Tasks
@@ -83,6 +84,8 @@ Specifying a GameObject as an `aimTarget` for the animation, will start inverse 
 - <xref:i5.VirtualAgents.ScheduleBasedExecution.TaskActions.ActivateOrDeactivateAdaptiveGaze*>: Start or stops adaptive gazing until it is stopped or started again. This is realized with a task that only runs once. This also automatically adds a <xref:i5.VirtualAgents.AdaptiveGaze> component if the agent doesn't have one.
 - <xref:i5.VirtualAgents.ScheduleBasedExecution.TaskActions.StartAdaptiveGazeForTime*>: Schedule a task that starts adaptive gazing for the specified time and then deactivates it by scheduling a wait task between a start and stop task.
 - <xref:i5.VirtualAgents.ScheduleBasedExecution.TaskActions.PointAt*>: Point at the specified object with the left or right arm. If the object is behind the agent, the agent will turn around to point at it.
+- <xref:i5.VirtualAgents.ScheduleBasedExecution.TaskActions.Interact*>: Interact with an <xref:i5.VirtualAgents.Interactable> object or with explicit animation and target parameters, see [interaction](interaction.md) for more information.
+- <xref:i5.VirtualAgents.ScheduleBasedExecution.TaskActions.GoToAndInteract*>: Schedules a movement task to walk to the interactable or target object (or its approach position), rotate towards it, and execute the interaction.
 
 
 ### Removing Tasks
@@ -92,3 +95,5 @@ The following functions can be used to remove tasks from the agent:
 - <xref:i5.VirtualAgents.ScheduleBasedExecution.ScheduleBasedTaskSystem.ClearAllLayers*>: Clear all tasks on all layers. You can specify whether the current task should be aborted. By default, the current task is aborted.
 - <xref:i5.VirtualAgents.ScheduleBasedExecution.ScheduleBasedTaskSystem.Abort*>: Abort the current task on a layer. You can specify the layer. By default, the Base Layer is used.
 - <xref:i5.VirtualAgents.ScheduleBasedExecution.ScheduleBasedTaskSystem.AbortAllLayers*>: Abort the current task on all layers.
+
+When a task is aborted or fails, any queued tasks that depend on it via <xref:i5.VirtualAgents.AgentTasks.AgentBaseTask.WaitFor*> are automatically cancelled (aborted and removed from their queues) so independent queued tasks are not blocked.

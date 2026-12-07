@@ -32,7 +32,8 @@ A task can, e.g., wait for another task but it can also wait for a specific cond
 Apart from this general purpose start-condition, the <xref:i5.VirtualAgents.AgentTasks.AgentBaseTask> also implements a dependency system where tasks can automatically wait for each other.
 If task `a` depends on the completion of task `b` and both inherit from <xref:i5.VirtualAgents.AgentTasks.AgentBaseTask>, call `a.WaitFor(b)`.
 Internally, <xref:i5.VirtualAgents.AgentTasks.AgentBaseTask.WaitFor*> creates a pre-condition for task `a`.
-The <xref:i5.VirtualAgents.AgentTasks.IAgentTask.CanStart*> property of `a` will only become `true`, once `b` has finished its execution, indicated by its <xref:i5.VirtualAgents.AgentTasks.AgentBaseTask.IsFinished> property.
+The <xref:i5.VirtualAgents.AgentTasks.IAgentTask.CanStart*> property of `a` will only become `true` once `b` has finished successfully (`TaskState.Success`).
+If a prerequisite task fails (`TaskState.Failure`) or is aborted (`TaskState.Aborted`), any queued task depending on it (as well as tasks transitively depending on those) is automatically cancelled (aborted and removed from its queue), while independent queued tasks continue to execute.
 
 If task `a` depends on multiple tasks `b` and `c`, they can quickly be defined in <xref:i5.VirtualAgents.AgentTasks.AgentBaseTask.WaitFor*> by listing all depending tasks as `a.WaitFor(b, c)`.
 
