@@ -116,12 +116,14 @@ namespace i5.VirtualAgents
         /// The interval in seconds in which the agent looks for new targets when not moving
         /// </summary>
         [Tooltip("The interval in seconds in which the agent looks for new targets when not moving")]
+        [Min(0.01f)]
         [SerializeField] private float detectionIntervalWhenIdle = 3f;
 
         /// <summary>
         /// The interval in seconds in which the agent looks for new targets when moving
         /// </summary>
         [Tooltip("The interval in seconds in which the agent looks for new targets when moving")]
+        [Min(0.01f)]
         [SerializeField] private float detectionIntervalWhenWalking = 0.5f;
 
         private float detectionInterval = 3f;
@@ -186,19 +188,28 @@ namespace i5.VirtualAgents
         /// The default is the default layer mask
         /// </summary>
         [Tooltip("The layers that can block the view between a gaze target and the agent")]
-        [SerializeField] public LayerMask occlusionLayers = 1;
+        public LayerMask occlusionLayers = 1;
 
         private List<AdaptiveGazeTargetInfo> nearbyLookAtTargets = new();
         private Mesh planarVisionMesh;
         private float timer = 0f;
-        [Range(0f, 1f)]
         private float maxWeight = 0.8f;
 
         private AimAt aimScript;
+        private UnityEngine.AI.NavMeshAgent navMeshAgent;
+        private float cumulativeHighestChance;
+        private float cumulativeSecondChance;
+        private float cumulativeThirdChance;
+        private float cumulativeRandomChance;
+        private float cumulativeIdleChance;
 
         private void Awake()
         {
             maxNumberOfTargetsInRange = Mathf.Max(1, maxNumberOfTargetsInRange);
+            detectionIntervalWhenIdle = Mathf.Max(0.01f, detectionIntervalWhenIdle);
+            detectionIntervalWhenWalking = Mathf.Max(0.01f, detectionIntervalWhenWalking);
+            detectionInterval = detectionIntervalWhenIdle;
+            navMeshAgent = GetComponent<UnityEngine.AI.NavMeshAgent>();
         }
 
         // initialization of the script
@@ -207,20 +218,28 @@ namespace i5.VirtualAgents
             aimScript = this.gameObject.AddComponent<HeadPreset>();
             aimScript.Setup(false, lookSpeed, debugMode);
             
-            // Normalize chances
+            // Normalize chances into runtime cumulative thresholds without mutating Inspector values
             float sum = chanceHighestRankedTarget + chanceSecondHighestTarget + chanceThirdHighestTarget + chanceRandomTarget + chanceIdleTarget;
-            chanceHighestRankedTarget /= sum;
-            chanceSecondHighestTarget /= sum;
-            chanceThirdHighestTarget /= sum;
-            chanceRandomTarget /= sum;
-            chanceIdleTarget /= sum;
-            chanceSecondHighestTarget += chanceHighestRankedTarget;
-            chanceThirdHighestTarget += chanceSecondHighestTarget;
-            chanceRandomTarget += chanceThirdHighestTarget;
-            chanceIdleTarget += chanceRandomTarget;
-            if (!Mathf.Approximately(chanceIdleTarget, 1f))
+            if (sum <= 0f)
             {
-                Debug.LogWarning("[Adaptive Gaze] Normalisation of gaze chances went wrong");
+                Debug.LogWarning($"[Adaptive Gaze] Total selection chance is <= 0 on {gameObject.name}. Defaulting to idle gaze.", this);
+                cumulativeHighestChance = 0f;
+                cumulativeSecondChance = 0f;
+                cumulativeThirdChance = 0f;
+                cumulativeRandomChance = 0f;
+                cumulativeIdleChance = 1f;
+            }
+            else
+            {
+                cumulativeHighestChance = chanceHighestRankedTarget / sum;
+                cumulativeSecondChance = cumulativeHighestChance + (chanceSecondHighestTarget / sum);
+                cumulativeThirdChance = cumulativeSecondChance + (chanceThirdHighestTarget / sum);
+                cumulativeRandomChance = cumulativeThirdChance + (chanceRandomTarget / sum);
+                cumulativeIdleChance = cumulativeRandomChance + (chanceIdleTarget / sum);
+                if (!Mathf.Approximately(cumulativeIdleChance, 1f))
+                {
+                    Debug.LogWarning("[Adaptive Gaze] Normalisation of gaze chances went wrong");
+                }
             }
         }
         /// <summary>
@@ -249,6 +268,8 @@ namespace i5.VirtualAgents
         private void OnValidate()
         {
             maxNumberOfTargetsInRange = Mathf.Max(1, maxNumberOfTargetsInRange);
+            detectionIntervalWhenIdle = Mathf.Max(0.01f, detectionIntervalWhenIdle);
+            detectionIntervalWhenWalking = Mathf.Max(0.01f, detectionIntervalWhenWalking);
 
             if (aimScript != null)
             {
@@ -285,14 +306,12 @@ namespace i5.VirtualAgents
 
         private void AdjustIntervalBasedOnWalkingSpeed()
         {
-            if (GetComponent<UnityEngine.AI.NavMeshAgent>()?.velocity.magnitude > 0.1f)
-            {
-                detectionInterval = detectionIntervalWhenWalking;
-            }
-            else
-            {
-                detectionInterval = detectionIntervalWhenIdle;
-            }
+            detectionInterval = Mathf.Max(
+                0.01f,
+                navMeshAgent != null && navMeshAgent.velocity.magnitude > 0.1f
+                    ? detectionIntervalWhenWalking
+                    : detectionIntervalWhenIdle
+            );
         }
 
         private void UpdatePositionOfTarget()
@@ -487,13 +506,13 @@ namespace i5.VirtualAgents
 
             double randomValue = Random.value;
 
-            if (randomValue <= chanceHighestRankedTarget)
+            if (randomValue <= cumulativeHighestChance)
             {
                 // Select the first target
                 return nearbyLookAtTargets[0];
             }
 
-            if (chanceHighestRankedTarget < randomValue && randomValue <= chanceSecondHighestTarget)
+            if (cumulativeHighestChance < randomValue && randomValue <= cumulativeSecondChance)
             {
                 // Select the second target or first target when second target is not available
                 if (nearbyLookAtTargets.Count > 1)
@@ -501,7 +520,7 @@ namespace i5.VirtualAgents
                 return nearbyLookAtTargets[0];
             }
 
-            if (chanceSecondHighestTarget < randomValue && randomValue <= chanceThirdHighestTarget)
+            if (cumulativeSecondChance < randomValue && randomValue <= cumulativeThirdChance)
             {
                 // Select the third target or first target when second target is not available
                 if (nearbyLookAtTargets.Count > 2)
@@ -509,14 +528,14 @@ namespace i5.VirtualAgents
                 return nearbyLookAtTargets[0];
             }
 
-            if (chanceThirdHighestTarget < randomValue && randomValue <= chanceRandomTarget)
+            if (cumulativeThirdChance < randomValue && randomValue <= cumulativeRandomChance)
             {
                 // Select a random target
                 int randomIndex = Random.Range(0, nearbyLookAtTargets.Count);
                 return nearbyLookAtTargets[randomIndex];
             }
 
-            if (chanceRandomTarget < randomValue && randomValue <= chanceIdleTarget)
+            if (cumulativeRandomChance < randomValue && randomValue <= cumulativeIdleChance)
             {
                 // Select no target and idle
                 return null;

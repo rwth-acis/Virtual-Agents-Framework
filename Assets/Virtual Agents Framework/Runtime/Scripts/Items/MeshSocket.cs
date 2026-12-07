@@ -19,6 +19,8 @@ namespace i5.VirtualAgents
         public MeshSockets.SocketId SocketId { get; private set; }
 
         private Dictionary<Item, Transform> offsetMap = new();
+        private Dictionary<Item, bool> originalKinematicMap = new();
+        private Dictionary<Item, Coroutine> stabilizationCoroutines = new();
 
         /// <summary>
         /// Attaches an item to the mesh socket based on its GrabTarget definition, accounting for item scale and stabilizing physics.
@@ -30,6 +32,13 @@ namespace i5.VirtualAgents
             {
                 Debug.LogWarning($"[MeshSocket] Cannot attach null item to socket {SocketId}.", this);
                 return;
+            }
+
+            // Stop any previous stabilization coroutine for this item
+            if (stabilizationCoroutines.TryGetValue(item, out Coroutine existingCoroutine) && existingCoroutine != null)
+            {
+                StopCoroutine(existingCoroutine);
+                stabilizationCoroutines.Remove(item);
             }
 
             // Create new offset for the new item
@@ -45,6 +54,10 @@ namespace i5.VirtualAgents
             // Stabilize physics while attached to avoid physics simulation displacing the held object
             if (item.TryGetComponent<Rigidbody>(out var rb))
             {
+                if (!originalKinematicMap.ContainsKey(item))
+                {
+                    originalKinematicMap[item] = rb.isKinematic;
+                }
                 if (!rb.isKinematic)
                 {
                     rb.linearVelocity = Vector3.zero;
@@ -66,7 +79,10 @@ namespace i5.VirtualAgents
             Vector3 invPos = -(invRot * grabPosInOffset);
             attachPointOffset.SetLocalPositionAndRotation(invPos, invRot);
 
-            StartCoroutine(StopFurtherMovement(item.transform));
+            if (isActiveAndEnabled)
+            {
+                stabilizationCoroutines[item] = StartCoroutine(StopFurtherMovement(item, attachPointOffset));
+            }
         }
 
         /// <summary>
@@ -79,6 +95,15 @@ namespace i5.VirtualAgents
             {
                 Debug.LogWarning($"[MeshSocket] Cannot detach null item from socket {SocketId}.", this);
                 return;
+            }
+
+            if (stabilizationCoroutines.TryGetValue(item, out Coroutine runningCoroutine))
+            {
+                if (runningCoroutine != null)
+                {
+                    StopCoroutine(runningCoroutine);
+                }
+                stabilizationCoroutines.Remove(item);
             }
 
             // Unparent item first before destroying the offset anchor
@@ -100,24 +125,29 @@ namespace i5.VirtualAgents
                 }
             }
 
-            // Re-enable physics if the item has a Rigidbody
+            // Restore original kinematic state if the item has a Rigidbody
+            bool wasKinematic = originalKinematicMap.Remove(item, out bool cachedKinematic) && cachedKinematic;
             if (item.TryGetComponent<Rigidbody>(out var rb))
             {
-                rb.isKinematic = false;
+                rb.isKinematic = wasKinematic;
             }
 
             item.IsDropped();
         }
 
         // In case there is any movement that hasn't stopped yet, local position and rotation will be set to zero as long as the object is moving
-        private IEnumerator StopFurtherMovement(Transform objectTransform)
+        private IEnumerator StopFurtherMovement(Item item, Transform expectedParent)
         {
             // A wait time of 0.025 seconds is used to avoid edge cases where the object doesn't move on every frame
             yield return new WaitForSeconds(0.025f);
-            while (objectTransform != null && objectTransform.localPosition != Vector3.zero)
+            while (item != null && item.transform.parent == expectedParent && item.transform.localPosition != Vector3.zero)
             {
-                objectTransform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
+                item.transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
                 yield return new WaitForSeconds(0.025f);
+            }
+            if (item != null)
+            {
+                stabilizationCoroutines.Remove(item);
             }
         }
     }

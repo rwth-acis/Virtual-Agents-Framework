@@ -47,6 +47,7 @@ namespace i5.VirtualAgents.AgentTasks
                         "Therefore, it cannot be dropped. Skipping this task.",
                         this);
                     FinishTaskAsFailed();
+                    return;
                 }
                 DropOneItem(agent, item);
             }
@@ -72,8 +73,21 @@ namespace i5.VirtualAgents.AgentTasks
 
         private void DropOneItem(Agent agent, Item item)
         {
+            if (item == null)
+            {
+                return;
+            }
+
             MeshSockets meshSockets = agent.GetComponent<MeshSockets>();
-            meshSockets.Detach(item);
+            if (meshSockets != null)
+            {
+                meshSockets.Detach(item);
+            }
+
+            if (item.TryGetComponent<Rigidbody>(out var rb))
+            {
+                rb.isKinematic = false;
+            }
         }
 
         public void Serialize(SerializationDataContainer serializer)

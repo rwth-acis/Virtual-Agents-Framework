@@ -70,7 +70,7 @@ namespace i5.VirtualAgents.AgentTasks
         /// <param name="angularSpeed">Angular speed in degrees per second</param>
         public AgentRotationTask(GameObject target, float angularSpeed = 110f)
         {
-            TargetTransform = target.transform;
+            TargetTransform = target != null ? target.transform : null;
             IsRotationByAngle = false;
             AngularSpeed = angularSpeed;
             TargetPosition = null;
@@ -156,6 +156,13 @@ namespace i5.VirtualAgents.AgentTasks
             // Calculate target rotation based on task parameters
             if (!IsRotationTowardsAngle && !IsRotationByAngle)
             {
+                if (TargetPosition == null && TargetTransform == null)
+                {
+                    Debug.LogWarning($"[AgentRotationTask] No valid rotation target assigned on agent {executingAgent.name}. Aborting task.");
+                    FinishTaskAsFailed();
+                    return;
+                }
+
                 Vector3 targetPos = TargetPosition ?? TargetTransform.position;
                 Vector3 newTargetPosition = new Vector3(targetPos.x, 0, targetPos.z);
                 Vector3 newAgentPosition = new Vector3(executingAgent.transform.position.x, 0, executingAgent.transform.position.z);

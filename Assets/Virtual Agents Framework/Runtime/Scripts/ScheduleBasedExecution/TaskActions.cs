@@ -162,13 +162,13 @@ namespace i5.VirtualAgents.ScheduleBasedExecution
 
             AgentPickUpTask pickUpTask = new AgentPickUpTask(destinationObject, bodyAttachPoint, pickupMinDistance, animationSpeed);
 
-            TaskBundle PickUpBundle = new TaskBundle();
-            PickUpBundle.AddTask(movementTask);
-            PickUpBundle.AddTask(rotationTask);
-            PickUpBundle.AddTask(pickUpTask);
+            TaskBundle pickUpBundle = new TaskBundle();
+            pickUpBundle.AddTask(movementTask);
+            pickUpBundle.AddTask(rotationTask);
+            pickUpBundle.AddTask(pickUpTask);
 
-            scheduleTaskSystem.ScheduleTask(PickUpBundle, priority);
-            return PickUpBundle;
+            scheduleTaskSystem.ScheduleTask(pickUpBundle, priority);
+            return pickUpBundle;
         }
 
         /// <summary>
@@ -269,7 +269,19 @@ namespace i5.VirtualAgents.ScheduleBasedExecution
             AgentMovementTask movementTask = new AgentMovementTask(walkTarget.gameObject, default, true);
             movementTask.MinDistance = minDistance;
             AgentRotationTask rotationTask = new AgentRotationTask(destinationTransform);
-            AgentPutItemDownTask putDownTask = new AgentPutItemDownTask(destinationTransform, itemToPutDown, 1f, animationSpeed);
+
+            // Expand put-down threshold when approaching a separate approach position so the task does not falsely fail
+            float putDownMinDistance = 1f;
+            if (walkTarget != destinationTransform)
+            {
+                Vector3 walkPos = walkTarget.position;
+                Vector3 destPos = destinationTransform.position;
+                walkPos.y = 0f;
+                destPos.y = 0f;
+                putDownMinDistance = Mathf.Max(1f, Vector3.Distance(walkPos, destPos) + minDistance + 0.5f);
+            }
+
+            AgentPutItemDownTask putDownTask = new AgentPutItemDownTask(destinationTransform, itemToPutDown, putDownMinDistance, animationSpeed);
 
             TaskBundle putDownBundle = new TaskBundle();
             putDownBundle.AddTask(movementTask);
@@ -332,14 +344,17 @@ namespace i5.VirtualAgents.ScheduleBasedExecution
                 }
             };
 
-            sitBundle.OnTaskFinished += () =>
+            void ReleaseChairReservation()
             {
                 Agent currentAgent = scheduleTaskSystem.GetAgent();
                 if (chair != null && chair.ReservedBy == currentAgent)
                 {
                     chair.ReservedBy = null;
                 }
-            };
+            }
+
+            sitBundle.OnTaskFinished += ReleaseChairReservation;
+            sitBundle.OnTaskAborted += ReleaseChairReservation;
 
             sitBundle.AddTask(movementTask);
             sitBundle.AddTask(sittingTask);
@@ -451,6 +466,12 @@ namespace i5.VirtualAgents.ScheduleBasedExecution
         /// <param name="priority">The scheduling priority of the task</param>
         public AgentBaseTask Interact(Interactable interactable, int priority = 0)
         {
+            if (interactable == null)
+            {
+                Debug.LogWarning("Cannot schedule Interact: interactable is null.");
+                return null;
+            }
+
             AgentInteractionTask interactionTask = new AgentInteractionTask(interactable);
             scheduleTaskSystem.ScheduleTask(interactionTask, priority, interactable.LayerName);
             return interactionTask;
@@ -470,7 +491,8 @@ namespace i5.VirtualAgents.ScheduleBasedExecution
             HumanBodyBones touchHumanBone = HumanBodyBones.LastBone,
             string touchBoneName = "",
             int priority = 0,
-            bool useBodyIK = true
+            bool useBodyIK = true,
+            float animationSpeed = 2.0f
         )
         {
             AgentInteractionTask interactionTask = new AgentInteractionTask(
@@ -479,6 +501,7 @@ namespace i5.VirtualAgents.ScheduleBasedExecution
                 ikMode,
                 layerName,
                 duration: duration,
+                animationSpeed: animationSpeed,
                 maxWeight: maxWeight,
                 touchBone: touchBone,
                 touchHumanBone: touchHumanBone,
@@ -528,6 +551,7 @@ namespace i5.VirtualAgents.ScheduleBasedExecution
         /// <param name="useBodyIK">Whether to utilize full-body IK during Reach mode</param>
         /// <param name="minDistance">Distance to the destination or approach transform at which the agent finishes walking and begins interacting</param>
         /// <param name="approachTransform">Optional transform to approach before interacting. If null, ApproachPosition on the target or targetObject.transform is used.</param>
+        /// <param name="animationSpeed">Speed of the IK reach/touch transition</param>
         /// <returns>The scheduled task bundle, or null if both targetObject and approachTransform are null</returns>
         public AgentBaseTask GoToAndInteract(
             AnimationClip animationClip,
@@ -542,7 +566,8 @@ namespace i5.VirtualAgents.ScheduleBasedExecution
             int priority = 0,
             bool useBodyIK = true,
             float minDistance = 0.5f,
-            Transform approachTransform = null
+            Transform approachTransform = null,
+            float animationSpeed = 2.0f
         )
         {
             if (targetObject == null && approachTransform == null)
@@ -561,6 +586,7 @@ namespace i5.VirtualAgents.ScheduleBasedExecution
                 ikMode,
                 layerName,
                 duration: duration,
+                animationSpeed: animationSpeed,
                 maxWeight: maxWeight,
                 touchBone: touchBone,
                 touchHumanBone: touchHumanBone,
