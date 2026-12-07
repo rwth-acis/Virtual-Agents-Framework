@@ -1,7 +1,9 @@
 using i5.VirtualAgents.AgentTasks;
 using System;
 using System.Collections.Generic;
+#if UNITY_EDITOR
 using UnityEditor;
+#endif
 using UnityEngine;
 
 namespace i5.VirtualAgents.BehaviourTrees.Visual

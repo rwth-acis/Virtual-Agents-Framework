@@ -12,7 +12,7 @@ This framework provides the architecture, assets and samples for creating own vi
 
 ## Setup
 
-Minimum Unity version: 2022.3.
+Minimum Unity version: 6000.3.
 
 There are different ways to add the package to a project.
 
