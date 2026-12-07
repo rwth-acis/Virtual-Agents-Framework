@@ -33,45 +33,45 @@ namespace i5.VirtualAgents.AgentTasks
         private const string animationSitDownStateName = "Sit Down";
         private const string animationStandUpStateName = "Stand Up";
 
-        private float _animationDurationSitDown = 2.917f;
+        private float animationDurationSitDown = 2.917f;
         /// <summary>
         /// How long the sitting down animation takes, to synchronize the IK fade and task length with the animation (in seconds).
         /// </summary>
-        public float animationDurationSitDown
+        public float AnimationDurationSitDown
         {
-            get => _animationDurationSitDown;
-            set => _animationDurationSitDown = Mathf.Max(0f, value);
+            get => animationDurationSitDown;
+            set => animationDurationSitDown = Mathf.Max(0f, value);
         }
         
-        private float _animationDurationStandup = 2.917f;
+        private float animationDurationStandup = 2.917f;
         /// <summary>
         /// How long the standing up animation takes, to synchronize the IK fade and task length with the animation (in seconds).
         /// </summary>
-        public float animationDurationStandup
+        public float AnimationDurationStandup
         {
-            get => _animationDurationStandup;
-            set => _animationDurationStandup = Mathf.Max(0f, value);
+            get => animationDurationStandup;
+            set => animationDurationStandup = Mathf.Max(0f, value);
         }
         
         
-        private float _animationSitDownHipStableReached = 0.55f;
+        private float animationSitDownHipStableReached = 0.55f;
         /// <summary>
         /// When does the animation reach the sitting pose i.e. the hip is stable (in percent).
         /// </summary>
-        public float animationSitDownHipStableReached
+        public float AnimationSitDownHipStableReached
         {
-            get => _animationSitDownHipStableReached;
-            set => _animationSitDownHipStableReached = Mathf.Clamp01(value);
+            get => animationSitDownHipStableReached;
+            set => animationSitDownHipStableReached = Mathf.Clamp01(value);
         }
         
-        private float _animationStandUpHipMovingReached = 0.65f;
+        private float animationStandUpHipMovingReached = 0.65f;
         /// <summary>
         /// When does the animation reach the standing pose i.e. the hip is starting to move (in percent).
         /// </summary>
-        public float animationStandUpHipMovingReached
+        public float AnimationStandUpHipMovingReached
         {
-            get => _animationStandUpHipMovingReached;
-            set => _animationStandUpHipMovingReached = Mathf.Clamp01(value);
+            get => animationStandUpHipMovingReached;
+            set => animationStandUpHipMovingReached = Mathf.Clamp01(value);
         }
         private bool finished = false;
         private bool failed = false;
@@ -79,10 +79,8 @@ namespace i5.VirtualAgents.AgentTasks
         private Transform leftLegIKTarget;
         private TwoBoneIKConstraint rightLegIK;
         private Transform rightLegIKTarget;
-        private MultiAimConstraint spineAim;
         private MultiParentConstraint hipConstraint;
         private Transform hipIKTarget;
-        private Vector3 prevPosition;
         private Coroutine rotateCoroutine;
         private Coroutine fadeIKCoroutine;
 
@@ -185,7 +183,6 @@ namespace i5.VirtualAgents.AgentTasks
                 leftLegIKTarget = leftLegIK.data.target;
                 rightLegIK = agentSockets.TwoBoneIKConstraintRightLeg;
                 rightLegIKTarget = rightLegIK.data.target;
-                spineAim = agentSockets.MultiAimConstraintSpine;
                 hipConstraint = agentSockets.MultiParentConstraintHip;
                 hipIKTarget = hipConstraint.data.sourceObjects.GetTransform(0);
 
@@ -232,10 +229,10 @@ namespace i5.VirtualAgents.AgentTasks
         /// <returns></returns>
         private IEnumerator FadeIK(Agent agent, bool fadeIn, Animator animator)
         {
-            float animationDuration = fadeIn ? animationDurationSitDown : animationDurationStandup;
+            float animationDuration = fadeIn ? AnimationDurationSitDown : AnimationDurationStandup;
             float hipReached = fadeIn
-                ? animationSitDownHipStableReached
-                : animationStandUpHipMovingReached;
+                ? AnimationSitDownHipStableReached
+                : AnimationStandUpHipMovingReached;
             float fadeStart = fadeIn ? 0f : hipReached;
             float fadeEnd = fadeIn ? hipReached : 1f;
             float waitBeforeFade = animationDuration * fadeStart;

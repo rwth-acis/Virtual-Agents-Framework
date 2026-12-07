@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.Serialization;
 
 namespace i5.VirtualAgents.Examples
 {
@@ -18,13 +19,15 @@ namespace i5.VirtualAgents.Examples
         /// The time to wait between movements in seconds.
         /// </summary>
         [Tooltip("The time to wait between movements in seconds.")]
-        [SerializeField] private float WaitTime; // Time to wait before moving again
+        [FormerlySerializedAs("WaitTime")]
+        [SerializeField] private float waitTime; // Time to wait before moving again
 
         /// <summary>
         /// The distance to move in each direction.
         /// </summary>
         [Tooltip("The distance to move in each direction.")]
-        [SerializeField] private float MoveDistance = 3.5f; // Distance to move in each direction
+        [FormerlySerializedAs("MoveDistance")]
+        [SerializeField] private float moveDistance = 3.5f; // Distance to move in each direction
 
         /// <summary>
         /// The duration of each movement in seconds.
@@ -54,7 +57,7 @@ namespace i5.VirtualAgents.Examples
         
         private Item item;
         private Vector3 startPos;
-        private int CurrentMovement = 0;
+        private int currentMovement = 0;
         private Quaternion initialRotation;
 
         private void Start()
@@ -66,7 +69,7 @@ namespace i5.VirtualAgents.Examples
 
             startPos = transform.position;
             initialRotation = transform.rotation;
-            StartCoroutine(MoveLoop(WaitTime));
+            StartCoroutine(MoveLoop(waitTime));
         }
 
         private void Update()
@@ -123,48 +126,48 @@ namespace i5.VirtualAgents.Examples
 
         private IEnumerator MoveInSquare()
         {
-            switch (CurrentMovement)
+            switch (currentMovement)
             {
                 case 0:
                     yield return StartCoroutine(MoveLeft());
-                    CurrentMovement++;
+                    currentMovement++;
                     break;
                 case 1:
                     yield return StartCoroutine(MoveForward());
-                    CurrentMovement++;
+                    currentMovement++;
                     break;
                 case 2:
                     yield return StartCoroutine(MoveRight());
-                    CurrentMovement++;
+                    currentMovement++;
                     break;
                 case 3:
                     yield return StartCoroutine(MoveBackward());
-                    CurrentMovement = 0;
+                    currentMovement = 0;
                     break;
             }
         }
 
         private IEnumerator MoveLeft()
         {
-            Vector3 targetPosition = new Vector3(startPos.x - MoveDistance, transform.position.y, transform.position.z);
+            Vector3 targetPosition = new Vector3(startPos.x - moveDistance, transform.position.y, transform.position.z);
             yield return PerformMovement(targetPosition);
         }
 
         private IEnumerator MoveRight()
         {
-            Vector3 targetPosition = new Vector3(startPos.x + MoveDistance, transform.position.y, transform.position.z);
+            Vector3 targetPosition = new Vector3(startPos.x + moveDistance, transform.position.y, transform.position.z);
             yield return PerformMovement(targetPosition);
         }
 
         private IEnumerator MoveForward()
         {
-            Vector3 targetPosition = new Vector3(transform.position.x, transform.position.y, startPos.z + MoveDistance);
+            Vector3 targetPosition = new Vector3(transform.position.x, transform.position.y, startPos.z + moveDistance);
             yield return PerformMovement(targetPosition);
         }
 
         private IEnumerator MoveBackward()
         {
-            Vector3 targetPosition = new Vector3(transform.position.x, transform.position.y, startPos.z - MoveDistance);
+            Vector3 targetPosition = new Vector3(transform.position.x, transform.position.y, startPos.z - moveDistance);
             yield return PerformMovement(targetPosition);
         }
 

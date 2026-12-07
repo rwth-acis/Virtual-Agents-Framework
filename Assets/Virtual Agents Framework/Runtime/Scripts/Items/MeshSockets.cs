@@ -142,9 +142,9 @@ namespace i5.VirtualAgents
             set => defaultMaxArcHeight = Mathf.Max(0f, value);
         }
 
-        Dictionary<SocketId, MeshSocket> socketMap = new();
+        private Dictionary<SocketId, MeshSocket> socketMap = new();
 
-        Dictionary<Item, SocketId> itemSocketMap = new();
+        private Dictionary<Item, SocketId> itemSocketMap = new();
 
         /// <summary>
         /// Returns all items currently attached to sockets and their corresponding socket IDs.

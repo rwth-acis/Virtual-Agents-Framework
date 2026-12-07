@@ -27,15 +27,6 @@ namespace i5.VirtualAgents.AgentTasks
         }
 
         /// <summary>
-        /// Minimum distance of the agent to the target (backwards-compatible alias)
-        /// </summary>
-        public float minDistanceForPutDown
-        {
-            get => MinDistanceForPutDown;
-            set => MinDistanceForPutDown = value;
-        }
-
-        /// <summary>
         /// Target transform at which the item should be positioned
         /// </summary>
         public Transform TargetTransform { get; set; }
@@ -461,7 +452,7 @@ namespace i5.VirtualAgents.AgentTasks
                 {
                     item.transform.SetPositionAndRotation(TargetTransform.position, TargetTransform.rotation);
 
-                    if (item.TryGetComponent<Rigidbody>(out var rb))
+                    if (item.TryGetComponent<Rigidbody>(out var rb) && !rb.isKinematic)
                     {
                         rb.linearVelocity = Vector3.zero;
                         rb.angularVelocity = Vector3.zero;
@@ -516,22 +507,5 @@ namespace i5.VirtualAgents.AgentTasks
             }
             DeserializeBodyIK(serializer);
         }
-    }
-
-    /// <summary>
-    /// Alias for AgentPutItemDownTask
-    /// </summary>
-    public class PutItemDownTask : AgentPutItemDownTask
-    {
-        public PutItemDownTask() : base() { }
-        public PutItemDownTask(
-            Transform targetTransform,
-            GameObject itemObject = null,
-            float minDistanceForPutDown = 1f,
-            float animationSpeed = 2f,
-            float maxHipDrop = 0.5f,
-            float maxSpineWeight = 0.6f,
-            float groundReachThreshold = 1.3f)
-            : base(targetTransform, itemObject, minDistanceForPutDown, animationSpeed, maxHipDrop, maxSpineWeight, groundReachThreshold) { }
     }
 }
