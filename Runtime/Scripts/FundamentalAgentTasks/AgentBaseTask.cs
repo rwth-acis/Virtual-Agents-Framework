@@ -26,6 +26,11 @@ namespace i5.VirtualAgents.AgentTasks
         public event Action OnTaskFinished;
 
         /// <summary>
+        /// Event which is raised when this task has been aborted
+        /// </summary>
+        public event Action OnTaskAborted;
+
+        /// <summary>
         /// Indicates whether this task is ready to start execution
         /// Checks whether all depending tasks are finished
         /// Can be overridden to add custom conditions in child classes
@@ -99,6 +104,14 @@ namespace i5.VirtualAgents.AgentTasks
         }
 
         /// <summary>
+        /// Invokes the <see cref="OnTaskAborted"/> event.
+        /// </summary>
+        protected void NotifyTaskAborted()
+        {
+            OnTaskAborted?.Invoke();
+        }
+
+        /// <summary>
         /// Aborts the task and sets its state to aborted
         /// </summary>
         public virtual void Abort()
@@ -106,6 +119,7 @@ namespace i5.VirtualAgents.AgentTasks
             if (State == TaskState.Running)
             {
                 StopAsAborted();
+                NotifyTaskAborted();
             }
         }
 

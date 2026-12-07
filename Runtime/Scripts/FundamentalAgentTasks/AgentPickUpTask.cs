@@ -42,6 +42,10 @@ namespace i5.VirtualAgents.AgentTasks
         /// </summary>
         public SocketId SocketId { get; protected set; }
 
+        private Item activePickupItem;
+        private bool markedItemPickedUpByThisTask;
+        private bool hasAttachedItem;
+
         public AgentPickUpTask() : base()
         {
         }
@@ -157,6 +161,9 @@ namespace i5.VirtualAgents.AgentTasks
             armConstraint.weight = 1f;
 
             // Mark item as picked up
+            activePickupItem = item;
+            markedItemPickedUpByThisTask = !item.IsPickedUp;
+            hasAttachedItem = false;
             item.IsPickedUp = true;
 
             // Initialize spine aim
@@ -311,7 +318,30 @@ namespace i5.VirtualAgents.AgentTasks
             if (meshSockets != null && item != null)
             {
                 meshSockets.Attach(item, SocketId);
+                hasAttachedItem = true;
             }
+        }
+
+        public override void StopExecution()
+        {
+            base.StopExecution();
+
+            if (markedItemPickedUpByThisTask && !hasAttachedItem && activePickupItem != null
+                && (meshSockets == null || !meshSockets.TryGetSocket(activePickupItem, out _)))
+            {
+                activePickupItem.IsPickedUp = false;
+            }
+
+            markedItemPickedUpByThisTask = false;
+            activePickupItem = null;
+        }
+
+        public override void Reset()
+        {
+            base.Reset();
+            markedItemPickedUpByThisTask = false;
+            hasAttachedItem = false;
+            activePickupItem = null;
         }
 
         public override void Serialize(SerializationDataContainer serializer)

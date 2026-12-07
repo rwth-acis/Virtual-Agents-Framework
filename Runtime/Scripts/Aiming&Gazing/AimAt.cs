@@ -132,10 +132,18 @@ namespace i5.VirtualAgents
 		[Tooltip("Enables or disables debug console logs and visual debugging (gizmos) for the aim at component")]
 		[field: SerializeField] public bool DebugMode { get; set; } = false;
 
+		protected virtual void Awake()
+		{
+			navMeshAgent = GetComponent<NavMeshAgent>();
+		}
+
 		// Start is called before the first frame update
 		protected virtual void Start()
 		{
-			navMeshAgent = GetComponent<NavMeshAgent>();
+			if (navMeshAgent == null)
+			{
+				navMeshAgent = GetComponent<NavMeshAgent>();
+			}
 		}
 		
 		/// <summary>
@@ -180,7 +188,7 @@ namespace i5.VirtualAgents
 		// LateUpdate is called once per frame, after Update
 		protected void LateUpdate()
 		{
-			TemporarilyIncreaseLookSpeed(navMeshAgent.velocity.magnitude);
+			TemporarilyIncreaseLookSpeed(navMeshAgent != null ? navMeshAgent.velocity.magnitude : 0f);
 
 			if (isTargetFollowerInitialized)
 			{

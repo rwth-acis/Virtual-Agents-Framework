@@ -1,8 +1,9 @@
 using System;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.Serialization;
 
-namespace i5.VirtualAgents.Examples
+namespace i5.VirtualAgents
 {
     /// <summary>
     /// Animates the tires of a vehicle or wheelchair based on the movement of a NavMeshAgent.
@@ -14,10 +15,14 @@ namespace i5.VirtualAgents.Examples
     public class TireAnimation : MonoBehaviour
     {
         [Header("Wheel Transforms")]
-        [SerializeField] private Transform LeftTire;
-        [SerializeField] private Transform RightTire;
-        [SerializeField] private Transform LeftFrontTire;
-        [SerializeField] private Transform RightFrontTire;
+        [FormerlySerializedAs("LeftTire")]
+        [SerializeField] private Transform leftTire;
+        [FormerlySerializedAs("RightTire")]
+        [SerializeField] private Transform rightTire;
+        [FormerlySerializedAs("LeftFrontTire")]
+        [SerializeField] private Transform leftFrontTire;
+        [FormerlySerializedAs("RightFrontTire")]
+        [SerializeField] private Transform rightFrontTire;
         
         [NonSerialized] public NavMeshAgent agent;
 
@@ -38,10 +43,10 @@ namespace i5.VirtualAgents.Examples
         void Start()
         {
             // Calculate Track Width and Rear Radius
-            if (LeftTire != null && RightTire != null)
+            if (leftTire != null && rightTire != null)
             {
-                trackWidth = Vector3.Distance(LeftTire.position, RightTire.position);
-                rearWheelRadius = GetWheelRadius(LeftTire);
+                trackWidth = Vector3.Distance(leftTire.position, rightTire.position);
+                rearWheelRadius = GetWheelRadius(leftTire);
             }
             else
             {
@@ -49,13 +54,13 @@ namespace i5.VirtualAgents.Examples
             }
 
             // Calculate Front Caster Radius
-            if (LeftFrontTire != null)
+            if (leftFrontTire != null)
             {
-                frontWheelRadius = GetWheelRadius(LeftFrontTire);
+                frontWheelRadius = GetWheelRadius(leftFrontTire);
             }
-            else if (RightFrontTire != null)
+            else if (rightFrontTire != null)
             {
-                frontWheelRadius = GetWheelRadius(RightFrontTire);
+                frontWheelRadius = GetWheelRadius(rightFrontTire);
             }
             
             // Initialize tracking variable
@@ -82,33 +87,36 @@ namespace i5.VirtualAgents.Examples
                 // Determine direction multiplier based on the inspector toggle
                 float dir = invertRotation ? -1f : 1f;
 
-                // 1. Calculate linear speed directly from the agent's velocity
+                // Calculate linear speed directly from the agent's velocity
                 float forwardDistance = agent.velocity.magnitude * Time.deltaTime;
 
-                // 2. Calculate angular movement (turning)
+                // Calculate angular movement (turning)
                 float deltaAngle = Mathf.DeltaAngle(lastRotationY, transform.eulerAngles.y);
                 float deltaAngleRad = deltaAngle * Mathf.Deg2Rad; 
 
-                // 3. Differential drive math for rear wheels
-                float turnDistanceOffset = (deltaAngleRad * trackWidth) / 2f;
+                // Differential drive math for rear wheels
+                if (rearWheelRadius > 0f)
+                {
+                    float turnDistanceOffset = (deltaAngleRad * trackWidth) / 2f;
 
-                float leftDistance = forwardDistance + turnDistanceOffset;
-                float rightDistance = forwardDistance - turnDistanceOffset;
+                    float leftDistance = forwardDistance + turnDistanceOffset;
+                    float rightDistance = forwardDistance - turnDistanceOffset;
 
-                float leftRotationDegrees = (leftDistance / rearWheelRadius) * Mathf.Rad2Deg;
-                float rightRotationDegrees = (rightDistance / rearWheelRadius) * Mathf.Rad2Deg;
+                    float leftRotationDegrees = (leftDistance / rearWheelRadius) * Mathf.Rad2Deg;
+                    float rightRotationDegrees = (rightDistance / rearWheelRadius) * Mathf.Rad2Deg;
 
-                // 4. Apply rotation to rear wheels (multiplied by our direction toggle)
-                if (LeftTire) LeftTire.Rotate(Vector3.up, leftRotationDegrees * dir, Space.Self);
-                if (RightTire) RightTire.Rotate(Vector3.up, rightRotationDegrees * dir, Space.Self);
+                    // Apply rotation to rear wheels (multiplied by our direction toggle)
+                    if (leftTire) leftTire.Rotate(Vector3.up, leftRotationDegrees * dir, Space.Self);
+                    if (rightTire) rightTire.Rotate(Vector3.up, rightRotationDegrees * dir, Space.Self);
+                }
 
-                // 5. Apply rotation to front casters
-                if (forwardDistance > 0.0001f)
+                // Apply rotation to front casters
+                if (forwardDistance > 0.0001f && frontWheelRadius > 0f)
                 {
                     float frontRotationDegrees = (forwardDistance / frontWheelRadius) * Mathf.Rad2Deg;
 
-                    if (LeftFrontTire) LeftFrontTire.Rotate(Vector3.up, frontRotationDegrees * dir, Space.Self);
-                    if (RightFrontTire) RightFrontTire.Rotate(Vector3.up, frontRotationDegrees * dir, Space.Self);
+                    if (leftFrontTire) leftFrontTire.Rotate(Vector3.up, frontRotationDegrees * dir, Space.Self);
+                    if (rightFrontTire) rightFrontTire.Rotate(Vector3.up, frontRotationDegrees * dir, Space.Self);
                 }
             }
 

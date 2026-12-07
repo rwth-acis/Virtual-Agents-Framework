@@ -250,8 +250,11 @@ namespace i5.VirtualAgents.ScheduleBasedExecution
             queue.Clear();
             if (clearCurrentTask)
             {
-                CurrentTask.Abort();
-                CurrentTask = null;
+                if (CurrentTask != null)
+                {
+                    CurrentTask.Abort();
+                    CurrentTask = null;
+                }
                 CurrentState = TaskManagerState.idle;
             }
             lastTask = null;

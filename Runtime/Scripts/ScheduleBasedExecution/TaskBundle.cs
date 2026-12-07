@@ -154,8 +154,10 @@ namespace i5.VirtualAgents
 
         public override void Abort()
         {
+            taskManager.Clear(true);
             StopExecution();
             State = TaskState.Aborted;
+            NotifyTaskAborted();
         }
 
         /// <summary>

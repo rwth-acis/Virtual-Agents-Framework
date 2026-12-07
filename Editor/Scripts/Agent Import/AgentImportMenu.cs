@@ -459,6 +459,7 @@ namespace i5.VirtualAgents
                 // Set the default target position and rotation for the left leg IK constraint to match the left foot bone
                 meshSockets.TwoBoneIKConstraintLeftLeg.data.target.position = animator.GetBoneTransform(HumanBodyBones.LeftFoot).position;
                 meshSockets.TwoBoneIKConstraintLeftLeg.data.target.rotation = animator.GetBoneTransform(HumanBodyBones.LeftFoot).rotation;
+                EditorUtility.SetDirty(meshSockets.TwoBoneIKConstraintLeftLeg.data.target);
                 
                 // Right Leg
                 meshSockets.TwoBoneIKConstraintRightLeg.data.root =
@@ -470,19 +471,35 @@ namespace i5.VirtualAgents
                 // Set the default target position and rotation for the right leg IK constraint to match the right foot bone
                 meshSockets.TwoBoneIKConstraintRightLeg.data.target.position = animator.GetBoneTransform(HumanBodyBones.RightFoot).position;
                 meshSockets.TwoBoneIKConstraintRightLeg.data.target.rotation = animator.GetBoneTransform(HumanBodyBones.RightFoot).rotation;
+                EditorUtility.SetDirty(meshSockets.TwoBoneIKConstraintRightLeg.data.target);
+
                 // Hips
                 meshSockets.MultiParentConstraintHip.data.constrainedObject =
                     animator.GetBoneTransform(HumanBodyBones.Hips);
-                Transform hipIKTarget = meshSockets.MultiParentConstraintHip.data.sourceObjects[0].transform;
-                hipIKTarget.position = animator.GetBoneTransform(HumanBodyBones.Hips).position;
-                hipIKTarget.rotation = animator.GetBoneTransform(HumanBodyBones.Hips).rotation;
+                if (meshSockets.MultiParentConstraintHip.data.sourceObjects.Count > 0)
+                {
+                    Transform hipIKTarget = meshSockets.MultiParentConstraintHip.data.sourceObjects[0].transform;
+                    if (hipIKTarget != null)
+                    {
+                        hipIKTarget.position = animator.GetBoneTransform(HumanBodyBones.Hips).position;
+                        hipIKTarget.rotation = animator.GetBoneTransform(HumanBodyBones.Hips).rotation;
+                        EditorUtility.SetDirty(hipIKTarget);
+                    }
+                }
 
                 // Spine
                 meshSockets.MultiAimConstraintSpine.data.constrainedObject =
                     animator.GetBoneTransform(HumanBodyBones.Spine);
-                Transform spineAimTarget = meshSockets.MultiAimConstraintSpine.data.sourceObjects[0].transform;
-                spineAimTarget.position = animator.GetBoneTransform(HumanBodyBones.Spine).position;
-                spineAimTarget.rotation = animator.GetBoneTransform(HumanBodyBones.Spine).rotation;
+                if (meshSockets.MultiAimConstraintSpine.data.sourceObjects.Count > 0)
+                {
+                    Transform spineAimTarget = meshSockets.MultiAimConstraintSpine.data.sourceObjects[0].transform;
+                    if (spineAimTarget != null)
+                    {
+                        spineAimTarget.position = animator.GetBoneTransform(HumanBodyBones.Spine).position;
+                        spineAimTarget.rotation = animator.GetBoneTransform(HumanBodyBones.Spine).rotation;
+                        EditorUtility.SetDirty(spineAimTarget);
+                    }
+                }
 
                 // Auto-configure MeshSockets Body IK limits based on humanoid bone dimensions
                 ConfigureDefaultBodyIKLimits(meshSockets, animator);
@@ -553,7 +570,7 @@ namespace i5.VirtualAgents
                 return;
             }
 
-            // 1. Measure Hip Height above ground/feet
+            // Measure Hip Height above ground/feet
             float hipHeight = foot != null
                 ? Mathf.Abs(hips.position.y - foot.position.y)
                 : Mathf.Abs(hips.position.y - animator.transform.position.y);
@@ -563,7 +580,7 @@ namespace i5.VirtualAgents
                 hipHeight = 0.9f;
             }
 
-            // 2. Measure Chest Height above ground/feet (threshold below which crouching and spine leaning begins)
+            // Measure Chest Height above ground/feet (threshold below which crouching and spine leaning begins)
             float chestHeight = chest != null
                 ? (foot != null ? Mathf.Abs(chest.position.y - foot.position.y) : Mathf.Abs(chest.position.y - animator.transform.position.y))
                 : hipHeight * 1.45f;
@@ -573,7 +590,7 @@ namespace i5.VirtualAgents
                 chestHeight = hipHeight * 1.45f;
             }
 
-            // 3. Measure Leg Length
+            // Measure Leg Length
             float legLength = hipHeight;
             if (upperLeg != null && lowerLeg != null && foot != null)
             {
@@ -584,7 +601,7 @@ namespace i5.VirtualAgents
                 legLength = hipHeight;
             }
 
-            // 4. Measure Arm Length
+            // Measure Arm Length
             float armLength = 0.6f;
             if (upperArm != null && lowerArm != null && hand != null)
             {
@@ -646,7 +663,7 @@ namespace i5.VirtualAgents
 
             HumanDescription description = new HumanDescription();
 
-            // 1. Setup Skeleton (List of all bones in the hierarchy)
+            // Setup Skeleton (List of all bones in the hierarchy)
             List<SkeletonBone> skeletonBones = new List<SkeletonBone>();
             foreach (Transform t in rootObject.GetComponentsInChildren<Transform>())
             {
@@ -662,7 +679,7 @@ namespace i5.VirtualAgents
 
             description.skeleton = skeletonBones.ToArray();
 
-            // 2. Setup Human (Mapping from Bone Name -> Unity HumanBone)
+            // Setup Human (Mapping from Bone Name -> Unity HumanBone)
             List<UnityEngine.HumanBone> humanBones = new List<UnityEngine.HumanBone>();
 
             string NormalizeBoneName(string boneName)
@@ -1012,10 +1029,10 @@ namespace i5.VirtualAgents
                 foreach (MissingBoneEntry entry in missingBoneEntries)
                 {
                     string label = GetHumanName(entry.Bone);
-                    // 1. Capture the user's input into a temporary variable
+                    // Capture the user's input into a temporary variable
                     Transform pickedTransform = (Transform)EditorGUILayout.ObjectField(label, entry.AssignedTransform, typeof(Transform), true);
 
-                    // 2. Validate if the user changed the field
+                    // Validate if the user changed the field
                     if (pickedTransform != entry.AssignedTransform)
                     {
                         if (pickedTransform == null)

@@ -14,8 +14,6 @@ namespace i5.VirtualAgents.AgentTasks
         /// </summary>
         public float WaitTimeInSeconds { get; set; }
 
-        private Agent agent;
-
 		private float startTime;
 
         public AgentWaitTask() { }
@@ -32,12 +30,12 @@ namespace i5.VirtualAgents.AgentTasks
         public override void StartExecution(Agent executingAgent)
         {
             base.StartExecution(executingAgent);
-            startTime = Time.realtimeSinceStartup;
+            startTime = Time.time;
         }
 
         public override TaskState EvaluateTaskState()
         {
-            if(Time.realtimeSinceStartup - startTime > WaitTimeInSeconds)
+            if (Time.time - startTime > WaitTimeInSeconds)
 			{
                 FinishTask();
 				return TaskState.Success;

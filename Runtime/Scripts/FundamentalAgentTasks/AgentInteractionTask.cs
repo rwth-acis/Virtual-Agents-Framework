@@ -19,8 +19,19 @@ namespace i5.VirtualAgents.AgentTasks
         public string ClipToOverride { get; protected set; }
         public string StateName { get; protected set; }
         public InteractionIKMode IkMode { get; protected set; }
-        public float Duration { get; protected set; }
-        public float MaxWeight { get; protected set; } = 1.0f;
+        private float duration;
+        public float Duration
+        {
+            get => duration;
+            protected set => duration = Mathf.Max(0f, value);
+        }
+
+        private float maxWeight = 1.0f;
+        public float MaxWeight
+        {
+            get => maxWeight;
+            protected set => maxWeight = Mathf.Clamp01(value);
+        }
         public Transform TouchBone { get; protected set; }
         public HumanBodyBones TouchHumanBone { get; protected set; } = HumanBodyBones.LastBone;
         public string TouchBoneName { get; protected set; }
@@ -38,9 +49,9 @@ namespace i5.VirtualAgents.AgentTasks
 
         private bool finished = false;
         private bool contactTriggered = false;
+        private bool hasInvalidInteractable = false;
         private Animator animator;
         private AnimatorOverrideController overrideController;
-        private RuntimeAnimatorController originalController;
         private MonoBehaviour activeAimScript;
         private Vector3 originalIKTargetLocalPosition;
         private Quaternion originalIKTargetLocalRotation;
@@ -73,6 +84,13 @@ namespace i5.VirtualAgents.AgentTasks
         /// <param name="interactable">The interactable object in the scene.</param>
         public AgentInteractionTask(Interactable interactable) : base()
         {
+            if (interactable == null)
+            {
+                hasInvalidInteractable = true;
+                Debug.LogWarning("[AgentInteractionTask] Cannot initialize task: interactable is null.");
+                return;
+            }
+
             AssociatedInteractable = interactable;
             InteractionClip = interactable.InteractionClip;
             TargetObject = interactable.InteractionTarget != null ? interactable.InteractionTarget.gameObject : null;
@@ -142,6 +160,13 @@ namespace i5.VirtualAgents.AgentTasks
                 return;
             }
 
+            if (hasInvalidInteractable)
+            {
+                Debug.LogWarning($"[AgentInteractionTask] Cannot execute task on agent {agent.name}: interactable is null.");
+                FinishTaskAsFailed();
+                return;
+            }
+
             animator = agent.GetComponent<Animator>();
             if (animator == null)
             {
@@ -153,25 +178,25 @@ namespace i5.VirtualAgents.AgentTasks
             finished = false;
             contactTriggered = false;
 
-            // 1. Trigger Started Event
+            // Trigger Started Event
             if (AssociatedInteractable != null)
             {
                 AssociatedInteractable.OnInteractionStarted?.Invoke();
             }
 
-            // 2. Setup Animation Override
+            // Setup Animation Override
             if (InteractionClip != null)
             {
-                originalController = animator.runtimeAnimatorController;
+                RuntimeAnimatorController currentController = animator.runtimeAnimatorController;
 
                 // Ensure we don't double-wrap overrides
-                if (originalController is AnimatorOverrideController existingOverride)
+                if (currentController is AnimatorOverrideController existingOverride)
                 {
                     overrideController = existingOverride;
                 }
                 else
                 {
-                    overrideController = new AnimatorOverrideController(originalController);
+                    overrideController = new AnimatorOverrideController(currentController);
                     animator.runtimeAnimatorController = overrideController;
                 }
 
@@ -204,7 +229,7 @@ namespace i5.VirtualAgents.AgentTasks
                 }
             }
 
-            // 3. Setup IK Targeting
+            // Setup IK Targeting
             if (TargetObject != null)
             {
                 if (IkMode == InteractionIKMode.Reach)
@@ -298,7 +323,7 @@ namespace i5.VirtualAgents.AgentTasks
                 contactCoroutine = agent.StartCoroutine(RunNonReachContactCoroutine());
             }
 
-            // 4. Start Duration Timer
+            // Start Duration Timer
             timerCoroutine = agent.StartCoroutine(TimerCoroutine());
         }
 
@@ -569,7 +594,7 @@ namespace i5.VirtualAgents.AgentTasks
             while (time < transitionDuration && TargetObject != null)
             {
                 time += Time.deltaTime;
-                float progress = time / transitionDuration;
+                float progress = Mathf.Clamp01(time / transitionDuration);
                 Vector3 startPos = agent.transform.TransformPoint(startLocalPos);
                 Quaternion startRot = agent.transform.rotation * startLocalRot;
 
@@ -605,7 +630,7 @@ namespace i5.VirtualAgents.AgentTasks
             while (time < transitionDuration)
             {
                 time += Time.deltaTime;
-                float progress = time / transitionDuration;
+                float progress = Mathf.Clamp01(time / transitionDuration);
                 Vector3 restWorldPos = targetParent != null
                     ? targetParent.TransformPoint(originalIKTargetLocalPosition)
                     : originalIKTargetLocalPosition;
@@ -706,13 +731,13 @@ namespace i5.VirtualAgents.AgentTasks
         {
             base.StopExecution();
 
-            // 1. Trigger Ended Event
+            // Trigger Ended Event
             if (AssociatedInteractable != null)
             {
                 AssociatedInteractable.OnInteractionEnded?.Invoke();
             }
 
-            // 2. Clean up Coroutines
+            // Clean up Coroutines
             if (executingAgent != null)
             {
                 if (ikReachCoroutine != null)
@@ -742,7 +767,7 @@ namespace i5.VirtualAgents.AgentTasks
                 }
             }
 
-            // 3. Clean up AimAt scripts
+            // Clean up AimAt scripts
             if (activeAimScript != null)
             {
                 AimAt aimAt = activeAimScript as AimAt;
@@ -759,7 +784,7 @@ namespace i5.VirtualAgents.AgentTasks
                 }
             }
 
-            // 4. Reset IK Constraint & Revert temporary touch bone tip
+            // Reset IK Constraint & Revert temporary touch bone tip
             if (armConstraint != null)
             {
                 armConstraint.weight = 0f;
@@ -786,7 +811,7 @@ namespace i5.VirtualAgents.AgentTasks
                 }
             }
 
-            // 5. Crossfade to Idle on this layer
+            // Crossfade to Idle on this layer
             if (animator != null)
             {
                 int layerIndex = animator.GetLayerIndex(LayerName);
@@ -833,11 +858,9 @@ namespace i5.VirtualAgents.AgentTasks
             StateName = serializer.GetSerializedString("State Name");
             IkMode = (InteractionIKMode)serializer.GetSerializedInt("IK Mode");
             Duration = serializer.GetSerializedFloat("Duration");
-            MaxWeight = serializer.GetSerializedFloat("Max Weight");
-            if (MaxWeight <= 0f && serializer.GetSerializedString("Max Weight") == null)
-            {
-                MaxWeight = 1.0f;
-            }
+            MaxWeight = serializer.serializedFloats.KeyExists("Max Weight")
+                ? serializer.GetSerializedFloat("Max Weight")
+                : 1.0f;
             TouchHumanBone = (HumanBodyBones)serializer.GetSerializedInt("Touch Human Bone");
             TouchBoneName = serializer.GetSerializedString("Touch Bone Name");
             GameObject touchBoneGo = serializer.GetSerializedGameobjects("Touch Bone");
@@ -851,6 +874,10 @@ namespace i5.VirtualAgents.AgentTasks
             if (interactableGo != null)
             {
                 AssociatedInteractable = interactableGo.GetComponent<Interactable>();
+                if (AssociatedInteractable != null && InteractionClip == null)
+                {
+                    InteractionClip = AssociatedInteractable.InteractionClip;
+                }
             }
 
             if (serializer.serializedBools.KeyExists("Use Body IK"))

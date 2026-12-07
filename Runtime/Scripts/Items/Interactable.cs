@@ -16,7 +16,7 @@ namespace i5.VirtualAgents
     /// <summary>
     /// Represents an object in the scene that an agent can interact with.
     /// </summary>
-    [AddComponentMenu("i5 Toolkit/Virtual Agents/Interactable")]
+    [AddComponentMenu("Virtual Agents/Interactable")]
     public class Interactable : MonoBehaviour
     {
         [Tooltip("The default animation clip for this interaction.")]
@@ -54,12 +54,12 @@ namespace i5.VirtualAgents
         [SerializeField] private Transform touchBone;
 
         public Transform InteractionTarget => interactionTarget != null ? interactionTarget : transform;
-        public AnimationClip InteractionClip => interactionClip;
-        public string LayerName => layerName;
-        public InteractionIKMode IkMode => ikMode;
-        public float Duration => duration;
-        public float AnimationSpeed => animationSpeed;
-        public float MaxWeight => maxWeight;
+        public AnimationClip InteractionClip { get => interactionClip; set => interactionClip = value; }
+        public string LayerName { get => layerName; set => layerName = value; }
+        public InteractionIKMode IkMode { get => ikMode; set => ikMode = value; }
+        public float Duration { get => duration; set => duration = Mathf.Max(0f, value); }
+        public float AnimationSpeed { get => animationSpeed; set => animationSpeed = Mathf.Max(0.01f, value); }
+        public float MaxWeight { get => maxWeight; set => maxWeight = Mathf.Clamp01(value); }
         public HumanBodyBones TouchHumanBone => touchHumanBone;
         public string TouchBoneName => touchBoneName;
         public Transform TouchBone => touchBone;
@@ -110,17 +110,17 @@ namespace i5.VirtualAgents
         /// <summary>
         /// Triggered when the agent starts interacting with this object.
         /// </summary>
-        public UnityEvent OnInteractionStarted;
+        public UnityEvent OnInteractionStarted = new();
 
         /// <summary>
         /// Triggered when the agent reaches peak touch / contact with this object.
         /// </summary>
-        public UnityEvent OnInteractionContact;
+        public UnityEvent OnInteractionContact = new();
 
         /// <summary>
         /// Triggered when the agent finishes interacting with this object.
         /// </summary>
-        public UnityEvent OnInteractionEnded;
+        public UnityEvent OnInteractionEnded = new();
 
         private void Start()
         {
