@@ -32,19 +32,39 @@ namespace i5.VirtualAgents.AgentTasks
 
         /// <summary>
         /// Indicates whether this task is ready to start execution
-        /// Checks whether all depending tasks are finished
+        /// Checks whether all depending tasks have succeeded
         /// Can be overridden to add custom conditions in child classes
         /// </summary>
         public virtual bool CanStart
         {
             get
             {
-                bool canStart = true;
-                foreach(IAgentTask task in DependsOnTasks)
+                foreach (IAgentTask task in DependsOnTasks)
                 {
-                    canStart &= (task.State == TaskState.Success ||task.State == TaskState.Failure);
+                    if (task.State != TaskState.Success)
+                    {
+                        return false;
+                    }
                 }
-                return canStart;
+                return true;
+            }
+        }
+
+        /// <summary>
+        /// Indicates whether any prerequisite task has failed or been aborted
+        /// </summary>
+        public bool HasFailedOrAbortedDependency
+        {
+            get
+            {
+                foreach (IAgentTask task in DependsOnTasks)
+                {
+                    if (task.State == TaskState.Failure || task.State == TaskState.Aborted)
+                    {
+                        return true;
+                    }
+                }
+                return false;
             }
         }
 
@@ -119,6 +139,11 @@ namespace i5.VirtualAgents.AgentTasks
             if (State == TaskState.Running)
             {
                 StopAsAborted();
+                NotifyTaskAborted();
+            }
+            else if (State == TaskState.Waiting)
+            {
+                State = TaskState.Aborted;
                 NotifyTaskAborted();
             }
         }

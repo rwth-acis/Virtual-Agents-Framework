@@ -142,6 +142,11 @@ namespace i5.VirtualAgents.ScheduleBasedExecution
         /// </summary>
         public void Update()
         {
+            if (CurrentState != TaskManagerState.inactive)
+            {
+                CancelTasksWithFailedDependencies();
+            }
+
             switch (CurrentState)
             {
                 case TaskManagerState.inactive: // do nothing
@@ -179,6 +184,26 @@ namespace i5.VirtualAgents.ScheduleBasedExecution
             {
                 lastTask = task;
             }
+        }
+
+        // cancel and remove queued tasks whose prerequisites failed or were aborted
+        private void CancelTasksWithFailedDependencies()
+        {
+            bool cancelledAny;
+            do
+            {
+                cancelledAny = false;
+                for (int i = 0; i < queue.taskQueue.Count; i++)
+                {
+                    if (queue.taskQueue[i].task is AgentBaseTask baseTask && baseTask.HasFailedOrAbortedDependency)
+                    {
+                        queue.taskQueue.RemoveAt(i);
+                        baseTask.Abort();
+                        cancelledAny = true;
+                        i--;
+                    }
+                }
+            } while (cancelledAny);
         }
 
         // get the next task from the queue and adapts the states accordingly
