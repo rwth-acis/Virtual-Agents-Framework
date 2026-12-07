@@ -222,6 +222,10 @@ namespace i5.VirtualAgents.AgentTasks
             {
                 executingAgent.StopCoroutine(rotateCoroutine);
                 rotateCoroutine = null;
+                if (executingAgent.TryGetComponent(out AgentAnimationUpdater updater))
+                {
+                    updater.StopRotation();
+                }
             }
         }
 
