@@ -96,7 +96,7 @@ To update to the newest current version, remove the package again and re-downloa
 ## Quickstart Guide
 
 As part of the documentation a quickstart guide can be found [here](${docPath}manual/quickstart-guide.${docExtension}).
-If you want to try out the framework right away in an interactive scene, import the **Framework Playground** (`FrameworkPlayground`) sample described below.
+If you want to try out the framework right away in an interactive scene, import the **Framework Playground** (`0_FrameworkPlayground`) sample described below.
 
 ## Documentation
 
@@ -119,7 +119,7 @@ If you click on it, there are further descriptions about the scene in the inspec
 
 ### Framework Playground
 
-For an all-in-one interactive overview of the framework, import the **Framework Playground** sample (`FrameworkPlayground`) and open `FrameworkPlayground.unity`. It provides a guided 4-step walkthrough, direct 3D click-to-interact controls, an Action Playground with live `TaskActions` C# code hints, a live per-layer Task Queue inspector, and a **Run Full Sequence** demo showcasing interactions, navigation, item pickup and placement, sitting, aiming, adaptive gaze, audio, task bundles, and multi-agent switching.
+For an all-in-one interactive overview of the framework, import the **Framework Playground** sample (`0_FrameworkPlayground`) and open `FrameworkPlayground.unity`. It provides a guided 4-step walkthrough, direct 3D click-to-interact controls, an Action Playground with live `TaskActions` C# code hints, a live per-layer Task Queue inspector, and a **Run Full Sequence** demo showcasing interactions, navigation, item pickup and placement, sitting, aiming, adaptive gaze, audio, task bundles, and multi-agent switching.
 
 ## Licensing
 
