@@ -115,7 +115,8 @@ namespace i5.VirtualAgents
             taskSystem.ScheduleTask(rotationTask1);
             yield return new WaitUntil(() => rotationTask1.IsFinished);
             Vector3 expectedDirection1 = new Vector3(1, 0, 1).normalized;
-            Assert.That(agentGameObject.transform.forward, Is.EqualTo(expectedDirection1).Using(new Vector3EqualityComparer(0.05f)));
+            Assert.That(agentGameObject.transform.forward, Is.EqualTo(expectedDirection1).Using(new Vector3EqualityComparer(0.05f)),
+                $"Agent failed to rotate toward target GameObject '{targetGameObject.name}'. Expected forward {expectedDirection1}, got {agentGameObject.transform.forward}.");
             sceneObjects.Add(targetGameObject);
             
             // 2. Rotation to Coordinates
@@ -124,7 +125,8 @@ namespace i5.VirtualAgents
             taskSystem.ScheduleTask(rotationTask2);
             yield return new WaitUntil(() => rotationTask2.IsFinished);
             Vector3 expectedDirection2 = new Vector3(-1, 0, 0);
-            Assert.That(agentGameObject.transform.forward, Is.EqualTo(expectedDirection2).Using(new Vector3EqualityComparer(0.05f)));
+            Assert.That(agentGameObject.transform.forward, Is.EqualTo(expectedDirection2).Using(new Vector3EqualityComparer(0.05f)),
+                $"Agent failed to rotate toward target coordinates {targetCoordinates}. Expected forward {expectedDirection2}, got {agentGameObject.transform.forward}.");
             
             // 3. Rotation by Angle (Relative)
             // The agent is currently facing Left (-90 degrees). 
@@ -133,7 +135,8 @@ namespace i5.VirtualAgents
             taskSystem.ScheduleTask(rotationTask3);
             yield return new WaitUntil(() => rotationTask3.IsFinished);
             Vector3 expectedDirection3 = new Vector3(0, 0, 1);
-            Assert.That(agentGameObject.transform.forward, Is.EqualTo(expectedDirection3).Using(new Vector3EqualityComparer(0.05f)));
+            Assert.That(agentGameObject.transform.forward, Is.EqualTo(expectedDirection3).Using(new Vector3EqualityComparer(0.05f)),
+                $"Agent failed relative rotation by +90 degrees. Expected forward {expectedDirection3}, got {agentGameObject.transform.forward}.");
 
             // 4. Rotation to Angle (Absolute)
             // Rotating TO 180 degrees should make the agent face Backward, regardless of current rotation.
@@ -141,43 +144,55 @@ namespace i5.VirtualAgents
             taskSystem.ScheduleTask(rotationTask4);
             yield return new WaitUntil(() => rotationTask4.IsFinished);
             Vector3 expectedDirection4 = new Vector3(0, 0, -1);
-            Assert.That(agentGameObject.transform.forward, Is.EqualTo(expectedDirection4).Using(new Vector3EqualityComparer(0.05f)));
+            Assert.That(agentGameObject.transform.forward, Is.EqualTo(expectedDirection4).Using(new Vector3EqualityComparer(0.05f)),
+                $"Agent failed absolute rotation to 180 degrees. Expected forward {expectedDirection4}, got {agentGameObject.transform.forward}.");
         }
         
         [UnityTest]
         public IEnumerator VerifyRotationAtDifferentSpeeds()
         {
+            // Use a moderate timeScale so per-frame deltaTime stays small relative to the timing threshold
+            Time.timeScale = 3f;
+
             // Slow rotation time test
-            AgentRotationTask rotationTask = new AgentRotationTask(new Vector3(0, 0, -5) + offset,50);
+            AgentRotationTask rotationTask = new AgentRotationTask(new Vector3(0, 0, -5) + offset, 50);
             taskSystem.ScheduleTask(rotationTask);
+            yield return new WaitUntil(() => rotationTask.State == TaskState.Running);
             float startTimeSlowRotation = Time.time;
             yield return new WaitUntil(() => rotationTask.IsFinished);
             float elapsedTimeSlowRotation = Time.time - startTimeSlowRotation;
-            
+
             // Normal rotation time test
-            rotationTask = new AgentRotationTask(new Vector3(0, 0, 5) + offset,100);
+            rotationTask = new AgentRotationTask(new Vector3(0, 0, 5) + offset, 100);
             taskSystem.ScheduleTask(rotationTask);
+            yield return new WaitUntil(() => rotationTask.State == TaskState.Running);
             float startTimeNormalRotation = Time.time;
             yield return new WaitUntil(() => rotationTask.IsFinished);
             float elapsedTimeNormalRotation = Time.time - startTimeNormalRotation;
-            
+
             // Fast rotation time test
             rotationTask = new AgentRotationTask(new Vector3(0, 0, -5) + offset, 200);
             taskSystem.ScheduleTask(rotationTask);
+            yield return new WaitUntil(() => rotationTask.State == TaskState.Running);
             float startTimeFastRotation = Time.time;
             yield return new WaitUntil(() => rotationTask.IsFinished);
             float elapsedTimeFastRotation = Time.time - startTimeFastRotation;
-            
-            
+
             float threshold = 0.35f;
-            Assert.That(elapsedTimeFastRotation, Is.LessThan(elapsedTimeNormalRotation), "Fast rotation should complete quicker than normal rotation");
-            Assert.That(elapsedTimeNormalRotation, Is.EqualTo(elapsedTimeSlowRotation / 2f).Within(threshold), "Slow rotation should be approximately half the time of normal rotation");
-            Assert.That(elapsedTimeFastRotation, Is.EqualTo(elapsedTimeNormalRotation / 2f).Within(threshold), "Fast rotation should be approximately half the time of normal rotation");
-            
+            Assert.That(elapsedTimeFastRotation, Is.LessThan(elapsedTimeNormalRotation),
+                $"Fast rotation ({elapsedTimeFastRotation:F2}s) should complete quicker than normal rotation ({elapsedTimeNormalRotation:F2}s).");
+            Assert.That(elapsedTimeNormalRotation, Is.EqualTo(elapsedTimeSlowRotation / 2f).Within(threshold),
+                $"Normal rotation ({elapsedTimeNormalRotation:F2}s) should take approximately half the time of slow rotation ({elapsedTimeSlowRotation:F2}s).");
+            Assert.That(elapsedTimeFastRotation, Is.EqualTo(elapsedTimeNormalRotation / 2f).Within(threshold),
+                $"Fast rotation ({elapsedTimeFastRotation:F2}s) should take approximately half the time of normal rotation ({elapsedTimeNormalRotation:F2}s).");
+
             // Check that "Degree per Second" speed setting is applied correctly
-            Assert.That(elapsedTimeSlowRotation, Is.EqualTo(180f/50f).Within(threshold), "Slow rotation should complete in 180/50 seconds");
-            Assert.That(elapsedTimeNormalRotation, Is.EqualTo(180f/100f).Within(threshold), "Normal rotation should complete in 180/100 seconds");
-            Assert.That(elapsedTimeFastRotation, Is.EqualTo(180f/200f).Within(threshold), "Fast rotation should complete in 180/200 seconds");
+            Assert.That(elapsedTimeSlowRotation, Is.EqualTo(180f / 50f).Within(threshold),
+                $"Slow rotation (50 deg/s) should complete 180 deg in ~{180f / 50f:F2}s (actual: {elapsedTimeSlowRotation:F2}s).");
+            Assert.That(elapsedTimeNormalRotation, Is.EqualTo(180f / 100f).Within(threshold),
+                $"Normal rotation (100 deg/s) should complete 180 deg in ~{180f / 100f:F2}s (actual: {elapsedTimeNormalRotation:F2}s).");
+            Assert.That(elapsedTimeFastRotation, Is.EqualTo(180f / 200f).Within(threshold),
+                $"Fast rotation (200 deg/s) should complete 180 deg in ~{180f / 200f:F2}s (actual: {elapsedTimeFastRotation:F2}s).");
         }
         
         [UnityTest]
@@ -194,11 +209,14 @@ namespace i5.VirtualAgents
 
             // Forward vector should remain flat on the XZ plane
             Vector3 expectedDirection = new Vector3(1, 0, 1).normalized; 
-            Assert.That(agentGameObject.transform.forward, Is.EqualTo(expectedDirection).Using(new Vector3EqualityComparer(0.05f)));
+            Assert.That(agentGameObject.transform.forward, Is.EqualTo(expectedDirection).Using(new Vector3EqualityComparer(0.05f)),
+                $"Agent forward direction should remain on the XZ plane when rotating toward an elevated target. Expected {expectedDirection}, got {agentGameObject.transform.forward}.");
             
             // Validate that the agent didn't tilt physically
-            Assert.AreEqual(0f, agentGameObject.transform.rotation.eulerAngles.x, 0.05f);
-            Assert.AreEqual(0f, agentGameObject.transform.rotation.eulerAngles.z, 0.05f);
+            Assert.AreEqual(0f, agentGameObject.transform.rotation.eulerAngles.x, 0.05f,
+                $"Agent should not tilt on the X axis when rotating toward an elevated target (eulerAngles.x = {agentGameObject.transform.rotation.eulerAngles.x:F3}).");
+            Assert.AreEqual(0f, agentGameObject.transform.rotation.eulerAngles.z, 0.05f,
+                $"Agent should not tilt on the Z axis when rotating toward an elevated target (eulerAngles.z = {agentGameObject.transform.rotation.eulerAngles.z:F3}).");
 
             sceneObjects.Add(target);
         }
@@ -216,7 +234,8 @@ namespace i5.VirtualAgents
             yield return new WaitUntil(() => rotationTask.IsFinished);
 
             Vector3 expectedDirection = new Vector3(0, 0, -1);
-            Assert.That(agentGameObject.transform.forward, Is.EqualTo(expectedDirection).Using(new Vector3EqualityComparer(0.05f)));
+            Assert.That(agentGameObject.transform.forward, Is.EqualTo(expectedDirection).Using(new Vector3EqualityComparer(0.05f)),
+                $"Agent should rotate to face target behind it during PointAt. Expected forward {expectedDirection}, got {agentGameObject.transform.forward}.");
 
             sceneObjects.Add(target);
         }
@@ -248,10 +267,13 @@ namespace i5.VirtualAgents
             expectedDirection.y = 0; // Ignore Y axis for rotation
             expectedDirection = expectedDirection.normalized; 
             float remainingDistance = Vector3.Distance(agentGameObject.transform.position, destination);
-            Assert.That(agentGameObject.transform.forward, Is.EqualTo(expectedDirection).Using(new Vector3EqualityComparer(0.1f)));
+            Assert.That(agentGameObject.transform.forward, Is.EqualTo(expectedDirection).Using(new Vector3EqualityComparer(0.1f)),
+                $"Agent should rotate to face destination after GoTo stops at obstacle. Expected forward {expectedDirection}, got {agentGameObject.transform.forward}.");
             // Check that the agent is next to the destination, but not directly at the destination due to the obstacle
-            Assert.That(remainingDistance, Is.GreaterThan(1.0f), "The agent should have stopped short of the destination due to the obstacle.");
-            Assert.That(remainingDistance, Is.LessThan(1.5f), "The agent should have stopped short of the destination due to the obstacle.");
+            Assert.That(remainingDistance, Is.GreaterThan(1.0f),
+                $"The agent should have stopped short of the destination due to the obstacle (remainingDistance={remainingDistance:F2}m, expected > 1.0m).");
+            Assert.That(remainingDistance, Is.LessThan(1.5f),
+                $"The agent should have stopped near the obstacle without getting stuck too far away (remainingDistance={remainingDistance:F2}m, expected < 1.5m).");
             
             // Cleanup
             sceneObjects.Add(obstacle);
