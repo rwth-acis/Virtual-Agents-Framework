@@ -25,7 +25,7 @@ namespace i5.VirtualAgents
         /// <summary>
         /// List of conditions to be met before execution of tasks
         /// </summary>
-        public List<Func<bool>> Preconditions { get; private set; }
+        public List<Func<bool>> Preconditions { get; private set; } = new List<Func<bool>>();
 
         /// <summary>
         /// Creates an empty TaskBundle
@@ -33,7 +33,6 @@ namespace i5.VirtualAgents
         public TaskBundle()
         {
             State = TaskState.Waiting;
-            Preconditions = new List<Func<bool>>();
         }
 
         /// <summary>
@@ -55,7 +54,7 @@ namespace i5.VirtualAgents
         {
             State = TaskState.Waiting;
             AddTasks(tasks);
-            Preconditions = preconditions;
+            Preconditions = preconditions ?? new List<Func<bool>>();
         }
 
         /// <summary>
