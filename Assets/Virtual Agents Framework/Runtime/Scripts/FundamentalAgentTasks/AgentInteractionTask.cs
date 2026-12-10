@@ -510,51 +510,17 @@ namespace i5.VirtualAgents.AgentTasks
                 AssociatedInteractable.OnInteractionContact?.Invoke();
             }
 
-            // Phase 1.5: Freeze at peak if requested (for live Inspector tweaking and debugging)
+            // Freeze at peak if requested (for live Inspector tweaking)
             if (FreezeAtPeak && TargetObject != null)
             {
-                IsFrozenAtPeak = true;
-                while (FreezeAtPeak && TargetObject != null)
-                {
-                    Vector3 currentTargetPos = TargetObject.transform.position;
-                    CalculateBodyIKFactors(agent.transform.position, currentTargetPos, out desiredHipOffset, out desiredHipWeight, out desiredSpineWeight);
-
-                    if (hipIKTarget != null)
-                    {
-                        hipIKTarget.SetPositionAndRotation(initialHipPos + desiredHipOffset, initialHipRot);
-                    }
-                    if (hipConstraint != null)
-                    {
-                        hipConstraint.weight = desiredHipWeight;
-                    }
-                    if (spineConstraint != null)
-                    {
-                        if (spineAimTarget != null)
-                        {
-                            spineAimTarget.position = currentTargetPos;
-                        }
-                        spineConstraint.weight = desiredSpineWeight;
-                    }
-
-                    armConstraint.data.target.SetPositionAndRotation(currentTargetPos, TargetObject.transform.rotation);
-                    armConstraint.weight = MaxWeight;
-
-                    if (leftLegIK != null && leftLegIK.data.target != null)
-                    {
-                        leftLegIK.data.target.SetPositionAndRotation(leftFootPinnedPos, leftFootPinnedRot);
-                        leftLegIK.weight = 1f;
-                    }
-                    if (rightLegIK != null && rightLegIK.data.target != null)
-                    {
-                        rightLegIK.data.target.SetPositionAndRotation(rightFootPinnedPos, rightFootPinnedRot);
-                        rightLegIK.weight = 1f;
-                    }
-
-                    UpdateArmIKHint(agent);
-
-                    yield return null;
-                }
-                IsFrozenAtPeak = false;
+                yield return FreezeAtPeakRoutine(
+                    agent,
+                    () => TargetObject.transform.position,
+                    () => TargetObject.transform.rotation,
+                    () => TargetObject.transform.position,
+                    () => TargetObject != null,
+                    MaxWeight
+                );
             }
 
             // Phase 2: Hold (Interact)

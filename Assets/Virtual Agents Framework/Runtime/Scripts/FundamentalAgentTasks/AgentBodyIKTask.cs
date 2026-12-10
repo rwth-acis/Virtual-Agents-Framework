@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using i5.Toolkit.Core.Utilities;
 using UnityEngine;
@@ -515,12 +516,46 @@ namespace i5.VirtualAgents.AgentTasks
             out float desiredHipWeight,
             out float desiredSpineWeight)
         {
+            CalculateBodyIKFactors(
+                agentPosition,
+                targetHandPos,
+                MaxHipDrop,
+                MaxSpineWeight,
+                GroundReachThreshold,
+                MaxHipForwardShift,
+                MaxHipBackwardShift,
+                ComfortableArmReach,
+                isSitting,
+                initialHipWeight,
+                out desiredHipOffset,
+                out desiredHipWeight,
+                out desiredSpineWeight);
+        }
+
+        /// <summary>
+        /// Calculates desired 3D hip offset, hip constraint weight, and spine aim weight from explicit Body IK limits.
+        /// </summary>
+        public static void CalculateBodyIKFactors(
+            Vector3 agentPosition,
+            Vector3 targetHandPos,
+            float maxHipDrop,
+            float maxSpineWeight,
+            float groundReachThreshold,
+            float maxHipForwardShift,
+            float maxHipBackwardShift,
+            float comfortableArmReach,
+            bool isSitting,
+            float initialHipWeight,
+            out Vector3 desiredHipOffset,
+            out float desiredHipWeight,
+            out float desiredSpineWeight)
+        {
             // Vertical factors
             float targetHeight = targetHandPos.y - agentPosition.y;
-            float threshold = Mathf.Max(0.01f, GroundReachThreshold);
+            float threshold = Mathf.Max(0.01f, groundReachThreshold);
             float heightLinearFactor = Mathf.Clamp01((threshold - targetHeight) / threshold);
             float heightCurvedFactor = Mathf.Pow(heightLinearFactor, 0.85f);
-            float verticalHipDrop = isSitting ? 0f : MaxHipDrop * heightCurvedFactor;
+            float verticalHipDrop = isSitting ? 0f : maxHipDrop * heightCurvedFactor;
 
             // Horizontal (Planar) factors
             Vector3 planarDelta = targetHandPos - agentPosition;
@@ -529,9 +564,9 @@ namespace i5.VirtualAgents.AgentTasks
             Vector3 planarDir = horizontalDist > 0.001f ? planarDelta / horizontalDist : Vector3.forward;
 
             // Extension factor beyond natural comfortable arm reach, scaling with agent arm and lean dimensions
-            float maxReachRange = ComfortableArmReach + MaxHipForwardShift + (ComfortableArmReach * 0.5f);
+            float maxReachRange = comfortableArmReach + maxHipForwardShift + (comfortableArmReach * 0.5f);
             float horizontalStretchFactor = Mathf.Clamp01(
-                (horizontalDist - ComfortableArmReach) / (maxReachRange - ComfortableArmReach)
+                (horizontalDist - comfortableArmReach) / Mathf.Max(0.001f, maxReachRange - comfortableArmReach)
             );
 
             // Pelvis horizontal displacement
@@ -542,12 +577,12 @@ namespace i5.VirtualAgents.AgentTasks
                 {
                     // Counterbalance shift backwards for close ground items to avoid knee collisions
                     float backwardFactor = (0.3f - horizontalDist) / 0.3f;
-                    horizontalHipShift = -planarDir * (backwardFactor * MaxHipBackwardShift);
+                    horizontalHipShift = -planarDir * (backwardFactor * maxHipBackwardShift);
                 }
                 else
                 {
                     // Forward lean shift towards distant targets
-                    horizontalHipShift = planarDir * (horizontalStretchFactor * MaxHipForwardShift);
+                    horizontalHipShift = planarDir * (horizontalStretchFactor * maxHipForwardShift);
                 }
             }
 
@@ -555,7 +590,26 @@ namespace i5.VirtualAgents.AgentTasks
 
             // Combined weights
             desiredHipWeight = isSitting ? initialHipWeight : Mathf.Clamp01(Mathf.Max(heightLinearFactor * 2.5f, horizontalStretchFactor * 1.5f));
-            desiredSpineWeight = Mathf.Clamp01(Mathf.Max(heightCurvedFactor, horizontalStretchFactor)) * MaxSpineWeight;
+            desiredSpineWeight = Mathf.Clamp01(Mathf.Max(heightCurvedFactor, horizontalStretchFactor)) * maxSpineWeight;
+        }
+
+        /// <summary>
+        /// Calculates the hand target orientation when reaching from <paramref name="fromPosition"/> toward <paramref name="targetPosition"/>.
+        /// </summary>
+        public static Quaternion CalculatePickupHandRotation(Vector3 fromPosition, Vector3 targetPosition, Quaternion fallbackRotation)
+        {
+            Vector3 toTarget = targetPosition - fromPosition;
+            if (toTarget.sqrMagnitude > 0.0001f)
+            {
+                Quaternion direction = Quaternion.LookRotation(toTarget);
+                // Adjust direction so that the hand is rotated correctly: formulation preserved for compatibility
+                return Quaternion.Euler(
+                    direction.eulerAngles.x + ((315f - direction.eulerAngles.x) * 2f),
+                    direction.eulerAngles.y - 180f,
+                    direction.eulerAngles.z);
+            }
+
+            return fallbackRotation;
         }
 
         /// <summary>
@@ -624,6 +678,73 @@ namespace i5.VirtualAgents.AgentTasks
             }
 
             UpdateArmIKHint(executingAgent);
+        }
+
+        /// <summary>
+        /// Holds the agent at peak IK pose while <see cref="FreezeAtPeak"/> is enabled,
+        /// live-syncing body IK limits from <see cref="meshSockets"/> each frame when custom limits are not forced.
+        /// </summary>
+        protected IEnumerator FreezeAtPeakRoutine(
+            Agent agent,
+            Func<Vector3> getArmTargetPos,
+            Func<Quaternion> getArmTargetRot,
+            Func<Vector3> getSpineTargetPos,
+            Func<bool> isTargetValid,
+            float armWeight = 1f)
+        {
+            IsFrozenAtPeak = true;
+            while (FreezeAtPeak && agent != null && isTargetValid())
+            {
+                if (meshSockets != null && !HasCustomIKLimits)
+                {
+                    ApplyMeshSocketsDefaults(meshSockets);
+                }
+
+                Vector3 armPos = getArmTargetPos();
+                Quaternion armRot = getArmTargetRot();
+                Vector3 spinePos = getSpineTargetPos();
+
+                CalculateBodyIKFactors(agent.transform.position, armPos,
+                    out Vector3 desiredHipOffset, out float desiredHipWeight, out float desiredSpineWeight);
+
+                if (hipIKTarget != null)
+                {
+                    hipIKTarget.SetPositionAndRotation(initialHipPos + desiredHipOffset, initialHipRot);
+                }
+                if (hipConstraint != null)
+                {
+                    hipConstraint.weight = desiredHipWeight;
+                }
+                if (spineConstraint != null)
+                {
+                    if (spineAimTarget != null)
+                    {
+                        spineAimTarget.position = spinePos;
+                    }
+                    spineConstraint.weight = desiredSpineWeight;
+                }
+
+                if (armConstraint != null && armConstraint.data.target != null)
+                {
+                    armConstraint.data.target.SetPositionAndRotation(armPos, armRot);
+                    armConstraint.weight = armWeight;
+                }
+
+                if (leftLegIK != null && leftLegIK.data.target != null)
+                {
+                    leftLegIK.data.target.SetPositionAndRotation(leftFootPinnedPos, leftFootPinnedRot);
+                    leftLegIK.weight = 1f;
+                }
+                if (rightLegIK != null && rightLegIK.data.target != null)
+                {
+                    rightLegIK.data.target.SetPositionAndRotation(rightFootPinnedPos, rightFootPinnedRot);
+                    rightLegIK.weight = 1f;
+                }
+
+                UpdateArmIKHint(agent);
+                yield return null;
+            }
+            IsFrozenAtPeak = false;
         }
 
         /// <summary>

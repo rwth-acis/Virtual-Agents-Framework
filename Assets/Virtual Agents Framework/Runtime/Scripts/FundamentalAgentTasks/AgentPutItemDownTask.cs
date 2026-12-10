@@ -47,11 +47,6 @@ namespace i5.VirtualAgents.AgentTasks
         public Item ItemBeingPutDown { get; protected set; }
 
         /// <summary>
-        /// Optional debugger component associated with this task.
-        /// </summary>
-        public AgentPutItemDownDebugger Debugger { get; set; }
-
-        /// <summary>
         /// Parameterless constructor required for serialization and behavior tree node instantiation
         /// </summary>
         public AgentPutItemDownTask() : base()
@@ -99,59 +94,9 @@ namespace i5.VirtualAgents.AgentTasks
         {
             base.StartExecution(agent);
 
-            if (Debugger == null)
-            {
-                Debugger = agent.GetComponent<AgentPutItemDownDebugger>();
-            }
-
-            if (Debugger != null)
-            {
-                FreezeAtPeak = Debugger.FreezeAtPeak;
-                Debugger.RegisterActiveTask(this);
-                if (Debugger.OverrideTaskSettings)
-                {
-                    if (Debugger.TargetTransform != null)
-                    {
-                        TargetTransform = Debugger.TargetTransform;
-                    }
-                    else
-                    {
-                        Debugger.TargetTransform = TargetTransform;
-                    }
-
-                    if (Debugger.ItemObject != null)
-                    {
-                        ItemObject = Debugger.ItemObject;
-                    }
-                    else
-                    {
-                        Debugger.ItemObject = ItemObject;
-                    }
-
-                    MinDistanceForPutDown = Debugger.MinDistanceForPutDown;
-                    AnimationSpeed = Debugger.AnimationSpeed;
-                    MaxHipDrop = Debugger.MaxHipDrop;
-                    MaxSpineWeight = Debugger.MaxSpineWeight;
-                    GroundReachThreshold = Debugger.GroundReachThreshold;
-                    MaxHipForwardShift = Debugger.MaxHipForwardShift;
-                    MaxHipBackwardShift = Debugger.MaxHipBackwardShift;
-                    ComfortableArmReach = Debugger.ComfortableArmReach;
-                    MaxArcHeight = Debugger.MaxArcHeight;
-                    HasCustomIKLimits = true;
-                }
-                else
-                {
-                    Debugger.SyncFromTask(this);
-                }
-            }
-
             if (TargetTransform == null)
             {
                 i5Debug.LogError($"[AgentPutItemDownTask] The target transform is null on agent {agent.name}. Cannot put down item. Skipping this task.", this);
-                if (Debugger != null)
-                {
-                    Debugger.NotifyTaskFailed(this);
-                }
                 FinishTaskAsFailed();
                 return;
             }
@@ -159,8 +104,8 @@ namespace i5.VirtualAgents.AgentTasks
             meshSockets = agent.GetComponent<MeshSockets>();
             if (meshSockets == null)
             {
-                Debug.LogWarning($"[AgentPutItemDownTask] Agent {agent.name} has no MeshSockets component. Skipping task.");
-                FinishTask();
+                Debug.LogWarning($"[AgentPutItemDownTask] Agent {agent.name} has no MeshSockets component. Aborting task.");
+                FinishTaskAsFailed();
                 return;
             }
 
@@ -175,10 +120,6 @@ namespace i5.VirtualAgents.AgentTasks
                 if (!ItemObject.TryGetComponent<Item>(out itemToPutDown))
                 {
                     i5Debug.LogError($"[AgentPutItemDownTask] The object {ItemObject.name} does not have an Item component. Skipping task.", this);
-                    if (Debugger != null)
-                    {
-                        Debugger.NotifyTaskFailed(this);
-                    }
                     FinishTaskAsFailed();
                     return;
                 }
@@ -186,10 +127,6 @@ namespace i5.VirtualAgents.AgentTasks
                 if (!meshSockets.TryGetSocket(itemToPutDown, out socketId))
                 {
                     Debug.LogWarning($"[AgentPutItemDownTask] The specified item {ItemObject.name} is not currently attached to any socket on agent {agent.name}. Skipping task.");
-                    if (Debugger != null)
-                    {
-                        Debugger.NotifyTaskFinished(this);
-                    }
                     FinishTask();
                     return;
                 }
@@ -203,10 +140,6 @@ namespace i5.VirtualAgents.AgentTasks
                     if (itemToPutDown == null)
                     {
                         Debug.Log($"[AgentPutItemDownTask] Agent {agent.name} is not currently holding any item to put down. Task completed.");
-                        if (Debugger != null)
-                        {
-                            Debugger.NotifyTaskFinished(this);
-                        }
                         FinishTask();
                         return;
                     }
@@ -226,10 +159,6 @@ namespace i5.VirtualAgents.AgentTasks
             if (distance > MinDistanceForPutDown)
             {
                 Debug.LogWarning($"[AgentPutItemDownTask] Target was not close enough to put down item on agent {agent.name}: {distance} > {MinDistanceForPutDown}");
-                if (Debugger != null)
-                {
-                    Debugger.NotifyTaskFailed(this);
-                }
                 FinishTaskAsFailed();
                 return;
             }
@@ -286,12 +215,7 @@ namespace i5.VirtualAgents.AgentTasks
             float maxReachDuration = Mathf.Max(5f, 10f / Mathf.Max(0.1f, AnimationSpeed));
             float reachTimer = 0f;
 
-            if (Debugger != null && Debugger.InstantReach)
-            {
-                reachTimer = maxReachDuration;
-            }
-
-            // Phase 1: Reach out smoothly to place item at TargetTransform, dynamically crouching, leaning, and bending as necessary
+            // Reach out smoothly to place item at TargetTransform, dynamically crouching, leaning, and bending as necessary
             while (TargetTransform != null && reachTimer < maxReachDuration)
             {
                 reachTimer += Time.deltaTime;
@@ -341,93 +265,24 @@ namespace i5.VirtualAgents.AgentTasks
                 UpdateArmIKHint(agent);
             }
 
-            // Phase 1.5: Freeze at peak if requested, allowing live dynamic adjustment of all settings
-            bool shouldFreeze = FreezeAtPeak || (Debugger != null && Debugger.FreezeAtPeak);
-            if (shouldFreeze && TargetTransform != null)
+            // Freeze at peak if requested (for live Inspector tweaking)
+            if (FreezeAtPeak && TargetTransform != null)
             {
-                IsFrozenAtPeak = true;
-                if (Debugger != null)
-                {
-                    Debugger.NotifyPeakReached(this);
-                }
-
-                while ((FreezeAtPeak || (Debugger != null && Debugger.FreezeAtPeak)) && TargetTransform != null)
-                {
-                    if (Debugger != null)
-                    {
-                        MaxHipDrop = Debugger.MaxHipDrop;
-                        MaxSpineWeight = Debugger.MaxSpineWeight;
-                        GroundReachThreshold = Debugger.GroundReachThreshold;
-                        MaxHipForwardShift = Debugger.MaxHipForwardShift;
-                        MaxHipBackwardShift = Debugger.MaxHipBackwardShift;
-                        ComfortableArmReach = Debugger.ComfortableArmReach;
-                        MaxArcHeight = Debugger.MaxArcHeight;
-                        HasCustomIKLimits = true;
-                        if (Debugger.TargetTransform != null)
-                        {
-                            TargetTransform = Debugger.TargetTransform;
-                        }
-                    }
-
-                    Vector3 targetHandPos = TargetTransform.position + (TargetTransform.rotation * localHandOffset);
-                    Quaternion targetHandRot = TargetTransform.rotation * localHandRot;
-
-                    CalculateBodyIKFactors(agent.transform.position, targetHandPos, out desiredHipOffset, out desiredHipWeight, out desiredSpineWeight);
-
-                    if (hipIKTarget != null)
-                    {
-                        hipIKTarget.SetPositionAndRotation(initialHipPos + desiredHipOffset, initialHipRot);
-                    }
-                    if (hipConstraint != null)
-                    {
-                        hipConstraint.weight = desiredHipWeight;
-                    }
-                    if (spineConstraint != null)
-                    {
-                        if (spineAimTarget != null)
-                        {
-                            spineAimTarget.position = TargetTransform.position;
-                        }
-                        spineConstraint.weight = desiredSpineWeight;
-                    }
-
-                    armConstraint.data.target.SetPositionAndRotation(targetHandPos, targetHandRot);
-                    armConstraint.weight = 1f;
-
-                    if (leftLegIK != null && leftLegIK.data.target != null)
-                    {
-                        leftLegIK.data.target.SetPositionAndRotation(leftFootPinnedPos, leftFootPinnedRot);
-                        leftLegIK.weight = 1f;
-                    }
-                    if (rightLegIK != null && rightLegIK.data.target != null)
-                    {
-                        rightLegIK.data.target.SetPositionAndRotation(rightFootPinnedPos, rightFootPinnedRot);
-                        rightLegIK.weight = 1f;
-                    }
-
-                    UpdateArmIKHint(agent);
-
-                    yield return null;
-                }
-
-                IsFrozenAtPeak = false;
-                if (Debugger != null)
-                {
-                    Debugger.NotifyPeakExited(this);
-                }
+                yield return FreezeAtPeakRoutine(
+                    agent,
+                    () => TargetTransform.position + (TargetTransform.rotation * localHandOffset),
+                    () => TargetTransform.rotation * localHandRot,
+                    () => TargetTransform.position,
+                    () => TargetTransform != null
+                );
             }
 
-            // Phase 2: Detach from socket and position precisely at TargetTransform
+            // Detach from socket and position precisely at TargetTransform
             PlaceAndReleaseItem(item);
 
-            // Phase 3: Retract arm, hips, spine, and leg constraints smoothly back to idle pose
-            float currentAnimSpeed = Debugger != null ? Debugger.AnimationSpeed : AnimationSpeed;
-            yield return RetractBodyIKRoutine(currentAnimSpeed);
+            // Retract arm, hips, spine, and leg constraints smoothly back to idle pose
+            yield return RetractBodyIKRoutine(AnimationSpeed);
 
-            if (Debugger != null)
-            {
-                Debugger.NotifyTaskFinished(this);
-            }
             FinishTask();
         }
 
@@ -477,16 +332,6 @@ namespace i5.VirtualAgents.AgentTasks
                 }
             }
             return null;
-        }
-
-        public override void StopExecution()
-        {
-            base.StopExecution();
-
-            if (Debugger != null)
-            {
-                Debugger.NotifyTaskStopped(this);
-            }
         }
 
         public override void Serialize(SerializationDataContainer serializer)

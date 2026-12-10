@@ -79,6 +79,7 @@ namespace i5.VirtualAgents
 
         [Header("Default Body IK Settings")]
         [Tooltip("Maximum distance in meters the hips can drop to get closer to the ground when reaching down.")]
+        [Range(0f, 2f)]
         [SerializeField] private float defaultMaxHipDrop = 0.5f;
 
         [Tooltip("Maximum weight of the Spine Multi-Aim Constraint when bending down towards the ground.")]
@@ -86,18 +87,23 @@ namespace i5.VirtualAgents
         [SerializeField] private float defaultMaxSpineWeight = 0.6f;
 
         [Tooltip("Height threshold above ground (in meters) below which the agent starts adjusting hips and spine.")]
+        [Range(0f, 2.5f)]
         [SerializeField] private float defaultGroundReachThreshold = 1.3f;
 
         [Tooltip("Maximum distance in meters the hips can shift horizontally forward towards distant targets.")]
+        [Range(0f, 1f)]
         [SerializeField] private float defaultMaxHipForwardShift = 0.25f;
 
         [Tooltip("Maximum distance in meters the hips can shift backward (counterbalance) for close, low targets.")]
+        [Range(0f, 1f)]
         [SerializeField] private float defaultMaxHipBackwardShift = 0.15f;
 
         [Tooltip("Horizontal distance from the agent within which the arm can reach without requiring torso leaning.")]
+        [Range(0.05f, 1.5f)]
         [SerializeField] private float defaultComfortableArmReach = 0.5f;
 
         [Tooltip("Maximum vertical elevation of the reach trajectory arc for horizontal clearance.")]
+        [Range(0f, 0.5f)]
         [SerializeField] private float defaultMaxArcHeight = 0.12f;
 
         public float DefaultMaxHipDrop
@@ -154,6 +160,17 @@ namespace i5.VirtualAgents
         private void Awake()
         {
             InitializeSocketMap();
+        }
+
+        private void OnValidate()
+        {
+            defaultMaxHipDrop = Mathf.Max(0f, defaultMaxHipDrop);
+            defaultMaxSpineWeight = Mathf.Clamp01(defaultMaxSpineWeight);
+            defaultGroundReachThreshold = Mathf.Max(0f, defaultGroundReachThreshold);
+            defaultMaxHipForwardShift = Mathf.Max(0f, defaultMaxHipForwardShift);
+            defaultMaxHipBackwardShift = Mathf.Max(0f, defaultMaxHipBackwardShift);
+            defaultComfortableArmReach = Mathf.Max(0.01f, defaultComfortableArmReach);
+            defaultMaxArcHeight = Mathf.Max(0f, defaultMaxArcHeight);
         }
 
         // Initializes the component and collects the MeshSockets

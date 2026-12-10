@@ -36,8 +36,12 @@ When an item with a `Rigidbody` is attached or detached, <xref:i5.VirtualAgents.
 Items can also be placed specifically at a target transform using <xref:i5.VirtualAgents.AgentTasks.AgentPutItemDownTask> or the shortcuts <xref:i5.VirtualAgents.ScheduleBasedExecution.TaskActions.PutItemDown*> and <xref:i5.VirtualAgents.ScheduleBasedExecution.TaskActions.GoToAndPutItemDown*>.
 This acts as the reverse of the pickup task: the agent smoothly reaches with inverse kinematics (IK) to position the carried item at the target transform, detaches it, and retracts the arm back to the resting pose. If the agent is not currently holding an item, the task completes gracefully without failing.
 
-### Debugging Put Down Tasks
-To interactively test and tune inverse kinematics parameters (`MaxHipDrop`, `MaxSpineWeight`, `GroundReachThreshold`, etc.), attach the <xref:i5.VirtualAgents.AgentTasks.AgentPutItemDownDebugger> component to an agent. When this component is present on the agent, <xref:i5.VirtualAgents.AgentTasks.AgentPutItemDownTask> freezes at the peak of the IK animation, allowing live tweaking of all parameters and target positions in the Inspector in real time. Clicking **Unfreeze & Complete Task** in the Inspector resumes execution to place the item and smoothly retract.
+### Tuning Body IK Settings
+Each agent model has slightly different proportions, so the default Body IK parameters (`Default Max Hip Drop`, `Default Max Spine Weight`, `Default Ground Reach Threshold`, hip shifts, arm reach, and arc height) can be adjusted directly on the agent's <xref:i5.VirtualAgents.MeshSockets> component. To preview and tune these values interactively in Edit Mode:
+1. Select an agent instance in a Scene (or open its prefab in Prefab Mode) and inspect its <xref:i5.VirtualAgents.MeshSockets> component.
+2. In the **Body IK Edit Mode Preview** section, choose **Preview Task** (`PickUp` or `PutDown`) and **Preview Arm** (`RightHand` or `LeftHand`), then click **Start Edit Mode Preview**.
+3. Adjust the `Default Body IK Settings` sliders, scrub **Reach Progress**, or drag the cyan **Body IK Target** handle in the Scene View (or use the `Floor` / `Table` / `Far` presets or assign a scene target Transform / <xref:i5.VirtualAgents.Item>) to inspect the reach pose live. Note that `Default Max Arc Height` applies only to curved reach trajectories during Play Mode.
+4. Click **Stop Preview** when done—your tuned `Default Body IK Settings` stay saved directly on the component/prefab, while all temporary bone poses and rig weights automatically reset.
 
 
 ## Requirements
@@ -55,12 +59,13 @@ The framework contains an example scene that demonstrates the ability to pick up
 
 The samples contain a `ItemController` that controls the movement of the items in the scene, moving them in squares as long as there are not picked up.
 It also listens to the items <xref:i5.VirtualAgents.Item.dropEvent> and activates the Rigidbody physics of the sword item when the event is invoked.
-The `ItemPickUpSampleController` first adds a movement task and a pickup task for each item in the scene, as defined in the controller object.
-Two swords will be picked up by the right hand, the first one gets attached to the hand socket, while the second one gets attached to the spine socket.
-The third item is a ring that gets picked up and attached to the left hand.
-The last item is a pill formed item, that will be picked up and held in the left hand.
-After that the first item is dropped at a specified point.
-The second item is dropped by calling the method that drops all items at a specific point.
+The `ItemPickUpSampleController` schedules pickup, put-down, and drop tasks for the items in the scene, as defined in the controller object:
+1. The first item (a sword) is picked up into the `RightHand` socket and then placed down at a target transform via <xref:i5.VirtualAgents.ScheduleBasedExecution.TaskActions.GoToAndPutItemDown*>.
+2. The second item is picked up and attached to the `LeftBack` socket.
+3. The third item is picked up and attached to the `RightLowerArm` socket.
+4. Any remaining items are picked up into the `RightHand` socket.
+5. Next, the second item is dropped at a specified point via <xref:i5.VirtualAgents.ScheduleBasedExecution.TaskActions.GoToAndDropItem*>.
+6. Finally, all remaining held items are dropped at another point before the agent walks away.
 
 ## [Adaptive Gaze](adaptive-gaze.md)
 

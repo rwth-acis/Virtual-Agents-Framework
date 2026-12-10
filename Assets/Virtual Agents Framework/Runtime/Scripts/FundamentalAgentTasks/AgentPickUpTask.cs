@@ -207,18 +207,10 @@ namespace i5.VirtualAgents.AgentTasks
                 UpdateBodyConstraints(currentGrabPos, desiredHipWeight, desiredSpineWeight, Time.deltaTime * AnimationSpeed);
 
                 // Calculate direction from which grabTarget is approached
-                Vector3 toTarget = currentGrabPos - armConstraint.data.tip.position;
-                Quaternion direction;
-                if (toTarget.sqrMagnitude > 0.0001f)
-                {
-                    direction = Quaternion.LookRotation(toTarget);
-                    // Adjust direction so that the hand is rotated correctly: formulation preserved for compatibility
-                    direction = Quaternion.Euler(direction.eulerAngles.x + ((315f - direction.eulerAngles.x) * 2f), direction.eulerAngles.y - 180f, direction.eulerAngles.z);
-                }
-                else
-                {
-                    direction = armConstraint.data.target.rotation;
-                }
+                Quaternion direction = CalculatePickupHandRotation(
+                    armConstraint.data.tip.position,
+                    currentGrabPos,
+                    armConstraint.data.target.rotation);
 
                 // Smoothly interpolate arm target directly towards the object
                 armConstraint.data.target.position = Vector3.Lerp(armConstraint.data.target.position, currentGrabPos, Time.deltaTime * AnimationSpeed);
@@ -252,51 +244,16 @@ namespace i5.VirtualAgents.AgentTasks
                 UpdateArmIKHint(agent);
             }
 
-            // Freeze at peak if requested (for live Inspector tweaking and debugging)
+            // Freeze at peak if requested (for live Inspector tweaking)
             if (FreezeAtPeak && grabTarget != null)
             {
-                IsFrozenAtPeak = true;
-                while (FreezeAtPeak && grabTarget != null)
-                {
-                    Vector3 currentGrabPos = grabTarget.position;
-                    CalculateBodyIKFactors(agent.transform.position, currentGrabPos, out desiredHipOffset, out desiredHipWeight, out desiredSpineWeight);
-
-                    if (hipIKTarget != null)
-                    {
-                        hipIKTarget.SetPositionAndRotation(initialHipPos + desiredHipOffset, initialHipRot);
-                    }
-                    if (hipConstraint != null)
-                    {
-                        hipConstraint.weight = desiredHipWeight;
-                    }
-                    if (spineConstraint != null)
-                    {
-                        if (spineAimTarget != null)
-                        {
-                            spineAimTarget.position = currentGrabPos;
-                        }
-                        spineConstraint.weight = desiredSpineWeight;
-                    }
-
-                    armConstraint.data.target.SetPositionAndRotation(currentGrabPos, armConstraint.data.target.rotation);
-                    armConstraint.weight = 1f;
-
-                    if (leftLegIK != null && leftLegIK.data.target != null)
-                    {
-                        leftLegIK.data.target.SetPositionAndRotation(leftFootPinnedPos, leftFootPinnedRot);
-                        leftLegIK.weight = 1f;
-                    }
-                    if (rightLegIK != null && rightLegIK.data.target != null)
-                    {
-                        rightLegIK.data.target.SetPositionAndRotation(rightFootPinnedPos, rightFootPinnedRot);
-                        rightLegIK.weight = 1f;
-                    }
-
-                    UpdateArmIKHint(agent);
-
-                    yield return null;
-                }
-                IsFrozenAtPeak = false;
+                yield return FreezeAtPeakRoutine(
+                    agent,
+                    () => grabTarget.position,
+                    () => armConstraint.data.target.rotation,
+                    () => grabTarget.position,
+                    () => grabTarget != null
+                );
             }
 
             // Attach object to mesh socket
