@@ -25,10 +25,9 @@ namespace i5.VirtualAgents.Examples
         public Agent ActiveAgent => activeAgent;
         public int CurrentAgentIndex => currentAgentIndex;
         public ScheduleBasedTaskSystem CurrentTaskSystem => taskSystem;
-        public bool IsPaused => isPaused;
+        public bool IsPaused => taskSystem != null && taskSystem.TaskManagers.TryGetValue("Base Layer", out AgentTaskManager baseManager) && !baseManager.IsActive;
 
         private int currentAgentIndex;
-        private bool isPaused;
         private int previousAgentTypeId;
 
         [Header("Interactables & Waypoints")]
@@ -318,6 +317,7 @@ namespace i5.VirtualAgents.Examples
             AgentBaseTask sitTask = taskSystem.Tasks.GoToAndSit(wheelchair);
             sitTask.OnTaskFinished += () =>
             {
+                if (sitTask.State != TaskState.Success) return;
                 wheelchair.GetComponent<TireAnimation>().agent = navMeshAgent;
                 wheelchair.GetComponent<NavMeshObstacle>().enabled = false;
                 if (navMeshAgent.agentTypeID != wheelchairNavMeshSurface.agentTypeID)
@@ -336,6 +336,7 @@ namespace i5.VirtualAgents.Examples
             AgentBaseTask standUpTask = taskSystem.Tasks.StandUp(wheelchair);
             standUpTask.OnTaskFinished += () =>
             {
+                if (standUpTask.State != TaskState.Success) return;
                 wheelchair.GetComponent<TireAnimation>().agent = null;
                 wheelchair.GetComponent<NavMeshObstacle>().enabled = true;
                 navMeshAgent.agentTypeID = previousAgentTypeId;
@@ -456,12 +457,12 @@ namespace i5.VirtualAgents.Examples
 
         public void TogglePause()
         {
-            isPaused = !isPaused;
+            bool nextPaused = !IsPaused;
             foreach (AgentTaskManager manager in taskSystem.TaskManagers.Values)
             {
-                manager.IsActive = !isPaused;
+                manager.IsActive = !nextPaused;
             }
-            NotifyAction(isPaused ? "Paused task execution" : "Resumed task execution",
+            NotifyAction(nextPaused ? "Paused task execution" : "Resumed task execution",
                 "foreach (var manager in taskSystem.TaskManagers.Values) manager.IsActive = !isPaused;");
         }
 
