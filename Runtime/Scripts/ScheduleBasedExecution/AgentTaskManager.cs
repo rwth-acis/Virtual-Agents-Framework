@@ -277,6 +277,7 @@ namespace i5.VirtualAgents.ScheduleBasedExecution
         /// <param name="clearCurrentTask">Determines whether the current task should be aborted as well</param>
         public void Clear(bool clearCurrentTask)
         {
+            var queuedTasks = queue.taskQueue.Select(entry => entry.task).ToList();
             queue.Clear();
             if (clearCurrentTask)
             {
@@ -287,6 +288,10 @@ namespace i5.VirtualAgents.ScheduleBasedExecution
                 }
                 CurrentState = TaskManagerState.idle;
             }
+            foreach (IAgentTask task in queuedTasks)
+            {
+                task?.Abort();
+            }
             lastTask = null;
         }
 
@@ -296,10 +301,15 @@ namespace i5.VirtualAgents.ScheduleBasedExecution
         /// <param name="task">The task to be removed</param>
         public void RemoveTask(IAgentTask task)
         {
+            bool wasQueued = queue.taskQueue.Any(entry => entry.task == task);
             queue.RemoveTask(task);
             if (CurrentTask == task)
             {
                 Abort();
+            }
+            else if (wasQueued)
+            {
+                task?.Abort();
             }
         }
 
