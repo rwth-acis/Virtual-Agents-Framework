@@ -40,7 +40,7 @@ namespace i5.VirtualAgents
         // Variable to track rotation delta
         private float lastRotationY;
 
-        void Start()
+        private void Start()
         {
             // Calculate Track Width and Rear Radius
             if (leftTire != null && rightTire != null)
@@ -80,7 +80,7 @@ namespace i5.VirtualAgents
             return 0.3f;
         }
 
-        void LateUpdate()
+        private void LateUpdate()
         {
             if (agent != null && agent.isActiveAndEnabled)
             {
