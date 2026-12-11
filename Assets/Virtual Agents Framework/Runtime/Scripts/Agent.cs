@@ -145,17 +145,17 @@ namespace i5.VirtualAgents
         /// <summary>
         /// Stores the original updatePosition setting of the NavMeshAgent before sitting down.
         /// </summary>
-        public bool SavedNavMeshUpdatePosition { get; set; } = true;
+        public bool SavedNavMeshUpdatePosition { get; private set; } = true;
 
         /// <summary>
         /// Stores the original avoidancePriority setting of the NavMeshAgent before sitting down.
         /// </summary>
-        public int SavedNavMeshAvoidancePriority { get; set; } = 50;
+        public int SavedNavMeshAvoidancePriority { get; private set; } = 50;
 
         /// <summary>
         /// Indicates whether NavMeshAgent settings were saved when sitting down.
         /// </summary>
-        public bool HasSavedNavMeshSettings { get; set; } = false;
+        public bool HasSavedNavMeshSettings { get; private set; } = false;
 
         /// <summary>
         /// Saves the agent's current NavMeshAgent updatePosition and avoidancePriority,
@@ -164,17 +164,19 @@ namespace i5.VirtualAgents
         /// </summary>
         public void LockNavMeshForSitting()
         {
-            if (TryGetComponent(out NavMeshAgent navAgent))
+            if (navMeshAgent == null && !TryGetComponent(out navMeshAgent))
             {
-                if (!HasSavedNavMeshSettings)
-                {
-                    SavedNavMeshUpdatePosition = navAgent.updatePosition;
-                    SavedNavMeshAvoidancePriority = navAgent.avoidancePriority;
-                    HasSavedNavMeshSettings = true;
-                }
-                navAgent.updatePosition = false;
-                navAgent.avoidancePriority = 0;
+                return;
             }
+
+            if (!HasSavedNavMeshSettings)
+            {
+                SavedNavMeshUpdatePosition = navMeshAgent.updatePosition;
+                SavedNavMeshAvoidancePriority = navMeshAgent.avoidancePriority;
+                HasSavedNavMeshSettings = true;
+            }
+            navMeshAgent.updatePosition = false;
+            navMeshAgent.avoidancePriority = 0;
         }
 
         /// <summary>
@@ -183,12 +185,19 @@ namespace i5.VirtualAgents
         /// </summary>
         public void RestoreNavMeshAfterSitting()
         {
-            if (HasSavedNavMeshSettings && TryGetComponent(out NavMeshAgent navAgent))
+            if (!HasSavedNavMeshSettings)
             {
-                navAgent.updatePosition = SavedNavMeshUpdatePosition;
-                navAgent.avoidancePriority = SavedNavMeshAvoidancePriority;
-                HasSavedNavMeshSettings = false;
+                return;
             }
+
+            if (navMeshAgent == null && !TryGetComponent(out navMeshAgent))
+            {
+                return;
+            }
+
+            navMeshAgent.updatePosition = SavedNavMeshUpdatePosition;
+            navMeshAgent.avoidancePriority = SavedNavMeshAvoidancePriority;
+            HasSavedNavMeshSettings = false;
         }
 
         /// <summary>
