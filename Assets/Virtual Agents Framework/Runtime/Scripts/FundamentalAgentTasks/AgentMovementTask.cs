@@ -312,15 +312,19 @@ namespace i5.VirtualAgents.AgentTasks
 		/// </summary>
 		public override void Abort()
 		{
+			if (State != TaskState.Running && State != TaskState.Waiting)
+			{
+				return;
+			}
+
 			if (isStandingUp && standUpTask != null)
 			{
 				standUpTask.Abort();
 			}
-			if (navMeshAgent != null)
-			{
-				StopExecution();
-			}
-			State = TaskState.Aborted;
+			isStandingUp = false;
+			standUpTask = null;
+
+			base.Abort();
 		}
 
 		/// <summary>

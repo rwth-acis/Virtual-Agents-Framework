@@ -412,21 +412,47 @@ namespace i5.VirtualAgents.AgentTasks
 
         public override void Abort()
         {
-            if (executingAgent != null && executingAgent.CurrentChair == Chair && !finished)
+            if (State != TaskState.Running && State != TaskState.Waiting)
             {
-                executingAgent.CurrentChair = null;
-                if (Chair != null && Chair.CurrentOccupant == executingAgent)
-                {
-                    Chair.CurrentOccupant = null;
-                }
-                if (Chair != null && Chair.ReservedBy == executingAgent)
-                {
-                    Chair.ReservedBy = null;
-                }
-                executingAgent.RestoreNavMeshAfterSitting();
+                return;
             }
-            StopExecution();
-            State = TaskState.Aborted;
+
+            if (State == TaskState.Running && executingAgent != null && !finished)
+            {
+                Animator animator = executingAgent.GetComponent<Animator>();
+                if (animator != null)
+                {
+                    animator.SetBool(Sitting, false);
+                }
+                if (leftLegIK != null)
+                {
+                    leftLegIK.weight = 0f;
+                }
+                if (rightLegIK != null)
+                {
+                    rightLegIK.weight = 0f;
+                }
+                if (hipConstraint != null)
+                {
+                    hipConstraint.weight = 0f;
+                }
+
+                if (executingAgent.CurrentChair == Chair)
+                {
+                    executingAgent.CurrentChair = null;
+                    if (Chair != null && Chair.CurrentOccupant == executingAgent)
+                    {
+                        Chair.CurrentOccupant = null;
+                    }
+                    if (Chair != null && Chair.ReservedBy == executingAgent)
+                    {
+                        Chair.ReservedBy = null;
+                    }
+                    executingAgent.RestoreNavMeshAfterSitting();
+                }
+            }
+
+            base.Abort();
         }
 
         public override void Reset()

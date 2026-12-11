@@ -231,12 +231,19 @@ namespace i5.VirtualAgents.AgentTasks
 
         public override void Abort()
         {
+            if (State != TaskState.Running && State != TaskState.Waiting)
+            {
+                return;
+            }
+
             if (isStandingUp && standUpTask != null)
             {
                 standUpTask.Abort();
             }
-            StopExecution();
-            State = TaskState.Aborted;
+            isStandingUp = false;
+            standUpTask = null;
+
+            base.Abort();
         }
 
         public override void Reset()
