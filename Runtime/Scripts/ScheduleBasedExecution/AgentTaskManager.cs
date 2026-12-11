@@ -168,6 +168,11 @@ namespace i5.VirtualAgents.ScheduleBasedExecution
                         }
                         CurrentTask = null;
                     }
+                    else if (taskState == TaskState.Aborted)
+                    {
+                        CurrentTask = null;
+                        CurrentState = TaskManagerState.idle;
+                    }
                     break;
             }
         }
