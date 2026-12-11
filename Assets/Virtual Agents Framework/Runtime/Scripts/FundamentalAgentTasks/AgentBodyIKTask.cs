@@ -23,6 +23,14 @@ namespace i5.VirtualAgents.AgentTasks
         private float comfortableArmReach = 0.5f;
         private float maxArcHeight = 0.12f;
 
+        private bool hasCustomMaxHipDrop;
+        private bool hasCustomMaxSpineWeight;
+        private bool hasCustomGroundReachThreshold;
+        private bool hasCustomMaxHipForwardShift;
+        private bool hasCustomMaxHipBackwardShift;
+        private bool hasCustomComfortableArmReach;
+        private bool hasCustomMaxArcHeight;
+
         /// <summary>
         /// Speed of IK reaching and retracting animations
         /// </summary>
@@ -65,7 +73,11 @@ namespace i5.VirtualAgents.AgentTasks
         public float MaxHipDrop
         {
             get => maxHipDrop;
-            set => maxHipDrop = Mathf.Max(0f, value);
+            set
+            {
+                maxHipDrop = Mathf.Max(0f, value);
+                hasCustomMaxHipDrop = true;
+            }
         }
 
         /// <summary>
@@ -74,7 +86,11 @@ namespace i5.VirtualAgents.AgentTasks
         public float MaxSpineWeight
         {
             get => maxSpineWeight;
-            set => maxSpineWeight = Mathf.Clamp01(value);
+            set
+            {
+                maxSpineWeight = Mathf.Clamp01(value);
+                hasCustomMaxSpineWeight = true;
+            }
         }
 
         /// <summary>
@@ -83,7 +99,11 @@ namespace i5.VirtualAgents.AgentTasks
         public float GroundReachThreshold
         {
             get => groundReachThreshold;
-            set => groundReachThreshold = Mathf.Max(0f, value);
+            set
+            {
+                groundReachThreshold = Mathf.Max(0f, value);
+                hasCustomGroundReachThreshold = true;
+            }
         }
 
         /// <summary>
@@ -92,7 +112,11 @@ namespace i5.VirtualAgents.AgentTasks
         public float MaxHipForwardShift
         {
             get => maxHipForwardShift;
-            set => maxHipForwardShift = Mathf.Max(0f, value);
+            set
+            {
+                maxHipForwardShift = Mathf.Max(0f, value);
+                hasCustomMaxHipForwardShift = true;
+            }
         }
 
         /// <summary>
@@ -101,7 +125,11 @@ namespace i5.VirtualAgents.AgentTasks
         public float MaxHipBackwardShift
         {
             get => maxHipBackwardShift;
-            set => maxHipBackwardShift = Mathf.Max(0f, value);
+            set
+            {
+                maxHipBackwardShift = Mathf.Max(0f, value);
+                hasCustomMaxHipBackwardShift = true;
+            }
         }
 
         /// <summary>
@@ -110,7 +138,11 @@ namespace i5.VirtualAgents.AgentTasks
         public float ComfortableArmReach
         {
             get => comfortableArmReach;
-            set => comfortableArmReach = Mathf.Max(0.01f, value);
+            set
+            {
+                comfortableArmReach = Mathf.Max(0.01f, value);
+                hasCustomComfortableArmReach = true;
+            }
         }
 
         /// <summary>
@@ -119,7 +151,11 @@ namespace i5.VirtualAgents.AgentTasks
         public float MaxArcHeight
         {
             get => maxArcHeight;
-            set => maxArcHeight = Mathf.Max(0f, value);
+            set
+            {
+                maxArcHeight = Mathf.Max(0f, value);
+                hasCustomMaxArcHeight = true;
+            }
         }
 
         /// <summary>
@@ -169,22 +205,22 @@ namespace i5.VirtualAgents.AgentTasks
 
         public AgentBodyIKTask(
             float animationSpeed = 2f,
-            float maxHipDrop = 0.5f,
-            float maxSpineWeight = 0.6f,
-            float groundReachThreshold = 1.3f,
-            float maxHipForwardShift = 0.25f,
-            float maxHipBackwardShift = 0.15f,
-            float comfortableArmReach = 0.5f,
-            float maxArcHeight = 0.12f) : base()
+            float? maxHipDrop = null,
+            float? maxSpineWeight = null,
+            float? groundReachThreshold = null,
+            float? maxHipForwardShift = null,
+            float? maxHipBackwardShift = null,
+            float? comfortableArmReach = null,
+            float? maxArcHeight = null) : base()
         {
             AnimationSpeed = animationSpeed;
-            MaxHipDrop = maxHipDrop;
-            MaxSpineWeight = maxSpineWeight;
-            GroundReachThreshold = groundReachThreshold;
-            MaxHipForwardShift = maxHipForwardShift;
-            MaxHipBackwardShift = maxHipBackwardShift;
-            ComfortableArmReach = comfortableArmReach;
-            MaxArcHeight = maxArcHeight;
+            if (maxHipDrop.HasValue) MaxHipDrop = maxHipDrop.Value;
+            if (maxSpineWeight.HasValue) MaxSpineWeight = maxSpineWeight.Value;
+            if (groundReachThreshold.HasValue) GroundReachThreshold = groundReachThreshold.Value;
+            if (maxHipForwardShift.HasValue) MaxHipForwardShift = maxHipForwardShift.Value;
+            if (maxHipBackwardShift.HasValue) MaxHipBackwardShift = maxHipBackwardShift.Value;
+            if (comfortableArmReach.HasValue) ComfortableArmReach = comfortableArmReach.Value;
+            if (maxArcHeight.HasValue) MaxArcHeight = maxArcHeight.Value;
         }
 
         /// <summary>
@@ -231,13 +267,19 @@ namespace i5.VirtualAgents.AgentTasks
             {
                 if (animator != null)
                 {
-                    meshSockets.TwoBoneIKConstraintLeftArm.data.root = animator.GetBoneTransform(HumanBodyBones.LeftUpperArm);
-                    meshSockets.TwoBoneIKConstraintLeftArm.data.mid = animator.GetBoneTransform(HumanBodyBones.LeftLowerArm);
-                    meshSockets.TwoBoneIKConstraintLeftArm.data.tip = animator.GetBoneTransform(HumanBodyBones.LeftHand);
+                    if (meshSockets.TwoBoneIKConstraintLeftArm != null)
+                    {
+                        meshSockets.TwoBoneIKConstraintLeftArm.data.root = animator.GetBoneTransform(HumanBodyBones.LeftUpperArm);
+                        meshSockets.TwoBoneIKConstraintLeftArm.data.mid = animator.GetBoneTransform(HumanBodyBones.LeftLowerArm);
+                        meshSockets.TwoBoneIKConstraintLeftArm.data.tip = animator.GetBoneTransform(HumanBodyBones.LeftHand);
+                    }
 
-                    meshSockets.TwoBoneIKConstraintRightArm.data.root = animator.GetBoneTransform(HumanBodyBones.RightUpperArm);
-                    meshSockets.TwoBoneIKConstraintRightArm.data.mid = animator.GetBoneTransform(HumanBodyBones.RightLowerArm);
-                    meshSockets.TwoBoneIKConstraintRightArm.data.tip = animator.GetBoneTransform(HumanBodyBones.RightHand);
+                    if (meshSockets.TwoBoneIKConstraintRightArm != null)
+                    {
+                        meshSockets.TwoBoneIKConstraintRightArm.data.root = animator.GetBoneTransform(HumanBodyBones.RightUpperArm);
+                        meshSockets.TwoBoneIKConstraintRightArm.data.mid = animator.GetBoneTransform(HumanBodyBones.RightLowerArm);
+                        meshSockets.TwoBoneIKConstraintRightArm.data.tip = animator.GetBoneTransform(HumanBodyBones.RightHand);
+                    }
                     needsRigRebuild = true;
                 }
             }
@@ -491,13 +533,13 @@ namespace i5.VirtualAgents.AgentTasks
                 return;
             }
 
-            MaxHipDrop = sockets.DefaultMaxHipDrop;
-            MaxSpineWeight = sockets.DefaultMaxSpineWeight;
-            GroundReachThreshold = sockets.DefaultGroundReachThreshold;
-            MaxHipForwardShift = sockets.DefaultMaxHipForwardShift;
-            MaxHipBackwardShift = sockets.DefaultMaxHipBackwardShift;
-            ComfortableArmReach = sockets.DefaultComfortableArmReach;
-            MaxArcHeight = sockets.DefaultMaxArcHeight;
+            if (!hasCustomMaxHipDrop) maxHipDrop = Mathf.Max(0f, sockets.DefaultMaxHipDrop);
+            if (!hasCustomMaxSpineWeight) maxSpineWeight = Mathf.Clamp01(sockets.DefaultMaxSpineWeight);
+            if (!hasCustomGroundReachThreshold) groundReachThreshold = Mathf.Max(0f, sockets.DefaultGroundReachThreshold);
+            if (!hasCustomMaxHipForwardShift) maxHipForwardShift = Mathf.Max(0f, sockets.DefaultMaxHipForwardShift);
+            if (!hasCustomMaxHipBackwardShift) maxHipBackwardShift = Mathf.Max(0f, sockets.DefaultMaxHipBackwardShift);
+            if (!hasCustomComfortableArmReach) comfortableArmReach = Mathf.Max(0.01f, sockets.DefaultComfortableArmReach);
+            if (!hasCustomMaxArcHeight) maxArcHeight = Mathf.Max(0f, sockets.DefaultMaxArcHeight);
         }
 
         /// <summary>
