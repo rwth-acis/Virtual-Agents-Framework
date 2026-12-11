@@ -191,7 +191,9 @@ namespace i5.VirtualAgents
         public LayerMask occlusionLayers = 1;
 
         private List<AdaptiveGazeTargetInfo> nearbyLookAtTargets = new();
+#if UNITY_EDITOR
         private Mesh planarVisionMesh;
+#endif
         private float timer = 0f;
         private float maxWeight = 0.8f;
 
@@ -543,6 +545,7 @@ namespace i5.VirtualAgents
             return null;
         }
 
+#if UNITY_EDITOR
         private void OnDrawGizmos()
         {
             if (debugMode)
@@ -637,7 +640,11 @@ namespace i5.VirtualAgents
             // Build or update planar mesh for translucent fill
             if (planarVisionMesh == null)
             {
-                planarVisionMesh = new Mesh { name = "AdaptiveGazePlanarMesh" };
+                planarVisionMesh = new Mesh
+                {
+                    name = "AdaptiveGazePlanarMesh",
+                    hideFlags = HideFlags.HideAndDontSave
+                };
             }
 
             Vector3[] vertices = new Vector3[rayCount + 2];
@@ -717,5 +724,6 @@ namespace i5.VirtualAgents
                 }
             }
         }
+#endif
     }
 }
