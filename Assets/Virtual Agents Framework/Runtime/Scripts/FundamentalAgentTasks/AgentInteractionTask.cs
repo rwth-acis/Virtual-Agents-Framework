@@ -49,6 +49,9 @@ namespace i5.VirtualAgents.AgentTasks
 
         private bool finished = false;
         private bool contactTriggered = false;
+        private bool hasStartedInteraction = false;
+        private bool deactivatedAdaptiveGaze = false;
+        private bool hasCachedOriginalIKTargetPose = false;
         private bool hasInvalidInteractable = false;
         private Animator animator;
         private AnimatorOverrideController overrideController;
@@ -176,10 +179,14 @@ namespace i5.VirtualAgents.AgentTasks
 
             finished = false;
             contactTriggered = false;
+            hasStartedInteraction = false;
+            deactivatedAdaptiveGaze = false;
+            hasCachedOriginalIKTargetPose = false;
 
             // Trigger Started Event
             if (AssociatedInteractable != null)
             {
+                hasStartedInteraction = true;
                 AssociatedInteractable.OnInteractionStarted?.Invoke();
             }
 
@@ -187,44 +194,50 @@ namespace i5.VirtualAgents.AgentTasks
             if (InteractionClip != null)
             {
                 RuntimeAnimatorController currentController = animator.runtimeAnimatorController;
-
-                // Ensure we don't double-wrap overrides
-                if (currentController is AnimatorOverrideController existingOverride)
+                if (currentController == null)
                 {
-                    overrideController = existingOverride;
+                    Debug.LogWarning($"[AgentInteractionTask] Agent {agent.name} has no RuntimeAnimatorController assigned. Skipping animation override.");
                 }
                 else
                 {
-                    overrideController = new AnimatorOverrideController(currentController);
-                    animator.runtimeAnimatorController = overrideController;
-                }
-
-                if (string.IsNullOrEmpty(ClipToOverride))
-                {
-                    ClipToOverride = GetPlaceholderForLayer(LayerName);
-                }
-                if (string.IsNullOrEmpty(StateName))
-                {
-                    StateName = GetPlaceholderForLayer(LayerName);
-                }
-
-                overrideController[ClipToOverride] = InteractionClip;
-
-                int layerIndex = animator.GetLayerIndex(LayerName);
-                if (layerIndex != -1)
-                {
-                    if (animator.IsInTransition(layerIndex))
+                    // Ensure we don't double-wrap overrides
+                    if (currentController is AnimatorOverrideController existingOverride)
                     {
-                        crossFadeCoroutine = agent.StartCoroutine(DeferredCrossFadeCoroutine(StateName, layerIndex));
+                        overrideController = existingOverride;
                     }
                     else
                     {
-                        animator.CrossFadeInFixedTime(StateName, 0.25f, layerIndex);
+                        overrideController = new AnimatorOverrideController(currentController);
+                        animator.runtimeAnimatorController = overrideController;
                     }
-                }
-                else
-                {
-                    Debug.LogWarning($"[AgentInteractionTask] Animator layer '{LayerName}' not found on agent {agent.name}.");
+
+                    if (string.IsNullOrEmpty(ClipToOverride))
+                    {
+                        ClipToOverride = GetPlaceholderForLayer(LayerName);
+                    }
+                    if (string.IsNullOrEmpty(StateName))
+                    {
+                        StateName = GetPlaceholderForLayer(LayerName);
+                    }
+
+                    overrideController[ClipToOverride] = InteractionClip;
+
+                    int layerIndex = animator.GetLayerIndex(LayerName);
+                    if (layerIndex != -1)
+                    {
+                        if (animator.IsInTransition(layerIndex))
+                        {
+                            crossFadeCoroutine = agent.StartCoroutine(DeferredCrossFadeCoroutine(StateName, layerIndex));
+                        }
+                        else
+                        {
+                            animator.CrossFadeInFixedTime(StateName, 0.25f, layerIndex);
+                        }
+                    }
+                    else
+                    {
+                        Debug.LogWarning($"[AgentInteractionTask] Animator layer '{LayerName}' not found on agent {agent.name}.");
+                    }
                 }
             }
 
@@ -341,6 +354,7 @@ namespace i5.VirtualAgents.AgentTasks
             originalIKTargetLocalRotation = targetParent != null
                 ? Quaternion.Inverse(targetParent.rotation) * restRef.rotation
                 : restRef.rotation;
+            hasCachedOriginalIKTargetPose = true;
         }
 
         private static string NormalizeBoneName(string name)
@@ -715,9 +729,10 @@ namespace i5.VirtualAgents.AgentTasks
             }
 
             AdaptiveGaze lookAroundController = agent.GetComponent<AdaptiveGaze>();
-            if (lookAroundController != null && LayerName == "Head")
+            if (lookAroundController != null && lookAroundController.enabled && LayerName == "Head")
             {
                 lookAroundController.Deactivate();
+                deactivatedAdaptiveGaze = true;
             }
         }
 
@@ -735,6 +750,12 @@ namespace i5.VirtualAgents.AgentTasks
             base.Reset();
             finished = false;
             contactTriggered = false;
+            hasStartedInteraction = false;
+            deactivatedAdaptiveGaze = false;
+            hasCachedOriginalIKTargetPose = false;
+            tipModified = false;
+            originalTip = null;
+            activeAimScript = null;
         }
 
         public override void StopExecution()
@@ -742,9 +763,14 @@ namespace i5.VirtualAgents.AgentTasks
             base.StopExecution();
 
             // Trigger Ended Event
-            if (AssociatedInteractable != null)
+            if (hasStartedInteraction && AssociatedInteractable != null)
             {
+                hasStartedInteraction = false;
                 AssociatedInteractable.OnInteractionEnded?.Invoke();
+            }
+            else
+            {
+                hasStartedInteraction = false;
             }
 
             // Clean up Coroutines
@@ -786,19 +812,28 @@ namespace i5.VirtualAgents.AgentTasks
                     aimAt.Stop();
                 }
                 Object.Destroy(activeAimScript);
+                activeAimScript = null;
 
-                AdaptiveGaze lookAroundController = executingAgent != null ? executingAgent.GetComponent<AdaptiveGaze>() : null;
-                if (lookAroundController != null && LayerName == "Head")
+                if (deactivatedAdaptiveGaze)
                 {
-                    lookAroundController.Activate();
+                    deactivatedAdaptiveGaze = false;
+                    AdaptiveGaze lookAroundController = executingAgent != null ? executingAgent.GetComponent<AdaptiveGaze>() : null;
+                    if (lookAroundController != null)
+                    {
+                        lookAroundController.Activate();
+                    }
                 }
+            }
+            else
+            {
+                deactivatedAdaptiveGaze = false;
             }
 
             // Reset IK Constraint & Revert temporary touch bone tip
             if (armConstraint != null)
             {
                 armConstraint.weight = 0f;
-                if (armConstraint.data.target != null)
+                if (hasCachedOriginalIKTargetPose && armConstraint.data.target != null)
                 {
                     armConstraint.data.target.localPosition = originalIKTargetLocalPosition;
                     armConstraint.data.target.localRotation = originalIKTargetLocalRotation;
@@ -808,6 +843,7 @@ namespace i5.VirtualAgents.AgentTasks
                 {
                     armConstraint.data.tip = originalTip;
                     tipModified = false;
+                    originalTip = null;
                     RigBuilder rigBuilder = executingAgent != null ? executingAgent.GetComponent<RigBuilder>() : null;
                     if (rigBuilder != null)
                     {
@@ -820,6 +856,9 @@ namespace i5.VirtualAgents.AgentTasks
                     }
                 }
             }
+            hasCachedOriginalIKTargetPose = false;
+            tipModified = false;
+            originalTip = null;
 
             // Crossfade to Idle on this layer
             if (animator != null)
