@@ -111,7 +111,6 @@ namespace i5.VirtualAgents.AgentTasks
             {
                 MaxArcHeight = interactable.CustomArcHeight;
                 MaxSpineWeight = interactable.CustomSpineWeight;
-                HasCustomIKLimits = true;
             }
         }
 
