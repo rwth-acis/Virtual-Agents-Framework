@@ -59,15 +59,6 @@ namespace i5.VirtualAgents.AgentTasks
         }
 
         /// <summary>
-        /// How near an IK target has to be to the actual target position to be considered reached (backwards-compatible alias)
-        /// </summary>
-        public float proximityThreshold
-        {
-            get => ProximityThreshold;
-            set => ProximityThreshold = value;
-        }
-
-        /// <summary>
         /// Maximum distance in meters the hips can drop to get closer to the ground when reaching down.
         /// </summary>
         public float MaxHipDrop
@@ -652,21 +643,6 @@ namespace i5.VirtualAgents.AgentTasks
             }
 
             return fallbackRotation;
-        }
-
-        /// <summary>
-        /// Dynamically calculates desired hip drop, hip weight, and spine weight based on target hand height relative to the agent.
-        /// Preserved for backwards compatibility; delegates to CalculateBodyIKFactors.
-        /// </summary>
-        protected void CalculateGroundFactors(
-            Vector3 agentPosition,
-            Vector3 targetHandPos,
-            out float desiredHipDrop,
-            out float desiredHipWeight,
-            out float desiredSpineWeight)
-        {
-            CalculateBodyIKFactors(agentPosition, targetHandPos, out Vector3 desiredHipOffset, out desiredHipWeight, out desiredSpineWeight);
-            desiredHipDrop = -desiredHipOffset.y;
         }
 
         /// <summary>

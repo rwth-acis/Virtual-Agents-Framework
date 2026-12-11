@@ -320,25 +320,4 @@ namespace i5.VirtualAgents.AgentTasks
             DeserializeBodyIK(serializer);
         }
     }
-
-    /// <summary>
-    /// Alias for AgentPickUpTask
-    /// </summary>
-    public class PickUpTask : AgentPickUpTask
-    {
-        public PickUpTask() : base() { }
-        public PickUpTask(
-            GameObject pickupObject,
-            SocketId socketId = SocketId.RightHand,
-            float minDistanceForPickup = 1f,
-            float animationSpeed = 2f,
-            float maxHipDrop = 0.5f,
-            float maxSpineWeight = 0.6f,
-            float groundReachThreshold = 1.3f,
-            float maxHipForwardShift = 0.25f,
-            float maxHipBackwardShift = 0.15f,
-            float comfortableArmReach = 0.5f,
-            float maxArcHeight = 0.12f)
-            : base(pickupObject, socketId, minDistanceForPickup, animationSpeed, maxHipDrop, maxSpineWeight, groundReachThreshold, maxHipForwardShift, maxHipBackwardShift, comfortableArmReach, maxArcHeight) { }
-    }
 }
