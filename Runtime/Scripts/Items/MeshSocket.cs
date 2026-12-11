@@ -41,6 +41,28 @@ namespace i5.VirtualAgents
                 stabilizationCoroutines.Remove(item);
             }
 
+            // Clean up any existing offset anchor for this item before creating a new one
+            if (offsetMap.TryGetValue(item, out Transform existingOffset))
+            {
+                offsetMap.Remove(item);
+                if (existingOffset != null)
+                {
+                    if (item.transform.parent == existingOffset)
+                    {
+                        item.transform.SetParent(null, true);
+                    }
+                    existingOffset.SetParent(null);
+                    if (Application.isPlaying)
+                    {
+                        Destroy(existingOffset.gameObject);
+                    }
+                    else
+                    {
+                        DestroyImmediate(existingOffset.gameObject);
+                    }
+                }
+            }
+
             // Create new offset for the new item
             Transform attachPointOffset = new GameObject().transform;
             attachPointOffset.name = "AttachPointOffsetBasedOnGrabTargetOf" + item.name;
@@ -125,11 +147,10 @@ namespace i5.VirtualAgents
                 }
             }
 
-            // Restore original kinematic state if the item has a Rigidbody
-            bool wasKinematic = originalKinematicMap.Remove(item, out bool cachedKinematic) && cachedKinematic;
-            if (item.TryGetComponent<Rigidbody>(out var rb))
+            // Restore original kinematic state if this socket tracked the item's Rigidbody
+            if (originalKinematicMap.Remove(item, out bool cachedKinematic) && item.TryGetComponent<Rigidbody>(out var rb))
             {
-                rb.isKinematic = wasKinematic;
+                rb.isKinematic = cachedKinematic;
             }
 
             item.IsDropped();
