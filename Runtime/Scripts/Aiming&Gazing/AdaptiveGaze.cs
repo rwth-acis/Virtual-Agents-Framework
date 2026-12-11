@@ -322,7 +322,7 @@ namespace i5.VirtualAgents
             {
                 aimScript.SetTargetTransform(OverwriteGazeTarget);
             }
-            else if (currentTargetOfInterest != null)
+            else if (currentTargetOfInterest != null && currentTargetOfInterest.lookAtTarget != null)
             {
                 aimScript.SetTargetTransform(currentTargetOfInterest.lookAtTarget.Target);
             }
