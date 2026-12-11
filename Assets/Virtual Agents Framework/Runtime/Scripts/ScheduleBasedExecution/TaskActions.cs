@@ -252,6 +252,7 @@ namespace i5.VirtualAgents.ScheduleBasedExecution
         /// <param name="priority">Priority of the task bundle. Tasks with high importance should get a positive value, less important tasks a negative value. Default tasks have a priority of 0.</param>
         /// <param name="minDistance">Distance to the destination at which the agent finishes walking and begins putting down the item</param>
         /// <param name="animationSpeed">Speed of the placement IK animation</param>
+        /// <param name="approachTransform">Optional transform defining where the agent should walk to before placing the item</param>
         /// <returns>The created TaskBundle</returns>
         public AgentBaseTask GoToAndPutItemDown(Transform destinationTransform, GameObject itemToPutDown = null, int priority = 0, float minDistance = 0.3f, float animationSpeed = 2f, Transform approachTransform = null)
         {
@@ -318,7 +319,6 @@ namespace i5.VirtualAgents.ScheduleBasedExecution
             
             AgentMovementTask movementTask = new AgentMovementTask(destination.gameObject);
             movementTask.MinDistance = minDistance;
-            // Rotate the agent away from the chair before sitting down
             AgentSittingTask sittingTask = new AgentSittingTask(chair, SittingDirection.SITDOWN);
 
             TaskBundle sitBundle = new TaskBundle();
@@ -382,7 +382,6 @@ namespace i5.VirtualAgents.ScheduleBasedExecution
             }
 
             if (chair != null && !chair.HasValidConfiguration)
-
             {
                 Debug.LogWarning($"Cannot schedule StandUp: chair {chair.name} is missing StandingFeetPosition or SeatedHipPosition.");
                 return null;
