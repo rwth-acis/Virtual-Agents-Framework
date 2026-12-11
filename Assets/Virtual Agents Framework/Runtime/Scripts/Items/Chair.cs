@@ -61,15 +61,6 @@ namespace i5.VirtualAgents
         public bool CanMove { get; set; } = false;
 
         /// <summary>
-        /// Lowercase alias for <see cref="CanMove"/>.
-        /// </summary>
-        public bool canMove
-        {
-            get => CanMove;
-            set => CanMove = value;
-        }
-
-        /// <summary>
         /// Whether this chair should automatically parent to the agent upon sitting down when CanMove is true.
         /// </summary>
         [field: Tooltip("Whether this chair should automatically parent to the agent upon sitting down when CanMove is true.")]
