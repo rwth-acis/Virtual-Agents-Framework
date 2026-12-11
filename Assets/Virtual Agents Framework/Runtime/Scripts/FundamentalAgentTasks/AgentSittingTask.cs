@@ -160,6 +160,12 @@ namespace i5.VirtualAgents.AgentTasks
                 failed = true;
                 return;
             }
+            if (currentState && oldState && agent.CurrentChair != null && agent.CurrentChair != Chair)
+            {
+                Debug.LogWarning($"[AgentSittingTask] Agent {agent.name} is already sitting on {agent.CurrentChair.name} and cannot sit down on {Chair.name} without standing up first.");
+                failed = true;
+                return;
+            }
             // check if animation is needed
             if (oldState != currentState)
             {
