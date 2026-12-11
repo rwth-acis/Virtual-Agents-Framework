@@ -325,6 +325,11 @@ namespace i5.VirtualAgents.ScheduleBasedExecution
 
             sitBundle.AddPrecondition(() =>
             {
+                if (chair == null)
+                {
+                    Debug.LogWarning("[GoToAndSit] Chair is null or has been destroyed. Cannot sit down.");
+                    return false;
+                }
                 Agent currentAgent = scheduleTaskSystem.GetAgent();
                 if (!chair.IsAvailable(currentAgent))
                 {
