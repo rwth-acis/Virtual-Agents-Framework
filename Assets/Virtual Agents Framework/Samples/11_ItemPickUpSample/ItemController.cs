@@ -74,7 +74,7 @@ namespace i5.VirtualAgents.Examples
 
         private void Update()
         {
-            if (rotatingObjects != null && (rotateX || rotateY || rotateZ))
+            if (rotateX || rotateY || rotateZ)
             {
                 Vector3 rotationAxis = new Vector3(
                     rotateX ? 1f : 0f,
@@ -86,11 +86,7 @@ namespace i5.VirtualAgents.Examples
 
                 for (int i = 0; i < rotatingObjects.Length; i++)
                 {
-                    GameObject obj = rotatingObjects[i];
-                    if (obj != null)
-                    {
-                        obj.transform.Rotate(rotationDelta, Space.Self);
-                    }
+                    rotatingObjects[i].transform.Rotate(rotationDelta, Space.Self);
                 }
             }
         }

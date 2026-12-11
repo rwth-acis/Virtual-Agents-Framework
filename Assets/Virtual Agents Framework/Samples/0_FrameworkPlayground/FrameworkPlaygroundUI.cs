@@ -675,7 +675,7 @@ namespace i5.VirtualAgents.Examples
             string status = isCurrent ? " (Running)" : "";
             sb.AppendLine($"{indent}- {task.GetType().Name}{status}");
 
-            if (task is TaskBundle bundle && bundle.TaskManager != null)
+            if (task is TaskBundle bundle)
             {
                 string subIndent = indent + "    ";
                 if (bundle.TaskManager.CurrentTask != null)
