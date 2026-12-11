@@ -343,6 +343,18 @@ namespace i5.VirtualAgents.AgentTasks
                 : restRef.rotation;
         }
 
+        private static string NormalizeBoneName(string name)
+        {
+            if (string.IsNullOrEmpty(name))
+            {
+                return string.Empty;
+            }
+
+            return name.Replace("_", string.Empty)
+                       .Replace("-", string.Empty)
+                       .Replace(" ", string.Empty);
+        }
+
         private void ApplyTouchBoneOverride(Agent agent)
         {
             if (armConstraint == null)
@@ -360,10 +372,11 @@ namespace i5.VirtualAgents.AgentTasks
             }
             if (resolvedTouchBone == null && !string.IsNullOrEmpty(TouchBoneName))
             {
+                string normalizedTargetName = NormalizeBoneName(TouchBoneName);
                 Transform[] allTransforms = agent.GetComponentsInChildren<Transform>();
                 foreach (Transform t in allTransforms)
                 {
-                    if (t.name.Equals(TouchBoneName, System.StringComparison.OrdinalIgnoreCase))
+                    if (NormalizeBoneName(t.name).Equals(normalizedTargetName, System.StringComparison.OrdinalIgnoreCase))
                     {
                         resolvedTouchBone = t;
                         break;
@@ -373,15 +386,18 @@ namespace i5.VirtualAgents.AgentTasks
 
             if (resolvedTouchBone != null && !resolvedTouchBone.IsChildOf(agent.transform))
             {
+                Transform matchedBone = null;
+                string normalizedTargetName = NormalizeBoneName(resolvedTouchBone.name);
                 Transform[] allTransforms = agent.GetComponentsInChildren<Transform>();
                 foreach (Transform t in allTransforms)
                 {
-                    if (t.name.Equals(resolvedTouchBone.name, System.StringComparison.OrdinalIgnoreCase))
+                    if (NormalizeBoneName(t.name).Equals(normalizedTargetName, System.StringComparison.OrdinalIgnoreCase))
                     {
-                        resolvedTouchBone = t;
+                        matchedBone = t;
                         break;
                     }
                 }
+                resolvedTouchBone = matchedBone;
             }
 
             originalTip = armConstraint.data.tip;
