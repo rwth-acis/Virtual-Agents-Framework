@@ -183,7 +183,7 @@ namespace i5.VirtualAgents.Examples
 
             while (elapsedTime < moveDuration)
             {
-                if (item.IsPickedUp) break;
+                if (item.IsPickedUp) yield break;
 
                 elapsedTime += Time.deltaTime;
                 float progress = Mathf.Clamp01(elapsedTime / moveDuration);
