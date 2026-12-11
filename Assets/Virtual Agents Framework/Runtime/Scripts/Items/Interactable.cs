@@ -26,9 +26,11 @@ namespace i5.VirtualAgents
         [SerializeField] private string layerName = "Right Arm";
 
         [Tooltip("The default duration of the interaction in seconds.")]
+        [Min(0f)]
         [SerializeField] private float duration = 2.0f;
 
         [Tooltip("The default speed of the IK reach/touch transition.")]
+        [Min(0.01f)]
         [SerializeField] private float animationSpeed = 2.0f;
 
         [Tooltip("The default IK mode for this interaction.")]
@@ -74,6 +76,7 @@ namespace i5.VirtualAgents
         [SerializeField] private bool overrideBodyIK = false;
 
         [Tooltip("Custom vertical arc clearance height for reaching towards this interactable.")]
+        [Min(0f)]
         [SerializeField] private float customArcHeight = 0.12f;
 
         [Tooltip("Custom spine bending weight for reaching towards this interactable.")]
@@ -121,13 +124,5 @@ namespace i5.VirtualAgents
         /// Triggered when the agent finishes interacting with this object.
         /// </summary>
         public UnityEvent OnInteractionEnded = new();
-
-        private void Start()
-        {
-            if (interactionTarget == null)
-            {
-                interactionTarget = transform;
-            }
-        }
     }
 }
