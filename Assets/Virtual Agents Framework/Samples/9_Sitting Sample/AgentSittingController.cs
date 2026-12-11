@@ -123,6 +123,7 @@ namespace i5.VirtualAgents.Examples
                 // and switch the NavMeshAgent's agentTypeID to match the wheelchair NavMeshSurface (which has a larger radius).
                 wheelChairTask.OnTaskFinished += () =>
                 {
+                    if (wheelChairTask.State != TaskState.Success) return;
                     wheelchair.GetComponent<TireAnimation>().agent = agent.GetComponent<NavMeshAgent>();
                     wheelchair.GetComponent<NavMeshObstacle>().enabled = false;
                     if (navMeshAgent.agentTypeID != wheelchairNavMeshSurface.agentTypeID)
@@ -142,6 +143,7 @@ namespace i5.VirtualAgents.Examples
                 // Stop animating its tires, re-enable obstacle, and restore the agent's original NavMesh agentTypeID.
                 wheelChairTaskEnd.OnTaskFinished += () =>
                 {
+                    if (wheelChairTaskEnd.State != TaskState.Success) return;
                     wheelchair.GetComponent<TireAnimation>().agent = null;
                     wheelchair.GetComponent<NavMeshObstacle>().enabled = true;
                     navMeshAgent.agentTypeID = originalAgentTypeId;
@@ -157,6 +159,7 @@ namespace i5.VirtualAgents.Examples
                 // Set up tire animation and adjust agent velocity/rotation parameters for skateboarding dynamics.
                 skateBoardTask.OnTaskFinished += () =>
                 {
+                    if (skateBoardTask.State != TaskState.Success) return;
                     skateboard.GetComponent<TireAnimation>().agent = agent.GetComponent<NavMeshAgent>();
                 
                     originalSpeed = navMeshAgent.speed;
@@ -184,6 +187,7 @@ namespace i5.VirtualAgents.Examples
                 // Disable tire animation, enable obstacle, and revert NavMeshAgent parameters.
                 skateBoardTaskEnd.OnTaskFinished += () =>
                 {
+                    if (skateBoardTaskEnd.State != TaskState.Success) return;
                     skateboard.GetComponent<TireAnimation>().agent = null;
                     skateboard.GetComponent<NavMeshObstacle>().enabled = true;
                 
