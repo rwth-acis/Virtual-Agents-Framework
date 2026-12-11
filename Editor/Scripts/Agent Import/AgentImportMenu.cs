@@ -434,70 +434,96 @@ namespace i5.VirtualAgents
             else
             {
                 // Left Arm
-                meshSockets.TwoBoneIKConstraintLeftArm.data.root =
-                    animator.GetBoneTransform(HumanBodyBones.LeftUpperArm);
-                meshSockets.TwoBoneIKConstraintLeftArm.data.mid =
-                    animator.GetBoneTransform(HumanBodyBones.LeftLowerArm);
-                meshSockets.TwoBoneIKConstraintLeftArm.data.tip = animator.GetBoneTransform(HumanBodyBones.LeftHand);
-                ConfigureArmIKHint(selectedObject.transform, meshSockets.TwoBoneIKConstraintLeftArm, isLeft: true);
+                if (meshSockets.TwoBoneIKConstraintLeftArm != null)
+                {
+                    meshSockets.TwoBoneIKConstraintLeftArm.data.root =
+                        animator.GetBoneTransform(HumanBodyBones.LeftUpperArm);
+                    meshSockets.TwoBoneIKConstraintLeftArm.data.mid =
+                        animator.GetBoneTransform(HumanBodyBones.LeftLowerArm);
+                    meshSockets.TwoBoneIKConstraintLeftArm.data.tip = animator.GetBoneTransform(HumanBodyBones.LeftHand);
+                    ConfigureArmIKHint(selectedObject.transform, meshSockets.TwoBoneIKConstraintLeftArm, isLeft: true);
+                }
 
                 // Right Arm
-                meshSockets.TwoBoneIKConstraintRightArm.data.root =
-                    animator.GetBoneTransform(HumanBodyBones.RightUpperArm);
-                meshSockets.TwoBoneIKConstraintRightArm.data.mid =
-                    animator.GetBoneTransform(HumanBodyBones.RightLowerArm);
-                meshSockets.TwoBoneIKConstraintRightArm.data.tip = animator.GetBoneTransform(HumanBodyBones.RightHand);
-                ConfigureArmIKHint(selectedObject.transform, meshSockets.TwoBoneIKConstraintRightArm, isLeft: false);
+                if (meshSockets.TwoBoneIKConstraintRightArm != null)
+                {
+                    meshSockets.TwoBoneIKConstraintRightArm.data.root =
+                        animator.GetBoneTransform(HumanBodyBones.RightUpperArm);
+                    meshSockets.TwoBoneIKConstraintRightArm.data.mid =
+                        animator.GetBoneTransform(HumanBodyBones.RightLowerArm);
+                    meshSockets.TwoBoneIKConstraintRightArm.data.tip = animator.GetBoneTransform(HumanBodyBones.RightHand);
+                    ConfigureArmIKHint(selectedObject.transform, meshSockets.TwoBoneIKConstraintRightArm, isLeft: false);
+                }
                 
                 // Left Leg
-                meshSockets.TwoBoneIKConstraintLeftLeg.data.root =
-                    animator.GetBoneTransform(HumanBodyBones.LeftUpperLeg);
-                meshSockets.TwoBoneIKConstraintLeftLeg.data.mid =
-                    animator.GetBoneTransform(HumanBodyBones.LeftLowerLeg);
-                meshSockets.TwoBoneIKConstraintLeftLeg.data.tip = animator.GetBoneTransform(HumanBodyBones.LeftFoot);
-                
-                // Set the default target position and rotation for the left leg IK constraint to match the left foot bone
-                meshSockets.TwoBoneIKConstraintLeftLeg.data.target.position = animator.GetBoneTransform(HumanBodyBones.LeftFoot).position;
-                meshSockets.TwoBoneIKConstraintLeftLeg.data.target.rotation = animator.GetBoneTransform(HumanBodyBones.LeftFoot).rotation;
-                EditorUtility.SetDirty(meshSockets.TwoBoneIKConstraintLeftLeg.data.target);
+                if (meshSockets.TwoBoneIKConstraintLeftLeg != null)
+                {
+                    Transform leftFootBone = animator.GetBoneTransform(HumanBodyBones.LeftFoot);
+                    meshSockets.TwoBoneIKConstraintLeftLeg.data.root =
+                        animator.GetBoneTransform(HumanBodyBones.LeftUpperLeg);
+                    meshSockets.TwoBoneIKConstraintLeftLeg.data.mid =
+                        animator.GetBoneTransform(HumanBodyBones.LeftLowerLeg);
+                    meshSockets.TwoBoneIKConstraintLeftLeg.data.tip = leftFootBone;
+                    
+                    // Set the default target position and rotation for the left leg IK constraint to match the left foot bone
+                    if (meshSockets.TwoBoneIKConstraintLeftLeg.data.target != null && leftFootBone != null)
+                    {
+                        meshSockets.TwoBoneIKConstraintLeftLeg.data.target.position = leftFootBone.position;
+                        meshSockets.TwoBoneIKConstraintLeftLeg.data.target.rotation = leftFootBone.rotation;
+                        EditorUtility.SetDirty(meshSockets.TwoBoneIKConstraintLeftLeg.data.target);
+                    }
+                }
                 
                 // Right Leg
-                meshSockets.TwoBoneIKConstraintRightLeg.data.root =
-                    animator.GetBoneTransform(HumanBodyBones.RightUpperLeg);
-                meshSockets.TwoBoneIKConstraintRightLeg.data.mid =
-                    animator.GetBoneTransform(HumanBodyBones.RightLowerLeg);
-                meshSockets.TwoBoneIKConstraintRightLeg.data.tip = animator.GetBoneTransform(HumanBodyBones.RightFoot);
-                
-                // Set the default target position and rotation for the right leg IK constraint to match the right foot bone
-                meshSockets.TwoBoneIKConstraintRightLeg.data.target.position = animator.GetBoneTransform(HumanBodyBones.RightFoot).position;
-                meshSockets.TwoBoneIKConstraintRightLeg.data.target.rotation = animator.GetBoneTransform(HumanBodyBones.RightFoot).rotation;
-                EditorUtility.SetDirty(meshSockets.TwoBoneIKConstraintRightLeg.data.target);
+                if (meshSockets.TwoBoneIKConstraintRightLeg != null)
+                {
+                    Transform rightFootBone = animator.GetBoneTransform(HumanBodyBones.RightFoot);
+                    meshSockets.TwoBoneIKConstraintRightLeg.data.root =
+                        animator.GetBoneTransform(HumanBodyBones.RightUpperLeg);
+                    meshSockets.TwoBoneIKConstraintRightLeg.data.mid =
+                        animator.GetBoneTransform(HumanBodyBones.RightLowerLeg);
+                    meshSockets.TwoBoneIKConstraintRightLeg.data.tip = rightFootBone;
+                    
+                    // Set the default target position and rotation for the right leg IK constraint to match the right foot bone
+                    if (meshSockets.TwoBoneIKConstraintRightLeg.data.target != null && rightFootBone != null)
+                    {
+                        meshSockets.TwoBoneIKConstraintRightLeg.data.target.position = rightFootBone.position;
+                        meshSockets.TwoBoneIKConstraintRightLeg.data.target.rotation = rightFootBone.rotation;
+                        EditorUtility.SetDirty(meshSockets.TwoBoneIKConstraintRightLeg.data.target);
+                    }
+                }
 
                 // Hips
-                meshSockets.MultiParentConstraintHip.data.constrainedObject =
-                    animator.GetBoneTransform(HumanBodyBones.Hips);
-                if (meshSockets.MultiParentConstraintHip.data.sourceObjects.Count > 0)
+                if (meshSockets.MultiParentConstraintHip != null)
                 {
-                    Transform hipIKTarget = meshSockets.MultiParentConstraintHip.data.sourceObjects[0].transform;
-                    if (hipIKTarget != null)
+                    Transform hipsBone = animator.GetBoneTransform(HumanBodyBones.Hips);
+                    meshSockets.MultiParentConstraintHip.data.constrainedObject = hipsBone;
+                    if (hipsBone != null && meshSockets.MultiParentConstraintHip.data.sourceObjects.Count > 0)
                     {
-                        hipIKTarget.position = animator.GetBoneTransform(HumanBodyBones.Hips).position;
-                        hipIKTarget.rotation = animator.GetBoneTransform(HumanBodyBones.Hips).rotation;
-                        EditorUtility.SetDirty(hipIKTarget);
+                        Transform hipIKTarget = meshSockets.MultiParentConstraintHip.data.sourceObjects[0].transform;
+                        if (hipIKTarget != null)
+                        {
+                            hipIKTarget.position = hipsBone.position;
+                            hipIKTarget.rotation = hipsBone.rotation;
+                            EditorUtility.SetDirty(hipIKTarget);
+                        }
                     }
                 }
 
                 // Spine
-                meshSockets.MultiAimConstraintSpine.data.constrainedObject =
-                    animator.GetBoneTransform(HumanBodyBones.Spine);
-                if (meshSockets.MultiAimConstraintSpine.data.sourceObjects.Count > 0)
+                if (meshSockets.MultiAimConstraintSpine != null)
                 {
-                    Transform spineAimTarget = meshSockets.MultiAimConstraintSpine.data.sourceObjects[0].transform;
-                    if (spineAimTarget != null)
+                    Transform spineBone = animator.GetBoneTransform(HumanBodyBones.Spine);
+                    meshSockets.MultiAimConstraintSpine.data.constrainedObject = spineBone;
+                    if (spineBone != null && meshSockets.MultiAimConstraintSpine.data.sourceObjects.Count > 0)
                     {
-                        spineAimTarget.position = animator.GetBoneTransform(HumanBodyBones.Spine).position;
-                        spineAimTarget.rotation = animator.GetBoneTransform(HumanBodyBones.Spine).rotation;
-                        EditorUtility.SetDirty(spineAimTarget);
+                        Transform spineAimTarget = meshSockets.MultiAimConstraintSpine.data.sourceObjects[0].transform;
+                        if (spineAimTarget != null)
+                        {
+                            spineAimTarget.position = spineBone.position;
+                            spineAimTarget.rotation = spineBone.rotation;
+                            EditorUtility.SetDirty(spineAimTarget);
+                        }
                     }
                 }
 
