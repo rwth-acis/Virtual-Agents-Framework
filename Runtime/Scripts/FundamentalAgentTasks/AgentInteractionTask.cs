@@ -413,6 +413,8 @@ namespace i5.VirtualAgents.AgentTasks
 
             if (armConstraint == null || armConstraint.data.target == null || armConstraint.data.tip == null || TargetObject == null)
             {
+                ikReachCoroutine = null;
+                activeIKCoroutine = null;
                 yield break;
             }
 
@@ -535,7 +537,18 @@ namespace i5.VirtualAgents.AgentTasks
             }
 
             // Phase 3: Smooth coordinated body retraction back to baseline
-            yield return RetractBodyIKRoutine(AnimationSpeed);
+            if (transitionDuration > 0f)
+            {
+                float retractSpeed = 1f / transitionDuration;
+                yield return RetractBodyIKRoutine(retractSpeed);
+            }
+            else
+            {
+                ResetConstraintWeights();
+            }
+
+            ikReachCoroutine = null;
+            activeIKCoroutine = null;
         }
 
         /// <summary>
@@ -549,6 +562,7 @@ namespace i5.VirtualAgents.AgentTasks
 
             if (armConstraint == null || armConstraint.data.target == null || armConstraint.data.tip == null || TargetObject == null)
             {
+                ikReachCoroutine = null;
                 yield break;
             }
 
@@ -614,6 +628,7 @@ namespace i5.VirtualAgents.AgentTasks
             armConstraint.weight = 0f;
             targetTransform.localPosition = originalIKTargetLocalPosition;
             targetTransform.localRotation = originalIKTargetLocalRotation;
+            ikReachCoroutine = null;
         }
 
         private IEnumerator RunNonReachContactCoroutine()
@@ -639,7 +654,21 @@ namespace i5.VirtualAgents.AgentTasks
 
         private IEnumerator TimerCoroutine()
         {
-            yield return new WaitForSeconds(Duration);
+            float elapsed = 0f;
+            while (elapsed < Duration)
+            {
+                if (!IsFrozenAtPeak)
+                {
+                    elapsed += Time.deltaTime;
+                }
+                yield return null;
+            }
+
+            while (ikReachCoroutine != null || IsFrozenAtPeak)
+            {
+                yield return null;
+            }
+
             finished = true;
             FinishTask();
         }
