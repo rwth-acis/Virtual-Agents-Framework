@@ -16,7 +16,7 @@
       "dependencies": {}
     },
     "com.unity.ai.assistant": {
-      "version": "2.21.0-pre.1",
+      "version": "2.23.0-pre.1",
       "depth": 0,
       "source": "registry",
       "dependencies": {
@@ -43,7 +43,7 @@
       "url": "https://packages.unity.com"
     },
     "com.unity.ai.navigation": {
-      "version": "2.0.14",
+      "version": "2.0.17",
       "depth": 0,
       "source": "registry",
       "dependencies": {
@@ -130,7 +130,7 @@
       "dependencies": {}
     },
     "com.unity.ide.rider": {
-      "version": "3.1.0",
+      "version": "3.1.2",
       "depth": 0,
       "source": "registry",
       "dependencies": {},
@@ -259,7 +259,7 @@
       }
     },
     "com.unity.timeline": {
-      "version": "1.8.12",
+      "version": "1.8.13",
       "depth": 0,
       "source": "registry",
       "dependencies": {
