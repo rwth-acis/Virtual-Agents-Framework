@@ -79,6 +79,7 @@ TaskBundle wheelChairTask = (TaskBundle) taskSystem.Tasks.GoToAndSit(wheelchair)
 // Connect custom wheel animation script when seated
 wheelChairTask.OnTaskFinished += () =>
 {
+    if (wheelChairTask.State != TaskState.Success) return;
     wheelchair.GetComponent<TireAnimation>().agent = agent.GetComponent<NavMeshAgent>();
 };
 
@@ -90,6 +91,7 @@ AgentBaseTask wheelChairTaskEnd = taskSystem.Tasks.StandUp(wheelchair);
 
 wheelChairTaskEnd.OnTaskFinished += () =>
 {
+    if (wheelChairTaskEnd.State != TaskState.Success) return;
     wheelchair.GetComponent<TireAnimation>().agent = null;
 };
 ```

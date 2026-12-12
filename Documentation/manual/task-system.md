@@ -67,10 +67,10 @@ In order to keep the code brief and understandable, it is not always necessary t
 For common actions, it is also possible to call one of the shortcut functions on the agent.
 Currently, the following shortcut functions exist:
 - <xref:i5.VirtualAgents.ScheduleBasedExecution.TaskActions.GoTo*>
-  - <xref:i5.VirtualAgents.ScheduleBasedExecution.TaskActions.GoTo(Vector3,System.Int32)>: Let the agent walk and turn to the specified coordinates.
-  - <xref:i5.VirtualAgents.ScheduleBasedExecution.TaskActions.GoTo(Transform,Vector3,System.Int32)>: Let the agent walk and turn to the specified transform of an object in the scene.
+  - <xref:i5.VirtualAgents.ScheduleBasedExecution.TaskActions.GoTo(UnityEngine.Vector3,System.Int32)>: Let the agent walk and turn to the specified coordinates.
+  - <xref:i5.VirtualAgents.ScheduleBasedExecution.TaskActions.GoTo(UnityEngine.Transform,UnityEngine.Vector3,System.Int32)>: Let the agent walk and turn to the specified transform of an object in the scene.
   You can add an optional offset so that the agent does not run into the object but stops next to it.
-  - <xref:i5.VirtualAgents.ScheduleBasedExecution.TaskActions.GoTo(GameObject,Vector3,System.Int32,System.Boolean)>: Let the agent walk and turn to the specified object in the scene.
+  - <xref:i5.VirtualAgents.ScheduleBasedExecution.TaskActions.GoTo(UnityEngine.GameObject,UnityEngine.Vector3,System.Int32,System.Boolean)>: Let the agent walk and turn to the specified object in the scene.
   You can add an optional offset so that the agent does not run into the object but stops next to it.
   Setting the `follow` parameter to `true` lets the agent follow the object dynamically until it is reached and also allows partial incomplete paths.
   

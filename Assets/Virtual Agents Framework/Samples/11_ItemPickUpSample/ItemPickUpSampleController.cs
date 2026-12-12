@@ -12,15 +12,15 @@ namespace i5.VirtualAgents.Examples
         [SerializeField] private List<GameObject> pickUpObjects;
 
         /// <summary>
-        /// The position where the first item should be dropped.
+        /// The position where the sword should be put down.
         /// </summary>
-        [Tooltip("The position where the first item should be dropped.")]
+        [Tooltip("The position where the sword should be put down.")]
         [SerializeField] private Transform dropSwordHere;
         
         /// <summary>
-        /// The position where the first item should be dropped.
+        /// The position where the second item should be dropped.
         /// </summary>
-        [Tooltip("The position where the first item should be dropped.")]
+        [Tooltip("The position where the second item should be dropped.")]
         [SerializeField] private Transform dropFirstItemHere;
 
         /// <summary>

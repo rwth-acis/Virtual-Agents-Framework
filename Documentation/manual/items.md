@@ -48,7 +48,7 @@ Each agent model has slightly different proportions, so the default Body IK para
 1. The agent needs the `MeshSockets` and `RigBuilder` components, as well as everything that is part of the `AnimationRigging` child object in the agent prefab, in which the Sockets for the item positions are defined as well as the inverse kinematics animation for the grab animation.
    For more information on the used Unity Package see [animation rigging package](https://docs.unity3d.com/Packages/com.unity.animation.rigging@1.3/manual/index.html).
 2. Items that should be picked up need the <xref:i5.VirtualAgents.Item> component.
-    1. The Item's <xref:i5.VirtualAgents.Item.CanBePickedUp> method needs to return true.
+    1. The Item's <xref:i5.VirtualAgents.Item.CanBePickedUp> property needs to be true.
     2. (optional) A <xref:i5.VirtualAgents.Item.GrabTarget> can be defined; that's where the agent will aim its reach IK and what attaches to the specified socket when picking the object up. The default is the local zero coordinates of the item.
     3. (optional) An <xref:i5.VirtualAgents.Item.ApproachPosition> can be defined; when using <xref:i5.VirtualAgents.ScheduleBasedExecution.TaskActions.GoToAndPickUp*>, the agent will navigate to this transform instead of walking directly to the item.
 
