@@ -5,29 +5,28 @@ To get this functionally the <xref:i5.VirtualAgents.AdaptiveGaze> component need
 The automatic gaze is automatically overwritten if a <xref:i5.VirtualAgents.AgentTasks.AgentAnimationTask> is played on the head layer of the agent and will be reactivated when the animation ends. The selection of a gaze Target can also be overwritten, so that the agent looks constantly at the object specified in <xref:i5.VirtualAgents.AdaptiveGaze.OverwriteGazeTarget>.
 
 ## Algorithm
-The agent scans for objects ahead that are on the specified ``seeLayers`` and checks if they have the <xref:i5.VirtualAgents.AdaptiveGazeTarget> component. Then, it assesses their visibility using the `occlusionLayers`. To determine the relevance to the agent, several factors are considered, including distance to the target, target-defined importance, duration of the agent's gaze, and perceived novelty.
+The agent scans for active targets in front of it that have the <xref:i5.VirtualAgents.AdaptiveGazeTarget> component and match the agent's `seeCategories` (or all targets if `seeCategories` is empty). Then, it assesses their visibility within its vision cone and checks for obstructions using the `occlusionLayers`. To determine the relevance to the agent, several factors are considered, including distance to the target, target-defined importance, duration of the agent's gaze, and perceived novelty.
 
 `timeLookedAt` is modified in two ways:
 - `timeLookedAt` increases every time that the item is looked at.
 - `timeLookedAt` decreases every time that the item is not looked at.
 
-`novelty` is modified in two ways:
-- `novelty` increases by 5 if the item has not been looked at before.
-- `novelty` increases by 10 if the importance of the item increased since last seeing it.
-- `novelty` decreases by 1 every time that the item is looked at.
+`novelty` is modified in three ways:
+- `novelty` increases by `5 / detectionInterval` when the selected gaze target changes.
+- `novelty` increases by `10 / detectionInterval` if the `importance` of the item increased since the previous check.
+- `novelty` decreases by `1 / detectionInterval` (clamped at `0`) on each evaluation while the item is looked at.
 
 
 ## Setup Requirements
 
 - The agent needs the <xref:i5.VirtualAgents.AdaptiveGaze> component.
-  - Targets that can be looked at need to be on specific layers, specified in `seeLayers`.
-  - Objects that should obstruct the view of the agent need to be on specific layers, specified in `occlusionLayers`.
+  - (Optional) Specific gaze categories to look for can be set in `seeCategories`. Leaving it empty means the agent looks at all targets regardless of category.
+  - Objects that should obstruct the view of the agent need to be on specific layers, specified in `occlusionLayers` (default is `Default`).
 - Objects that should be looked at need the <xref:i5.VirtualAgents.AdaptiveGazeTarget> component.
-  - <xref:i5.VirtualAgents.AdaptiveGazeTarget> needs to be on one of the `seeLayers` that was specified in the agent.
-	The layer can be changed in the top right corner of the inspector.
-  - (optional) A collider that makes sense for the Target, if no target is added a standard collider will be added, see `ExampleOfAutoCollider` in the sample scene.
+  - (Optional) A `gazeCategory` can be assigned on the target (default is `"Default"`).
+  - Targets do not require colliders to be detected by the agent.
 
-The standard for `seeLayers` is `Everything` and the standard for `occlusionLayers` is `Default`. **It is very much recommended that one or more layers are created (as explained [here](https://docs.unity3d.com/Manual/create-layers.html)) and set as `seeLayers` for the purpose of identifying possible gaze targets as that drastically reduces the computation load.**
+Targets automatically register with a central static registry upon being enabled and unregister when disabled, so no scene layers or colliders need to be configured for targets to be discovered.
 
 ## Starting and stopping adaptive gazing
 <xref:i5.VirtualAgents.AdaptiveGaze.Activate> and <xref:i5.VirtualAgents.AdaptiveGaze.Deactivate> can be used to start and stop the adaptive gazing directly on the <xref:i5.VirtualAgents.AdaptiveGaze> component. 
@@ -40,20 +39,25 @@ Starting the adaptive gaze as a task can be useful as it e.g. allows for the tas
 
 ## Options - <xref:i5.VirtualAgents.AdaptiveGaze>
 The <xref:i5.VirtualAgents.AdaptiveGaze> component has several options that can be modified to fit the agents purpose or personality:
-- `detectionRadius` defines how big the detection cube in which items can be seen in front of the agent is.
-  Use Window > Analysis > Physics Debug > Queries to see the detection radius, decrease detection Interval to see the cube on every frame.
-- `maxNumberOfTargetsInRange` should be an upper limit of how many items can be in front of the agent, otherwise undefined behaviour.
-- `detectionIntervalWhenWalking` and `detectionIntervalWhenIdle` is the detection interval in which the detection cube is checked for items in seconds.
-  Longer intervals allow the agent to look after items that move, even when they move outside the detection cube.
+- `debugMode` enables or disables console logs and gizmos. When enabled, a 3D vision cone Gizmo and an occlusion-aware planar vision slice are drawn in the Scene view.
+- `detectionRadius` defines how far the vision cone extends in front of the agent.
+- `detectionAngle` defines the field of view angle (in degrees) of the vision cone.
+- `seeCategories` defines which gaze categories the agent considers. If empty, all categories are considered.
+- `occlusionLayers` defines the layers that can obstruct the view between the agent and a gaze target. Default is `Default`.
+- `maxNumberOfTargetsInRange` should be an upper limit of how many items can be considered at once.
+- `detectionIntervalWhenWalking` and `detectionIntervalWhenIdle` is the detection interval in which targets are checked for items in seconds.
+  Longer intervals allow the agent to look after items that move, even when they move outside the detection cone.
 - `chanceHighestRankedTarget`, `chanceSecondHighestTarget`, `chanceThirdHighestTarget` define the chances for looking at the most interesting, second interesting and third interesting item based on the calculated interest value.
 - `chanceRandomTarget` defines the chance for looking at a random item in sight.
-- `chanceIdleTarget` defines the chance for the agent to not look at anything specific and to play the ideal animation instead.
+- `chanceIdleTarget` defines the chance for the agent to not look at anything specific and to play the idle animation instead.
+- `lookSpeed` defines the speed at which the agent looks at and switches between targets.
 - <xref:i5.VirtualAgents.AdaptiveGaze.OverwriteGazeTarget> defines a target that the agent will look at as long is it is set
 
 ## Options - <xref:i5.VirtualAgents.AdaptiveGazeTarget>
-- `Importance` defines how important the object is to any agent from 1-10.
-  If the `Importance` increases since the agent last looked at it, the `novelty` for that target will also be increased for that agent.
-- `CanCurrentlyBeLookedAt` can be used to switch the objects perceivability off.
+- `gazeCategory` defines the category of this target (e.g., `"Default"`, `"Item"`, `"Agent"`).
+- `importance` defines how important the object is to any agent from 1-10.
+  If the `importance` increases since the agent last looked at it, the `novelty` for that target will also be increased for that agent.
+- `canCurrentlyBeLookedAt` can be used to switch the object's perceivability off.
   This is used by the `Item` component when the item is picked up or dropped.
 - `targetObject` optional object or transform where the gaze should be directed (e.g. an agent's head). If not set, the object's root transform is used.
 

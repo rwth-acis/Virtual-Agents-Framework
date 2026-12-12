@@ -22,6 +22,8 @@
           href: rotation.md
         - name: Sitting
           href: sitting.md
+        - name: Interaction
+          href: interaction.md
     - name: Behaviour Tree
       href: behaviour-tree.md
 - name: Customization

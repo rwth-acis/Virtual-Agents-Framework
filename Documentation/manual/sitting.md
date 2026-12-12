@@ -52,9 +52,13 @@ taskSystem.Tasks.WaitForSeconds(3);
 taskSystem.ScheduleTask(standingTask);
 ```
 
-### Chair Occupancy & Mutual Exclusion
+### Chair Occupancy, Reservation & Mutual Exclusion
 
-When an agent attempts to sit down on a chair that is already occupied by another agent (`Chair.IsOccupied && Chair.CurrentOccupant != agent`), <xref:i5.VirtualAgents.AgentTasks.AgentSittingTask> logs an informative warning and fails gracefully, preventing character mesh overlap or state corruption.
+When multiple agents interact with chairs in the scene:
+1. **Precondition & Chair Reservation**: When <xref:i5.VirtualAgents.ScheduleBasedExecution.TaskActions.GoToAndSit*> is called, a precondition checks <xref:i5.VirtualAgents.Chair.IsAvailable*> before the agent begins walking. If another agent is already seated on or has reserved the chair, the task fails immediately before the agent starts moving. While an agent is walking to or sitting down on the chair, the chair is reserved via <xref:i5.VirtualAgents.Chair.ReservedBy>.
+2. **Physical Push Prevention (NavMesh Locking)**: While an agent is seated, the agent's <xref:i5.VirtualAgents.Agent.LockNavMeshForSitting> sets `NavMeshAgent.updatePosition = false` and `NavMeshAgent.avoidancePriority = 0` (highest obstacle priority). This prevents other moving agents on the NavMesh from physically displacing or sliding the seated agent across the floor.
+3. **Exact Value Restoration**: When the agent stands up or begins moving in a mobile chair, <xref:i5.VirtualAgents.Agent.RestoreNavMeshAfterSitting> explicitly restores `NavMeshAgent.updatePosition` and `NavMeshAgent.avoidancePriority` to whatever values they had before sitting down.
+4. **Direct Sitting Safeguard**: If an agent attempts to execute <xref:i5.VirtualAgents.AgentTasks.AgentSittingTask> on a chair that is occupied or reserved by another agent, the task logs an informative warning and fails gracefully, preventing character mesh overlap or state corruption.
 
 ## Interacting with Mobile Seats (e.g. Wheelchairs & Skateboards)
 
@@ -75,7 +79,7 @@ TaskBundle wheelChairTask = (TaskBundle) taskSystem.Tasks.GoToAndSit(wheelchair)
 // Connect custom wheel animation script when seated
 wheelChairTask.OnTaskFinished += () =>
 {
-    Wheelchair.GetComponent<TireAnimation>().agent = agent.GetComponent<NavMeshAgent>();
+    wheelchair.GetComponent<TireAnimation>().agent = agent.GetComponent<NavMeshAgent>();
 };
 
 // Instruct the agent to move to a waypoint (the agent remains seated and the wheelchair moves with it)
@@ -86,7 +90,7 @@ AgentBaseTask wheelChairTaskEnd = taskSystem.Tasks.StandUp(wheelchair);
 
 wheelChairTaskEnd.OnTaskFinished += () =>
 {
-    Wheelchair.GetComponent<TireAnimation>().agent = null;
+    wheelchair.GetComponent<TireAnimation>().agent = null;
 };
 ```
 

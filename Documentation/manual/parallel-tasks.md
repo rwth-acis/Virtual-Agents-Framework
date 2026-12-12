@@ -43,4 +43,4 @@ The framework contains two example scenes for parallel tasks: One of them demons
 Here, the agent is assigned a series of walking tasks on its base layer and a combination of waiting and waving tasks on its left arm layer, as well as a head-shaking animation for the head.
 The tasks are just executed but do not contain any synchronization.
 In contract to this, the synchronization sample contains the same task sequence but here, the second waving animation will wait for the head shaking animation to complete.
-Both samples contain a TasksSampleController which demonstrates how to schedule the tasks and how to set the dependencies.
+The samples contain `IndependentTasksSampleController` and `SynchronizedTasksSampleController`, respectively, which demonstrate how to schedule the tasks and how to set the dependencies.
