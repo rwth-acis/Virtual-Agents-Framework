@@ -114,14 +114,14 @@ namespace i5.VirtualAgents
 		/// <summary>
 		/// The speed at which the agent looks at the target
 		/// </summary>
-		[Tooltip("The speed at which the agent looks at the target")]
+		[field: Tooltip("The speed at which the agent looks at the target")]
 		[field: SerializeField]
 		public float LookSpeed { get; set; } = 2f;
 
 		/// <summary>
 		/// The weight of the aiming
 		/// </summary>
-		[Tooltip("The weight of the aiming")]
+		[field: Tooltip("The weight of the aiming")]
 		[field: Range(0, 1)]
 		[field: SerializeField]
 		public float Weight { get; set; } = 0.8f;
@@ -129,7 +129,7 @@ namespace i5.VirtualAgents
 		/// <summary>
 		/// Enables or disables visual debugging (gizmos) for the aim at component
 		/// </summary>
-		[Tooltip("Enables or disables debug console logs and visual debugging (gizmos) for the aim at component")]
+		[field: Tooltip("Enables or disables debug console logs and visual debugging (gizmos) for the aim at component")]
 		[field: SerializeField] public bool DebugMode { get; set; } = false;
 
 		protected virtual void Awake()
@@ -244,7 +244,7 @@ namespace i5.VirtualAgents
 			else
 			{
 				// Return to the starting position
-				targetPosition = transform.TransformPoint(startingPosition);;
+				targetPosition = transform.TransformPoint(startingPosition);
 
 
 				if (Vector3.Distance(targetFollower, targetPosition) >= 0.05f)
