@@ -137,7 +137,7 @@ namespace i5.VirtualAgents.AgentTasks
 			{
 				isStandingUp = true;
 				standUpTask = new AgentSittingTask(agent.CurrentChair, SittingDirection.STANDUP);
-				standUpTask.StartExecution(agent);
+				standUpTask.Tick(agent);
 				return;
 			}
 
@@ -151,13 +151,13 @@ namespace i5.VirtualAgents.AgentTasks
 		{
 			if (isStandingUp)
 			{
-				TaskState standUpState = standUpTask.EvaluateTaskState();
+				TaskState standUpState = standUpTask.Tick(executingAgent);
 				if (standUpState == TaskState.Running)
 				{
 					return TaskState.Running;
 				}
 
-				if (standUpState == TaskState.Failure)
+				if (standUpTask.State == TaskState.Failure || standUpTask.State == TaskState.Aborted)
 				{
 					i5Debug.LogWarning($"[AgentMovementTask] Automatic stand-up failed on agent {executingAgent.name}. Movement task aborted.", this);
 					FinishTaskAsFailed();
@@ -167,7 +167,7 @@ namespace i5.VirtualAgents.AgentTasks
 				isStandingUp = false;
 				standUpTask = null;
 				StartMovement();
-				return TaskState.Running;
+				return State;
 			}
 
 			// Only recalculate the path if we are following a GameObject
@@ -176,6 +176,10 @@ namespace i5.VirtualAgents.AgentTasks
 				if (timeOnCurrentPath >= PathUpdateInterval)
 				{
 					UpdateMovement(); // Calculates new path if object is not stationary and follow is activated
+					if (State == TaskState.Failure)
+					{
+						return TaskState.Failure;
+					}
 					timeOnCurrentPath = 0;
 				}
 				else

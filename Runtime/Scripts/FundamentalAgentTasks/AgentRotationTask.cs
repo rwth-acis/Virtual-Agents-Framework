@@ -139,7 +139,7 @@ namespace i5.VirtualAgents.AgentTasks
             {
                 isStandingUp = true;
                 standUpTask = new AgentSittingTask(agent.CurrentChair, SittingDirection.STANDUP);
-                standUpTask.StartExecution(agent);
+                standUpTask.Tick(agent);
                 return;
             }
 
@@ -193,7 +193,7 @@ namespace i5.VirtualAgents.AgentTasks
         {
             if (isStandingUp)
             {
-                TaskState standUpState = standUpTask.EvaluateTaskState();
+                TaskState standUpState = standUpTask.Tick(executingAgent);
                 if (standUpState == TaskState.Running)
                 {
                     return TaskState.Running;
@@ -209,7 +209,7 @@ namespace i5.VirtualAgents.AgentTasks
                 isStandingUp = false;
                 standUpTask = null;
                 StartRotation();
-                return TaskState.Running;
+                return State;
             }
 
             return base.EvaluateTaskState();
