@@ -1683,7 +1683,7 @@ MonoBehaviour:
     Inspector and the Behaviour Tree at the same time.
 
     See how the nodes are
-    executed when playing the scene, and pay attention to the debug messages emplaning
+    executed when playing the scene, and pay attention to the debug messages explaning
     what happens.'
   type: 0
   url: https://rwth-acis.github.io/Virtual-Agents-Framework/latest/manual/behaviour-tree.html

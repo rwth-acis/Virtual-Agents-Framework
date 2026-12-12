@@ -246,6 +246,7 @@ GameObject:
   m_Component:
   - component: {fileID: 683335275}
   - component: {fileID: 683335274}
+  - component: {fileID: 683335276}
   m_Layer: 0
   m_Name: Directional Light
   m_TagString: Untagged
@@ -333,6 +334,35 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 50, y: -30, z: 0}
+--- !u!114 &683335276
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 683335273}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
+  m_UsePipelineSettings: 1
+  m_AdditionalLightsShadowResolutionTier: 2
+  m_CustomShadowLayers: 0
+  m_LightCookieSize: {x: 1, y: 1}
+  m_LightCookieOffset: {x: 0, y: 0}
+  m_SoftShadowQuality: 0
+  m_RenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_ShadowRenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_Version: 4
+  m_LightLayerMask: 1
+  m_ShadowLayerMask: 1
+  m_RenderingLayers: 1
+  m_ShadowRenderingLayers: 1
 --- !u!1 &717973401
 GameObject:
   m_ObjectHideFlags: 0
@@ -393,7 +423,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6ba2ac043a0776a4d846aaf6ba38a734, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  title: 
+  title: Independent Tasks Sample
   description: 'This scene demonstrates the independent execution of parallel tasks.
     Here, the agent is assigned a series of walking tasks on its base layer and a
     combination of waiting and waving tasks on its left arm layer, as well as a head-shaking
@@ -408,7 +438,7 @@ MonoBehaviour:
     If Objects are changed in the scene: Select the GameObject
     "NavMesh Surface" and bake the NavMesh again before running the scene.'
   type: 0
-  url: https://rwth-acis.github.io/Virtual-Agents-Framework/1.2.1/manual/parallel-tasks.html
+  url: https://rwth-acis.github.io/Virtual-Agents-Framework/latest/manual/parallel-tasks.html
 --- !u!4 &1264251852
 Transform:
   m_ObjectHideFlags: 0

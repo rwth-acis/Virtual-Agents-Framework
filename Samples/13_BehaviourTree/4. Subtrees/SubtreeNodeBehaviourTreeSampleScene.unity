@@ -1929,7 +1929,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6ba2ac043a0776a4d846aaf6ba38a734, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  title: Decorator Nodes
+  title: Subtrees
   description: 'This scene shows the usage of the Behaviour Tree Node in a Behaviour
     Tree, and shows the capability of reusing trees.
 
