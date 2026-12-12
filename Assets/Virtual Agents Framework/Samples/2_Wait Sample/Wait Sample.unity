@@ -653,7 +653,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6ba2ac043a0776a4d846aaf6ba38a734, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  title: 
+  title: Wait Sample
   description: This scene demonstrates how to schedule walking tasks with a waiting
     task before the second walking task.
   type: 0

@@ -5581,22 +5581,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6ba2ac043a0776a4d846aaf6ba38a734, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  title: 
+  title: Item Pick Up Sample
   description: "This scene demonstrates how the agent can pick up objects, carry
-    them and drop them elsewhere. The ItemPickUpController Script that is attached
-    to the Controller Gameobject instructs the Pickup of the 2 items moving in the
+    them and drop them elsewhere. The ItemPickUpSampleController Script that is attached
+    to the Controller Gameobject instructs the pickup, put-down and drop of the 3 items moving in the
     scene. When an item is dropped, its physics are re-enabled by reacting to the
     drop event. \n\nRequirements:\n1. The agent needs the \"Mesh Sockets\" and \"Rig
     Builder\" components, as well as everything that is part of the \"Animation Rigging\"
     child object in the agent prefab\n2. Items that should be picked up need the
     \"Item\" component\n2.1. The Items \"CanBePickedUp\" Variable needs to be true\n2.2.
-    (optional) A \"grapTarget\" can be defined, that's where the agent will move
+    (optional) A \"grabTarget\" can be defined, that's where the agent will move
     and attach its hand to, when picking the object up.\n\nUse the scene view during
     play mode to inspect the scene freely while the agent is walking around.\nIf
     Objects are changed in the scene: Select the GameObject \"NavMesh Surface\" and
     bake the NavMesh again before running the scene."
   type: 0
-  url: https://rwth-acis.github.io/Virtual-Agents-Framework/1.2.0/manual/items.html
+  url: https://rwth-acis.github.io/Virtual-Agents-Framework/latest/manual/items.html
 --- !u!4 &1264251852
 Transform:
   m_ObjectHideFlags: 0

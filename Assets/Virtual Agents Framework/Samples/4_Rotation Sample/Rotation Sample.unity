@@ -1614,8 +1614,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 600ff3911b75ade408172fdb8bfe3a70, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  gazeCategory: Default
   importance: 1
   canCurrentlyBeLookedAt: 1
+  targetObject: {fileID: 0}
 --- !u!54 &755522816
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -1677,10 +1679,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   <CanBePickedUp>k__BackingField: 1
+  pickUpEvent:
+    m_PersistentCalls:
+      m_Calls: []
   dropEvent:
     m_PersistentCalls:
       m_Calls: []
   <GrabTarget>k__BackingField: {fileID: 1694894382}
+  <ApproachPosition>k__BackingField: {fileID: 0}
 --- !u!114 &755522819
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1694,8 +1700,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   doesMove: 0
-  WaitTime: 1
-  MoveDistance: 0.5
+  waitTime: 1
+  moveDistance: 0.5
+  moveDuration: 1
+  rotatingObjects: []
+  rotateX: 0
+  rotateY: 0
+  rotateZ: 0
+  rotationSpeed: 90
+  movementTiltAngle: 8
 --- !u!4 &755522820
 Transform:
   m_ObjectHideFlags: 0
@@ -1726,8 +1739,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 600ff3911b75ade408172fdb8bfe3a70, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  gazeCategory: Default
   importance: 1
   canCurrentlyBeLookedAt: 1
+  targetObject: {fileID: 0}
 --- !u!1 &828182287
 GameObject:
   m_ObjectHideFlags: 0
@@ -2409,14 +2424,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6ba2ac043a0776a4d846aaf6ba38a734, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  title: 
-  description: "This scene demonstrates the different types of rotation.\r\n\nThe
+  title: Rotation Sample
+  description: "This scene demonstrates the different types of rotation.\n\nThe
     agent first rotates towards a target object (here the first waypoint), then towards
-    a coordinate (the coordinates of the second waypoint), \rand then rotates by
-    45\xB0 and then towards 90\xB0.\n\nFinally, it walks up to the ObjectOfInterest
+    a coordinate (the coordinates of the second waypoint), and then rotates by
+    45° and then towards 90°.\n\nFinally, it walks up to the ObjectOfInterest
     and then rotates towards it."
   type: 0
-  url: https://rwth-acis.github.io/Virtual-Agents-Framework/2.0.0/manual/rotation.html
+  url: https://rwth-acis.github.io/Virtual-Agents-Framework/latest/manual/rotation.html
 --- !u!4 &1264251852
 Transform:
   m_ObjectHideFlags: 0

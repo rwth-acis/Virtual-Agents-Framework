@@ -393,7 +393,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6ba2ac043a0776a4d846aaf6ba38a734, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  title: 
+  title: Synchronized Tasks Sample
   description: 'The "Synchronization Tasks"-sample contains the same task sequence
     as in the "Independent Tasks"-sample but here, the second waving animation will
     wait for the head shaking animation to complete. Both samples contain a TasksSampleController
@@ -408,7 +408,7 @@ MonoBehaviour:
     If Objects are changed in the scene: Select the GameObject
     "NavMesh Surface" and bake the NavMesh again before running the scene.'
   type: 0
-  url: https://rwth-acis.github.io/Virtual-Agents-Framework/1.2.1/manual/parallel-tasks.htmlhttps://rwth-acis.github.io/Virtual-Agents-Framework/1.2.1/manual/parallel-tasks.html
+  url: https://rwth-acis.github.io/Virtual-Agents-Framework/latest/manual/parallel-tasks.html
 --- !u!4 &1264251852
 Transform:
   m_ObjectHideFlags: 0

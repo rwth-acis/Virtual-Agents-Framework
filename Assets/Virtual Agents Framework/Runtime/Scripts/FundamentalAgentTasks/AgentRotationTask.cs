@@ -199,7 +199,7 @@ namespace i5.VirtualAgents.AgentTasks
                     return TaskState.Running;
                 }
 
-                if (standUpState == TaskState.Failure)
+                if (standUpState == TaskState.Failure || standUpState == TaskState.Aborted)
                 {
                     Debug.LogWarning($"[AgentRotationTask] Automatic stand-up failed on agent {executingAgent.name}. Rotation task aborted.");
                     FinishTaskAsFailed();

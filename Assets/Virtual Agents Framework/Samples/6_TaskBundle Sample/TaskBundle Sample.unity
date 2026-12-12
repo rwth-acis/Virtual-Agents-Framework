@@ -1216,7 +1216,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6ba2ac043a0776a4d846aaf6ba38a734, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  title: 
+  title: Task Bundle Sample
   description: 'In the `TaskBundleSample` the agent attempts to execute two TaskBundles,
     of which only one''s preconditions are met.
 
@@ -1225,7 +1225,6 @@ MonoBehaviour:
     The `TaskBundleController`
     has the option to add multiple waypoints where the agent should walk.
 
-    ss
 
     At
     the end of the execution of the first TaskBundle, the agent is close to the last
@@ -1247,7 +1246,7 @@ MonoBehaviour:
     Tasks in a TaskBundle are executed back to back
     in sequence and cannot be interrupted by other tasks.'
   type: 0
-  url: 
+  url: https://rwth-acis.github.io/Virtual-Agents-Framework/latest/manual/task-bundle.html
 --- !u!4 &1264251852
 Transform:
   m_ObjectHideFlags: 0

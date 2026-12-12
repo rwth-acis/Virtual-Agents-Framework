@@ -1328,14 +1328,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6ba2ac043a0776a4d846aaf6ba38a734, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  title: 
+  title: Audio Sample
   description: 'In the provided `Audio Sample` scene, the agent plays a recording
     of the documentation page, pausing for a short time while doing so.
 
     Then
     a short sound effect follows. '
   type: 0
-  url: 
+  url: https://rwth-acis.github.io/Virtual-Agents-Framework/latest/manual/audio.html
 --- !u!4 &1264251852
 Transform:
   m_ObjectHideFlags: 0
