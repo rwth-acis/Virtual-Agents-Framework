@@ -83,8 +83,10 @@ namespace i5.VirtualAgents.Examples
         [Tooltip("Whether the agent should sit on the chair and stool as part of this example.")]
         [SerializeField]
         private bool sitOnChairs = true;
+        [Tooltip("Whether the agent should sit on the wheelchair as part of this example.")]
         [SerializeField]
         private bool sitOnWheelchair = true;
+        [Tooltip("Whether the agent should sit on the skateboard as part of this example.")]
         [SerializeField]
         private bool sitOnSkateboard = true;
 
@@ -116,7 +118,7 @@ namespace i5.VirtualAgents.Examples
             if (sitOnWheelchair)
             {
                 // Third example: Sit on a wheelchair, move to waypoint 1 while riding it (because CanMove is true), and then stand up.
-                TaskBundle wheelChairTask = (TaskBundle)taskSystem.Tasks.GoToAndSit(wheelchair);
+                AgentBaseTask wheelChairTask = taskSystem.Tasks.GoToAndSit(wheelchair);
 
                 // Once seated, the wheelchair is automatically parented to the agent via AutoParentToAgent.
                 // Connect the tire animation script to the agent's NavMeshAgent, disable obstacle,

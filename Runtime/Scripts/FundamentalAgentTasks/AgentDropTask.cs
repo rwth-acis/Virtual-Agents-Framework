@@ -4,13 +4,13 @@ using UnityEngine;
 namespace i5.VirtualAgents.AgentTasks
 {
 	/// <summary>
-	/// Defines pick up tasks for picking up objects that are near to the agent
-	/// Uses the NavMeshAgent component
+	/// Defines tasks for dropping one carried object or all objects carried by the agent.
 	/// </summary>
 	public class AgentDropTask : AgentBaseTask, ISerializable
     {
         /// <summary>
-        /// Object that should be picked up
+        /// The specific object that should be dropped. If this is null, all objects
+        /// carried by the agent are dropped.
         /// </summary>
         public GameObject DropObject { get; private set; }
 
@@ -19,10 +19,10 @@ namespace i5.VirtualAgents.AgentTasks
         }
 
         /// <summary>
-        /// Create an AgentDropTask using the object that is currently carried and should be dropped,
-        /// if no object is given, the agent will drop all objects that are currently carried
+        /// Creates an AgentDropTask using the object that should be dropped.
+        /// If no object is given, the agent drops all objects that it is carrying.
         /// </summary>
-        /// <param name="dropObject">The object that the agent should drop</param>
+        /// <param name="dropObject">The object that the agent should drop. If null, all carried objects are dropped.</param>
         public AgentDropTask(GameObject dropObject = null)
         {
             DropObject = dropObject;

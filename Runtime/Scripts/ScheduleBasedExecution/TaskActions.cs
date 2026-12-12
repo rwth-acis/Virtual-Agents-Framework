@@ -61,7 +61,7 @@ namespace i5.VirtualAgents.ScheduleBasedExecution
         {
             if (follow)
             {
-                AgentMovementTask movementTask = new AgentMovementTask(destinationObject, offset, default, true);
+                AgentMovementTask movementTask = new AgentMovementTask(destinationObject, offset, followGameObject: true);
                 scheduleTaskSystem.ScheduleTask(movementTask, priority);
                 AgentRotationTask rotationTask = new AgentRotationTask(destinationObject);
                 scheduleTaskSystem.ScheduleTask(rotationTask, priority);
@@ -145,8 +145,10 @@ namespace i5.VirtualAgents.ScheduleBasedExecution
                 ? approachTransform
                 : (item != null && item.ApproachPosition != null ? item.ApproachPosition : destinationObject.transform);
 
-            AgentMovementTask movementTask = new AgentMovementTask(walkTarget.gameObject, default, true);
-            movementTask.MinDistance = minDistance;
+            AgentMovementTask movementTask = new AgentMovementTask(walkTarget.gameObject, followGameObject: true)
+                {
+                    MinDistance = minDistance
+                };
             AgentRotationTask rotationTask = new AgentRotationTask(destinationObject);
 
             // Expand pickup threshold when approaching a separate approach position so the task does not falsely fail
@@ -267,8 +269,10 @@ namespace i5.VirtualAgents.ScheduleBasedExecution
                 ? approachTransform
                 : (targetItem != null && targetItem.ApproachPosition != null ? targetItem.ApproachPosition : destinationTransform);
 
-            AgentMovementTask movementTask = new AgentMovementTask(walkTarget.gameObject, default, true);
-            movementTask.MinDistance = minDistance;
+            AgentMovementTask movementTask = new AgentMovementTask(walkTarget.gameObject, followGameObject: true)
+                {
+                    MinDistance = minDistance
+                };
             AgentRotationTask rotationTask = new AgentRotationTask(destinationTransform);
 
             // Expand put-down threshold when approaching a separate approach position so the task does not falsely fail
@@ -314,11 +318,12 @@ namespace i5.VirtualAgents.ScheduleBasedExecution
                 return null;
             }
             
-            Transform feetTransform = chair.StandingFeetPosition;
-            Transform destination = feetTransform != null ? feetTransform : chair.transform;
+            Transform destination = chair.StandingFeetPosition;
             
-            AgentMovementTask movementTask = new AgentMovementTask(destination.gameObject);
-            movementTask.MinDistance = minDistance;
+            AgentMovementTask movementTask = new AgentMovementTask(destination.gameObject)
+            {
+                MinDistance = minDistance
+            };
             AgentSittingTask sittingTask = new AgentSittingTask(chair, SittingDirection.SITDOWN);
 
             TaskBundle sitBundle = new TaskBundle();
@@ -620,8 +625,10 @@ namespace i5.VirtualAgents.ScheduleBasedExecution
 
         private TaskBundle ScheduleGoToAndInteractBundle(Transform walkTarget, Transform rotationTarget, AgentInteractionTask interactionTask, float minDistance, int priority)
         {
-            AgentMovementTask movementTask = new AgentMovementTask(walkTarget.gameObject, default, true);
-            movementTask.MinDistance = minDistance;
+            AgentMovementTask movementTask = new AgentMovementTask(walkTarget.gameObject, followGameObject: true)
+                {
+                    MinDistance = minDistance
+                };
 
             TaskBundle interactBundle = new TaskBundle();
             interactBundle.AddTask(movementTask);
