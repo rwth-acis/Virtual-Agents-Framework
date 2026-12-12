@@ -98,6 +98,13 @@ namespace InternalTools
                 {
                     EditorCoroutineUtility.StartCoroutineOwnerless(AllTestsPassed());
                 }
+                else
+                {
+                    UnityEngine.Debug.LogWarning("Preparation for release cancelled.");
+                    EditorUtility.DisplayDialog($"Prepare For Release: Tests {result.TestStatus}",
+                        $"The test run finished with result \"{result.TestStatus}\" (failed: {result.FailCount}, skipped: {result.SkipCount}, inconclusive: {result.InconclusiveCount}). Preparation for release was cancelled. Check the console for details.",
+                        "OK");
+                }
             }
 
             public void TestStarted(ITestAdaptor test)
