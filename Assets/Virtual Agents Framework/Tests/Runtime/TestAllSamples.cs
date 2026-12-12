@@ -33,7 +33,8 @@ namespace i5.VirtualAgents
             { "TaskBundle", "Assets/Virtual Agents Framework/Samples/6_TaskBundle Sample/TaskBundle Sample.unity" },
             { "Rotation", "Assets/Virtual Agents Framework/Samples/4_Rotation Sample/Rotation Sample.unity" },
             { "Behaviour", "Assets/Virtual Agents Framework/Tests/Runtime/BehaviourTreeTestScene/BehaviourTreeSampleScene.unity" },
-            { "Sitting", "Assets/Virtual Agents Framework/Samples/9_Sitting Sample/Sitting Sample.unity" }
+            { "Sitting", "Assets/Virtual Agents Framework/Samples/9_Sitting Sample/Sitting Sample.unity" },
+            { "Multiple Agents", "Assets/Virtual Agents Framework/Samples/12_MultipleAgentsSample/Multiple Agents Sample.unity" }
         };
 
         //Method to set up the test, is called once before building the tests (IPrebuildSetup)
@@ -413,6 +414,28 @@ namespace i5.VirtualAgents
             yield return new WaitForSeconds(75);
 
             //TODO: Add more sample specific asserts
+        }
+
+        [UnityTest]
+        public IEnumerator VerifyMultipleAgents()
+        {
+            pathToScenes.TryGetValue("Multiple Agents", out string path);
+            AsyncOperation sceneLoaded = SceneManager.LoadSceneAsync(path);
+            while (!sceneLoaded.isDone)
+            {
+                yield return null;
+            }
+            var Agent = FindControlledAgent<MultipleAgentsSampleController>("Multiple Agents");
+            var controller = Object.FindAnyObjectByType<MultipleAgentsSampleController>();
+            Assert.That(controller.agentTwo, Is.Not.Null, "No second Agent assigned in the 'Multiple Agents' sample scene.");
+
+            yield return new WaitForSeconds(3);
+            Assert.That(Agent.GetComponent<NavMeshAgent>().velocity, Is.Not.EqualTo(Vector3.zero),
+                "Expected first agent in 'Multiple Agents' sample to be moving after 3s.");
+            Assert.That(controller.agentTwo.GetComponent<NavMeshAgent>().velocity, Is.Not.EqualTo(Vector3.zero),
+                "Expected second agent in 'Multiple Agents' sample to be moving after 3s.");
+
+            yield return new WaitForSeconds(30);
         }
 #endif
     }

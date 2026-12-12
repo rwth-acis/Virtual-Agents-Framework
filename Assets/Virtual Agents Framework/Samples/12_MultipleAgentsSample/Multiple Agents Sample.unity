@@ -231,6 +231,17 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &147341929 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4413592348806723818, guid: 0907f1986a2d090408230cb332151cc2, type: 3}
+  m_PrefabInstance: {fileID: 2797381020595101611}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2eb11c02fcaa7fa40861161120bf3b98, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &683335273
 GameObject:
   m_ObjectHideFlags: 0
@@ -358,17 +369,6 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
---- !u!114 &700251886 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8939769552589757569, guid: 0907f1986a2d090408230cb332151cc2, type: 3}
-  m_PrefabInstance: {fileID: 2797381020595101611}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2eb11c02fcaa7fa40861161120bf3b98, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &959590311
 GameObject:
   m_ObjectHideFlags: 0
@@ -433,9 +433,9 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1019947944 stripped
+--- !u!114 &999396704 stripped
 MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 4405029950365877461, guid: 1da479809886bf844969b0b608853771, type: 3}
+  m_CorrespondingSourceObject: {fileID: 5530284612577991595, guid: 1da479809886bf844969b0b608853771, type: 3}
   m_PrefabInstance: {fileID: 2179171255588229255}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
@@ -707,11 +707,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c29fed159bf147946b9dcc6ab674abcb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  agent: {fileID: 1019947944}
+  agent: {fileID: 999396704}
   waypoints:
   - {fileID: 1671340876}
   - {fileID: 1083162462}
-  agentTwo: {fileID: 700251886}
+  agentTwo: {fileID: 147341929}
 --- !u!1 &1671340875
 GameObject:
   m_ObjectHideFlags: 0
