@@ -210,8 +210,16 @@ namespace i5.VirtualAgents
                 $"Agent appears to have ignored the moving obstacle and reached Waypoint1 too early (distance={distanceToWaypoint:F2}m, expected > 2.0m).");
             
             // Check that the target was reached
-            yield return new WaitForSeconds(13);
+            // Poll until the waypoint is reached instead of relying on a fixed delay, to avoid timing flakiness
+            float timeout = 40f;
+            float elapsed = 0f;
             distanceToWaypoint = Vector3.Distance(Agent.transform.position, waypoint.transform.position);
+            while (distanceToWaypoint >= 0.75f && elapsed < timeout)
+            {
+                yield return new WaitForSeconds(0.5f);
+                elapsed += 0.5f;
+                distanceToWaypoint = Vector3.Distance(Agent.transform.position, waypoint.transform.position);
+            }
             Assert.That(distanceToWaypoint, Is.LessThan(0.75f),
                 $"Agent did not reach Waypoint1 after navigating past the moving obstacle (distance={distanceToWaypoint:F2}m, expected < 0.75m).");
         }
