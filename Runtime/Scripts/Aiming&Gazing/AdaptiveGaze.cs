@@ -323,18 +323,25 @@ namespace i5.VirtualAgents
             );
         }
 
+        private static bool IsStillLookableAt(AdaptiveGazeTarget target)
+        {
+            return target != null && target.isActiveAndEnabled && target.canCurrentlyBeLookedAt;
+        }
+
         private void UpdatePositionOfTarget()
         {
             if (OverwriteGazeTarget)
             {
                 aimScript.SetTargetTransform(OverwriteGazeTarget);
             }
-            else if (currentTargetOfInterest != null && currentTargetOfInterest.lookAtTarget != null)
+            else if (currentTargetOfInterest != null && IsStillLookableAt(currentTargetOfInterest.lookAtTarget))
             {
                 aimScript.SetTargetTransform(currentTargetOfInterest.lookAtTarget.Target);
             }
             else
             {
+                // The target was destroyed, disabled or picked up since the last detection
+                currentTargetOfInterest = null;
                 aimScript.Stop();
             }
         }

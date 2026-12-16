@@ -12,6 +12,9 @@ namespace i5.VirtualAgents.AgentTasks
     /// </summary>
     public class AgentPickUpTask : AgentBodyIKTask
     {
+        /// <summary>Additional distance in meters by which an item may have moved away during the reach before the pickup fails.</summary>
+        public const float PickupRangeTolerance = 0.25f;
+
         private float minDistanceForPickupValue = 1f;
 
         /// <summary>
@@ -186,10 +189,7 @@ namespace i5.VirtualAgents.AgentTasks
             // Calculate initial body IK factors
             CalculateBodyIKFactors(agent.transform.position, grabTarget.position, out Vector3 desiredHipOffset, out float desiredHipWeight, out float desiredSpineWeight);
 
-            if (hipIKTarget != null)
-            {
-                hipIKTarget.SetPositionAndRotation(initialHipPos + desiredHipOffset, initialHipRot);
-            }
+            WriteHipTarget(desiredHipOffset);
 
             UpdateArmIKHint(agent);
 
@@ -205,13 +205,11 @@ namespace i5.VirtualAgents.AgentTasks
                 // Dynamically re-calculate body IK factors
                 CalculateBodyIKFactors(agent.transform.position, currentGrabPos, out desiredHipOffset, out desiredHipWeight, out desiredSpineWeight);
 
-                if (hipIKTarget != null)
-                {
-                    hipIKTarget.SetPositionAndRotation(initialHipPos + desiredHipOffset, initialHipRot);
-                }
+                WriteHipTarget(desiredHipOffset);
 
                 // Update spine, hip, and leg constraints
                 UpdateBodyConstraints(currentGrabPos, desiredHipWeight, desiredSpineWeight, Time.deltaTime * AnimationSpeed);
+                armConstraint.weight = ReachAngleFactor;
 
                 // Calculate direction from which grabTarget is approached
                 Quaternion direction = CalculatePickupHandRotation(
@@ -236,18 +234,8 @@ namespace i5.VirtualAgents.AgentTasks
             {
                 armConstraint.data.target.position = grabTarget.position;
 
-                if (hipConstraint != null)
-                {
-                    hipConstraint.weight = desiredHipWeight;
-                }
-                if (spineConstraint != null)
-                {
-                    if (spineAimTarget != null)
-                    {
-                        spineAimTarget.position = grabTarget.position;
-                    }
-                    spineConstraint.weight = desiredSpineWeight;
-                }
+                ApplyPeakBodyWeights(grabTarget.position, desiredHipWeight, desiredSpineWeight);
+                armConstraint.weight = ReachAngleFactor;
                 UpdateArmIKHint(agent);
             }
 
@@ -263,6 +251,15 @@ namespace i5.VirtualAgents.AgentTasks
                 );
             }
 
+            // The hand target follows the item over any distance, so check again that the item is still in range
+            if (!IsItemInPickupRange(agent, item))
+            {
+                Debug.LogWarning($"[AgentPickUpTask] The item {(PickupObject != null ? PickupObject.name : "(destroyed)")} is no longer in pickup range of agent {agent.name}. Aborting pickup.");
+                yield return RetractBodyIKRoutine(AnimationSpeed);
+                FinishTaskAsFailed();
+                yield break;
+            }
+
             // Attach object to mesh socket
             PickUpObject(agent, item);
 
@@ -270,6 +267,22 @@ namespace i5.VirtualAgents.AgentTasks
             yield return RetractBodyIKRoutine(AnimationSpeed);
 
             FinishTask();
+        }
+
+        /// <summary>
+        /// Whether the item still exists and is horizontally within <see cref="MinDistanceForPickup"/> plus a tolerance
+        /// of the agent. The tolerance allows for the agent and the item drifting a little during the reach.
+        /// </summary>
+        private bool IsItemInPickupRange(Agent agent, Item item)
+        {
+            if (agent == null || item == null)
+            {
+                return false;
+            }
+
+            Vector3 delta = item.transform.position - agent.transform.position;
+            delta.y = 0f;
+            return delta.magnitude <= MinDistanceForPickup + PickupRangeTolerance;
         }
 
         /// <summary>

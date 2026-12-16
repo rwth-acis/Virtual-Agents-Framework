@@ -22,6 +22,9 @@ This document keeps track of the changes between versions of the framework.
 - Aborting tasks cleans up properly (sitting, rotation, animation, interaction)
 - Sample folders were renamed to match the recommended order
 - Sample assets were moved to `Runtime/SampleAssets`
+- Interactions never change the agent's `AnimatorOverrideController` asset any more: each agent works on its own copy (`Agent.EnsureOverrideController()`)
+- During body IK (interact, pick up, put down) legs and hips are released as soon as the agent moves, and spine and arm fade out for targets to the side of or behind the agent
+- Adaptive gaze drops targets that were disabled or can't be looked at any more in the next frame
 
 ### Breaking changes
 
@@ -32,6 +35,11 @@ This document keeps track of the changes between versions of the framework.
 - Sample folders were renamed. Re-import the samples after updating
 - Task bundles now fail as soon as any subtask fails or is aborted, and abort the remaining subtasks
 - Tasks whose prerequisites failed or were aborted are aborted instead of waiting forever
+- `AgentSittingTask` and its `Chair` property use the `Chair` component instead of a `GameObject`. Add a `Chair` component to the chair and assign `SeatedHipPosition` and `StandingFeetPosition` (check the component for further required fields)
+- `AgentPickUpTask.IKWeightIncrease` was removed
+- `AgentWaitTask` uses scaled time, so it pauses at `Time.timeScale = 0`
+- Standing up from a chair the agent isn't sitting on fails. Standing up while already standing succeeds
+- A pick up fails if the item has moved out of range during the reach
 
 ## 1.4.0 (2026-06-15)
 

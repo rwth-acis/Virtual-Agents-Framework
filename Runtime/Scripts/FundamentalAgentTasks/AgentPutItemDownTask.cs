@@ -205,10 +205,7 @@ namespace i5.VirtualAgents.AgentTasks
 
             CalculateBodyIKFactors(agent.transform.position, initialTargetHandPos, out Vector3 desiredHipOffset, out float desiredHipWeight, out float desiredSpineWeight);
 
-            if (hipIKTarget != null)
-            {
-                hipIKTarget.SetPositionAndRotation(initialHipPos + desiredHipOffset, initialHipRot);
-            }
+            WriteHipTarget(desiredHipOffset);
 
             UpdateArmIKHint(agent);
 
@@ -224,12 +221,10 @@ namespace i5.VirtualAgents.AgentTasks
 
                 CalculateBodyIKFactors(agent.transform.position, targetHandPos, out desiredHipOffset, out desiredHipWeight, out desiredSpineWeight);
 
-                if (hipIKTarget != null)
-                {
-                    hipIKTarget.SetPositionAndRotation(initialHipPos + desiredHipOffset, initialHipRot);
-                }
+                WriteHipTarget(desiredHipOffset);
 
                 UpdateBodyConstraints(TargetTransform.position, desiredHipWeight, desiredSpineWeight, Time.deltaTime * AnimationSpeed);
+                armConstraint.weight = ReachAngleFactor;
 
                 // Smoothly interpolate arm target towards the placement target
                 armConstraint.data.target.position = Vector3.Lerp(armConstraint.data.target.position, targetHandPos, Time.deltaTime * AnimationSpeed);
@@ -250,18 +245,8 @@ namespace i5.VirtualAgents.AgentTasks
                 Quaternion finalHandTargetRot = TargetTransform.rotation * localHandRot;
                 armConstraint.data.target.SetPositionAndRotation(finalHandTargetPos, finalHandTargetRot);
 
-                if (hipConstraint != null)
-                {
-                    hipConstraint.weight = desiredHipWeight;
-                }
-                if (spineConstraint != null)
-                {
-                    if (spineAimTarget != null)
-                    {
-                        spineAimTarget.position = TargetTransform.position;
-                    }
-                    spineConstraint.weight = desiredSpineWeight;
-                }
+                ApplyPeakBodyWeights(TargetTransform.position, desiredHipWeight, desiredSpineWeight);
+                armConstraint.weight = ReachAngleFactor;
                 UpdateArmIKHint(agent);
             }
 

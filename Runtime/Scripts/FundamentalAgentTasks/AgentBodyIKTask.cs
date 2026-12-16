@@ -13,6 +13,20 @@ namespace i5.VirtualAgents.AgentTasks
     /// </summary>
     public abstract class AgentBodyIKTask : AgentBaseTask, ISerializable
     {
+        /// <summary>The agent has moved if it is further than this (in meters) from where the body IK started.</summary>
+        public const float MovementReleaseDistance = 0.05f;
+        /// <summary>The agent has moved if it is turned further than this (in degrees) from where the body IK started.</summary>
+        public const float MovementReleaseAngle = 15f;
+        /// <summary>Angle (in degrees) between the agent's forward direction and the target up to which spine and arm reach fully.</summary>
+        public const float ReachAngleFullDegrees = 70f;
+        /// <summary>Angle (in degrees) between the agent's forward direction and the target from which spine and arm don't reach at all.</summary>
+        public const float ReachAngleZeroDegrees = 110f;
+        /// <summary>How fast the reach angle factor follows its target value (per second).</summary>
+        public const float ReachAngleFadeSpeed = 4f;
+        /// <summary>Time in seconds in which legs and hips fade out after the agent started to move.</summary>
+        public const float MovementReleaseDuration = 0.25f;
+        private const float minHorizontalDistanceForAngle = 0.05f;
+
         private float animationSpeedValue = 2f;
         private float proximityThresholdValue = 0.05f;
         private float maxHipDrop = 0.5f;
@@ -189,6 +203,31 @@ namespace i5.VirtualAgents.AgentTasks
         private Quaternion initialArmHintLocalRot;
         private bool isInitialArmHintPoseSaved;
         private Vector3 armHintShoulderOffsetLocal;
+
+        // Movement release: once the agent moves, legs and hips are released for the rest of the run
+        private Vector3 agentStartPosition;
+        private Quaternion agentStartRotation;
+        private Vector3 initialHipLocalPos;
+        private Quaternion initialHipLocalRot;
+        private Vector3 leftLegTargetLocalPos;
+        private Quaternion leftLegTargetLocalRot;
+        private Vector3 rightLegTargetLocalPos;
+        private Quaternion rightLegTargetLocalRot;
+        private bool hasLeftLegTargetPose;
+        private bool hasRightLegTargetPose;
+        private bool legsAndHipsReleased;
+        private bool reachAngleFactorInitialized;
+        private float reachAngleFactor = 1f;
+
+        /// <summary>
+        /// Whether legs and hips were released because the agent moved during the body IK.
+        /// </summary>
+        public bool LegsAndHipsReleased => legsAndHipsReleased;
+
+        /// <summary>
+        /// Smoothed factor (0 to 1) by which spine and arm weights are reduced when the target is to the side of or behind the agent.
+        /// </summary>
+        protected float ReachAngleFactor => reachAngleFactor;
 
         public AgentBodyIKTask() : base()
         {
@@ -411,8 +450,148 @@ namespace i5.VirtualAgents.AgentTasks
             initialRightLegWeight = rightLegIK != null ? rightLegIK.weight : 0f;
 
             CacheInitialArmHintPose(agent);
+            BeginBodyIKTracking(agent);
 
             return true;
+        }
+
+        /// <summary>
+        /// Remembers the agent's pose and the hip pose relative to the agent and resets the movement release and the
+        /// reach angle fade. Called by <see cref="SetupBodyRig"/>, and by tasks that don't use it.
+        /// </summary>
+        protected void BeginBodyIKTracking(Agent agent)
+        {
+            agentStartPosition = agent.transform.position;
+            agentStartRotation = agent.transform.rotation;
+            legsAndHipsReleased = false;
+            reachAngleFactorInitialized = false;
+            reachAngleFactor = 1f;
+            hasLeftLegTargetPose = false;
+            hasRightLegTargetPose = false;
+
+            if (isInitialHipPoseSaved)
+            {
+                initialHipLocalPos = agent.transform.InverseTransformPoint(initialHipPos);
+                initialHipLocalRot = Quaternion.Inverse(agent.transform.rotation) * initialHipRot;
+            }
+        }
+
+        /// <summary>
+        /// Calculates how much spine and arm may reach towards a target depending on the horizontal angle between the
+        /// agent's forward direction and the target: 1 up to <see cref="ReachAngleFullDegrees"/>, 0 from
+        /// <see cref="ReachAngleZeroDegrees"/>, smooth in between. Heights are ignored.
+        /// </summary>
+        public static float CalculateReachAngleFactor(Vector3 agentPosition, Vector3 agentForward, Vector3 targetPosition)
+        {
+            Vector3 toTarget = targetPosition - agentPosition;
+            toTarget.y = 0f;
+            agentForward.y = 0f;
+            if (toTarget.magnitude < minHorizontalDistanceForAngle || agentForward.sqrMagnitude < 0.0001f)
+            {
+                return 1f;
+            }
+
+            float angle = Vector3.Angle(agentForward, toTarget);
+            float t = Mathf.InverseLerp(ReachAngleFullDegrees, ReachAngleZeroDegrees, angle);
+            return 1f - Mathf.SmoothStep(0f, 1f, t);
+        }
+
+        /// <summary>
+        /// Whether the agent is further than <see cref="MovementReleaseDistance"/> or turned further than
+        /// <see cref="MovementReleaseAngle"/> away from the given start pose.
+        /// </summary>
+        public static bool HasMovedFromStart(Vector3 startPosition, Quaternion startRotation, Vector3 currentPosition, Quaternion currentRotation)
+        {
+            return Vector3.Distance(startPosition, currentPosition) > MovementReleaseDistance
+                || Quaternion.Angle(startRotation, currentRotation) > MovementReleaseAngle;
+        }
+
+        /// <summary>
+        /// Moves the smoothed reach angle factor towards the factor for the current agent pose and the given target.
+        /// The first call after <see cref="BeginBodyIKTracking"/> takes the factor directly.
+        /// </summary>
+        protected void UpdateReachAngleFactor(Agent agent, Vector3 targetPosition)
+        {
+            if (agent == null)
+            {
+                return;
+            }
+
+            float raw = CalculateReachAngleFactor(agent.transform.position, agent.transform.forward, targetPosition);
+            if (!reachAngleFactorInitialized)
+            {
+                reachAngleFactorInitialized = true;
+                reachAngleFactor = raw;
+            }
+            else
+            {
+                reachAngleFactor = Mathf.MoveTowards(reachAngleFactor, raw, ReachAngleFadeSpeed * Time.deltaTime);
+            }
+        }
+
+        /// <summary>
+        /// Writes the hip IK target for the given offset. The hip pose is kept relative to the agent. Does nothing
+        /// after the legs and hips were released.
+        /// </summary>
+        protected void WriteHipTarget(Vector3 hipOffset)
+        {
+            if (hipIKTarget == null || legsAndHipsReleased)
+            {
+                return;
+            }
+
+            if (executingAgent != null && isInitialHipPoseSaved)
+            {
+                hipIKTarget.SetPositionAndRotation(
+                    executingAgent.transform.TransformPoint(initialHipLocalPos) + hipOffset,
+                    executingAgent.transform.rotation * initialHipLocalRot);
+            }
+            else
+            {
+                hipIKTarget.SetPositionAndRotation(initialHipPos + hipOffset, initialHipRot);
+            }
+        }
+
+        /// <summary>
+        /// Applies the weights of a pose immediately (used at the peak of a reach).
+        /// </summary>
+        protected void ApplyPeakBodyWeights(Vector3 spineTargetPos, float desiredHipWeight, float desiredSpineWeight)
+        {
+            UpdateBodyConstraints(spineTargetPos, desiredHipWeight, desiredSpineWeight, 1f);
+        }
+
+        private void ReleaseLegsAndHips()
+        {
+            legsAndHipsReleased = true;
+
+            if (hasLeftLegTargetPose && leftLegIK != null && leftLegIK.data.target != null)
+            {
+                leftLegIK.data.target.SetLocalPositionAndRotation(leftLegTargetLocalPos, leftLegTargetLocalRot);
+            }
+            if (hasRightLegTargetPose && rightLegIK != null && rightLegIK.data.target != null)
+            {
+                rightLegIK.data.target.SetLocalPositionAndRotation(rightLegTargetLocalPos, rightLegTargetLocalRot);
+            }
+            RestoreHipTargetPose();
+        }
+
+        private void RestoreHipTargetPose()
+        {
+            if (hipIKTarget == null || !isInitialHipPoseSaved)
+            {
+                return;
+            }
+
+            if (executingAgent != null)
+            {
+                hipIKTarget.SetPositionAndRotation(
+                    executingAgent.transform.TransformPoint(initialHipLocalPos),
+                    executingAgent.transform.rotation * initialHipLocalRot);
+            }
+            else
+            {
+                hipIKTarget.SetPositionAndRotation(initialHipPos, initialHipRot);
+            }
         }
 
         private void CacheInitialArmHintPose(Agent agent)
@@ -497,6 +676,8 @@ namespace i5.VirtualAgents.AgentTasks
                     : (animator != null ? animator.GetBoneTransform(HumanBodyBones.LeftFoot) : null);
                 leftFootPinnedPos = leftFootTip != null ? leftFootTip.position : leftLegIK.data.target.position;
                 leftFootPinnedRot = leftFootTip != null ? leftFootTip.rotation : leftLegIK.data.target.rotation;
+                leftLegIK.data.target.GetLocalPositionAndRotation(out leftLegTargetLocalPos, out leftLegTargetLocalRot);
+                hasLeftLegTargetPose = true;
                 leftLegIK.data.target.SetPositionAndRotation(leftFootPinnedPos, leftFootPinnedRot);
                 leftLegIK.weight = 1f;
             }
@@ -508,6 +689,8 @@ namespace i5.VirtualAgents.AgentTasks
                     : (animator != null ? animator.GetBoneTransform(HumanBodyBones.RightFoot) : null);
                 rightFootPinnedPos = rightFootTip != null ? rightFootTip.position : rightLegIK.data.target.position;
                 rightFootPinnedRot = rightFootTip != null ? rightFootTip.rotation : rightLegIK.data.target.rotation;
+                rightLegIK.data.target.GetLocalPositionAndRotation(out rightLegTargetLocalPos, out rightLegTargetLocalRot);
+                hasRightLegTargetPose = true;
                 rightLegIK.data.target.SetPositionAndRotation(rightFootPinnedPos, rightFootPinnedRot);
                 rightLegIK.weight = 1f;
             }
@@ -659,7 +842,9 @@ namespace i5.VirtualAgents.AgentTasks
         }
 
         /// <summary>
-        /// Updates the body constraints (keeping legs pinned, lerping hip weight, and lerping spine weight).
+        /// Updates the body constraints: keeps the legs pinned and lerps the hip and spine weights, as long as the agent
+        /// stands still. Once the agent moved, legs and hips are released and fade out. The spine weight is reduced
+        /// by <see cref="ReachAngleFactor"/> for targets to the side of or behind the agent.
         /// </summary>
         protected void UpdateBodyConstraints(
             Vector3 spineTargetPos,
@@ -667,22 +852,50 @@ namespace i5.VirtualAgents.AgentTasks
             float desiredSpineWeight,
             float speedDelta)
         {
-            // Keep Left and Right Leg IK pinned to the ground
-            if (leftLegIK != null && leftLegIK.data.target != null)
+            UpdateReachAngleFactor(executingAgent, spineTargetPos);
+
+            if (!legsAndHipsReleased && executingAgent != null
+                && HasMovedFromStart(agentStartPosition, agentStartRotation, executingAgent.transform.position, executingAgent.transform.rotation))
             {
-                leftLegIK.data.target.SetPositionAndRotation(leftFootPinnedPos, leftFootPinnedRot);
-                leftLegIK.weight = 1f;
-            }
-            if (rightLegIK != null && rightLegIK.data.target != null)
-            {
-                rightLegIK.data.target.SetPositionAndRotation(rightFootPinnedPos, rightFootPinnedRot);
-                rightLegIK.weight = 1f;
+                ReleaseLegsAndHips();
             }
 
-            // Dynamically adjust Hip Constraint weight
-            if (hipConstraint != null)
+            if (legsAndHipsReleased)
             {
-                hipConstraint.weight = Mathf.Lerp(hipConstraint.weight, desiredHipWeight, speedDelta);
+                // Fade legs and hips out (or back to their seated weights) without writing their targets
+                float step = Time.deltaTime / MovementReleaseDuration;
+                if (leftLegIK != null)
+                {
+                    leftLegIK.weight = Mathf.MoveTowards(leftLegIK.weight, isSitting ? initialLeftLegWeight : 0f, step);
+                }
+                if (rightLegIK != null)
+                {
+                    rightLegIK.weight = Mathf.MoveTowards(rightLegIK.weight, isSitting ? initialRightLegWeight : 0f, step);
+                }
+                if (hipConstraint != null)
+                {
+                    hipConstraint.weight = Mathf.MoveTowards(hipConstraint.weight, isSitting ? initialHipWeight : 0f, step);
+                }
+            }
+            else
+            {
+                // Keep Left and Right Leg IK pinned to the ground
+                if (leftLegIK != null && leftLegIK.data.target != null)
+                {
+                    leftLegIK.data.target.SetPositionAndRotation(leftFootPinnedPos, leftFootPinnedRot);
+                    leftLegIK.weight = 1f;
+                }
+                if (rightLegIK != null && rightLegIK.data.target != null)
+                {
+                    rightLegIK.data.target.SetPositionAndRotation(rightFootPinnedPos, rightFootPinnedRot);
+                    rightLegIK.weight = 1f;
+                }
+
+                // Dynamically adjust Hip Constraint weight
+                if (hipConstraint != null)
+                {
+                    hipConstraint.weight = Mathf.Lerp(hipConstraint.weight, desiredHipWeight, speedDelta);
+                }
             }
 
             // Dynamically adjust Spine Multi-Aim Constraint
@@ -692,7 +905,7 @@ namespace i5.VirtualAgents.AgentTasks
                 {
                     spineAimTarget.position = spineTargetPos;
                 }
-                spineConstraint.weight = Mathf.Lerp(spineConstraint.weight, desiredSpineWeight, speedDelta);
+                spineConstraint.weight = Mathf.Lerp(spineConstraint.weight, desiredSpineWeight * reachAngleFactor, speedDelta);
             }
 
             UpdateArmIKHint(executingAgent);
@@ -725,38 +938,13 @@ namespace i5.VirtualAgents.AgentTasks
                 CalculateBodyIKFactors(agent.transform.position, armPos,
                     out Vector3 desiredHipOffset, out float desiredHipWeight, out float desiredSpineWeight);
 
-                if (hipIKTarget != null)
-                {
-                    hipIKTarget.SetPositionAndRotation(initialHipPos + desiredHipOffset, initialHipRot);
-                }
-                if (hipConstraint != null)
-                {
-                    hipConstraint.weight = desiredHipWeight;
-                }
-                if (spineConstraint != null)
-                {
-                    if (spineAimTarget != null)
-                    {
-                        spineAimTarget.position = spinePos;
-                    }
-                    spineConstraint.weight = desiredSpineWeight;
-                }
+                WriteHipTarget(desiredHipOffset);
+                ApplyPeakBodyWeights(spinePos, desiredHipWeight, desiredSpineWeight);
 
                 if (armConstraint != null && armConstraint.data.target != null)
                 {
                     armConstraint.data.target.SetPositionAndRotation(armPos, armRot);
-                    armConstraint.weight = armWeight;
-                }
-
-                if (leftLegIK != null && leftLegIK.data.target != null)
-                {
-                    leftLegIK.data.target.SetPositionAndRotation(leftFootPinnedPos, leftFootPinnedRot);
-                    leftLegIK.weight = 1f;
-                }
-                if (rightLegIK != null && rightLegIK.data.target != null)
-                {
-                    rightLegIK.data.target.SetPositionAndRotation(rightFootPinnedPos, rightFootPinnedRot);
-                    rightLegIK.weight = 1f;
+                    armConstraint.weight = armWeight * reachAngleFactor;
                 }
 
                 UpdateArmIKHint(agent);
@@ -837,10 +1025,7 @@ namespace i5.VirtualAgents.AgentTasks
             if (hipConstraint != null)
             {
                 hipConstraint.weight = isSitting ? initialHipWeight : 0f;
-                if (hipIKTarget != null && isInitialHipPoseSaved)
-                {
-                    hipIKTarget.SetPositionAndRotation(initialHipPos, initialHipRot);
-                }
+                RestoreHipTargetPose();
             }
 
             if (spineConstraint != null)

@@ -61,6 +61,9 @@ namespace i5.VirtualAgents.AgentTasks
         private Transform originalTip;
         private bool tipModified = false;
         private Coroutine ikReachCoroutine;
+        // True from the start of a reach routine until it has ended. Needed because a routine without any duration
+        // ends inside StartCoroutine, before the returned coroutine handle is stored.
+        private bool reachRunning;
         private Coroutine contactCoroutine;
         private Coroutine timerCoroutine;
         private Coroutine activeAimCoroutine;
@@ -195,24 +198,14 @@ namespace i5.VirtualAgents.AgentTasks
             // Setup Animation Override
             if (InteractionClip != null)
             {
-                RuntimeAnimatorController currentController = animator.runtimeAnimatorController;
-                if (currentController == null)
+                // The agent owns a per-agent copy, so that the clip override never changes a shared controller asset
+                overrideController = agent.EnsureOverrideController();
+                if (overrideController == null)
                 {
                     Debug.LogWarning($"[AgentInteractionTask] Agent {agent.name} has no RuntimeAnimatorController assigned. Skipping animation override.");
                 }
                 else
                 {
-                    // Ensure we don't double-wrap overrides
-                    if (currentController is AnimatorOverrideController existingOverride)
-                    {
-                        overrideController = existingOverride;
-                    }
-                    else
-                    {
-                        overrideController = new AnimatorOverrideController(currentController);
-                        animator.runtimeAnimatorController = overrideController;
-                    }
-
                     if (string.IsNullOrEmpty(ClipToOverride))
                     {
                         ClipToOverride = GetPlaceholderForLayer(LayerName);
@@ -260,12 +253,20 @@ namespace i5.VirtualAgents.AgentTasks
                         else
                         {
                             ApplyTouchBoneOverride(agent);
-                            PinLegs(agent);
-                            CacheOriginalIKTargetPose();
+                            if (HasArmTargetAndTip())
+                            {
+                                PinLegs(agent);
+                                CacheOriginalIKTargetPose();
 
-                            activeIKCoroutine = agent.StartCoroutine(RunFullBodyIKReachCoroutine(agent));
-                            ikReachCoroutine = activeIKCoroutine;
-                            reachStarted = true;
+                                reachRunning = true;
+                                activeIKCoroutine = agent.StartCoroutine(RunFullBodyIKReachCoroutine(agent));
+                                ikReachCoroutine = activeIKCoroutine;
+                                reachStarted = true;
+                            }
+                            else
+                            {
+                                Debug.LogWarning($"[AgentInteractionTask] The arm IK constraint on agent {agent.name} has no target or tip. Playing animation without IK.");
+                            }
                         }
                     }
                     else
@@ -280,10 +281,19 @@ namespace i5.VirtualAgents.AgentTasks
                             if (armConstraint != null)
                             {
                                 ApplyTouchBoneOverride(agent);
-                                CacheOriginalIKTargetPose();
+                                if (HasArmTargetAndTip())
+                                {
+                                    CacheOriginalIKTargetPose();
 
-                                ikReachCoroutine = agent.StartCoroutine(RunArmOnlyIKReachCoroutine(agent));
-                                reachStarted = true;
+                                    BeginBodyIKTracking(agent);
+                                    reachRunning = true;
+                                    ikReachCoroutine = agent.StartCoroutine(RunArmOnlyIKReachCoroutine(agent));
+                                    reachStarted = true;
+                                }
+                                else
+                                {
+                                    Debug.LogWarning($"[AgentInteractionTask] The arm IK constraint on agent {agent.name} has no target or tip. Playing animation without IK.");
+                                }
                             }
                             else
                             {
@@ -342,6 +352,11 @@ namespace i5.VirtualAgents.AgentTasks
 
             // Start Duration Timer
             timerCoroutine = agent.StartCoroutine(TimerCoroutine());
+        }
+
+        private bool HasArmTargetAndTip()
+        {
+            return armConstraint != null && armConstraint.data.target != null && armConstraint.data.tip != null;
         }
 
         private void CacheOriginalIKTargetPose()
@@ -442,6 +457,18 @@ namespace i5.VirtualAgents.AgentTasks
         /// </summary>
         private IEnumerator RunFullBodyIKReachCoroutine(Agent agent)
         {
+            try
+            {
+                yield return RunFullBodyIKReach(agent);
+            }
+            finally
+            {
+                reachRunning = false;
+            }
+        }
+
+        private IEnumerator RunFullBodyIKReach(Agent agent)
+        {
             float transitionDuration = Mathf.Min(1.0f / AnimationSpeed, Duration / 2f);
             float holdDuration = Mathf.Max(0f, Duration - (2f * transitionDuration));
             float time = 0f;
@@ -471,10 +498,7 @@ namespace i5.VirtualAgents.AgentTasks
             CalculateBodyIKFactors(agent.transform.position, TargetObject.transform.position,
                 out Vector3 desiredHipOffset, out float desiredHipWeight, out float desiredSpineWeight);
 
-            if (hipIKTarget != null)
-            {
-                hipIKTarget.SetPositionAndRotation(initialHipPos + desiredHipOffset, initialHipRot);
-            }
+            WriteHipTarget(desiredHipOffset);
 
             UpdateArmIKHint(agent);
 
@@ -492,10 +516,7 @@ namespace i5.VirtualAgents.AgentTasks
                 CalculateBodyIKFactors(agent.transform.position, currentTargetPos,
                     out desiredHipOffset, out desiredHipWeight, out desiredSpineWeight);
 
-                if (hipIKTarget != null)
-                {
-                    hipIKTarget.SetPositionAndRotation(initialHipPos + desiredHipOffset, initialHipRot);
-                }
+                WriteHipTarget(desiredHipOffset);
 
                 UpdateBodyConstraints(currentTargetPos, desiredHipWeight, desiredSpineWeight, Time.deltaTime * AnimationSpeed);
 
@@ -508,7 +529,7 @@ namespace i5.VirtualAgents.AgentTasks
                 Vector3 interpolatedPos = Vector3.Lerp(startPos, currentTargetPos, progress) + (Vector3.up * arcOffset);
                 armConstraint.data.target.position = interpolatedPos;
                 armConstraint.data.target.rotation = Quaternion.Lerp(startRot, currentTargetRot, progress);
-                armConstraint.weight = progress * MaxWeight;
+                armConstraint.weight = progress * MaxWeight * ReachAngleFactor;
 
                 float currentDist = Vector3.Distance(armConstraint.data.target.position, currentTargetPos);
                 if (currentDist <= ProximityThreshold)
@@ -522,20 +543,8 @@ namespace i5.VirtualAgents.AgentTasks
             if (TargetObject != null)
             {
                 armConstraint.data.target.SetPositionAndRotation(TargetObject.transform.position, TargetObject.transform.rotation);
-                armConstraint.weight = MaxWeight;
-
-                if (hipConstraint != null)
-                {
-                    hipConstraint.weight = desiredHipWeight;
-                }
-                if (spineConstraint != null)
-                {
-                    if (spineAimTarget != null)
-                    {
-                        spineAimTarget.position = TargetObject.transform.position;
-                    }
-                    spineConstraint.weight = desiredSpineWeight;
-                }
+                ApplyPeakBodyWeights(TargetObject.transform.position, desiredHipWeight, desiredSpineWeight);
+                armConstraint.weight = MaxWeight * ReachAngleFactor;
                 UpdateArmIKHint(agent);
             }
 
@@ -564,8 +573,14 @@ namespace i5.VirtualAgents.AgentTasks
             while (time < holdDuration && TargetObject != null)
             {
                 time += Time.deltaTime;
-                armConstraint.weight = MaxWeight;
-                armConstraint.data.target.position = TargetObject.transform.position;
+                Vector3 holdTargetPos = TargetObject.transform.position;
+                CalculateBodyIKFactors(agent.transform.position, holdTargetPos,
+                    out desiredHipOffset, out desiredHipWeight, out desiredSpineWeight);
+                WriteHipTarget(desiredHipOffset);
+                ApplyPeakBodyWeights(holdTargetPos, desiredHipWeight, desiredSpineWeight);
+
+                armConstraint.weight = MaxWeight * ReachAngleFactor;
+                armConstraint.data.target.position = holdTargetPos;
                 armConstraint.data.target.rotation = TargetObject.transform.rotation;
                 UpdateArmIKHint(agent);
                 yield return null;
@@ -591,6 +606,18 @@ namespace i5.VirtualAgents.AgentTasks
         /// </summary>
         private IEnumerator RunArmOnlyIKReachCoroutine(Agent agent)
         {
+            try
+            {
+                yield return RunArmOnlyIKReach(agent);
+            }
+            finally
+            {
+                reachRunning = false;
+            }
+        }
+
+        private IEnumerator RunArmOnlyIKReach(Agent agent)
+        {
             float transitionDuration = Mathf.Min(1.0f / AnimationSpeed, Duration / 2f);
             float holdDuration = Mathf.Max(0f, Duration - (2f * transitionDuration));
             float time = 0f;
@@ -612,7 +639,8 @@ namespace i5.VirtualAgents.AgentTasks
                 Vector3 startPos = agent.transform.TransformPoint(startLocalPos);
                 Quaternion startRot = agent.transform.rotation * startLocalRot;
 
-                armConstraint.weight = progress * MaxWeight;
+                UpdateReachAngleFactor(agent, TargetObject.transform.position);
+                armConstraint.weight = progress * MaxWeight * ReachAngleFactor;
                 armConstraint.data.target.position = Vector3.Lerp(startPos, TargetObject.transform.position, progress);
                 armConstraint.data.target.rotation = Quaternion.Lerp(startRot, TargetObject.transform.rotation, progress);
 
@@ -631,7 +659,8 @@ namespace i5.VirtualAgents.AgentTasks
             while (time < holdDuration && TargetObject != null)
             {
                 time += Time.deltaTime;
-                armConstraint.weight = MaxWeight;
+                UpdateReachAngleFactor(agent, TargetObject.transform.position);
+                armConstraint.weight = MaxWeight * ReachAngleFactor;
                 armConstraint.data.target.position = TargetObject.transform.position;
                 armConstraint.data.target.rotation = TargetObject.transform.rotation;
                 yield return null;
@@ -699,9 +728,16 @@ namespace i5.VirtualAgents.AgentTasks
                 yield return null;
             }
 
-            while (ikReachCoroutine != null || IsFrozenAtPeak)
+            while (reachRunning || IsFrozenAtPeak)
             {
                 yield return null;
+            }
+
+            // The contact timer of interactions without a reach needs at least one frame, so it is caught up here
+            if (AssociatedInteractable != null && !contactTriggered)
+            {
+                contactTriggered = true;
+                AssociatedInteractable.OnInteractionContact?.Invoke();
             }
 
             finished = true;
@@ -761,6 +797,7 @@ namespace i5.VirtualAgents.AgentTasks
             tipModified = false;
             originalTip = null;
             activeAimScript = null;
+            reachRunning = false;
         }
 
         public override void StopExecution()
@@ -777,6 +814,8 @@ namespace i5.VirtualAgents.AgentTasks
             {
                 hasStartedInteraction = false;
             }
+
+            reachRunning = false;
 
             // Clean up Coroutines
             if (executingAgent != null)

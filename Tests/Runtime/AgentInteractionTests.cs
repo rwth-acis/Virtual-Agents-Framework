@@ -80,7 +80,7 @@ namespace i5.VirtualAgents.Tests
             Assert.That(animator.IsInTransition(0), Is.True, "Expected Base Layer to be in the Idle | Walk -> Rotation transition.");
 
             // Interrupting the active Base Layer transition with CrossFade reproduces the drop into the ground
-            taskActions.Interact(wateringClip, target, InteractionIKMode.None, "Base Layer", 1.5f);
+            AgentBaseTask interaction = taskActions.Interact(wateringClip, target, InteractionIKMode.None, "Base Layer", 1.5f);
 
             float minHipsY = hips.position.y;
             float elapsed = 0f;
@@ -99,6 +99,8 @@ namespace i5.VirtualAgents.Tests
                 Is.GreaterThan(baselineHipsY - 0.15f),
                 $"Agent hips dipped into the ground during Base Layer interaction while rotating (baseline={baselineHipsY:F3}m, min={minHipsY:F3}m)."
             );
+            yield return TestSceneBuilder.WaitUntil(() => interaction.IsFinished, 3f);
+            Assert.That(interaction.State, Is.EqualTo(TaskState.Success), "The interaction did not start and end successfully.");
         }
 
         /// <summary>
@@ -115,7 +117,7 @@ namespace i5.VirtualAgents.Tests
             target.transform.position = Quaternion.Euler(0f, -15f, 0f) * Vector3.forward * 1.5f;
             sceneObjects.Add(target);
 
-            taskActions.GoToAndInteract(wateringClip, target, InteractionIKMode.None, "Base Layer", 1.5f, minDistance: 2.0f);
+            AgentBaseTask interaction = taskActions.GoToAndInteract(wateringClip, target, InteractionIKMode.None, "Base Layer", 1.5f, minDistance: 2.0f);
 
             float minHipsY = hips.position.y;
             float elapsed = 0f;
@@ -134,6 +136,8 @@ namespace i5.VirtualAgents.Tests
                 Is.GreaterThan(baselineHipsY - 0.15f),
                 $"Agent hips dipped into the ground during GoToAndInteract after a small rotation (baseline={baselineHipsY:F3}m, min={minHipsY:F3}m)."
             );
+            yield return TestSceneBuilder.WaitUntil(() => interaction.IsFinished, 3f);
+            Assert.That(interaction.State, Is.EqualTo(TaskState.Success), "The interaction did not start and end successfully.");
         }
 
         /// <summary>
@@ -173,6 +177,168 @@ namespace i5.VirtualAgents.Tests
             Assert.That(events.Started, Is.True, "OnInteractionStarted did not fire.");
             Assert.That(events.Contact, Is.True, "OnInteractionContact did not fire.");
             Assert.That(events.Ended, Is.True, "OnInteractionEnded did not fire.");
+        }
+
+        private const string RightArmPlaceholder = "RightPlaceholder";
+
+        // A fresh override controller that wraps the base controller of the agent prefab
+        private AnimatorOverrideController CreateSharedController()
+        {
+            RuntimeAnimatorController current = animator.runtimeAnimatorController;
+            while (current is AnimatorOverrideController overrideController)
+            {
+                current = overrideController.runtimeAnimatorController;
+            }
+            return new AnimatorOverrideController(current);
+        }
+
+        /// <summary>
+        /// An interaction must never write into an override controller that other agents (or an asset) share
+        /// </summary>
+        [UnityTest]
+        public IEnumerator Interact_WithSharedOverrideController_DoesNotChangeSourceOrOtherAgent()
+        {
+            GameObject otherAgentGameObject = TestSceneBuilder.InstantiatePrefab(TestSceneBuilder.AgentPrefabPath, new Vector3(3f, 0f, 0f), sceneObjects);
+            Agent agent = agentGameObject.GetComponent<Agent>();
+            Agent otherAgent = otherAgentGameObject.GetComponent<Agent>();
+            yield return null;
+
+            AnimatorOverrideController source = CreateSharedController();
+            AnimationClip originalClip = source[RightArmPlaceholder];
+            animator.runtimeAnimatorController = source;
+            otherAgentGameObject.GetComponent<Animator>().runtimeAnimatorController = source;
+
+            Interactable interactable = CreateInteractable(new Vector3(0f, 1f, 1f), InteractionIKMode.None, out EventRecorder events);
+            AgentBaseTask task = taskActions.Interact(interactable);
+            yield return TestSceneBuilder.WaitUntil(() => task.IsFinished, 5f);
+            AnimatorOverrideController otherController = otherAgent.EnsureOverrideController();
+
+            Assert.That(task.State, Is.EqualTo(TaskState.Success));
+            Assert.That(source[RightArmPlaceholder], Is.EqualTo(originalClip), "The shared override controller was changed.");
+            Assert.That(agent.OverrideController, Is.Not.Null.And.Not.SameAs(source));
+            Assert.That(agent.OverrideController, Is.Not.SameAs(otherController), "Two agents share one override controller.");
+            Assert.That(otherController[RightArmPlaceholder], Is.EqualTo(originalClip), "The other agent was affected.");
+            Assert.That(animator.runtimeAnimatorController, Is.SameAs(agent.OverrideController));
+            Assert.That(agent.OverrideController[RightArmPlaceholder], Is.EqualTo(wateringClip));
+        }
+
+        /// <summary>
+        /// The agent's own copy is destroyed together with the agent
+        /// </summary>
+        [UnityTest]
+        public IEnumerator Agent_OwnOverrideController_IsDestroyedWithAgent()
+        {
+            Agent agent = agentGameObject.GetComponent<Agent>();
+            yield return null;
+            AnimatorOverrideController own = agent.OverrideController;
+            Assert.That(own, Is.Not.Null);
+            Assert.That(agent.EnsureOverrideController(), Is.SameAs(own), "The existing copy has to be reused.");
+
+            Object.Destroy(agentGameObject);
+            yield return null;
+
+            Assert.That(own == null, Is.True, "The override controller copy was leaked.");
+        }
+
+        private IEnumerator InteractWithoutDuration(InteractionIKMode ikMode, bool useBodyIK, bool removeTip = false)
+        {
+            Interactable interactable = CreateInteractable(new Vector3(0f, 1f, 1f), ikMode, out EventRecorder events);
+            interactable.Duration = 0f;
+            interactable.UseBodyIK = useBodyIK;
+            if (removeTip)
+            {
+                agentGameObject.GetComponent<MeshSockets>().TwoBoneIKConstraintRightArm.data.tip = null;
+            }
+            yield return null;
+            LogAssert.ignoreFailingMessages = removeTip;
+
+            AgentBaseTask task = taskActions.Interact(interactable);
+            yield return TestSceneBuilder.WaitUntil(() => task.IsFinished, 2f);
+            LogAssert.ignoreFailingMessages = false;
+
+            Assert.That(task.State, Is.EqualTo(TaskState.Success), "An interaction without duration did not finish.");
+            Assert.That(events.Started, Is.True, "OnInteractionStarted did not fire.");
+            Assert.That(events.Contact, Is.True, "OnInteractionContact did not fire.");
+            Assert.That(events.Ended, Is.True, "OnInteractionEnded did not fire.");
+        }
+
+        [UnityTest]
+        public IEnumerator InteractWithDuration0_NoIK_Finishes()
+        {
+            yield return InteractWithoutDuration(InteractionIKMode.None, true);
+        }
+
+        [UnityTest]
+        public IEnumerator InteractWithDuration0_ReachFullBody_Finishes()
+        {
+            yield return InteractWithoutDuration(InteractionIKMode.Reach, true);
+        }
+
+        [UnityTest]
+        public IEnumerator InteractWithDuration0_ReachArmOnly_Finishes()
+        {
+            yield return InteractWithoutDuration(InteractionIKMode.Reach, false);
+        }
+
+        [UnityTest]
+        public IEnumerator InteractReachArmOnly_WithoutTip_FinishesAndFiresContact()
+        {
+            yield return InteractWithoutDuration(InteractionIKMode.Reach, false, removeTip: true);
+        }
+
+        /// <summary>
+        /// Legs and hips must not stay pinned while the agent walks away during a full body reach
+        /// </summary>
+        [UnityTest]
+        public IEnumerator GoToAndInteractInSameFrame_ReleasesLegsWhileWalking()
+        {
+            MeshSockets sockets = agentGameObject.GetComponent<MeshSockets>();
+            sockets.InitializeSocketMap();
+            Interactable interactable = CreateInteractable(new Vector3(1.5f, 1f, 2f), InteractionIKMode.Reach, out EventRecorder events);
+            interactable.Duration = 4f;
+            yield return new WaitForSeconds(0.5f);
+
+            taskActions.GoTo(new Vector3(0f, 0f, 8f));
+            AgentBaseTask task = taskActions.Interact(interactable);
+            float maxLegWeight = 0f;
+            yield return TestSceneBuilder.WaitUntil(() =>
+            {
+                maxLegWeight = Mathf.Max(maxLegWeight, sockets.TwoBoneIKConstraintLeftLeg.weight);
+                return agentGameObject.transform.position.z > 1f;
+            }, 5f);
+            yield return new WaitForSeconds(0.4f);
+
+            Assert.That(task.State, Is.EqualTo(TaskState.Running), "The interaction should still run while the agent walks.");
+            Assert.That(maxLegWeight, Is.GreaterThan(0.5f), "The legs were never pinned, so the test checks nothing.");
+            Assert.That(sockets.TwoBoneIKConstraintLeftLeg.weight, Is.LessThan(0.01f), "The left leg is still pinned although the agent walks.");
+            Assert.That(sockets.TwoBoneIKConstraintRightLeg.weight, Is.LessThan(0.01f), "The right leg is still pinned although the agent walks.");
+            Assert.That(sockets.MultiParentConstraintHip.weight, Is.LessThan(0.01f), "The hips are still pinned although the agent walks.");
+        }
+
+        /// <summary>
+        /// Spine and arm must not twist towards a target that the agent has walked past
+        /// </summary>
+        [UnityTest]
+        public IEnumerator WalkingPastTarget_SpineAndArmFadeOutBehindTheAgent_TaskStillSucceeds()
+        {
+            MeshSockets sockets = agentGameObject.GetComponent<MeshSockets>();
+            sockets.InitializeSocketMap();
+            Interactable interactable = CreateInteractable(new Vector3(0.6f, 1f, 2f), InteractionIKMode.Reach, out EventRecorder events);
+            interactable.Duration = 7f;
+            interactable.MaxWeight = 1f;
+            yield return new WaitForSeconds(0.5f);
+
+            taskActions.GoTo(new Vector3(0f, 0f, 8f));
+            AgentBaseTask task = taskActions.Interact(interactable);
+            yield return TestSceneBuilder.WaitUntil(() => agentGameObject.transform.position.z > 4f, 10f);
+            yield return new WaitForSeconds(0.5f);
+
+            Assert.That(task.State, Is.EqualTo(TaskState.Running), "The interaction should still run.");
+            Assert.That(sockets.MultiAimConstraintSpine.weight, Is.LessThan(0.05f), "The spine still twists towards a target behind the agent.");
+            Assert.That(sockets.TwoBoneIKConstraintRightArm.weight, Is.LessThan(0.05f), "The arm still reaches towards a target behind the agent.");
+
+            yield return TestSceneBuilder.WaitUntil(() => task.IsFinished, 15f);
+            Assert.That(task.State, Is.EqualTo(TaskState.Success));
         }
 
         private Interactable CreateInteractable(Vector3 position, InteractionIKMode ikMode, out EventRecorder events)

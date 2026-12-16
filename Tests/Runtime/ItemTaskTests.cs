@@ -83,6 +83,30 @@ namespace i5.VirtualAgents.Tests
             Assert.That(item.IsPickedUp, Is.False);
         }
 
+        /// <summary>
+        /// The hand target follows the item over any distance, so an item that was moved away during the reach must not be attached
+        /// </summary>
+        [UnityTest]
+        public IEnumerator PickUp_ItemMovedAwayDuringReach_FailsWithoutAttaching()
+        {
+            Item item = CreateItem(new Vector3(0f, 0.5f, 0.4f));
+            MeshSockets sockets = agentGameObject.GetComponent<MeshSockets>();
+            yield return null;
+            LogAssert.ignoreFailingMessages = true;
+
+            AgentBaseTask pickUp = taskActions.PickUp(item.gameObject);
+            yield return TestSceneBuilder.WaitUntil(() => pickUp.State == TaskState.Running, 3f);
+            yield return new WaitForSeconds(0.2f);
+            Assert.That(pickUp.State, Is.EqualTo(TaskState.Running), "The pickup should still be reaching.");
+            item.transform.position = new Vector3(5f, 0.5f, 0.4f);
+            yield return TestSceneBuilder.WaitUntil(() => pickUp.IsFinished, 20f);
+            LogAssert.ignoreFailingMessages = false;
+
+            Assert.That(pickUp.State, Is.EqualTo(TaskState.Failure));
+            Assert.That(sockets.TryGetSocket(item, out _), Is.False, "The item was attached although it was out of range.");
+            Assert.That(item.IsPickedUp, Is.False);
+        }
+
         [UnityTest]
         public IEnumerator PickUp_WithoutMeshSockets_Fails()
         {

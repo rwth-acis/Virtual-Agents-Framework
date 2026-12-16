@@ -36,6 +36,7 @@ namespace i5.VirtualAgents
         [SerializeField] private int movingAvoidancePriority = 50;
 
         private NavMeshAgent navMeshAgent;
+        private AnimatorOverrideController ownedOverrideController;
 
         /// <summary>
         /// Global NavMesh.avoidancePredictionTime applied once when the first agent initializes,
@@ -255,20 +256,9 @@ namespace i5.VirtualAgents
             }
 
             Animator = GetComponent<Animator>();
-            // Override the standard animator controller with an override controller to allow dynamic clip overrides without resetting the animator
-            if (Animator != null && Animator.runtimeAnimatorController != null)
-            {
-                if (Animator.runtimeAnimatorController is AnimatorOverrideController existingOverride)
-                {
-                    OverrideController = existingOverride;
-                }
-                else
-                {
-                    OverrideController = new AnimatorOverrideController(Animator.runtimeAnimatorController);
-                    Animator.runtimeAnimatorController = OverrideController;
-                }
-            }
-            
+            // Give the animator a per-agent override controller to allow dynamic clip overrides without resetting the animator
+            EnsureOverrideController();
+
             TaskSystem = GetComponent<TaskSystem>();
             // Since there are multiple TaskSystems, enforcing one with RequireComponent is not advisable.
             // If the parent class TaskSystem is enforced, an agent will automatically get a component that implements no own functionality, that can not easily be deleted and that can be confused with the actual task system.
@@ -277,6 +267,55 @@ namespace i5.VirtualAgents
             {
                 Debug.LogWarning("Agent has no TaskSystem attached. Attach a component that inherits the TaskSystem class. For example the standard component called \"ScheduledBasedTaskSystem\".");
             }
+        }
+
+        /// <summary>
+        /// Makes sure the animator uses an override controller that belongs to this agent, so that clip overrides never
+        /// change a shared controller asset or another agent. If the animator uses a different controller than the one
+        /// this agent created (for example because it was swapped at runtime), a new copy is created.
+        /// </summary>
+        /// <returns>The agent's override controller or null if the agent has no animator or no controller</returns>
+        public AnimatorOverrideController EnsureOverrideController()
+        {
+            if (Animator == null)
+            {
+                Animator = GetComponent<Animator>();
+            }
+            if (Animator == null || Animator.runtimeAnimatorController == null)
+            {
+                return null;
+            }
+
+            RuntimeAnimatorController current = Animator.runtimeAnimatorController;
+            if (OverrideController != null && current == OverrideController)
+            {
+                return OverrideController;
+            }
+
+            AnimatorOverrideController copy = current is AnimatorOverrideController existingOverride
+                ? Instantiate(existingOverride)
+                : new AnimatorOverrideController(current);
+            copy.name = current.name + " (" + name + ")";
+
+            DestroyOwnedOverrideController();
+            OverrideController = copy;
+            ownedOverrideController = copy;
+            Animator.runtimeAnimatorController = copy;
+            return copy;
+        }
+
+        private void DestroyOwnedOverrideController()
+        {
+            if (ownedOverrideController != null)
+            {
+                Destroy(ownedOverrideController);
+            }
+            ownedOverrideController = null;
+        }
+
+        private void OnDestroy()
+        {
+            DestroyOwnedOverrideController();
         }
 
         /// <summary>
