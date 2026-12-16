@@ -125,7 +125,11 @@ For an all-in-one interactive overview of the framework, import the **Framework 
 
 The package's code is distributed under the [MIT license](https://github.com/rwth-acis/Virtual-Agents-Framework/blob/master/LICENSE).
 
-All art assets (e.g. files located in the folders "3D Models" and "Animations" in the package's root folder) are distributed under the [Creative Commons Attribution 4.0 International](http://creativecommons.org/licenses/by/4.0/) license and are attributed to Benedikt Hensen unless stated otherwise.
+Art assets created by the project's contributors, such as the mannequin agent and its animations, are distributed under the [Creative Commons Attribution 4.0 International](http://creativecommons.org/licenses/by/4.0/) license. Please attribute them to "Virtual Agents Framework, RWTH Aachen University".
+
+The human character models were created with [MPFB](https://static.makehumancommunity.org/mpfb.html) from CC0-licensed MakeHuman assets. Their clothes were adapted by the project's contributors.
+
+Some sample assets, such as props, textures and sounds, include third-party content. It is not covered by the licenses above and remains subject to the terms of its respective authors.
 
 ## Contributors
 
@@ -142,8 +146,6 @@ All art assets (e.g. files located in the folders "3D Models" and "Animations" i
 - Benedikt Hensen
 - David Terhürne
 - Lena Linke
-
-The provided realistic human character models are created based on CC0-licensed [MPFB](https://static.makehumancommunity.org/mpfb.html) assets.
 
 ## Related Projects
 
