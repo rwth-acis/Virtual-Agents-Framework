@@ -1,7 +1,7 @@
 fileFormatVersion: 2
 guid: 10756e802a0e4e04ebc9e4276377045c
 ModelImporter:
-  serializedVersion: 22200
+  serializedVersion: 24200
   internalIDToNameTable: []
   externalObjects:
   - first:
@@ -66,8 +66,6 @@ ModelImporter:
     optimizeGameObjects: 0
     removeConstantScaleCurves: 0
     motionNodeName: 
-    rigImportErrors: 
-    rigImportWarnings: 
     animationImportErrors: 
     animationImportWarnings: 
     animationRetargetingWarnings: 
@@ -108,6 +106,9 @@ ModelImporter:
     maxBonesPerVertex: 4
     minBoneWeight: 0.001
     optimizeBones: 1
+    generateMeshLods: 0
+    meshLodGenerationFlags: 0
+    maximumMeshLod: -1
     meshOptimizationFlags: -1
     indexFormat: 0
     secondaryUVAngleDistortion: 8
@@ -667,7 +668,7 @@ ModelImporter:
     - name: ring_01_l
       parentName: hand_l
       position: {x: -0.00018935192, y: 0.0010279795, z: -0.00026482396}
-      rotation: {x: -0.0117589915, y: -0.3985645, z: 0.10473, w: 0.9110651}
+      rotation: {x: -0.011758992, y: -0.39856452, z: 0.10473001, w: 0.91106516}
       scale: {x: 1.0000267, y: 0.9999926, z: 0.9999857}
     - name: ring_02_l
       parentName: ring_01_l
@@ -692,7 +693,7 @@ ModelImporter:
     - name: thumb_02_l
       parentName: thumb_01_l
       position: {x: 1.3038516e-10, y: 0.00033529996, z: -5.587935e-10}
-      rotation: {x: 0.009036657, y: 0.024820138, z: 0.032518394, w: 0.999122}
+      rotation: {x: 0.009036658, y: 0.02482014, z: 0.032518398, w: 0.9991221}
       scale: {x: 1.0000015, y: 1.0000004, z: 1.0000103}
     - name: thumb_03_l
       parentName: thumb_02_l
@@ -787,7 +788,7 @@ ModelImporter:
     - name: ring_01_r
       parentName: hand_r
       position: {x: 0.00018935192, y: 0.0010279795, z: -0.00026482396}
-      rotation: {x: 0.0117589915, y: -0.3985645, z: 0.10473, w: -0.9110651}
+      rotation: {x: 0.011758992, y: -0.39856452, z: 0.10473001, w: -0.91106516}
       scale: {x: 1.0000267, y: 0.9999926, z: 0.9999857}
     - name: ring_02_r
       parentName: ring_01_r
@@ -812,7 +813,7 @@ ModelImporter:
     - name: thumb_02_r
       parentName: thumb_01_r
       position: {x: -1.3038516e-10, y: 0.00033529996, z: -5.587935e-10}
-      rotation: {x: 0.009036657, y: -0.024820138, z: -0.032518394, w: 0.999122}
+      rotation: {x: 0.009036658, y: -0.02482014, z: -0.032518398, w: 0.9991221}
       scale: {x: 1.0000015, y: 1.0000004, z: 1.0000103}
     - name: thumb_03_r
       parentName: thumb_02_r
