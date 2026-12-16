@@ -376,16 +376,13 @@ namespace i5.VirtualAgents.ScheduleBasedExecution
         /// Schedules a task to stand up from a chair
         /// Shortcut queue management function
         /// </summary>
-        /// <param name="chair"></param>
+        /// <param name="chair">The chair to stand up from. If null, the chair the agent sits on when the task starts is used. Fails if the agent sits on a different chair.</param>
         /// <param name="priority"></param>
         /// <returns></returns>
         public AgentBaseTask StandUp(Chair chair = null, int priority = 0)
         {
-            if (chair == null)
-            {
-                chair = scheduleTaskSystem.GetAgent() != null ? scheduleTaskSystem.GetAgent().CurrentChair : null;
-            }
-
+            // Without an explicit chair, the task resolves the agent's current chair when it starts,
+            // because the agent may sit on a different chair by then
             if (chair != null && !chair.HasValidConfiguration)
             {
                 Debug.LogWarning($"Cannot schedule StandUp: chair {chair.name} is missing StandingFeetPosition or SeatedHipPosition.");

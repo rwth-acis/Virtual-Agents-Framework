@@ -75,6 +75,7 @@ namespace i5.VirtualAgents.AgentTasks
         }
         private bool finished = false;
         private bool failed = false;
+        private Chair activeChair;
         private TwoBoneIKConstraint leftLegIK;
         private Transform leftLegIKTarget;
         private TwoBoneIKConstraint rightLegIK;
@@ -106,25 +107,10 @@ namespace i5.VirtualAgents.AgentTasks
             finished = false;
             failed = false;
 
-            if (Chair == null && agent.CurrentChair != null)
-            {
-                Chair = agent.CurrentChair;
-            }
+            // The chair is resolved when the task starts and is not written to Chair, so that a reused task
+            // (for example a behaviour tree node) resolves it again the next time
+            activeChair = Chair != null ? Chair : agent.CurrentChair;
 
-            if (Chair == null)
-            {
-                Debug.LogWarning($"[AgentSittingTask] No Chair assigned to AgentSittingTask on agent {agent.name}. Aborting sitting task.");
-                failed = true;
-                return;
-            }
-
-            if (!Chair.HasValidConfiguration)
-            {
-                Debug.LogWarning($"[AgentSittingTask] The chair {Chair.name} assigned to agent {agent.name} does not have all necessary alignment points (SeatedHipPosition and StandingFeetPosition) assigned. Aborting sitting task.");
-                failed = true;
-                return;
-            }
-            
             Animator animator = agent.GetComponent<Animator>();
             if (animator == null)
             {
@@ -151,18 +137,46 @@ namespace i5.VirtualAgents.AgentTasks
                 sitting = false;
             }
 
-            bool currentState = sitting;
-
-            if (currentState && !Chair.IsAvailable(agent))
+            if (!sitting && !oldState)
             {
-                string reason = Chair.IsOccupied ? $"occupied by {Chair.CurrentOccupant.name}" : $"reserved by {Chair.ReservedBy.name}";
-                Debug.LogWarning($"[AgentSittingTask] Chair {Chair.name} is {reason}. Agent {agent.name} cannot sit down.");
+                // Standing up while already standing needs no chair
+                finished = true;
+                return;
+            }
+
+            if (activeChair == null)
+            {
+                Debug.LogWarning($"[AgentSittingTask] No Chair assigned to AgentSittingTask on agent {agent.name}. Aborting sitting task.");
                 failed = true;
                 return;
             }
-            if (currentState && oldState && agent.CurrentChair != null && agent.CurrentChair != Chair)
+
+            if (!activeChair.HasValidConfiguration)
             {
-                Debug.LogWarning($"[AgentSittingTask] Agent {agent.name} is already sitting on {agent.CurrentChair.name} and cannot sit down on {Chair.name} without standing up first.");
+                Debug.LogWarning($"[AgentSittingTask] The chair {activeChair.name} assigned to agent {agent.name} does not have all necessary alignment points (SeatedHipPosition and StandingFeetPosition) assigned. Aborting sitting task.");
+                failed = true;
+                return;
+            }
+
+            if (!sitting && agent.CurrentChair != null && agent.CurrentChair != activeChair)
+            {
+                Debug.LogWarning($"[AgentSittingTask] Agent {agent.name} is sitting on {agent.CurrentChair.name} and cannot stand up from {activeChair.name}. Aborting sitting task.");
+                failed = true;
+                return;
+            }
+
+            bool currentState = sitting;
+
+            if (currentState && !activeChair.IsAvailable(agent))
+            {
+                string reason = activeChair.IsOccupied ? $"occupied by {activeChair.CurrentOccupant.name}" : $"reserved by {activeChair.ReservedBy.name}";
+                Debug.LogWarning($"[AgentSittingTask] Chair {activeChair.name} is {reason}. Agent {agent.name} cannot sit down.");
+                failed = true;
+                return;
+            }
+            if (currentState && oldState && agent.CurrentChair != null && agent.CurrentChair != activeChair)
+            {
+                Debug.LogWarning($"[AgentSittingTask] Agent {agent.name} is already sitting on {agent.CurrentChair.name} and cannot sit down on {activeChair.name} without standing up first.");
                 failed = true;
                 return;
             }
@@ -195,16 +209,16 @@ namespace i5.VirtualAgents.AgentTasks
                 // case: sitting down
                 if (currentState)
                 {
-                    agent.CurrentChair = Chair;
-                    Chair.CurrentOccupant = agent;
-                    if (Chair.ReservedBy == agent)
+                    agent.CurrentChair = activeChair;
+                    activeChair.CurrentOccupant = agent;
+                    if (activeChair.ReservedBy == agent)
                     {
-                        Chair.ReservedBy = null;
+                        activeChair.ReservedBy = null;
                     }
                     agent.LockNavMeshForSitting();
 
-                    rotateCoroutine = agent.StartCoroutine(RotateOverTime(agent, Chair.SeatedHipPosition.transform.rotation));
-                    hipIKTarget.transform.position = Chair.SeatedHipPosition.position;
+                    rotateCoroutine = agent.StartCoroutine(RotateOverTime(agent, activeChair.SeatedHipPosition.transform.rotation));
+                    hipIKTarget.transform.position = activeChair.SeatedHipPosition.position;
 
                     animator.SetBool(Sitting, sitting);
 
@@ -247,7 +261,7 @@ namespace i5.VirtualAgents.AgentTasks
             float elapsed = 0f;
             float startWeight = fadeIn ? 0f : 1f;
             float endWeight = fadeIn ? 1f : 0f;
-            Vector3 ikPosition = fadeIn ? Chair.SeatedFeetPosition.position : Chair.StandingFeetPosition.position;
+            Vector3 ikPosition = fadeIn ? activeChair.SeatedFeetPosition.position : activeChair.StandingFeetPosition.position;
             
             while (elapsed < waitBeforeFade)
             {
@@ -265,20 +279,20 @@ namespace i5.VirtualAgents.AgentTasks
 
                 // move ik target when standing up, to avoid, that the agent suddenly fully stretches their legs
                 Vector3 curIkPosition =
-                    fadeIn ? ikPosition : Vector3.Lerp(Chair.SeatedFeetPosition.position, Chair.StandingFeetPosition.position, fadeProgress);
-                leftLegIKTarget.position = curIkPosition - Chair.SeatedFeetPosition.right * Chair.distanceBetweenFeet/2;
-                rightLegIKTarget.position = curIkPosition + Chair.SeatedFeetPosition.right * Chair.distanceBetweenFeet/2;
+                    fadeIn ? ikPosition : Vector3.Lerp(activeChair.SeatedFeetPosition.position, activeChair.StandingFeetPosition.position, fadeProgress);
+                leftLegIKTarget.position = curIkPosition - activeChair.SeatedFeetPosition.right * activeChair.distanceBetweenFeet/2;
+                rightLegIKTarget.position = curIkPosition + activeChair.SeatedFeetPosition.right * activeChair.distanceBetweenFeet/2;
                 
                 hipConstraint.weight = Mathf.SmoothStep(startWeight, endWeight, fadeProgress);
-                hipIKTarget.position = Chair.SeatedHipPosition.position;
+                hipIKTarget.position = activeChair.SeatedHipPosition.position;
                 yield return null;
             }
             leftLegIK.weight = endWeight;
             rightLegIK.weight = endWeight;
             hipConstraint.weight = endWeight;
-            leftLegIKTarget.position = ikPosition - Chair.SeatedFeetPosition.right * Chair.distanceBetweenFeet/2;
-            rightLegIKTarget.position = ikPosition + Chair.SeatedFeetPosition.right * Chair.distanceBetweenFeet/2;
-            hipIKTarget.position = Chair.SeatedHipPosition.position;
+            leftLegIKTarget.position = ikPosition - activeChair.SeatedFeetPosition.right * activeChair.distanceBetweenFeet/2;
+            rightLegIKTarget.position = ikPosition + activeChair.SeatedFeetPosition.right * activeChair.distanceBetweenFeet/2;
+            hipIKTarget.position = activeChair.SeatedHipPosition.position;
             
             // Wait for the animation to finish completely
             elapsed = 0f;
@@ -310,15 +324,15 @@ namespace i5.VirtualAgents.AgentTasks
 
             if (fadeIn)
             {
-                if (Chair != null)
+                if (activeChair != null)
                 {
-                    if (Chair.CanMove && Chair.AutoParentToAgent)
+                    if (activeChair.CanMove && activeChair.AutoParentToAgent)
                     {
-                        Chair.transform.SetParent(agent.transform);
+                        activeChair.transform.SetParent(agent.transform);
                     }
-                    if (Chair.ReservedBy == agent)
+                    if (activeChair.ReservedBy == agent)
                     {
-                        Chair.ReservedBy = null;
+                        activeChair.ReservedBy = null;
                     }
                 }
             }
@@ -339,22 +353,22 @@ namespace i5.VirtualAgents.AgentTasks
         /// <param name="agent">The agent that sat on or reserved the chair</param>
         private void ReleaseChair(Agent agent)
         {
-            if (Chair != null)
+            if (activeChair != null)
             {
-                if (Chair.CanMove && Chair.AutoParentToAgent && Chair.transform.parent == agent.transform)
+                if (activeChair.CanMove && activeChair.AutoParentToAgent && activeChair.transform.parent == agent.transform)
                 {
-                    Chair.transform.SetParent(null);
+                    activeChair.transform.SetParent(null);
                 }
-                if (Chair.CurrentOccupant == agent)
+                if (activeChair.CurrentOccupant == agent)
                 {
-                    Chair.CurrentOccupant = null;
+                    activeChair.CurrentOccupant = null;
                 }
-                if (Chair.ReservedBy == agent)
+                if (activeChair.ReservedBy == agent)
                 {
-                    Chair.ReservedBy = null;
+                    activeChair.ReservedBy = null;
                 }
             }
-            if (agent.CurrentChair == Chair || Chair == null)
+            if (agent.CurrentChair == activeChair || activeChair == null)
             {
                 agent.CurrentChair = null;
             }
@@ -414,7 +428,7 @@ namespace i5.VirtualAgents.AgentTasks
             }
             if (failed && executingAgent != null)
             {
-                if (executingAgent.CurrentChair == Chair && !finished)
+                if (activeChair != null && executingAgent.CurrentChair == activeChair && !finished)
                 {
                     ReleaseChair(executingAgent);
                 }
@@ -448,7 +462,7 @@ namespace i5.VirtualAgents.AgentTasks
                     hipConstraint.weight = 0f;
                 }
 
-                if (executingAgent.CurrentChair == Chair)
+                if (activeChair != null && executingAgent.CurrentChair == activeChair)
                 {
                     ReleaseChair(executingAgent);
                 }
@@ -464,6 +478,7 @@ namespace i5.VirtualAgents.AgentTasks
             failed = false;
             rotateCoroutine = null;
             fadeIKCoroutine = null;
+            activeChair = null;
         }
         
         public void Serialize(SerializationDataContainer serializer)

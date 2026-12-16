@@ -330,17 +330,41 @@ namespace i5.VirtualAgents.Examples
                 "taskSystem.Tasks.GoToAndSit(wheelchair);");
         }
 
+        /// <summary>
+        /// Gives the agent its normal navigation back and stops the wheelchair's wheels, if the agent no longer sits in
+        /// the wheelchair and the wheels were driven by this agent.
+        /// </summary>
+        private void RestoreAfterWheelchair(Agent agent, NavMeshAgent navMeshAgent)
+        {
+            if (agent == null || navMeshAgent == null || agent.CurrentChair == wheelchair)
+            {
+                return;
+            }
+
+            TireAnimation tireAnimation = wheelchair.GetComponent<TireAnimation>();
+            if (tireAnimation.agent != navMeshAgent)
+            {
+                return;
+            }
+
+            tireAnimation.agent = null;
+            wheelchair.GetComponent<NavMeshObstacle>().enabled = true;
+            navMeshAgent.agentTypeID = previousAgentTypeId;
+        }
+
         public void QueueStandUpFromWheelchair()
         {
-            NavMeshAgent navMeshAgent = activeAgent.GetComponent<NavMeshAgent>();
+            // Capture the agent now, as the active agent can change before the task ends
+            Agent agent = activeAgent;
+            NavMeshAgent navMeshAgent = agent.GetComponent<NavMeshAgent>();
             AgentBaseTask standUpTask = taskSystem.Tasks.StandUp(wheelchair);
             standUpTask.OnTaskFinished += () =>
             {
                 if (standUpTask.State != TaskState.Success) return;
-                wheelchair.GetComponent<TireAnimation>().agent = null;
-                wheelchair.GetComponent<NavMeshObstacle>().enabled = true;
-                navMeshAgent.agentTypeID = previousAgentTypeId;
+                RestoreAfterWheelchair(agent, navMeshAgent);
             };
+            // An aborted stand up may already have released the wheelchair
+            standUpTask.OnTaskAborted += () => RestoreAfterWheelchair(agent, navMeshAgent);
             NotifyAction("Standing up from Wheelchair",
                 "taskSystem.Tasks.StandUp(wheelchair);");
         }
