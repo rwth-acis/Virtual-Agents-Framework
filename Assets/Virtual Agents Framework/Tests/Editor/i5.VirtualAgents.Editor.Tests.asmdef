@@ -4,7 +4,8 @@
     "references": [
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner",
-        "i5.VirtualAgents.Runtime"
+        "i5.VirtualAgents.Runtime",
+        "i5.VirtualAgents.Editor"
     ],
     "includePlatforms": [
         "Editor"

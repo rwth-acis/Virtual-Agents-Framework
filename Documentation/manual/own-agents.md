@@ -109,6 +109,16 @@ If you already have a rigged character or use one from an online library, you ca
 5. Remove the original asset from the scene.
 
 
+### Straightening the Legs
+
+Unity uses the T-pose of a model as the neutral pose when it applies animations to it.
+If the legs are spread in this pose, which is the case for models created with MPFB, the agent walks, stands and sits bowlegged.
+Unity's `Enforce T-Pose` button in the avatar configuration does not fix this because it tolerates slightly spread legs.
+
+`Create Agent from Humanoid Model` checks the legs and offers to straighten them.
+For agents that you have already created, select the agent in the scene or the model in the project window and click `Virtual Agents Framework` > `Custom Agent Model Import` > `Straighten Legs of Humanoid Model`.
+Both change the import settings of the model, so all agents that use the model are fixed at once. The model file itself is not changed.
+
 ### Importing Rocketbox Avatars
 
 The [Microsoft Rocketbox Avatar library](https://github.com/microsoft/Microsoft-Rocketbox) consists of 115  high definition avatars in several profession categories. Rocketbox avatars can be imported and converted into agents with a small additional editor helper.
@@ -134,6 +144,7 @@ You should now have an `AgentBasedOnFemale_Adult_01` (or equivalent) in the scen
 7. In the `Materials` tab, click on `Extract Textures` and choose a folder to save the textures. Repeat this with `Extract Materials` to save the materials as well.
 8. Now you need to reassign the textures to the corresponding materials. To do this, drag each texture on to the `Albedo` slot of the right material. For eyebrows, eyelashes and hair you likely have to change the `Rendering Mode` of the material to `Cutout`.
 9. If you drag the model into the scene, it should now be correctly textured and ready to be set up as an agent by following the steps described in the previous sections.
+10. When you create the agent, a dialog tells you that the legs of the model are spread. Click `Straighten (recommended)`, see [Straightening the Legs](own-agents.md#straightening-the-legs).
 
 ### Importing Custom Models from Ready Player Me
 **Ready Player Me has shut down its services in January 2026, so this section is only relevant for users who have already created and saved avatars with Ready Player Me and want to use them as agents in their project.** The steps might not work anymore.
