@@ -37,6 +37,7 @@ namespace i5.VirtualAgents
 
         private NavMeshAgent navMeshAgent;
         private AnimatorOverrideController ownedOverrideController;
+        private readonly System.Collections.Generic.List<AnimatorOverrideController> retiredOverrideControllers = new System.Collections.Generic.List<AnimatorOverrideController>();
 
         /// <summary>
         /// Global NavMesh.avoidancePredictionTime applied once when the first agent initializes,
@@ -297,11 +298,35 @@ namespace i5.VirtualAgents
                 : new AnimatorOverrideController(current);
             copy.name = current.name + " (" + name + ")";
 
-            DestroyOwnedOverrideController();
+            RetireOwnedOverrideController(current);
             OverrideController = copy;
             ownedOverrideController = copy;
             Animator.runtimeAnimatorController = copy;
             return copy;
+        }
+
+        // The previous copy can't be destroyed right away if the new controller is built on top of it
+        private void RetireOwnedOverrideController(RuntimeAnimatorController newBase)
+        {
+            if (ownedOverrideController == null)
+            {
+                return;
+            }
+
+            RuntimeAnimatorController chain = newBase;
+            while (chain is AnimatorOverrideController chainOverride)
+            {
+                if (chainOverride == ownedOverrideController)
+                {
+                    retiredOverrideControllers.Add(ownedOverrideController);
+                    ownedOverrideController = null;
+                    return;
+                }
+                chain = chainOverride.runtimeAnimatorController;
+            }
+
+            Destroy(ownedOverrideController);
+            ownedOverrideController = null;
         }
 
         private void DestroyOwnedOverrideController()
@@ -311,6 +336,14 @@ namespace i5.VirtualAgents
                 Destroy(ownedOverrideController);
             }
             ownedOverrideController = null;
+            foreach (AnimatorOverrideController retired in retiredOverrideControllers)
+            {
+                if (retired != null)
+                {
+                    Destroy(retired);
+                }
+            }
+            retiredOverrideControllers.Clear();
         }
 
         private void OnDestroy()
