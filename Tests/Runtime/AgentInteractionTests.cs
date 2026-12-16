@@ -27,44 +27,14 @@ namespace i5.VirtualAgents.Tests
 #if !UNITY_EDITOR
             Assert.Ignore("Skipping test: Loading standard prefabs via AssetDatabase is only supported in the Unity Editor.");
 #else
-            Time.timeScale = 1f;
+            navMeshDataInstance = TestSceneBuilder.CreateEnvironment(sceneObjects);
 
-            GameObject lightGameObject = new GameObject("Directional Light");
-            Light lightComp = lightGameObject.AddComponent<Light>();
-            lightComp.type = LightType.Directional;
-            lightGameObject.transform.rotation = Quaternion.Euler(50f, -30f, 0f);
-            sceneObjects.Add(lightGameObject);
-
-            GameObject floorGameObject = GameObject.CreatePrimitive(PrimitiveType.Plane);
-            floorGameObject.name = "TestFloor";
-            floorGameObject.transform.position = Vector3.zero;
-            floorGameObject.transform.localScale = new Vector3(3f, 1f, 3f);
-            sceneObjects.Add(floorGameObject);
-
-            NavMeshBuildSettings buildSettings = NavMesh.GetSettingsByID(0);
-            List<NavMeshBuildSource> sources = new List<NavMeshBuildSource>();
-            List<NavMeshBuildMarkup> markups = new List<NavMeshBuildMarkup>();
-            NavMeshBuilder.CollectSources(floorGameObject.transform, LayerMask.GetMask("Default"), NavMeshCollectGeometry.PhysicsColliders, 0, markups, sources);
-            Bounds bounds = new Bounds(Vector3.zero, new Vector3(100f, 10f, 100f));
-            NavMeshData navMeshData = NavMeshBuilder.BuildNavMeshData(buildSettings, sources, bounds, Vector3.zero, Quaternion.identity);
-            navMeshDataInstance = NavMesh.AddNavMeshData(navMeshData);
-
-            GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Virtual Agents Framework/Runtime/Prefabs/AgentStandard.prefab");
-            Assert.That(prefab, Is.Not.Null, "AgentStandard prefab not found at the specified path.");
-
-            agentGameObject = Object.Instantiate(prefab, Vector3.zero, Quaternion.identity);
+            agentGameObject = TestSceneBuilder.InstantiateAgent(sceneObjects);
             taskSystem = agentGameObject.GetComponent<ScheduleBasedTaskSystem>();
             taskActions = new TaskActions(taskSystem);
             animator = agentGameObject.GetComponent<Animator>();
             hips = animator.GetBoneTransform(HumanBodyBones.Hips);
             Assert.That(hips, Is.Not.Null, "Hips bone transform not found on AgentStandard prefab.");
-            sceneObjects.Add(agentGameObject);
-
-            GameObject cameraGameObject = new GameObject("TestCamera");
-            cameraGameObject.AddComponent<Camera>();
-            cameraGameObject.transform.position = new Vector3(0f, 2f, -4f);
-            cameraGameObject.transform.LookAt(new Vector3(0f, 1f, 0f));
-            sceneObjects.Add(cameraGameObject);
 
             foreach (Object asset in AssetDatabase.LoadAllAssetsAtPath("Assets/Virtual Agents Framework/Runtime/Animations/mesh2motion/watering.fbx"))
             {
@@ -81,21 +51,7 @@ namespace i5.VirtualAgents.Tests
         [TearDown]
         public void TearDown()
         {
-            Time.timeScale = 1f;
-
-            foreach (GameObject obj in sceneObjects)
-            {
-                if (obj != null)
-                {
-                    Object.DestroyImmediate(obj);
-                }
-            }
-            sceneObjects.Clear();
-
-            if (navMeshDataInstance.valid)
-            {
-                navMeshDataInstance.Remove();
-            }
+            TestSceneBuilder.TearDown(sceneObjects, navMeshDataInstance);
         }
 
         /// <summary>
@@ -178,6 +134,74 @@ namespace i5.VirtualAgents.Tests
                 Is.GreaterThan(baselineHipsY - 0.15f),
                 $"Agent hips dipped into the ground during GoToAndInteract after a small rotation (baseline={baselineHipsY:F3}m, min={minHipsY:F3}m)."
             );
+        }
+
+        /// <summary>
+        /// If Reach IK cannot be set up (here: no MeshSockets), the contact event must still fire via the timer fallback.
+        /// </summary>
+        [UnityTest]
+        public IEnumerator ReachWithoutMeshSockets_FiresContactEvent()
+        {
+            Interactable interactable = CreateInteractable(new Vector3(0f, 1f, 1f), InteractionIKMode.Reach, out EventRecorder events);
+            Object.DestroyImmediate(agentGameObject.GetComponent<MeshSockets>());
+            yield return null;
+            LogAssert.ignoreFailingMessages = true;
+
+            AgentBaseTask task = taskActions.Interact(interactable);
+            yield return TestSceneBuilder.WaitUntil(() => task.IsFinished, 8f);
+            LogAssert.ignoreFailingMessages = false;
+
+            Assert.That(task.State, Is.EqualTo(TaskState.Success));
+            Assert.That(events.Started, Is.True, "OnInteractionStarted did not fire.");
+            Assert.That(events.Contact, Is.True, "OnInteractionContact did not fire although Reach IK could not be set up.");
+            Assert.That(events.Ended, Is.True, "OnInteractionEnded did not fire.");
+        }
+
+        /// <summary>
+        /// GoToAndInteract with an explicit clip has to hand the Interactable of the target to the task so its events fire
+        /// </summary>
+        [UnityTest]
+        public IEnumerator GoToAndInteractWithClip_OnInteractable_FiresEvents()
+        {
+            Interactable interactable = CreateInteractable(new Vector3(0f, 0.5f, 3f), InteractionIKMode.None, out EventRecorder events);
+            yield return new WaitForSeconds(0.5f);
+
+            AgentBaseTask bundle = taskActions.GoToAndInteract(wateringClip, interactable.gameObject, InteractionIKMode.None, "Right Arm", 1f, minDistance: 1.5f);
+            yield return TestSceneBuilder.WaitUntil(() => bundle.IsFinished, 20f);
+
+            Assert.That(bundle.State, Is.EqualTo(TaskState.Success));
+            Assert.That(events.Started, Is.True, "OnInteractionStarted did not fire.");
+            Assert.That(events.Contact, Is.True, "OnInteractionContact did not fire.");
+            Assert.That(events.Ended, Is.True, "OnInteractionEnded did not fire.");
+        }
+
+        private Interactable CreateInteractable(Vector3 position, InteractionIKMode ikMode, out EventRecorder events)
+        {
+            GameObject target = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            target.name = "InteractableTarget";
+            target.transform.localScale = Vector3.one * 0.3f;
+            target.transform.position = position;
+            sceneObjects.Add(target);
+
+            Interactable interactable = target.AddComponent<Interactable>();
+            interactable.InteractionClip = wateringClip;
+            interactable.LayerName = "Right Arm";
+            interactable.IkMode = ikMode;
+            interactable.Duration = 1f;
+
+            EventRecorder recorder = new EventRecorder();
+            interactable.OnInteractionStarted.AddListener(() => recorder.Started = true);
+            interactable.OnInteractionContact.AddListener(() => recorder.Contact = true);
+            interactable.OnInteractionEnded.AddListener(() => recorder.Ended = true);
+            events = recorder;
+            return interactable;
+        }
+
+        private class EventRecorder
+        {
+            public bool Started;
+            public bool Contact;
+            public bool Ended;
         }
     }
 }

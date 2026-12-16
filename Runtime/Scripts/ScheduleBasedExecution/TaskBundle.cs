@@ -11,6 +11,7 @@ namespace i5.VirtualAgents
     /// <summary>
     /// A task which consists of multiple subtasks.
     /// It allows for checking of preconditions and then executing a sequence of tasks.
+    /// If a subtask fails or is aborted, the bundle fails and the remaining subtasks are aborted.
     /// </summary>
     public class TaskBundle : AgentBaseTask
     {
@@ -115,7 +116,8 @@ namespace i5.VirtualAgents
         }
 
         /// <summary>
-        /// Execute all tasks in the task queue. If a task fails, the whole bundle fails. Note, that checking of preconditions is not part of this method.
+        /// Execute all tasks in the task queue. If a subtask fails or is aborted, the bundle fails and the remaining
+        /// subtasks are aborted. Note, that checking of preconditions is not part of this method.
         /// </summary>
         /// <param name="executingAgent"></param>
         public override TaskState EvaluateTaskState()
@@ -128,6 +130,8 @@ namespace i5.VirtualAgents
                 if (state == TaskState.Failure)
                 {
                     Debug.LogWarning("Task bundle failed");
+                    // abort the remaining subtasks (this also resets the failure flag of the task manager)
+                    taskManager.Clear(true);
                     FinishTaskAsFailed();
                 }
 

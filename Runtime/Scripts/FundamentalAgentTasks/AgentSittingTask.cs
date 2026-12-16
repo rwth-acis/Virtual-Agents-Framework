@@ -324,27 +324,41 @@ namespace i5.VirtualAgents.AgentTasks
             }
             else
             {
-                if (Chair != null)
-                {
-                    if (Chair.CanMove && Chair.AutoParentToAgent && Chair.transform.parent == agent.transform)
-                    {
-                        Chair.transform.SetParent(null);
-                    }
-                    if (Chair.CurrentOccupant == agent)
-                    {
-                        Chair.CurrentOccupant = null;
-                    }
-                    if (Chair.ReservedBy == agent)
-                    {
-                        Chair.ReservedBy = null;
-                    }
-                }
-                agent.CurrentChair = null;
-                agent.RestoreNavMeshAfterSitting();
+                ReleaseChair(agent);
             }
 
             finished = true;
 
+        }
+
+        /// <summary>
+        /// Releases the chair from the agent: unparents a movable chair that was parented to the agent, clears the
+        /// occupant and reservation and restores the agent's NavMesh settings.
+        /// Used when standing up, when the task fails and when it is aborted.
+        /// </summary>
+        /// <param name="agent">The agent that sat on or reserved the chair</param>
+        private void ReleaseChair(Agent agent)
+        {
+            if (Chair != null)
+            {
+                if (Chair.CanMove && Chair.AutoParentToAgent && Chair.transform.parent == agent.transform)
+                {
+                    Chair.transform.SetParent(null);
+                }
+                if (Chair.CurrentOccupant == agent)
+                {
+                    Chair.CurrentOccupant = null;
+                }
+                if (Chair.ReservedBy == agent)
+                {
+                    Chair.ReservedBy = null;
+                }
+            }
+            if (agent.CurrentChair == Chair || Chair == null)
+            {
+                agent.CurrentChair = null;
+            }
+            agent.RestoreNavMeshAfterSitting();
         }
 
         /// <summary>
@@ -402,16 +416,7 @@ namespace i5.VirtualAgents.AgentTasks
             {
                 if (executingAgent.CurrentChair == Chair && !finished)
                 {
-                    executingAgent.CurrentChair = null;
-                    if (Chair != null && Chair.CurrentOccupant == executingAgent)
-                    {
-                        Chair.CurrentOccupant = null;
-                    }
-                    if (Chair != null && Chair.ReservedBy == executingAgent)
-                    {
-                        Chair.ReservedBy = null;
-                    }
-                    executingAgent.RestoreNavMeshAfterSitting();
+                    ReleaseChair(executingAgent);
                 }
             }
         }
@@ -445,16 +450,7 @@ namespace i5.VirtualAgents.AgentTasks
 
                 if (executingAgent.CurrentChair == Chair)
                 {
-                    executingAgent.CurrentChair = null;
-                    if (Chair != null && Chair.CurrentOccupant == executingAgent)
-                    {
-                        Chair.CurrentOccupant = null;
-                    }
-                    if (Chair != null && Chair.ReservedBy == executingAgent)
-                    {
-                        Chair.ReservedBy = null;
-                    }
-                    executingAgent.RestoreNavMeshAfterSitting();
+                    ReleaseChair(executingAgent);
                 }
             }
 

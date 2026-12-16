@@ -133,9 +133,11 @@ namespace i5.VirtualAgents.AgentTasks
             Transform touchBone = null,
             HumanBodyBones touchHumanBone = HumanBodyBones.LastBone,
             string touchBoneName = "",
-            bool useBodyIK = true
+            bool useBodyIK = true,
+            Interactable interactable = null
         ) : base()
         {
+            AssociatedInteractable = interactable;
             InteractionClip = interactionClip;
             TargetObject = targetObject;
             IkMode = ikMode;
@@ -242,6 +244,7 @@ namespace i5.VirtualAgents.AgentTasks
             }
 
             // Setup IK Targeting
+            bool reachStarted = false;
             if (TargetObject != null)
             {
                 if (IkMode == InteractionIKMode.Reach)
@@ -262,6 +265,7 @@ namespace i5.VirtualAgents.AgentTasks
 
                             activeIKCoroutine = agent.StartCoroutine(RunFullBodyIKReachCoroutine(agent));
                             ikReachCoroutine = activeIKCoroutine;
+                            reachStarted = true;
                         }
                     }
                     else
@@ -279,6 +283,7 @@ namespace i5.VirtualAgents.AgentTasks
                                 CacheOriginalIKTargetPose();
 
                                 ikReachCoroutine = agent.StartCoroutine(RunArmOnlyIKReachCoroutine(agent));
+                                reachStarted = true;
                             }
                             else
                             {
@@ -329,8 +334,8 @@ namespace i5.VirtualAgents.AgentTasks
                 Debug.LogWarning($"[AgentInteractionTask] Reach IK mode requested on agent {agent.name}, but TargetObject is null. Playing animation without IK.");
             }
 
-            // Start Contact Timer for non-Reach mode
-            if (AssociatedInteractable != null && (IkMode != InteractionIKMode.Reach || TargetObject == null))
+            // Start Contact Timer if no reach IK is running (non-Reach mode or Reach IK could not be set up)
+            if (AssociatedInteractable != null && !reachStarted)
             {
                 contactCoroutine = agent.StartCoroutine(RunNonReachContactCoroutine());
             }

@@ -190,6 +190,13 @@ namespace i5.VirtualAgents
         [Tooltip("The layers that can block the view between a gaze target and the agent")]
         public LayerMask occlusionLayers = 1;
 
+        /// <summary>
+        /// No longer used. Only kept so that existing code and serialized data still compile and load.
+        /// </summary>
+        [System.Obsolete("seeLayers is no longer used: gaze targets are found via the AdaptiveGazeTarget registry. Use occlusionLayers for occlusion.")]
+        [HideInInspector]
+        public LayerMask seeLayers = -1;
+
         private List<AdaptiveGazeTargetInfo> nearbyLookAtTargets = new();
 #if UNITY_EDITOR
         private Mesh planarVisionMesh;

@@ -600,7 +600,8 @@ namespace i5.VirtualAgents.ScheduleBasedExecution
                 touchBone: touchBone,
                 touchHumanBone: touchHumanBone,
                 touchBoneName: touchBoneName,
-                useBodyIK: useBodyIK
+                useBodyIK: useBodyIK,
+                interactable: interactable
             );
 
             return ScheduleGoToAndInteractBundle(walkTarget, targetTransform, interactionTask, minDistance, priority);
