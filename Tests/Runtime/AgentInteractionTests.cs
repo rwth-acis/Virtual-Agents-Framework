@@ -263,6 +263,53 @@ namespace i5.VirtualAgents.Tests
             Assert.That(animator.layerCount, Is.GreaterThan(0));
         }
 
+        private IEnumerator AbortReachDuringReach(bool useBodyIK)
+        {
+            MeshSockets sockets = agentGameObject.GetComponent<MeshSockets>();
+            sockets.InitializeSocketMap();
+            Interactable interactable = CreateInteractable(new Vector3(0f, 1f, 1f), InteractionIKMode.Reach, out EventRecorder events);
+            interactable.Duration = 3f;
+            interactable.MaxWeight = 1f;
+            interactable.UseBodyIK = useBodyIK;
+            yield return new WaitForSeconds(0.5f);
+
+            AgentBaseTask task = taskActions.Interact(interactable);
+            yield return TestSceneBuilder.WaitUntil(() => task.State == TaskState.Running, 3f);
+            yield return new WaitForSeconds(0.15f);
+            Assert.That(events.Contact, Is.False, "The abort has to happen before the peak of the reach.");
+
+            taskSystem.ClearAllLayers();
+            yield return null;
+            Assert.That(task.State, Is.EqualTo(TaskState.Aborted));
+
+            float maxArmWeight = 0f;
+            float maxHipWeight = 0f;
+            float elapsed = 0f;
+            while (elapsed < 1f)
+            {
+                yield return null;
+                elapsed += Time.deltaTime;
+                maxArmWeight = Mathf.Max(maxArmWeight, sockets.TwoBoneIKConstraintRightArm.weight);
+                maxHipWeight = Mathf.Max(maxHipWeight, sockets.MultiParentConstraintHip.weight);
+            }
+
+            Assert.That(maxArmWeight, Is.EqualTo(0f).Within(0.001f), "The reach routine kept running after the abort.");
+            Assert.That(maxHipWeight, Is.EqualTo(0f).Within(0.001f), "The reach routine kept moving the hips after the abort.");
+            Assert.That(events.Contact, Is.False, "OnInteractionContact fired after the interaction was aborted.");
+        }
+
+        [UnityTest]
+        public IEnumerator AbortFullBodyReach_StopsTheReachRoutine()
+        {
+            yield return AbortReachDuringReach(true);
+        }
+
+        [UnityTest]
+        public IEnumerator AbortArmOnlyReach_StopsTheReachRoutine()
+        {
+            yield return AbortReachDuringReach(false);
+        }
+
         private IEnumerator InteractWithoutDuration(InteractionIKMode ikMode, bool useBodyIK, bool removeTip = false)
         {
             Interactable interactable = CreateInteractable(new Vector3(0f, 1f, 1f), ikMode, out EventRecorder events);
