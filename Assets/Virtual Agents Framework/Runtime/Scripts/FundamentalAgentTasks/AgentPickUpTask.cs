@@ -133,6 +133,13 @@ namespace i5.VirtualAgents.AgentTasks
                 return;
             }
 
+            if (!agent.TryGetComponent<MeshSockets>(out _))
+            {
+                Debug.LogWarning($"[AgentPickUpTask] Agent {agent.name} has no MeshSockets component. Cannot pick up item.");
+                FinishTaskAsFailed();
+                return;
+            }
+
             // Setup full body IK rig constraints
             if (!SetupBodyRig(agent, SocketId, out armConstraint))
             {

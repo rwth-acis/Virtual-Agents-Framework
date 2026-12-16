@@ -82,16 +82,30 @@ namespace i5.VirtualAgents.AgentTasks
             DependsOnTasks = new List<IAgentTask>();
         }
 
+        /// <summary>
+        /// Finishes the task successfully. Has no effect on an aborted task.
+        /// </summary>
         public virtual void FinishTask()
         {
+            if (State == TaskState.Aborted)
+            {
+                return;
+            }
             StopAsSucceeded();
             IsFinished = true;
             DependsOnTasks.Clear();
             OnTaskFinished?.Invoke();
         }
 
+        /// <summary>
+        /// Finishes the task as failed. Has no effect on an aborted task.
+        /// </summary>
         public virtual void FinishTaskAsFailed()
         {
+            if (State == TaskState.Aborted)
+            {
+                return;
+            }
             StopAsFailed();
             IsFinished = true;
             DependsOnTasks.Clear();

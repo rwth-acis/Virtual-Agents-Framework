@@ -78,16 +78,14 @@ namespace i5.VirtualAgents.AgentTasks
                 return;
             }
 
+            // only drop items that this agent is holding; Detach restores the item's original physics state
             MeshSockets meshSockets = agent.GetComponent<MeshSockets>();
-            if (meshSockets != null)
+            if (meshSockets == null || !meshSockets.TryGetSocket(item, out _))
             {
-                meshSockets.Detach(item);
+                return;
             }
 
-            if (item.TryGetComponent<Rigidbody>(out var rb))
-            {
-                rb.isKinematic = false;
-            }
+            meshSockets.Detach(item);
         }
 
         public void Serialize(SerializationDataContainer serializer)
