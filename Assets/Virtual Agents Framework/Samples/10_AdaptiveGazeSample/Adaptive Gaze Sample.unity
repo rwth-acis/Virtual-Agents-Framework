@@ -3780,14 +3780,14 @@ MonoBehaviour:
     can be used to start and stop adaptive gaze. Activate `useTaskActionsForAdaptiveGaze`
     to use that example in Playmode.\n\nTo enable this feature the following needs
     to be configured:\n1. The agent needs a AdaptiveGaze component :\n1.2 Targets
-    that can be looked at need to be on specific layers, specified in `seeLayers`\n1.3
+    that can be looked at are found via their `AdaptiveGazeTarget` component, no layers
+    or colliders are needed\n1.3
     Objects that should obstruct the view of the agent need to be on specific layers,
     specified in `occlusionLayers`\n\n2 Objects that should be looked at need the
-    AdaptiveGazeTarget component\r\n 2.1 AdaptiveGazeTarget needs to be on one of
-    the `seeLayers` that was specified in the agent. The layer can be changed in
-    the top right corner of the inspector \r\n  2.2 (optional) A collider that makes
-    sense for the Target, if no target is added a standard collider will be added,
-    see `ExampleOfAutoCollider` in the sample scene\n\nUse the scene view during
+    AdaptiveGazeTarget component\r\n 2.1 The target is registered automatically
+    while the component is enabled, no layer needs to be set \r\n  2.2 Colliders
+    are not required for gaze targets (a collider only blocks the view if it is
+    on one of the `occlusionLayers`)\n\nUse the scene view during
     play mode to inspect the scene freely while the agent is walking around.\nIf
     Objects are changed in the scene: Select the GameObject \"NavMesh Surface\" and
     bake the NavMesh again before running the scene."
