@@ -93,3 +93,11 @@ crashlytics-build.properties
 /Assets/Virtual Agents Framework/Editor/Scripts/Behaviour Tree/obj.meta
 /Assets/Automation/obj
 /Assets/Automation/obj.meta
+
+
+# Unity crash recovery backups
+/[Aa]ssets/_Recovery/
+/[Aa]ssets/_Recovery.meta
+
+# JetBrains Rider / IDE configuration
+.idea/

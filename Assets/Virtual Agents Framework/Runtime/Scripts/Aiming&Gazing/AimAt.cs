@@ -114,22 +114,36 @@ namespace i5.VirtualAgents
 		/// <summary>
 		/// The speed at which the agent looks at the target
 		/// </summary>
-		[Tooltip("The speed at which the agent looks at the target")]
+		[field: Tooltip("The speed at which the agent looks at the target")]
 		[field: SerializeField]
 		public float LookSpeed { get; set; } = 2f;
 
 		/// <summary>
 		/// The weight of the aiming
 		/// </summary>
-		[Tooltip("The weight of the aiming")]
+		[field: Tooltip("The weight of the aiming")]
 		[field: Range(0, 1)]
 		[field: SerializeField]
 		public float Weight { get; set; } = 0.8f;
+		
+		/// <summary>
+		/// Enables or disables visual debugging (gizmos) for the aim at component
+		/// </summary>
+		[field: Tooltip("Enables or disables debug console logs and visual debugging (gizmos) for the aim at component")]
+		[field: SerializeField] public bool DebugMode { get; set; } = false;
+
+		protected virtual void Awake()
+		{
+			navMeshAgent = GetComponent<NavMeshAgent>();
+		}
 
 		// Start is called before the first frame update
 		protected virtual void Start()
 		{
-			navMeshAgent = GetComponent<NavMeshAgent>();
+			if (navMeshAgent == null)
+			{
+				navMeshAgent = GetComponent<NavMeshAgent>();
+			}
 		}
 		
 		/// <summary>
@@ -137,21 +151,26 @@ namespace i5.VirtualAgents
 		/// </summary>
 		/// <param name="shouldDestroyItself">If the component should destroy itself after aiming is stopped</param>
 		/// <param name="lookSpeed">The speed at which the agent looks at the target</param>
-		public void Setup(bool shouldDestroyItself = true, float lookSpeed = 2f)
+		/// <param name="debugMode">If the component should be in debug mode</param>
+		public void Setup(bool shouldDestroyItself = true, float lookSpeed = 2f, bool debugMode = false)
 		{
+			DebugMode = debugMode;
 			SetBonePreset();
 			localAimAxis = GetAimDirectionVector();
-			this.ShouldDestroyItself = shouldDestroyItself;
+			ShouldDestroyItself = shouldDestroyItself;
 			LookSpeed = lookSpeed;
 		}
+
 
         /// <summary>
         /// Starts the aiming at the target with the given layer and target
         /// </summary>
         /// <param name="target">The transform of the object that should be aimed at</param>
         /// <param name="shouldDestroyItself">If the component should destroy itself after aiming is stopped</param>
-        public void SetupAndStart(Transform target, bool shouldDestroyItself = true)
+        /// <param name="debugMode">If the component should be in debug mode</param>
+        public void SetupAndStart(Transform target, bool shouldDestroyItself = true, bool debugMode = false)
 		{
+			DebugMode = debugMode;
 			SetBonePreset();
 			localAimAxis = GetAimDirectionVector();
 			ShouldDestroyItself = shouldDestroyItself;
@@ -169,7 +188,7 @@ namespace i5.VirtualAgents
 		// LateUpdate is called once per frame, after Update
 		protected void LateUpdate()
 		{
-			TemporarilyIncreaseLookSpeed(navMeshAgent.velocity.magnitude);
+			TemporarilyIncreaseLookSpeed(navMeshAgent != null ? navMeshAgent.velocity.magnitude : 0f);
 
 			if (isTargetFollowerInitialized)
 			{
@@ -225,7 +244,7 @@ namespace i5.VirtualAgents
 			else
 			{
 				// Return to the starting position
-				targetPosition = transform.TransformPoint(startingPosition);;
+				targetPosition = transform.TransformPoint(startingPosition);
 
 
 				if (Vector3.Distance(targetFollower, targetPosition) >= 0.05f)
@@ -407,16 +426,20 @@ namespace i5.VirtualAgents
 
 		protected void OnDrawGizmos()
 		{
-			Gizmos.color = Color.green;
-			if (isStartingPositionInitialized && aimTransform != null)
+			if (DebugMode)
 			{
-				Gizmos.DrawWireSphere(transform.TransformPoint(startingPosition), 0.25f);
-				Gizmos.DrawLine(aimTransform.position, transform.TransformPoint(startingPosition));
-			}
-			Gizmos.color = Color.red;
-			if (isTargetFollowerInitialized)
-			{
-				Gizmos.DrawWireSphere(targetFollower, 0.25f);
+				Gizmos.color = Color.green;
+				if (isStartingPositionInitialized && aimTransform != null)
+				{
+					Gizmos.DrawWireSphere(transform.TransformPoint(startingPosition), 0.25f);
+					Gizmos.DrawLine(aimTransform.position, transform.TransformPoint(startingPosition));
+				}
+
+				Gizmos.color = Color.red;
+				if (isTargetFollowerInitialized)
+				{
+					Gizmos.DrawWireSphere(targetFollower, 0.25f);
+				}
 			}
 		}
 	}

@@ -18,6 +18,9 @@ namespace i5.VirtualAgents.AgentTasks
         private AimAt aimScript;
 
         private AdaptiveGaze lookAroundController;
+
+        private Coroutine waitCoroutine;
+        private Coroutine aimCoroutine;
         public AgentAnimationTask() { }
 
         public AgentAnimationTask(string startTrigger, float playTime, string stopTrigger = "", string layer = "", GameObject aimTarget = null)
@@ -35,6 +38,7 @@ namespace i5.VirtualAgents.AgentTasks
         /// <param name="agent">The agent on which the task is executed</param>
         public override void StartExecution(Agent agent)
         {
+            base.StartExecution(agent);
             animator = agent.GetComponent<Animator>();
             lookAroundController = agent.GetComponent<AdaptiveGaze>();
             animator.SetTrigger(startTrigger);
@@ -74,10 +78,10 @@ namespace i5.VirtualAgents.AgentTasks
 
                 
 
-                agent.StartCoroutine(WaitForCurrentAnimationToFinishAndStartAimScript());
+                aimCoroutine = agent.StartCoroutine(WaitForCurrentAnimationToFinishAndStartAimScript());
 
             }
-            agent.StartCoroutine(Wait(playTime));
+            waitCoroutine = agent.StartCoroutine(Wait(playTime));
         }
 
         /// <summary>
@@ -87,13 +91,19 @@ namespace i5.VirtualAgents.AgentTasks
         {
             if (aimTarget)
             {
-                aimScript.Stop();
+                if (aimScript != null)
+                {
+                    aimScript.Stop();
+                }
                 if (lookAroundController && layer == "Head")
                 {
                     lookAroundController.Activate();
                 }
             }
-            animator.SetTrigger(stopTrigger != "" ? stopTrigger : startTrigger);
+            if (animator != null)
+            {
+                animator.SetTrigger(stopTrigger != "" ? stopTrigger : startTrigger);
+            }
         }
 
         // wait for the given time and then finish the task
@@ -145,12 +155,24 @@ namespace i5.VirtualAgents.AgentTasks
         }
 
         /// <summary>
-        /// Aborts the animation task and sets its state to aborted
+        /// Aborts the animation task and sets its state to aborted.
+        /// A task that has not started yet is just marked as aborted.
         /// </summary>
         public override void Abort()
         {
-            StopExecution();
-            State = TaskState.Aborted;
+            if (State == TaskState.Running && executingAgent != null)
+            {
+                // the coroutines must not finish the task later on
+                if (waitCoroutine != null)
+                {
+                    executingAgent.StopCoroutine(waitCoroutine);
+                }
+                if (aimCoroutine != null)
+                {
+                    executingAgent.StopCoroutine(aimCoroutine);
+                }
+            }
+            base.Abort();
         }
 
     }
