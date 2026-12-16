@@ -612,7 +612,7 @@ ModelImporter:
       scale: {x: 1, y: 1, z: 1}
     - name: pelvis
       parentName: Root
-      position: {x: -0, y: -0.00023182758, z: 0.008262252}
+      position: {x: 0, y: -0.00023182748, z: 0.008295554}
       rotation: {x: 0.4830371, y: 0, z: -0, w: 0.8755999}
       scale: {x: 1, y: 1, z: 1}
     - name: spine_01
@@ -888,17 +888,17 @@ ModelImporter:
     - name: thigh_l
       parentName: pelvis
       position: {x: -0.0009458223, y: -0.00006587047, z: -0.00011003237}
-      rotation: {x: 0.9475263, y: -0.10418324, z: 0.20727295, w: -0.21994945}
+      rotation: {x: 0.9459404, y: -0.05398435, z: 0.21992536, w: -0.23219684}
       scale: {x: 1.0000001, y: 1.0000001, z: 1.0000011}
     - name: calf_l
       parentName: thigh_l
       position: {x: 9.313225e-11, y: 0.0037228311, z: 0}
-      rotation: {x: 0.06561347, y: -0.22422159, z: 0.0023185785, w: 0.97232413}
+      rotation: {x: 0.06273151, y: -0.22503622, z: 0.014649198, w: 0.9722186}
       scale: {x: 1, y: 1.0000001, z: 1}
     - name: foot_l
       parentName: calf_l
       position: {x: 1.132139e-10, y: 0.0037914454, z: 3.259629e-11}
-      rotation: {x: -0.53481025, y: -0.026531031, z: 0.020641703, w: 0.84430325}
+      rotation: {x: -0.5334908, y: -0.042165905, z: 0.0581348, w: 0.8427515}
       scale: {x: 1, y: 1, z: 1.0000001}
     - name: ball_l
       parentName: foot_l
@@ -913,17 +913,17 @@ ModelImporter:
     - name: thigh_r
       parentName: pelvis
       position: {x: 0.0009458223, y: -0.00006587047, z: -0.00011003237}
-      rotation: {x: 0.9475263, y: 0.10418324, z: -0.20727295, w: -0.21994945}
+      rotation: {x: 0.9459404, y: 0.05398435, z: -0.21992536, w: -0.23219684}
       scale: {x: 1.0000001, y: 1.0000001, z: 1.0000011}
     - name: calf_r
       parentName: thigh_r
       position: {x: -9.313225e-11, y: 0.0037228311, z: 0}
-      rotation: {x: 0.06561347, y: 0.22422159, z: -0.0023185785, w: 0.97232413}
+      rotation: {x: 0.06273151, y: 0.22503622, z: -0.014649198, w: 0.9722186}
       scale: {x: 1, y: 1.0000001, z: 1}
     - name: foot_r
       parentName: calf_r
       position: {x: -1.132139e-10, y: 0.0037914454, z: 3.259629e-11}
-      rotation: {x: -0.53481025, y: 0.026531031, z: -0.020641703, w: 0.84430325}
+      rotation: {x: -0.5334908, y: 0.042165905, z: -0.0581348, w: 0.8427515}
       scale: {x: 1, y: 1, z: 1.0000001}
     - name: ball_r
       parentName: foot_r
