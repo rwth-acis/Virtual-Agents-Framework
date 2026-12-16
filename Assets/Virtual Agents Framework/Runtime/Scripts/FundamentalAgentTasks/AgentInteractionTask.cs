@@ -666,7 +666,8 @@ namespace i5.VirtualAgents.AgentTasks
                 yield return null;
             }
 
-            // Phase 3: Retract (Fade Out)
+            // Phase 3: Retract (Fade Out), starting from the current (possibly angle-faded) weight
+            float retractStartWeight = armConstraint.weight;
             time = 0f;
             Transform targetTransform = armConstraint.data.target;
             Transform targetParent = targetTransform.parent;
@@ -683,7 +684,7 @@ namespace i5.VirtualAgents.AgentTasks
                 Vector3 fromPos = TargetObject != null ? TargetObject.transform.position : agent.transform.TransformPoint(startLocalPos);
                 Quaternion fromRot = TargetObject != null ? TargetObject.transform.rotation : agent.transform.rotation * startLocalRot;
 
-                armConstraint.weight = (1f - progress) * MaxWeight;
+                armConstraint.weight = (1f - progress) * retractStartWeight;
                 targetTransform.position = Vector3.Lerp(fromPos, restWorldPos, progress);
                 targetTransform.rotation = Quaternion.Lerp(fromRot, restWorldRot, progress);
                 yield return null;
