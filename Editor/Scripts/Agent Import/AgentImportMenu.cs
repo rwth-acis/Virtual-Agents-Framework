@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using i5.VirtualAgents.Editor;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.Animations.Rigging;
@@ -71,6 +72,12 @@ namespace i5.VirtualAgents
                             break;
                     }
                 }
+            }
+
+            // Spread legs in the avatar's T-pose would make the agent bowlegged
+            if (selectedObject.TryGetComponent(out Animator modelAnimator))
+            {
+                HumanoidLegPose.OfferToStraighten(modelAnimator.avatar);
             }
 
             // Find the prefab by name within the project
