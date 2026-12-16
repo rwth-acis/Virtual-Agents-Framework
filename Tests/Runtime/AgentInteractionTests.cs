@@ -341,6 +341,35 @@ namespace i5.VirtualAgents.Tests
             Assert.That(task.State, Is.EqualTo(TaskState.Success));
         }
 
+        /// <summary>
+        /// The arm-only retract must start from the faded weight, so the arm doesn't swing back to a target behind the agent
+        /// </summary>
+        [UnityTest]
+        public IEnumerator ArmOnlyReach_WalkingPastTarget_RetractDoesNotSnapArmBack()
+        {
+            MeshSockets sockets = agentGameObject.GetComponent<MeshSockets>();
+            sockets.InitializeSocketMap();
+            Interactable interactable = CreateInteractable(new Vector3(0.6f, 1f, 2f), InteractionIKMode.Reach, out EventRecorder events);
+            interactable.UseBodyIK = false;
+            interactable.Duration = 6f;
+            interactable.MaxWeight = 1f;
+            yield return new WaitForSeconds(0.5f);
+
+            taskActions.GoTo(new Vector3(0f, 0f, 8f));
+            AgentBaseTask task = taskActions.Interact(interactable);
+            yield return TestSceneBuilder.WaitUntil(() => agentGameObject.transform.position.z > 4.5f, 10f);
+
+            float maxArmWeight = 0f;
+            yield return TestSceneBuilder.WaitUntil(() =>
+            {
+                maxArmWeight = Mathf.Max(maxArmWeight, sockets.TwoBoneIKConstraintRightArm.weight);
+                return task.IsFinished;
+            }, 15f);
+
+            Assert.That(task.State, Is.EqualTo(TaskState.Success));
+            Assert.That(maxArmWeight, Is.LessThan(0.05f), "The arm swung back towards a target behind the agent while retracting.");
+        }
+
         private Interactable CreateInteractable(Vector3 position, InteractionIKMode ikMode, out EventRecorder events)
         {
             GameObject target = GameObject.CreatePrimitive(PrimitiveType.Cube);
