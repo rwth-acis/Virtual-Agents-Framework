@@ -240,6 +240,29 @@ namespace i5.VirtualAgents.Tests
             Assert.That(own == null, Is.True, "The override controller copy was leaked.");
         }
 
+        /// <summary>
+        /// A user controller that wraps the agent's own copy must keep working when the agent makes its own copy of it
+        /// </summary>
+        [UnityTest]
+        public IEnumerator Interact_WithControllerWrappingAgentsCopy_KeepsAnimatorValid()
+        {
+            Agent agent = agentGameObject.GetComponent<Agent>();
+            yield return null;
+            animator.runtimeAnimatorController = new AnimatorOverrideController(agent.OverrideController);
+
+            Interactable interactable = CreateInteractable(new Vector3(0f, 1f, 1f), InteractionIKMode.None, out EventRecorder events);
+            AgentBaseTask task = taskActions.Interact(interactable);
+            yield return TestSceneBuilder.WaitUntil(() => task.IsFinished, 5f);
+            yield return null;
+            yield return null;
+
+            Assert.That(task.State, Is.EqualTo(TaskState.Success));
+            AnimatorOverrideController current = (AnimatorOverrideController)animator.runtimeAnimatorController;
+            Assert.That(current, Is.Not.Null);
+            Assert.That(current.runtimeAnimatorController != null, Is.True, "The base controller of the animator was destroyed.");
+            Assert.That(animator.layerCount, Is.GreaterThan(0));
+        }
+
         private IEnumerator InteractWithoutDuration(InteractionIKMode ikMode, bool useBodyIK, bool removeTip = false)
         {
             Interactable interactable = CreateInteractable(new Vector3(0f, 1f, 1f), ikMode, out EventRecorder events);
