@@ -194,9 +194,10 @@ def curl_fingers(sk, frame, s, t_pose, amount):
             sk.rotate(f"{finger}_0{joint + 1}_{s}", frame, Quaternion(axis, angle))
 
 
-def pose_arm(sk, frame, s, wrist, elbow_hint):
-    """Two-bone IK: moves the wrist to the given position, with the elbow towards the hint."""
-    shoulder, elbow, hand = (sk.position(b + s, frame) for b in ("upperarm_", "lowerarm_", "hand_"))
+def pose_limb(sk, frame, bones, wrist, elbow_hint):
+    """Two-bone IK: moves the wrist to the given position, with the elbow towards the hint. Also works for legs."""
+    upper, lower, end = bones
+    shoulder, elbow, hand = (sk.position(b, frame) for b in bones)
     l1, l2 = (elbow - shoulder).length, (hand - elbow).length
     offset = wrist - shoulder
     distance = min(offset.length, (l1 + l2) * 0.999)
@@ -205,10 +206,10 @@ def pose_arm(sk, frame, s, wrist, elbow_hint):
     pole = (pole - direction * pole.dot(direction)).normalized()
     cosine = (l1 * l1 + distance * distance - l2 * l2) / (2 * l1 * distance)
     new_elbow = shoulder + direction * l1 * cosine + pole * l1 * math.sqrt(max(0, 1 - cosine * cosine))
-    sk.rotate("upperarm_" + s, frame, (elbow - shoulder).rotation_difference(new_elbow - shoulder))
-    elbow = sk.position("lowerarm_" + s, frame)
-    current = sk.position("hand_" + s, frame) - elbow
-    sk.rotate("lowerarm_" + s, frame, current.rotation_difference(shoulder + direction * distance - elbow))
+    sk.rotate(upper, frame, (elbow - shoulder).rotation_difference(new_elbow - shoulder))
+    elbow = sk.position(lower, frame)
+    current = sk.position(end, frame) - elbow
+    sk.rotate(lower, frame, current.rotation_difference(shoulder + direction * distance - elbow))
 
 
 def orient_hand(sk, frame, s, t_pose, palm_local, along, palm):
@@ -269,7 +270,8 @@ def clean(root, t_pose, args):
             on_thigh = hip.lerp(knee, args.along_thigh) + (above * args.height + outward * args.outward) / meter
             hint = shoulder + (-UP - forward * 0.5 + outward * 0.45) / meter
 
-            pose_arm(sk, frame, s, wrist.lerp(on_thigh, seated), elbow.lerp(hint, seated))
+            pose_limb(sk, frame, [b + s for b in ("upperarm_", "lowerarm_", "hand_")], wrist.lerp(on_thigh, seated),
+                      elbow.lerp(hint, seated))
             hand = standing.slerp(resting, seated).to_matrix()
             orient_hand(sk, frame, s, t_pose, palms[s], hand.col[0], hand.col[1])
 
@@ -301,4 +303,5 @@ def main():
     print("Written:", args.out)
 
 
-main()
+if __name__ == "__main__":
+    main()

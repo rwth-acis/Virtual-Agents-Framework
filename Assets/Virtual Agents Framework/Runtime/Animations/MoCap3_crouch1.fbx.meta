@@ -17,12 +17,7 @@ ModelImporter:
     removeConstantScaleCurves: 0
     motionNodeName: 
     animationImportErrors: 
-    animationImportWarnings: "\nClip 'Scene' has import animation warnings that might
-      lower retargeting quality:\nNote: Activate translation DOF on avatar to improve
-      retargeting quality.\n\t'thigh_l' has translation animation that will be discarded.\n\t'calf_l'
-      has translation animation that will be discarded.\n\t'thigh_r' has translation
-      animation that will be discarded.\n\t'calf_r' has translation animation that
-      will be discarded.\n"
+    animationImportWarnings: 
     animationRetargetingWarnings: 
     animationDoRetargetingWarnings: 0
     importAnimatedCustomProperties: 0
@@ -49,9 +44,9 @@ ModelImporter:
       hasAdditiveReferencePose: 0
       loopTime: 0
       loopBlend: 0
-      loopBlendOrientation: 0
-      loopBlendPositionY: 0
-      loopBlendPositionXZ: 0
+      loopBlendOrientation: 1
+      loopBlendPositionY: 1
+      loopBlendPositionXZ: 1
       keepOriginalOrientation: 0
       keepOriginalPositionY: 1
       keepOriginalPositionXZ: 0
@@ -551,7 +546,7 @@ ModelImporter:
       scale: {x: 1, y: 1.0000013, z: 1.0000013}
     - name: pelvis
       parentName: Root
-      position: {x: -0.0167073, y: -0.0011689985, z: 0.0092995465}
+      position: {x: -0.0167073, y: -0.001168998, z: 0.009346922}
       rotation: {x: 0.5726681, y: 5.002683e-10, z: 3.439214e-10, w: 0.8197874}
       scale: {x: 0.9999996, y: 0.9999993, z: 0.9999993}
     - name: spine_01
@@ -772,17 +767,17 @@ ModelImporter:
     - name: thigh_l
       parentName: pelvis
       position: {x: -0.0010853506, y: -0.000014178972, z: -0.00011715399}
-      rotation: {x: 0.9651154, y: -0.080176316, z: 0.21919104, w: -0.11865631}
+      rotation: {x: 0.9647882, y: -0.030638289, z: 0.22620565, w: -0.13067533}
       scale: {x: 1.0000004, y: 1.0000042, z: 1.0000051}
     - name: calf_l
       parentName: thigh_l
       position: {x: -2.5145708e-10, y: 0.0041764737, z: 1.9557773e-10}
-      rotation: {x: 0.052983873, y: -0.23966563, z: 0.014489582, w: 0.9693003}
+      rotation: {x: 0.05356175, y: -0.23952419, z: 0.01188533, w: 0.969339}
       scale: {x: 1.0000038, y: 1.0000037, z: 1.0000017}
     - name: foot_l
       parentName: calf_l
       position: {x: 3.632158e-10, y: 0.0043510473, z: -3.306195e-10}
-      rotation: {x: -0.53546715, y: 0.028092023, z: -0.021359935, w: 0.8438184}
+      rotation: {x: -0.53540087, y: 0.0040290803, z: 0.027106185, w: 0.84415346}
       scale: {x: 0.9999996, y: 1.0000043, z: 1.0000002}
     - name: ball_l
       parentName: foot_l
@@ -792,17 +787,17 @@ ModelImporter:
     - name: thigh_r
       parentName: pelvis
       position: {x: 0.001085351, y: -0.0000141788805, z: -0.000117154}
-      rotation: {x: 0.9651154, y: 0.08017629, z: -0.21919101, w: -0.11865637}
+      rotation: {x: 0.9647882, y: 0.030638482, z: -0.22620562, w: -0.13067533}
       scale: {x: 1.0000005, y: 1.0000056, z: 1.000006}
     - name: calf_r
       parentName: thigh_r
       position: {x: 2.7939676e-10, y: 0.004176474, z: 2.7939676e-10}
-      rotation: {x: 0.052983813, y: 0.23966566, z: -0.014489697, w: 0.9693003}
+      rotation: {x: 0.053561814, y: 0.23952416, z: -0.011884967, w: 0.96933895}
       scale: {x: 1.000002, y: 0.99999654, z: 0.99999464}
     - name: foot_r
       parentName: calf_r
       position: {x: -5.867332e-10, y: 0.0043510483, z: -2.4214386e-10}
-      rotation: {x: -0.53546715, y: -0.028091874, z: 0.021360083, w: 0.8438184}
+      rotation: {x: -0.535401, y: -0.004028722, z: -0.027106257, w: 0.84415334}
       scale: {x: 1.0000002, y: 1.0000006, z: 0.99999624}
     - name: ball_r
       parentName: foot_r
