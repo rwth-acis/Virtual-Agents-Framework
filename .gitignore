@@ -101,3 +101,4 @@ crashlytics-build.properties
 
 # JetBrains Rider / IDE configuration
 .idea/
+/Releases
