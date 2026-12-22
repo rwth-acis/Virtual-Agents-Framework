@@ -73,9 +73,11 @@ Offsets such as a tilt of the whole body can be fixed without changing the origi
 3. Correct the pose in the first frame. The correction applies to the whole animation.
 4. Bake the action again before exporting, as the export settings below don't include NLA strips.
 
+A common case is a body that leans forward in the whole clip, which happens without a camera behind the actor. Look at the character from the side while it is standing: the hips should be above the ankles. Otherwise, rotate the hips back around the ankles by the same angle in all frames (5 degrees in our crouching animation). Keep the feet in place with the inverse kinematics from step 5, so that they don't tilt as well.
+
 ### Example scripts
 
-The sitting and crouching animations of the framework were cleaned up with Python scripts that automate steps 3 to 5: [clean_sitting_animation.py](https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Tools/Animation/clean_sitting_animation.py) and [clean_crouch_animation.py](https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Tools/Animation/clean_crouch_animation.py). They are written for these two clips and don't work for others without changes, but they can serve as a starting point.
+The sitting and crouching animations of the framework were cleaned up with Python scripts that automate steps 3 to 5, and the crouching script also corrects a forward lean: [clean_sitting_animation.py](https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Tools/Animation/clean_sitting_animation.py) and [clean_crouch_animation.py](https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Tools/Animation/clean_crouch_animation.py). They are written for these two clips and don't work for others without changes, but they can serve as a starting point.
 
 ## Import to Unity
 1. Make sure that scale is set to 1 and location is set to the origin. First export from Blender as an `.fbx`.  In the export options do the following:

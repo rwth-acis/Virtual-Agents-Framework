@@ -3,6 +3,7 @@
 - Removes tracking spikes and jitter
 - Relaxes the fingers and holds them still
 - Removes the shifts of the leg joints. Unity's humanoid retargeting discards them, which moved the feet of the agents
+- Rotates the body back around the ankles. It leaned forward in the whole clip, as no camera filmed the actor from behind
 - Plants the balls of the feet, which slid over the ground. The heels still lift
 
 Only the rotation and translation curves inside the FBX file are replaced.
@@ -20,11 +21,11 @@ import re
 import sys
 
 import numpy as np
-from mathutils import Euler, Vector
+from mathutils import Euler, Matrix, Vector
 
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 sys.dont_write_bytecode = True
-from clean_sitting_animation import (CLIP as SITTING_CLIP, Skeleton, child, curl_fingers, gauss, median, parse_fbx,  # noqa: E402
+from clean_sitting_animation import (CLIP as SITTING_CLIP, UP, Skeleton, child, curl_fingers, gauss, median, parse_fbx,  # noqa: E402
                                      pose_limb, read_curves, read_t_pose, set_values, smooth_rotations, values, write_fbx)
 
 CLIP = os.path.join(os.path.dirname(SITTING_CLIP), "MoCap3_crouch1.fbx")
@@ -72,6 +73,18 @@ def read_bone_offsets(meta):
             for m in re.findall(r"- name: ([^\n]+)\n.*?position: \{x: (\S+), y: (\S+), z: (\S+)\}", skeleton, re.S)}
 
 
+def tilt_back(sk, count, angle):
+    """Rotates the pelvis and everything above it backwards around the axis through both ankles."""
+    forward = sum((sk.position("ball_" + s, 0) - sk.position("foot_" + s, 0) for s in "lr"), Vector())
+    axis = UP.cross(forward - UP * forward.dot(UP)).normalized()
+    for frame in range(count):
+        pivot = (sk.position("foot_l", frame) + sk.position("foot_r", frame)) / 2
+        turn = Matrix.Translation(pivot) @ Matrix.Rotation(-math.radians(angle), 4, axis) @ Matrix.Translation(-pivot)
+        pelvis = turn @ sk.matrix("pelvis", frame)
+        sk.t["pelvis"][frame] = sk.matrix(sk.parents["pelvis"], frame).inverted() @ pelvis.to_translation()
+        sk.set_rotation("pelvis", frame, pelvis.to_quaternion())
+
+
 def lower_hips(sk, targets):
     """Lowers the pelvis where a leg would have to stretch too far to reach its target."""
     count = len(next(iter(targets.values())))
@@ -110,18 +123,19 @@ def clean(root, t_pose, offsets, args):
             translation[bone] = [offsets[bone].copy() for _ in range(count)]
     sk = Skeleton(parents, translation, rotation, scale)
 
-    ankles = {}
+    ankles, feet = {}, {}
     for s in "lr":
         foot, ball = "foot_" + s, "ball_" + s
         planted = (sk.position(ball, 0) + sk.position(ball, count - 1)) / 2
         ankles[s] = [planted + sk.position(foot, f) - sk.position(ball, f) for f in range(count)]
+        feet[s] = [sk.rotation(foot, f) for f in range(count)]
+    tilt_back(sk, count, args.tilt)
     print("Hips lowered by up to %.1f cm" % lower_hips(sk, ankles))
     for s in "lr":
         for frame in range(count):
             curl_fingers(sk, frame, s, t_pose, 1)
-            foot_rotation = sk.rotation("foot_" + s, frame)
             pose_limb(sk, frame, ["thigh_" + s, "calf_" + s, "foot_" + s], ankles[s][frame], sk.position("calf_" + s, frame))
-            sk.set_rotation("foot_" + s, frame, foot_rotation)
+            sk.set_rotation("foot_" + s, frame, feet[s][frame])
 
     for bone, channels in curves.items():
         if "R" in channels:
@@ -141,6 +155,7 @@ def main():
     parser.add_argument("input", help="the raw capture")
     parser.add_argument("--out", default=CLIP, help="output file, by default the clip in the package")
     parser.add_argument("--sigma", type=float, default=2, help="strength of the smoothing in frames")
+    parser.add_argument("--tilt", type=float, default=5, help="how far the body is rotated backwards in degrees")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
     root, version = parse_fbx.parse(args.input)
     clean(root, read_t_pose(CLIP + ".meta"), read_bone_offsets(CLIP + ".meta"), args)
