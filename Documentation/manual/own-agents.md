@@ -2,7 +2,7 @@
 
 The framework already provides a standard agent which can be added as a prefab.
 However, if you want to add your own character, for example from a 3D scan, this is also possible. The following explains how to create a new agent from scratch or as an alternative example how to [import models created with the service called Ready Player Me.](own-agents.md#importing-custom-models-from-ready-player-me) Own characters can also be modeled using the [MPFB Blender Extension.](own-agents.md#creating-custom-models-from-mpfb)
-If you already have a rigged character or use one from an online library you can follow the steps in the section ["Importing Custom Models"](own-agents.md#importing-custom-models).
+If you already have a rigged character or use one from an online library you can follow the steps in the section ["Importing Custom Models"](own-agents.md#importing-custom-models). A guide for creating custom motion-captured animations using [FreeMocap](https://freemocap.org/) can be found [here](freemocap-guide.md).
 
 
 ## Preparing the Character
