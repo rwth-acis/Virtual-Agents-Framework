@@ -41,7 +41,7 @@ namespace i5.VirtualAgents.AgentTasks
         /// <summary>
         /// The angular speed at which the agent should rotate (degrees per second)
         /// </summary>
-        public float AngularSpeed { get; protected set; } = 100f;
+        public float AngularSpeed { get; protected set; } = 110f;
 
         /// <summary>
         /// The angle difference (in degrees) at which the task is considered finished

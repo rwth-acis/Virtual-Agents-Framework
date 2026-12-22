@@ -14,6 +14,7 @@ This document keeps track of the changes between versions of the framework.
 - Adaptive gaze: agents can look at each other, gaze targets are registered in a registry and can be grouped in categories
 - Chair occupancy management, automatic standing up from chairs, movable chairs
 - Automatic assignment of the NavMesh avoidance priority of agents
+- `Create Agent from Humanoid Model` offers to straighten spread legs in the T-pose of a model, e.g. from MPFB, which made agents bowlegged. For existing agents there is the menu entry `Straighten Legs of Humanoid Model`
 
 ### Changes
 
@@ -25,6 +26,9 @@ This document keeps track of the changes between versions of the framework.
 - Interactions never change the agent's `AnimatorOverrideController` asset any more: each agent works on its own copy (`Agent.EnsureOverrideController()`)
 - During body IK (interact, pick up, put down) legs and hips are released as soon as the agent moves, and spine and arm fade out for targets to the side of or behind the agent
 - Adaptive gaze drops targets that were disabled or can't be looked at any more in the next frame
+- Replaced the turn animations `Left Turn.anim` and `Right Turn.anim` with new clips in `AgentStandard@TurnLeft.fbx` and `AgentStandard@TurnRight.fbx`
+- Removed the unused animation clips `Stand To Sit.anim` and `Sitting Idle.anim`. Sitting uses the clips in `MoCap3.5_sitting_refinement.fbx`
+- Straightened the legs in the T-poses of `human001.fbx` and `human003.fbx`, so that these agents are no longer bowlegged
 
 ### Breaking changes
 
