@@ -22,13 +22,60 @@ FreeMocap allows the creation of motion-capture animations from real-life camera
 7. Now you can input the files in the FreeMocap software and follow the guide to create the animations.
 
 ## Clean-up in Blender
-1. You should have got a Blender file from FreeMocap, but the animation probably needs some cleaning up.
-2. If you recorded multiple animations or takes in one go, choose the one you want to start working with and set the start and end frames in the timeline.
-3. Bake the animation in pose mode with `Pose` -> `Animation` -> `Bake action...`, there, activate `Visual Keying` and `Clear Local Constraints`, then click `OK`. If you do not do this, you only have movements as constraints in relation to Empties and cannot easily change anything.
-4. Now you can remove jitter with the graph editor view. Here you can especially look at the rotations of certain bones and smooth out spikes with `Alt` + `S`. When `Normalise` is activated, the graphs are normalised between 1 and -1. This is helpful when value ranges are very high or very low, but sometimes it makes sense to disable this to see the real impact of what you are editing. The `Only show selected` button to the right of it, hides graphs of unselected bones.
-5. Before cleaning up bigger issues you may want to retarget the animation. FreeMocap outputs an avatar with a T-pose as default. When later in Unity you want to apply the animation to a character with an A-pose as default (like those from MakeHuman/MPFB), or one with a vastly different bone setup, Unity might not be able to correctly assign the animation to them, and it ends up looking wrong. For retargeting you need to import your avatar to Blender and use the Rokoko Blender add-on. Get it [here]( https://support.rokoko.com/hc/en-us/articles/4410463492241-How-to-install-the-Blender-plugin). After installing it in Blender, open the Rokoko menu on the right side of the 3D viewport. Here you might need to install additional dependencies and create a Rokoko account. If you have issues, try out installing the beta version of the add-on. For our purposes, you can ignore all menu items not under "Retargeting". Begin by selecting the animation's rig as source and your character's rig as target. Click `Build Bone List`. Check if there are bones from your avatar that did not correctly get assigned to bones from the animation's rig. Then, in pose mode, move the animation's rig to be in the exact same pose as your avatar's rig. To get the rig into a T-pose, select `Pose` -> `Clear Transform`-> `All`. This is likely a better starting point than the first frame of your animation. To mirror any movements, click the `X` next to the butterfly-like icon in the top right of the viewport. When both rigs have the same pose, click `Current` next to `Use Pose` in the Rokoko menu, and then retarget with `Retarget Animation`. Your avatar should now move in sync with the initial animation rig. If anything looks slightly offset, you may try to undo the retarget, "overcorrect" the position of the rig, and re-retarget. If there are single bones that you cannot get to look correct, you can use `Copy Rotation` bone constraints. If you do this you have to follow up with another bake, done exactly as before.
-6. To fix larger issues, like a tilt, the character clipping through the floor or body parts behaving in a wrong way, a workflow using Nonlinear-Animations works best. Open a new `Nonlinear Animation` window and enable `Only Show Selected`. Push the existing animation to an NLA strip using the `Push Down Action` button on top of it. Add a new track with `RMB` + `Add Track`. There, set blending to `Combine` and extrapolation to `Hold Forward` in the right panel. Now you can animate new keyframes on top of the animation nondestructively (the original animation can be retrieved by deleting all keyframes). To fix an issue at a specific part, place a keyframe before and after, then fix with a new corrected keyframe in the middle. To fix a general issue (like a tilt), just fix it in the first frame (or however often needed), and the fix should apply to all following frames automatically.    
- 
+
+Clean-up removes noise, but it can't repair a bad recording. If limbs are swapped, the body is tilted differently throughout the clip or the tracking is lost for longer than a few frames, record the motion again. This is usually faster and looks better.
+
+Avoid correcting the animation frame by frame. It takes long and creates new jitter, because neighboring frames no longer fit together. Use filters on the whole curves instead, in the following order.
+
+### 1. Prepare the animation
+
+1. Open the Blender file from FreeMocap. If you recorded multiple animations or takes in one go, choose one and set its start and end frame in the timeline.
+2. Bake the animation in pose mode with `Pose` -> `Animation` -> `Bake Action...`. Activate `Visual Keying` and `Clear Constraints`. Without this step, the movement only exists as constraints to empties and can't be edited.
+
+### 2. Retarget to your character
+
+FreeMocap outputs a rig in a T-pose. If your character has a different default pose (e.g. the A-pose of MakeHuman/MPFB) or a very different bone setup, retarget the animation in Blender first:
+
+1. Import your character and install the [Rokoko Blender add-on](https://support.rokoko.com/hc/en-us/articles/4410463492241-How-to-install-the-Blender-plugin). It may ask you to install dependencies and to create an account. You only need its "Retargeting" section, in the sidebar of the 3D viewport.
+2. Select the animation's rig as source and your character's rig as target. Click `Build Bone List` and check that all bones are assigned correctly.
+3. In pose mode, move the animation's rig into exactly the same pose as your character's rig. `Pose` -> `Clear Transform` -> `All` resets it to the T-pose, which is a good starting point. To mirror your changes, activate the `X` next to the butterfly icon in the top right of the viewport.
+4. Click `Current` next to `Use Pose` and then `Retarget Animation`.
+
+### 3. Remove bone shifts
+
+Only the hips may change their location, all other bones should only rotate. Unity discards the location of all other bones in humanoid animations, so a clip that relies on them looks right in Blender but wrong in Unity, e.g. with sliding feet.
+
+Delete the location channels of all bones except the hips in the Graph Editor. Then reset the location of these bones with `Pose` -> `Clear Transform` -> `Location`.
+
+### 4. Remove jitter
+
+Select the bones in pose mode and their keyframes in the Graph Editor.
+
+1. If there isn't a keyframe on every frame, add them with `Key` -> `Density` -> `Bake Keyframes`.
+2. If the bones use Euler rotations, run `Key` -> `Discontinuity (Euler) Filter`. It removes jumps between -180 and 180 degrees, which smoothing would turn into spins.
+3. Remove spikes. Delete the keyframes of the bad frames, so that Blender interpolates between the good ones. Do this before smoothing, which only turns a spike into a bump. `Normalize` makes it easier to find spikes in curves with different value ranges.
+4. Smooth the curves with `Key` -> `Smooth` -> `Smooth (Gaussian)`. Start with the default values and increase the filter width if the jitter is still visible. `Butterworth Smooth` is an alternative that preserves fast movements better.
+
+Hands and feet are tracked worst and may need stronger smoothing than the rest of the body. Too much smoothing makes movements look soft and floating.
+
+### 5. Correct hands and feet
+
+- **Fingers:** The finger tracking is usually not usable. Give the fingers one relaxed, slightly curled pose and delete all their other keyframes.
+- **Palms:** Check that they face the body while the character is standing.
+- **Feet:** Keep the balls of the feet in place while they are on the ground. The heels may lift. For this, add an `Inverse Kinematics` constraint with a chain length of 2 to each lower leg and use an empty at the ankle as its target. Then bake the action again as in step 1. If a knee snaps when the leg is almost straight, lower the hips slightly.
+
+### 6. Fix constant offsets
+
+Offsets such as a tilt of the whole body can be fixed without changing the original animation:
+
+1. Open the `Nonlinear Animation` editor and turn the animation into a strip with `Push Down Action`.
+2. Add a track above it. Set the blending of its strip to `Combine` and the extrapolation to `Hold Forward`.
+3. Correct the pose in the first frame. The correction applies to the whole animation.
+4. Bake the action again before exporting, as the export settings below don't include NLA strips.
+
+### Example scripts
+
+The sitting and crouching animations of the framework were cleaned up with Python scripts that automate steps 3 to 5: [clean_sitting_animation.py](https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Tools/Animation/clean_sitting_animation.py) and [clean_crouch_animation.py](https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Tools/Animation/clean_crouch_animation.py). They are written for these two clips and don't work for others without changes, but they can serve as a starting point.
 
 ## Import to Unity
 1. Make sure that scale is set to 1 and location is set to the origin. First export from Blender as an `.fbx`.  In the export options do the following:
@@ -41,4 +88,6 @@ FreeMocap allows the creation of motion-capture animations from real-life camera
    7. Disable `NLA Strips`
    8. Disable `All Actions`
 2. Import in Unity as new asset. 
-3. Proceed in Unity like with all animations, i.e. set the armature to humanoid, etc. 
+3. In the `Rig` tab, set the animation type to `Humanoid`. Open `Configure...` and check the T-pose: the arms should be horizontal, the palms should face down and the legs should be vertical. Unity adds every deviation to all poses of the animation, e.g. as turned hands. If the legs are spread, which is common for MPFB models, select the model and use the menu entry `Virtual Agents Framework` -> `Custom Agent Model Import` -> `Straighten Legs of Humanoid Model`.
+4. In the `Animation` tab, activate `Bake Into Pose` for the root transform rotation, position (Y) and position (XZ) if the agent stays in place during the animation. Otherwise, an agent that crouches down can end up in mid-air.
+5. Check the animation on multiple agents, e.g. on the mannequin and on an MPFB agent. Clips can look right on one model and wrong on another, because the proportions differ.

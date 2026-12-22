@@ -30,3 +30,5 @@
   items:
     - name: Adding Own Agent Models and Animations
       href: own-agents.md
+    - name: Creating Animations with FreeMocap
+      href: freemocap-guide.md
