@@ -6,27 +6,34 @@ using static i5.VirtualAgents.MeshSockets;
 
 namespace i5.VirtualAgents.AgentTasks
 {
-	/// <summary>
-	/// Defines pick up tasks for picking up objects that are near to the agent
-	/// Uses the NavMeshAgent component
-	/// </summary>
-	public class AgentPickUpTask : AgentBaseTask, ISerializable
+    /// <summary>
+    /// Defines pick up tasks for picking up objects that are near to the agent.
+    /// Utilizes full-body inverse kinematics (IK) animations with adaptive ground crouching, spine bending, and leg pinning.
+    /// </summary>
+    public class AgentPickUpTask : AgentBodyIKTask
     {
+        /// <summary>Additional distance in meters by which an item may have moved away during the reach before the pickup fails.</summary>
+        public const float PickupRangeTolerance = 0.25f;
+
+        private float minDistanceForPickupValue = 1f;
+
         /// <summary>
         /// Minimum distance of the agent to the target so that the target can be picked up
         /// </summary>
-        public float minDistanceForPickup = 1f;
+        public float MinDistanceForPickup
+        {
+            get => minDistanceForPickupValue;
+            set => minDistanceForPickupValue = Mathf.Max(0f, value);
+        }
 
         /// <summary>
-        /// Speed of IK animations
+        /// Minimum distance of the agent to the target (backwards-compatible alias)
         /// </summary>
-        public float animationSpeed = 2f;
-
-
-        /// <summary>
-        /// How near an IK target has to be to the actual target position to be considered as reached
-        /// </summary>
-        private float proximityThreshold = 0.05f;
+        public float minDistanceForPickup
+        {
+            get => MinDistanceForPickup;
+            set => MinDistanceForPickup = value;
+        }
 
         /// <summary>
         /// Object that should be picked up
@@ -34,14 +41,15 @@ namespace i5.VirtualAgents.AgentTasks
         public GameObject PickupObject { get; protected set; }
 
         /// <summary>
-        /// Agents socket that the object should be attached to
+        /// Agent socket that the object should be attached to
         /// </summary>
         public SocketId SocketId { get; protected set; }
 
-        private MeshSockets meshSockets;
-        private TwoBoneIKConstraint constraint;
+        private Item activePickupItem;
+        private bool markedItemPickedUpByThisTask;
+        private bool hasAttachedItem;
 
-        public AgentPickUpTask()
+        public AgentPickUpTask() : base()
         {
         }
 
@@ -50,160 +58,286 @@ namespace i5.VirtualAgents.AgentTasks
         /// </summary>
         /// <param name="pickupObject">The object that the agent should pick up</param>
         /// <param name="socketId">Agent socket that the object should be attached to, standard is the right Hand</param>
-        public AgentPickUpTask(GameObject pickupObject, SocketId socketId = SocketId.RightHand, float minDistanceForPickup = 1f, float animationSpeed = 2f)
+        /// <param name="minDistanceForPickup">Minimum distance of the agent to the target so that the target can be picked up</param>
+        /// <param name="animationSpeed">Speed of IK animations</param>
+        /// <param name="maxHipDrop">Maximum distance in meters the hips can drop to reach low targets</param>
+        /// <param name="maxSpineWeight">Maximum weight of the spine aim constraint when bending</param>
+        /// <param name="groundReachThreshold">Height threshold above ground below which body adjustment begins</param>
+        /// <param name="maxHipForwardShift">Maximum distance in meters the hips can shift horizontally forward towards distant targets</param>
+        /// <param name="maxHipBackwardShift">Maximum distance in meters the hips can shift backward (counterbalance) for close, low targets</param>
+        /// <param name="comfortableArmReach">Horizontal distance from the agent within which the arm can reach without requiring torso leaning</param>
+        /// <param name="maxArcHeight">Maximum vertical elevation of the reach trajectory arc for horizontal clearance</param>
+        public AgentPickUpTask(
+            GameObject pickupObject,
+            SocketId socketId = SocketId.RightHand,
+            float minDistanceForPickup = 1f,
+            float animationSpeed = 2f,
+            float? maxHipDrop = null,
+            float? maxSpineWeight = null,
+            float? groundReachThreshold = null,
+            float? maxHipForwardShift = null,
+            float? maxHipBackwardShift = null,
+            float? comfortableArmReach = null,
+            float? maxArcHeight = null)
+            : base(animationSpeed, maxHipDrop, maxSpineWeight, groundReachThreshold, maxHipForwardShift, maxHipBackwardShift, comfortableArmReach, maxArcHeight)
         {
             PickupObject = pickupObject;
             SocketId = socketId;
-            this.minDistanceForPickup = minDistanceForPickup;
-            this.animationSpeed = animationSpeed;
+            MinDistanceForPickup = minDistanceForPickup;
         }
 
         /// <summary>
         /// Starts the pickUp task
         /// </summary>
-        /// <param name="agent">The agent which should execute the pickUP task</param>
+        /// <param name="agent">The agent which should execute the pickUp task</param>
         public override void StartExecution(Agent agent)
         {
             base.StartExecution(agent);
 
             if (!PickupObject)
             {
-                i5Debug.LogError($"The pickup object is null. " +
-                    "Therefore, it cannot be picked up. Skipping this task.",
-                    this);
+                i5Debug.LogError($"[AgentPickUpTask] The pickup object is null on agent {agent.name}. " +
+                    "Therefore, it cannot be picked up. Skipping this task.", this);
                 FinishTaskAsFailed();
                 return;
             }
             if (!PickupObject.TryGetComponent<Item>(out var item))
             {
-                i5Debug.LogError($"The pickup object {PickupObject.name} does not have a Item component. " +
-                    "Therefore, it cannot be picked up. Skipping this task.",
-                    this);
-
+                i5Debug.LogError($"[AgentPickUpTask] The pickup object {PickupObject.name} on agent {agent.name} does not have an Item component. " +
+                    "Therefore, it cannot be picked up. Skipping this task.", this);
                 FinishTaskAsFailed();
                 return;
             }
             if (!item.CanBePickedUp)
             {
-                i5Debug.LogError($"The pickup object {PickupObject.name} does not allow the item to be picked up. canBePickedUp = false " +
-                    "Therefore, it cannot be picked up. Skipping this task.",
-                    this);
-
+                i5Debug.LogError($"[AgentPickUpTask] The pickup object {PickupObject.name} on agent {agent.name} does not allow the item to be picked up. canBePickedUp = false. " +
+                    "Therefore, it cannot be picked up. Skipping this task.", this);
                 FinishTaskAsFailed();
                 return;
             }
-
-            float distance = Vector3.Distance(agent.transform.position, PickupObject.transform.position);
-            if (distance > minDistanceForPickup)
+            if (agent.TryGetComponent<MeshSockets>(out var agentSockets)
+                && agentSockets.TryGetSocket(item, out var currentSocket)
+                && currentSocket == SocketId)
             {
-                Debug.LogWarning("Object was not close enough for pickup:" + distance + " > " + minDistanceForPickup);
+                Debug.Log($"[AgentPickUpTask] Agent {agent.name} is already holding {item.name} in socket {SocketId}. Skipping pickup.");
+                FinishTask();
+                return;
+            }
+
+            Vector3 agentPosition = agent.transform.position;
+            Vector3 pickupPosition = PickupObject.transform.position;
+            agentPosition.y = 0f;
+            pickupPosition.y = 0f;
+            float distance = Vector3.Distance(agentPosition, pickupPosition);
+            if (distance > MinDistanceForPickup)
+            {
+                Debug.LogWarning($"[AgentPickUpTask] Object was not close enough for pickup on agent {agent.name}: {distance} > {MinDistanceForPickup}");
                 FinishTaskAsFailed();
                 return;
             }
 
-            // Get the MeshSockets component of the agent for attaching the object and the IK constraints for the arms pickup animation
-            this.meshSockets = agent.GetComponent<MeshSockets>();
+            if (!agent.TryGetComponent<MeshSockets>(out _))
+            {
+                Debug.LogWarning($"[AgentPickUpTask] Agent {agent.name} has no MeshSockets component. Cannot pick up item.");
+                FinishTaskAsFailed();
+                return;
+            }
 
-            // Active IK as grab animation
-            // Start coroutine to increase IK weight over time
-            agent.StartCoroutine(IKWeightIncrease(agent, item));
+            // Setup full body IK rig constraints
+            if (!SetupBodyRig(agent, SocketId, out armConstraint))
+            {
+                Debug.LogWarning($"[AgentPickUpTask] Unable to configure IK constraints on agent {agent.name}. Positioning item directly.");
+                PickUpObject(agent, item);
+                FinishTask();
+                return;
+            }
+
+            // Pin legs to the ground during reach
+            PinLegs(agent);
+
+            // Start full-body reach routine
+            activeIKCoroutine = agent.StartCoroutine(PickUpRoutine(agent, item));
         }
 
-        // Coroutine that increases the weight of the Two Bone IK constraint of Right Arm IK over time as animation
-        public IEnumerator IKWeightIncrease(Agent agent, Item item)
+        private IEnumerator PickUpRoutine(Agent agent, Item item)
         {
-            // Select witch IK constraint should be used for the pickup, default is the right arm
-            if (this.SocketId == SocketId.LeftHand)
+            Transform grabTarget = item.GrabTarget != null ? item.GrabTarget : item.transform;
+
+            Vector3 tipPos = armConstraint.data.tip != null ? armConstraint.data.tip.position : agent.transform.position;
+            Quaternion tipRot = armConstraint.data.tip != null ? armConstraint.data.tip.rotation : agent.transform.rotation;
+
+            // Initialize arm IK target at current hand tip pose
+            armConstraint.data.target.SetPositionAndRotation(tipPos, tipRot);
+            armConstraint.weight = 1f;
+
+            // Mark item as picked up
+            activePickupItem = item;
+            markedItemPickedUpByThisTask = !item.IsPickedUp;
+            hasAttachedItem = false;
+            item.IsPickedUp = true;
+
+            // Initialize spine aim
+            if (spineConstraint != null)
             {
-                constraint = meshSockets.TwoBoneIKConstraintLeftArm;
+                spineConstraint.weight = 0f;
+                if (spineAimTarget != null)
+                {
+                    spineAimTarget.position = grabTarget.position;
+                }
             }
-            else
+
+            // Calculate initial body IK factors
+            CalculateBodyIKFactors(agent.transform.position, grabTarget.position, out Vector3 desiredHipOffset, out float desiredHipWeight, out float desiredSpineWeight);
+
+            WriteHipTarget(desiredHipOffset);
+
+            UpdateArmIKHint(agent);
+
+            float maxReachDuration = Mathf.Max(5f, 10f / Mathf.Max(0.1f, AnimationSpeed));
+            float reachTimer = 0f;
+
+            // Reaching towards the target object with dynamic full-body crouching, leaning, and spine bending
+            while (item != null && grabTarget != null && reachTimer < maxReachDuration)
             {
-                // SocketId == SocketId.LeftHand or SocketId == SocketId.Spine
-                constraint = meshSockets.TwoBoneIKConstraintRightArm;
+                reachTimer += Time.deltaTime;
+                Vector3 currentGrabPos = grabTarget.position;
+
+                // Dynamically re-calculate body IK factors
+                CalculateBodyIKFactors(agent.transform.position, currentGrabPos, out desiredHipOffset, out desiredHipWeight, out desiredSpineWeight);
+
+                WriteHipTarget(desiredHipOffset);
+
+                // Update spine, hip, and leg constraints
+                UpdateBodyConstraints(currentGrabPos, desiredHipWeight, desiredSpineWeight, Time.deltaTime * AnimationSpeed);
+                armConstraint.weight = ReachAngleFactor;
+
+                // Calculate direction from which grabTarget is approached
+                Quaternion direction = CalculatePickupHandRotation(
+                    armConstraint.data.tip.position,
+                    currentGrabPos,
+                    armConstraint.data.target.rotation);
+
+                // Smoothly interpolate arm target directly towards the object
+                armConstraint.data.target.position = Vector3.Lerp(armConstraint.data.target.position, currentGrabPos, Time.deltaTime * AnimationSpeed);
+                armConstraint.data.target.rotation = Quaternion.Lerp(armConstraint.data.target.rotation, direction, Time.deltaTime * AnimationSpeed);
+
+                float currentDist = Vector3.Distance(armConstraint.data.target.position, currentGrabPos);
+                if (currentDist <= ProximityThreshold)
+                {
+                    break;
+                }
+
+                yield return null;
             }
-            if(!constraint)
+
+            if (grabTarget != null)
             {
-                Debug.LogError("No TwoBoneIKConstraint found on the meshSockets component ");
+                armConstraint.data.target.position = grabTarget.position;
+
+                ApplyPeakBodyWeights(grabTarget.position, desiredHipWeight, desiredSpineWeight);
+                armConstraint.weight = ReachAngleFactor;
+                UpdateArmIKHint(agent);
+            }
+
+            // Freeze at peak if requested (for live Inspector tweaking)
+            if (FreezeAtPeak && grabTarget != null)
+            {
+                yield return FreezeAtPeakRoutine(
+                    agent,
+                    () => grabTarget.position,
+                    () => armConstraint.data.target.rotation,
+                    () => grabTarget.position,
+                    () => grabTarget != null
+                );
+            }
+
+            // The hand target follows the item over any distance, so check again that the item is still in range
+            if (!IsItemInPickupRange(agent, item))
+            {
+                Debug.LogWarning($"[AgentPickUpTask] The item {(PickupObject != null ? PickupObject.name : "(destroyed)")} is no longer in pickup range of agent {agent.name}. Aborting pickup.");
+                yield return RetractBodyIKRoutine(AnimationSpeed);
                 FinishTaskAsFailed();
                 yield break;
             }
 
-            if(!constraint.data.tip || !constraint.data.mid || !constraint.data.root)
-            {
-                // Add correct Root, Mid and Tip to CharacterRig for IK animation
-                if (!agent.TryGetComponent<Animator>(out var animator))
-                {
-                    Debug.LogWarning("Agent has no Animator component.");
-                }
-                else
-                {
-                    meshSockets.TwoBoneIKConstraintLeftArm.data.root = animator.GetBoneTransform(HumanBodyBones.LeftUpperArm);
-                    meshSockets.TwoBoneIKConstraintLeftArm.data.mid = animator.GetBoneTransform(HumanBodyBones.LeftLowerArm);
-                    meshSockets.TwoBoneIKConstraintLeftArm.data.tip = animator.GetBoneTransform(HumanBodyBones.LeftHand);
-
-                    meshSockets.TwoBoneIKConstraintRightArm.data.root = animator.GetBoneTransform(HumanBodyBones.RightUpperArm);
-                    meshSockets.TwoBoneIKConstraintRightArm.data.mid = animator.GetBoneTransform(HumanBodyBones.RightLowerArm);
-                    meshSockets.TwoBoneIKConstraintRightArm.data.tip = animator.GetBoneTransform(HumanBodyBones.RightHand);
-                    Debug.LogWarning("The TwoBoneIKConstraint of the Right Arm IK/Left Arm IK had no root, mid or tip assigned. " +
-                                     "The correct Transforms were assigned automatically, but it is recommended to assign them in the scene manually to avoid this computational heavy operation during runtime. \n" +
-                                     "Check " + agent.gameObject.name + "/AnimationRigging/MeshSockets/" + (SocketId == SocketId.LeftHand ? "LeftArmIK" : "RightArmIK") + " for the assigned root, mid and tip. \n" +
-                                     "Assign them with the Transforms of the agent model, like this: \n Root: " + constraint.data.root.name + ",\n Mid: " + constraint.data.mid.name + ",\n Tip: " + constraint.data.tip.name);
-                    RigBuilder rigs = agent.GetComponent<RigBuilder>();
-                    rigs.Build();
-                }
-                
-            }
-            constraint.data.target.SetPositionAndRotation(constraint.data.tip.position, constraint.data.tip.rotation);
-            constraint.weight = 1;
-            item.IsPickedUp = true;
-            while (Vector3.Distance(constraint.data.target.position, item.GrabTarget.position) > proximityThreshold)
-            {
-
-                // Calculate direction from which the grabTarget is approached
-                Quaternion direction = Quaternion.LookRotation(item.GrabTarget.position - constraint.data.tip.position);
-                // Adjust direction so that the hand is rotated correctly: formulation was found by testing
-                direction = Quaternion.Euler(direction.eulerAngles.x + ((315- direction.eulerAngles.x)*2), direction.eulerAngles.y -180, direction.eulerAngles.z);
-   
-                // Change position and rotation of the target smoothly
-                constraint.data.target.position = Vector3.Lerp(constraint.data.target.position, item.GrabTarget.position, Time.deltaTime * animationSpeed);
-                constraint.data.target.rotation = Quaternion.Lerp(constraint.data.target.rotation, direction, Time.deltaTime * animationSpeed);
-
-                yield return null;
-
-                // Update the target position and rotation of the IK constraint
-            }
-            // Set the target position and rotation to the exact values
-            constraint.data.target.SetPositionAndRotation(item.GrabTarget.position, item.GrabTarget.rotation);
+            // Attach object to mesh socket
             PickUpObject(agent, item);
-        }
 
-        // Pickup the object and attach it to the agent
-        public void PickUpObject(Agent agent, Item item)
-        {
-            // Add object to mesh socket
-            meshSockets.Attach(item, SocketId);
-
-            // Deactivate IK
-            constraint.weight = 0;
+            // Smooth retraction routine back to idle carrying pose
+            yield return RetractBodyIKRoutine(AnimationSpeed);
 
             FinishTask();
         }
 
-        public void Serialize(SerializationDataContainer serializer)
+        /// <summary>
+        /// Whether the item still exists and is horizontally within <see cref="MinDistanceForPickup"/> plus a tolerance
+        /// of the agent. The tolerance allows for the agent and the item drifting a little during the reach.
+        /// </summary>
+        private bool IsItemInPickupRange(Agent agent, Item item)
         {
-            serializer.AddSerializedData("Pickup Object", PickupObject);
-            serializer.AddSerializedData("SocketId", (int) SocketId);
-            serializer.AddSerializedData("Min Distance For Pickup", minDistanceForPickup);
-            serializer.AddSerializedData("Animation Speed", animationSpeed);
+            if (agent == null || item == null)
+            {
+                return false;
+            }
+
+            Vector3 delta = item.transform.position - agent.transform.position;
+            delta.y = 0f;
+            return delta.magnitude <= MinDistanceForPickup + PickupRangeTolerance;
         }
 
-        public void Deserialize(SerializationDataContainer serializer)
+        /// <summary>
+        /// Attaches the object to the agent's mesh socket.
+        /// </summary>
+        /// <param name="agent">The agent executing the pickup.</param>
+        /// <param name="item">The item to attach.</param>
+        public void PickUpObject(Agent agent, Item item)
+        {
+            if (meshSockets != null && item != null)
+            {
+                meshSockets.Attach(item, SocketId);
+                hasAttachedItem = true;
+            }
+        }
+
+        public override void StopExecution()
+        {
+            base.StopExecution();
+
+            if (markedItemPickedUpByThisTask && !hasAttachedItem && activePickupItem != null
+                && (meshSockets == null || !meshSockets.TryGetSocket(activePickupItem, out _)))
+            {
+                activePickupItem.IsPickedUp = false;
+            }
+
+            markedItemPickedUpByThisTask = false;
+            activePickupItem = null;
+        }
+
+        public override void Reset()
+        {
+            base.Reset();
+            markedItemPickedUpByThisTask = false;
+            hasAttachedItem = false;
+            activePickupItem = null;
+        }
+
+        public override void Serialize(SerializationDataContainer serializer)
+        {
+            serializer.AddSerializedData("Pickup Object", PickupObject);
+            serializer.AddSerializedData("SocketId", (int)SocketId);
+            serializer.AddSerializedData("Min Distance For Pickup", MinDistanceForPickup);
+            SerializeBodyIK(serializer);
+        }
+
+        public override void Deserialize(SerializationDataContainer serializer)
         {
             PickupObject = serializer.GetSerializedGameobjects("Pickup Object");
-            SocketId = (SocketId) serializer.GetSerializedInt("SocketId");
-            minDistanceForPickup = serializer.GetSerializedFloat("Min Distance For Pickup");
-            animationSpeed = serializer.GetSerializedFloat("Animation Speed");
+            SocketId = (SocketId)serializer.GetSerializedInt("SocketId");
+            if (serializer.serializedFloats.KeyExists("Min Distance For Pickup"))
+            {
+                MinDistanceForPickup = serializer.GetSerializedFloat("Min Distance For Pickup");
+            }
+            DeserializeBodyIK(serializer);
         }
     }
 }

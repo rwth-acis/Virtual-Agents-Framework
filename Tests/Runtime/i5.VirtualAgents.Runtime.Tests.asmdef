@@ -6,7 +6,8 @@
         "UnityEditor.TestRunner",
         "i5.VirtualAgents.Runtime",
         "i5.VirtualAgents.Editor",
-        "i5.VirtualAgents.Examples"
+        "i5.VirtualAgents.Examples",
+        "Unity.Animation.Rigging"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

@@ -14,16 +14,9 @@ namespace i5.VirtualAgents.Editor.BehaviourTrees
     /// <summary>
     /// Displays a Behaviour Tree in the Behaviour Tree Editor and provides the means to manipulate it.
     /// </summary>
-#if UNITY_2023_2_OR_NEWER
     [UxmlElement]
     public partial class BehaviourTreeView : GraphView
     {
-#else
-    public class BehaviourTreeView : GraphView
-    {
-        // Unity 2022 fallback factory so UI Builder/UXML can find this GraphView
-        public new class UxmlFactory : GraphView.UxmlFactory { }
-#endif
         public Action<NodeView> OnNodeSelect;
 
         public Agent CurrentlySelectedAgent { get; set; }
@@ -74,12 +67,7 @@ namespace i5.VirtualAgents.Editor.BehaviourTrees
         {
             this.Tree = tree;
             graphViewChanged -= OnGraphViewChanged;
-
-            //Convert graphElements to list, since in older Unity versions UQueryState does not implement IEnumerable
-            List<GraphElement> graphElementList = new List<GraphElement>();
-            graphElements.ToList(graphElementList);
-
-            DeleteElements(graphElementList);
+            DeleteElements(graphElements.ToList());
             graphViewChanged += OnGraphViewChanged;
 
             //Create node views

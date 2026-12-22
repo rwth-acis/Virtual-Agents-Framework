@@ -20,6 +20,11 @@ namespace i5.VirtualAgents.ScheduleBasedExecution
         // One task manager for every animation layer of the corresponding animator is generated
         private Dictionary<string, AgentTaskManager> taskManagers;
 
+        /// <summary>
+        /// Task managers for each animation layer, indexed by layer name
+        /// </summary>
+        public Dictionary<string, AgentTaskManager> TaskManagers => taskManagers;
+
         private void Awake()
         {
             Tasks = new TaskActions(this);
