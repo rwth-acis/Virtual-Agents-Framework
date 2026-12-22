@@ -11,6 +11,7 @@ namespace i5.VirtualAgents
     /// <summary>
     /// A task which consists of multiple subtasks.
     /// It allows for checking of preconditions and then executing a sequence of tasks.
+    /// If a subtask fails or is aborted, the bundle fails and the remaining subtasks are aborted.
     /// </summary>
     public class TaskBundle : AgentBaseTask
     {
@@ -18,9 +19,14 @@ namespace i5.VirtualAgents
         private AgentTaskManager taskManager = new AgentTaskManager();
 
         /// <summary>
+        /// TaskManager that manages the subtasks in this bundle
+        /// </summary>
+        public AgentTaskManager TaskManager => taskManager;
+
+        /// <summary>
         /// List of conditions to be met before execution of tasks
         /// </summary>
-        public List<Func<bool>> Preconditions { get; private set; }
+        public List<Func<bool>> Preconditions { get; private set; } = new List<Func<bool>>();
 
         /// <summary>
         /// Creates an empty TaskBundle
@@ -28,14 +34,13 @@ namespace i5.VirtualAgents
         public TaskBundle()
         {
             State = TaskState.Waiting;
-            Preconditions = new List<Func<bool>>();
         }
 
         /// <summary>
         /// Creates a TaskBundle with a list of tasks
         /// </summary>
         /// <param name="tasks"></param>
-        public TaskBundle(List <AgentBaseTask> tasks)
+        public TaskBundle(List<AgentBaseTask> tasks)
         {
             State = TaskState.Waiting;
             AddTasks(tasks);
@@ -46,11 +51,11 @@ namespace i5.VirtualAgents
         /// </summary>
         /// <param name="tasks"></param>
         /// <param name="preconditions"></param>
-        public TaskBundle(List <AgentBaseTask> tasks, List<Func <bool>> preconditions)
+        public TaskBundle(List<AgentBaseTask> tasks, List<Func<bool>> preconditions)
         {
             State = TaskState.Waiting;
             AddTasks(tasks);
-            Preconditions = preconditions;
+            Preconditions = preconditions ?? new List<Func<bool>>();
         }
 
         /// <summary>
@@ -82,7 +87,7 @@ namespace i5.VirtualAgents
         /// <param name="precondition">The precondition to be added to the list of preconditions</param>
         public void AddPrecondition(Func<bool> precondition)
         {
-            if(TaskState.Waiting != State)
+            if (TaskState.Waiting != State)
             {
                 Debug.LogWarning("Preconditions can only be checked before the TaskBundle is started");
             }
@@ -96,9 +101,11 @@ namespace i5.VirtualAgents
         public override void StartExecution(Agent executingAgent)
         {
             taskManager.AssociateAgent(executingAgent);
+            this.executingAgent = executingAgent;
             State = TaskState.Running;
             if (CheckPreconditions())
             {
+                base.StartExecution(executingAgent);
                 taskManager.IsActive = true;
             }
             else
@@ -109,7 +116,8 @@ namespace i5.VirtualAgents
         }
 
         /// <summary>
-        /// Execute all tasks in the task queue. If a task fails, the whole bundle fails. Note, that checking of preconditions is not part of this method.
+        /// Execute all tasks in the task queue. If a subtask fails or is aborted, the bundle fails and the remaining
+        /// subtasks are aborted. Note, that checking of preconditions is not part of this method.
         /// </summary>
         /// <param name="executingAgent"></param>
         public override TaskState EvaluateTaskState()
@@ -118,10 +126,12 @@ namespace i5.VirtualAgents
 
             if (taskManager.IsActive)
             {
-                TaskState state =  taskManager.CheckTaskQueueStates();
+                TaskState state = taskManager.CheckTaskQueueStates();
                 if (state == TaskState.Failure)
                 {
                     Debug.LogWarning("Task bundle failed");
+                    // abort the remaining subtasks (this also resets the failure flag of the task manager)
+                    taskManager.Clear(true);
                     FinishTaskAsFailed();
                 }
 
@@ -137,6 +147,23 @@ namespace i5.VirtualAgents
             }
 
             return State;
+        }
+
+        public override void StopExecution()
+        {
+            base.StopExecution();
+            taskManager.IsActive = false;
+        }
+
+        public override void Abort()
+        {
+            if (State != TaskState.Running && State != TaskState.Waiting)
+            {
+                return;
+            }
+
+            taskManager.Clear(true);
+            base.Abort();
         }
 
         /// <summary>

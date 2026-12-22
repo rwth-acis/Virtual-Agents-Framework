@@ -63,7 +63,7 @@
         }
       }
     },
-    "xref": [ "https://normanderwan.github.io/UnityXrefMaps/2022.3/xrefmap.yml" ],
+    "xref": [ "https://normanderwan.github.io/UnityXrefMaps/6000.3/xrefmap.yml" ],
     "xrefService": [ "https://xref.docs.microsoft.com/query?uid={uid}" ],
     "dest": "../_site"
   }

@@ -21,10 +21,10 @@ Usually, you do not need to worry about them but if you want your agent to be mo
 
 ## Setup in the Scene
 
-After finishing the setup, you can add the character to your scene. The character should now be similar to the standard agent's 3D model that the framework provides in `Virtual Agents Framework/Runtime/3D Models/AgentStandard.fbx`. To configure the character correctly to work as an agent the Virtual Agents Framework provides an automatic import functionality. After that your character should be similar to the prefab of the working standard agent that can be found in `Assets/Virtual Agents Framework/Runtime/Prefabs/AgentStandard.prefab`.
+After finishing the setup, you can add the character to your scene. The character should now be similar to the standard agent's 3D model that the framework provides in `Packages/com.i5.virtualagents/Runtime/3D Models/AgentStandard.fbx`. To configure the character correctly to work as an agent the Virtual Agents Framework provides an automatic import functionality. After that your character should be similar to the prefab of the working standard agent that can be found in `Packages/com.i5.virtualagents/Runtime/Prefabs/AgentStandard.prefab`.
 
-Select the parent GameObject of your character in the scene and in the top menu of Unity click `Virtual Agents Framework` > `Custom Model Agent Import` > `Create Agent from Humanoid Model`.
-Now a GameObject called `AgentBasedOnCharacterObjectName` should be selected in the scene. The character is now ready to be used as an agent with all functionalities.
+Select the parent GameObject of your character in the scene and in the top menu of Unity click `Virtual Agents Framework` > `Custom Agent Model Import` > `Create Agent from Humanoid Model`.
+Now a GameObject called `AgentBasedOnCharacterObjectName` should be selected in the scene. The character is now ready to be used as an agent with all functionalities (including Animation Rigging IK and automatic assignment of the Head bone to the `AdaptiveGazeTarget`).
 
 The automatic import function uses an agent prefab without a model found at `Packages/com.i5.virtualagents/Runtime/Prefabs/AgentWithoutModel.prefab`. To make the import of multiple agents that all need the same changes easier, the `AgentWithoutModel.prefab` can be copied and named `CustomAgentWithoutModel.prefab`. If that prefab is anywhere in the project the import function always uses the `CustomAgentWithoutModel.prefab` to configure the new agents.
 
@@ -35,7 +35,7 @@ To extend the animation range of the agent, it is recommended to copy the existi
 However, to create a controller from scratch, it needs to follow these guidelines:
 There needs to be a blend tree that mixes an idle and a walking animation so that the agent can walk.
 The blend tree is driven by an input parameter called "Speed".
-If you choose a different name, also adapt the parameter name on the AnimationSynchronizer component.
+If you choose a different name, also adapt the `forwardSpeed` parameter name on the <xref:i5.VirtualAgents.AgentAnimationUpdater> component.
 
 ### Replacing Existing Animations with Own Ones
 
@@ -95,7 +95,7 @@ If you already have a rigged character or use one from an online library, you ca
 2. Select the `.fbx` file in the project window.
 3. In the Inspector, under `Rig` > `Animation Type`, change `Generic` to `Humanoid` and click `Apply`.
 4. Drag and drop the asset file from the project window into a scene.
-5. Select the loaded asset in the scene and in the top menu of Unity click `Virtual Agents Framework` > `Custom Model Agent Import` > `Create Agent from Humanoid Model`.
+5. Select the loaded asset in the scene and in the top menu of Unity click `Virtual Agents Framework` > `Custom Agent Model Import` > `Create Agent from Humanoid Model`.
    An agent called AgentBasedOnAssetName will appear in the scene next to the original asset. This avatar should now be ready to function as an agent.
 6. Remove the original asset from the scene.
 
@@ -104,10 +104,20 @@ If you already have a rigged character or use one from an online library, you ca
 1. Install the [Unity GLTF Importer](https://docs.unity3d.com/Packages/com.unity.cloud.gltfast@6.16//manual/index.html) package from the Unity Package Manager by following the instructions [here](https://docs.unity3d.com/Packages/com.unity.cloud.gltfast@6.16//manual/installation.html).
 2. Move or copy the `.glb` asset files into your project's Assets folder or subfolder.
 3. Drag and drop the asset file from the project window into a scene.
-4. Select the loaded asset in the scene and in the top menu of Unity click `Virtual Agents Framework` > `Custom Model Agent Import` > ` Create Agent from Humanoid Model`.
+4. Select the loaded asset in the scene and in the top menu of Unity click `Virtual Agents Framework` > `Custom Agent Model Import` > `Create Agent from Humanoid Model`.
    An agent called AgentBasedOnAssetName will appear in the scene next to the original asset. This avatar should now be ready to function as an agent.
 5. Remove the original asset from the scene.
 
+
+### Straightening the Legs
+
+Unity uses the T-pose of a model as the neutral pose when it applies animations to it.
+If the legs are spread in this pose, which is the case for models created with MPFB, the agent walks, stands and sits bowlegged.
+Unity's `Enforce T-Pose` button in the avatar configuration does not fix this because it tolerates slightly spread legs.
+
+`Create Agent from Humanoid Model` checks the legs and offers to straighten them.
+For agents that you have already created, select the agent in the scene or the model in the project window and click `Virtual Agents Framework` > `Custom Agent Model Import` > `Straighten Legs of Humanoid Model`.
+Both change the import settings of the model, so all agents that use the model are fixed at once. The model file itself is not changed.
 
 ### Importing Rocketbox Avatars
 
@@ -118,7 +128,7 @@ The [Microsoft Rocketbox Avatar library](https://github.com/microsoft/Microsoft-
 3. Open the `Export` folder inside the avatar folder (for example `Female_Adult_01/Export`) and select the `.fbx` file (for example `Female_Adult_01.fbx`).
 4. In the Inspector, under `Rig` > `Animation Type`, change `Generic` to `Humanoid` and click `Apply`. The setting may revert to `Generic` afterward, but it needs to be set to `Humanoid` once for the import to work, as that creates the necessary humanoid animation avatar for the model.
 5. Drag and drop the `.fbx` into your scene.
-6. Select the model in your scene and in the menu ribbon select `Virtual Agents Framework` > `Custom Model Agent Import` > `Create Agent from Humanoid Model`.
+6. Select the model in your scene and in the menu ribbon select `Virtual Agents Framework` > `Custom Agent Model Import` > `Create Agent from Humanoid Model`.
 7. A warning about "Wrong rigging" appears, click `Continue anyway`.
 8. If a "Manual Avatar Mapping" window opens, close it and repeat step 4.
 
@@ -134,6 +144,7 @@ You should now have an `AgentBasedOnFemale_Adult_01` (or equivalent) in the scen
 7. In the `Materials` tab, click on `Extract Textures` and choose a folder to save the textures. Repeat this with `Extract Materials` to save the materials as well.
 8. Now you need to reassign the textures to the corresponding materials. To do this, drag each texture on to the `Albedo` slot of the right material. For eyebrows, eyelashes and hair you likely have to change the `Rendering Mode` of the material to `Cutout`.
 9. If you drag the model into the scene, it should now be correctly textured and ready to be set up as an agent by following the steps described in the previous sections.
+10. When you create the agent, a dialog tells you that the legs of the model are spread. Click `Straighten (recommended)`, see [Straightening the Legs](own-agents.md#straightening-the-legs).
 
 ### Importing Custom Models from Ready Player Me
 **Ready Player Me has shut down its services in January 2026, so this section is only relevant for users who have already created and saved avatars with Ready Player Me and want to use them as agents in their project.** The steps might not work anymore.
@@ -143,6 +154,6 @@ You should now have an `AgentBasedOnFemale_Adult_01` (or equivalent) in the scen
 2. Copy the provided .glb URL after avatar creation
 3. Follow the first step [here](https://docs.readyplayer.me/ready-player-me/integration-guides/unity/quickstart) to import the Ready Player Me Unity SDK into your package. Optionally, the other steps of the installation guide can be followed but there are not needed here. Close the Setup Guide menu.
 4. In the top menu of Unity click ``Ready Player Me`` > ``Avatar Loaded``. In the new window copy the .glb URL of step 2 and load the avatar.
-5. Select the loaded avatar in the scene and in the top menu of Unity click `Virtual Agents Framework` > `Custom Model Agent Import` > ` Create Agent from Humanoid Model`.
+5. Select the loaded avatar in the scene and in the top menu of Unity click `Virtual Agents Framework` > `Custom Agent Model Import` > `Create Agent from Humanoid Model`.
    The avatar should now be ready to function as an agent.
 

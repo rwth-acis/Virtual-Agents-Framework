@@ -15,6 +15,11 @@ namespace i5.VirtualAgents.ScheduleBasedExecution
 
         // task queue of this manager
         private AgentTaskQueue queue = new AgentTaskQueue();
+        
+        /// <summary>
+        /// Task queue of the agent
+        /// </summary>
+        public AgentTaskQueue Queue => queue;
 
         // the state of the task manager
         private TaskManagerState currentState;
@@ -22,6 +27,14 @@ namespace i5.VirtualAgents.ScheduleBasedExecution
         // the last task to be executed or the last task that has been executed, if the queue is empty
         private IAgentTask lastTask;
 
+        // remembers whether any task that was run or cancelled by this manager failed or was aborted
+        private bool hasFailedOrAbortedTask;
+
+        /// <summary>
+        /// Indicates whether any task that was run or cancelled by this manager has failed or been aborted
+        /// since the manager was created or last cleared
+        /// </summary>
+        public bool HasFailedOrAbortedTask => hasFailedOrAbortedTask;
 
         /// <summary>
         /// Checks whether the task manager is active or has been deactivated
@@ -137,6 +150,11 @@ namespace i5.VirtualAgents.ScheduleBasedExecution
         /// </summary>
         public void Update()
         {
+            if (CurrentState != TaskManagerState.inactive)
+            {
+                CancelTasksWithFailedDependencies();
+            }
+
             switch (CurrentState)
             {
                 case TaskManagerState.inactive: // do nothing
@@ -147,6 +165,10 @@ namespace i5.VirtualAgents.ScheduleBasedExecution
                     break;
                 case TaskManagerState.busy:
                     TaskState taskState = CurrentTask.Tick(ExecutingAgent); // perform frame-to-frame updates required by the current task
+                    if (taskState == TaskState.Failure || taskState == TaskState.Aborted)
+                    {
+                        hasFailedOrAbortedTask = true;
+                    }
                     if (taskState == TaskState.Success || taskState == TaskState.Failure)
                     {
                         CurrentState = TaskManagerState.idle;
@@ -157,6 +179,11 @@ namespace i5.VirtualAgents.ScheduleBasedExecution
                             OnQueueEmpty?.Invoke();
                         }
                         CurrentTask = null;
+                    }
+                    else if (taskState == TaskState.Aborted)
+                    {
+                        CurrentTask = null;
+                        CurrentState = TaskManagerState.idle;
                     }
                     break;
             }
@@ -174,6 +201,27 @@ namespace i5.VirtualAgents.ScheduleBasedExecution
             {
                 lastTask = task;
             }
+        }
+
+        // cancel and remove queued tasks whose prerequisites failed or were aborted
+        private void CancelTasksWithFailedDependencies()
+        {
+            bool cancelledAny;
+            do
+            {
+                cancelledAny = false;
+                for (int i = 0; i < queue.taskQueue.Count; i++)
+                {
+                    if (queue.taskQueue[i].task is AgentBaseTask baseTask && baseTask.HasFailedOrAbortedDependency)
+                    {
+                        queue.taskQueue.RemoveAt(i);
+                        baseTask.Abort();
+                        hasFailedOrAbortedTask = true;
+                        cancelledAny = true;
+                        i--;
+                    }
+                }
+            } while (cancelledAny);
         }
 
         // get the next task from the queue and adapts the states accordingly
@@ -212,11 +260,16 @@ namespace i5.VirtualAgents.ScheduleBasedExecution
         /// <summary>
         /// Checks the states of all tasks as an "and"-operation in the queue.
         /// </summary>
-        /// <returns> Failure if one of the Tasks in the queue failed, Success if all Task finished successfully
-        /// and the state of the current task in the queue, as long as not all tasks have run, but none has failed yet</returns>
+        /// <returns> Failure if a task failed or was aborted (including tasks that were already run), Success if all
+        /// tasks finished successfully and the state of the current task in the queue, as long as not all tasks have run,
+        /// but none has failed yet</returns>
         public TaskState CheckTaskQueueStates()
         {
-            // Check if any task failed
+            // Check if any task failed or was aborted
+            if (hasFailedOrAbortedTask)
+            {
+                return TaskState.Failure;
+            }
             var failedTaskEntry = queue.taskQueue.FirstOrDefault(taskEntry => taskEntry.task.State == TaskState.Failure);
             if (failedTaskEntry.task != null)
             {
@@ -229,7 +282,7 @@ namespace i5.VirtualAgents.ScheduleBasedExecution
             if(currentTaskEntry.task == null)
             {
                 // The last task may still be running
-                return lastTask.State;
+                return lastTask == null ? TaskState.Success : lastTask.State;
             }
 
             return IsActive ? TaskState.Running : TaskState.Waiting;
@@ -242,12 +295,21 @@ namespace i5.VirtualAgents.ScheduleBasedExecution
         /// <param name="clearCurrentTask">Determines whether the current task should be aborted as well</param>
         public void Clear(bool clearCurrentTask)
         {
+            var queuedTasks = queue.taskQueue.Select(entry => entry.task).ToList();
             queue.Clear();
+            hasFailedOrAbortedTask = false;
             if (clearCurrentTask)
             {
-                CurrentTask.Abort();
-                CurrentTask = null;
+                if (CurrentTask != null)
+                {
+                    CurrentTask.Abort();
+                    CurrentTask = null;
+                }
                 CurrentState = TaskManagerState.idle;
+            }
+            foreach (IAgentTask task in queuedTasks)
+            {
+                task?.Abort();
             }
             lastTask = null;
         }
@@ -258,10 +320,15 @@ namespace i5.VirtualAgents.ScheduleBasedExecution
         /// <param name="task">The task to be removed</param>
         public void RemoveTask(IAgentTask task)
         {
+            bool wasQueued = queue.taskQueue.Any(entry => entry.task == task);
             queue.RemoveTask(task);
             if (CurrentTask == task)
             {
                 Abort();
+            }
+            else if (wasQueued)
+            {
+                task?.Abort();
             }
         }
 
