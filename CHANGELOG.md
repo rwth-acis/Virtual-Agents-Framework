@@ -15,6 +15,7 @@ This document keeps track of the changes between versions of the framework.
 - Chair occupancy management, automatic standing up from chairs, movable chairs
 - Automatic assignment of the NavMesh avoidance priority of agents
 - `Create Agent from Humanoid Model` offers to straighten spread legs in the T-pose of a model, e.g. from MPFB, which made agents bowlegged. For existing agents there is the menu entry `Straighten Legs of Humanoid Model`
+- Motion-captured animation clip `Crouch` in `MoCap3_crouch1.fbx`: crouching down and standing up again. It isn't used by the animator controller yet
 
 ### Changes
 
