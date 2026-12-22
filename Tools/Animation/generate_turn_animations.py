@@ -4,7 +4,7 @@ The clips are step turns on the spot. The framework rotates the agent itself (Ag
 against that rotation to stay in place on the ground. This only fits exactly at the angular speed given by --speed.
 
 Usage (Blender 4.3, from any folder):
-    blender -b --factory-startup -P Tools/Animation/generate_turn_animations.py -- [--out FOLDER] [--speed 100] ...
+    blender -b --factory-startup -P Tools/Animation/generate_turn_animations.py -- [--out FOLDER] [--speed 110] ...
 
 By default the clips in the package are overwritten. Unity keeps the import settings (.meta files).
 If --frames changes, also adapt the last frame of the clip in Unity's import settings.
@@ -163,7 +163,7 @@ def generate(side, args):
 def main():
     parser = argparse.ArgumentParser(prog="generate_turn_animations.py")
     parser.add_argument("--out", default=ANIMATIONS, help="output folder")
-    parser.add_argument("--speed", type=float, default=100, help="angular speed of the agent in degrees per second")
+    parser.add_argument("--speed", type=float, default=110, help="angular speed of the agent in degrees per second")
     parser.add_argument("--frames", type=int, default=22, help="length of the loop (two steps) in frames at 30 fps")
     parser.add_argument("--stance-width", type=float, default=0.035, help="how far each foot moves outwards in m")
     parser.add_argument("--step-height", type=float, default=0.065, help="how high the feet are lifted in m")
