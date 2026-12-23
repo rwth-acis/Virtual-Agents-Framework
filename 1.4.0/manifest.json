@@ -1,0 +1,1714 @@
+{
+  "sitemap": {
+    "fileOptions": {
+      "api/*": {
+        "baseUrl": "https://localhost/",
+        "changefreq": "daily"
+      }
+    },
+    "baseUrl": "https://localhost/",
+    "changefreq": "weekly"
+  },
+  "source_base_path": "D:/Unity/Virtual Agents Framework/Documentation",
+  "xrefmap": "xrefmap.yml",
+  "files": [
+    {
+      "type": "Resource",
+      "output": {
+        "resource": {
+          "relative_path": "index.json"
+        }
+      }
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.AdaptiveGaze.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.AdaptiveGaze.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.AdaptiveGaze",
+      "Summary": "<p sourcefile=\"api/i5.VirtualAgents.AdaptiveGaze.yml\" sourcestartlinenumber=\"1\">Defines a gaze behaviour that looks at gaze targets in the scene dynamically</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.AdaptiveGazeTarget.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.AdaptiveGazeTarget.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.AdaptiveGazeTarget",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.Agent.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.Agent.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.Agent",
+      "Summary": "<p sourcefile=\"api/i5.VirtualAgents.Agent.yml\" sourcestartlinenumber=\"1\">Agent's functionality mainly includes managing their task queue,\nresponding to task execution statuses and changing one's state accordingly</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.AgentAnimationUpdater.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.AgentAnimationUpdater.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.AgentAnimationUpdater",
+      "Summary": "<p sourcefile=\"api/i5.VirtualAgents.AgentAnimationUpdater.yml\" sourcestartlinenumber=\"1\">Component for synchronizing the agent's movement with the shown animation</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.AgentImportMenu.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.AgentImportMenu.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.AgentImportMenu",
+      "Summary": "<p sourcefile=\"api/i5.VirtualAgents.AgentImportMenu.yml\" sourcestartlinenumber=\"1\">This script provides a menu item to create an agent from a humanoid model</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.AgentTasks.AgentAdaptiveGazeTask.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.AgentTasks.AgentAdaptiveGazeTask.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.AgentTasks.AgentAdaptiveGazeTask",
+      "Summary": "<p sourcefile=\"api/i5.VirtualAgents.AgentTasks.AgentAdaptiveGazeTask.yml\" sourcestartlinenumber=\"1\">Starts or stops adaptive gaze on the agent and marks the task as completed afterwards.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.AgentTasks.AgentAnimationTask.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.AgentTasks.AgentAnimationTask.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.AgentTasks.AgentAnimationTask",
+      "Summary": "<p sourcefile=\"api/i5.VirtualAgents.AgentTasks.AgentAnimationTask.yml\" sourcestartlinenumber=\"1\">Starts an animation by setting the trigger in the animator belonging to the agent. It will stop it after playtime second using the stop trigger if provided or else the startTrigger again</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.AgentTasks.AgentAudioTask.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.AgentTasks.AgentAudioTask.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.AgentTasks.AgentAudioTask",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.AgentTasks.AgentBaseTask.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.AgentTasks.AgentBaseTask.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.AgentTasks.AgentBaseTask",
+      "Summary": "<p sourcefile=\"api/i5.VirtualAgents.AgentTasks.AgentBaseTask.yml\" sourcestartlinenumber=\"1\">Base class which provides default implementations for the interface methods\nUsing this class avoids repeatedly implementing empty interface classes if they are not needed</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.AgentTasks.AgentDropTask.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.AgentTasks.AgentDropTask.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.AgentTasks.AgentDropTask",
+      "Summary": "<p sourcefile=\"api/i5.VirtualAgents.AgentTasks.AgentDropTask.yml\" sourcestartlinenumber=\"1\">Defines pick up tasks for picking up objects that are near to the agent\nUses the NavMeshAgent component</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.AgentTasks.AgentMovementTask.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.AgentTasks.AgentMovementTask.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.AgentTasks.AgentMovementTask",
+      "Summary": "<p sourcefile=\"api/i5.VirtualAgents.AgentTasks.AgentMovementTask.yml\" sourcestartlinenumber=\"1\">Defines movement tasks for walking and running\nUses the NavMeshAgent component</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.AgentTasks.AgentPickUpTask.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.AgentTasks.AgentPickUpTask.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.AgentTasks.AgentPickUpTask",
+      "Summary": "<p sourcefile=\"api/i5.VirtualAgents.AgentTasks.AgentPickUpTask.yml\" sourcestartlinenumber=\"1\">Defines pick up tasks for picking up objects that are near to the agent\nUses the NavMeshAgent component</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.AgentTasks.AgentRotationTask.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.AgentTasks.AgentRotationTask.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.AgentTasks.AgentRotationTask",
+      "Summary": "<p sourcefile=\"api/i5.VirtualAgents.AgentTasks.AgentRotationTask.yml\" sourcestartlinenumber=\"1\">Defines rotation tasks for rotating the agent to a specific direction.\nThe direction can be given as a target, coordinates or angle.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.AgentTasks.AgentSittingTask.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.AgentTasks.AgentSittingTask.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.AgentTasks.AgentSittingTask",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.AgentTasks.AgentWaitTask.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.AgentTasks.AgentWaitTask.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.AgentTasks.AgentWaitTask",
+      "Summary": "<p sourcefile=\"api/i5.VirtualAgents.AgentTasks.AgentWaitTask.yml\" sourcestartlinenumber=\"1\">Makes the agent wait for a given amount of time</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.AgentTasks.BehaviourTreeTask.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.AgentTasks.BehaviourTreeTask.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.AgentTasks.BehaviourTreeTask",
+      "Summary": "<p sourcefile=\"api/i5.VirtualAgents.AgentTasks.BehaviourTreeTask.yml\" sourcestartlinenumber=\"1\">Executes a given Behaviour Tree</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.AgentTasks.CheckBaseTask.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.AgentTasks.CheckBaseTask.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.AgentTasks.CheckBaseTask",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.AgentTasks.CheckForProximityTask.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.AgentTasks.CheckForProximityTask.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.AgentTasks.CheckForProximityTask",
+      "Summary": "<p sourcefile=\"api/i5.VirtualAgents.AgentTasks.CheckForProximityTask.yml\" sourcestartlinenumber=\"1\">Succeeds if the target is less than distance units away from the executing agent, otherwise fails</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.AgentTasks.CheckForValidPath.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.AgentTasks.CheckForValidPath.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.AgentTasks.CheckForValidPath",
+      "Summary": "<p sourcefile=\"api/i5.VirtualAgents.AgentTasks.CheckForValidPath.yml\" sourcestartlinenumber=\"1\">Succeeds if there is a NavMesh path from the agent to the target</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.AgentTasks.DebugTask.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.AgentTasks.DebugTask.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.AgentTasks.DebugTask",
+      "Summary": "<p sourcefile=\"api/i5.VirtualAgents.AgentTasks.DebugTask.yml\" sourcestartlinenumber=\"1\">A task which logs a message to the debug console on execution</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.AgentTasks.IAgentTask.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.AgentTasks.IAgentTask.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.AgentTasks.IAgentTask",
+      "Summary": "<p sourcefile=\"api/i5.VirtualAgents.AgentTasks.IAgentTask.yml\" sourcestartlinenumber=\"1\">A task that directly manipualtes an agent</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.AgentTasks.ISerializable.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.AgentTasks.ISerializable.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.AgentTasks.ISerializable",
+      "Summary": "<p sourcefile=\"api/i5.VirtualAgents.AgentTasks.ISerializable.yml\" sourcestartlinenumber=\"1\">Allows a task be be serialized. Necessary in order to use them with the visual Behaviour Tree Editor.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.AgentTasks.SerializableType.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.AgentTasks.SerializableType.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.AgentTasks.SerializableType",
+      "Summary": "<p sourcefile=\"api/i5.VirtualAgents.AgentTasks.SerializableType.yml\" sourcestartlinenumber=\"1\">The types that can be serialized using the ISerializable interface.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.AgentTasks.SerializationData-1.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.AgentTasks.SerializationData-1.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.AgentTasks.SerializationData<T>",
+      "Summary": "<p sourcefile=\"api/i5.VirtualAgents.AgentTasks.SerializationData-1.yml\" sourcestartlinenumber=\"1\">Pseudo dictionary, that in contrast to actual dictionaries is serializable, but only offers search in linear time.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.AgentTasks.SerializationDataContainer.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.AgentTasks.SerializationDataContainer.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.AgentTasks.SerializationDataContainer",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.AgentTasks.SerializationEntry-1.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.AgentTasks.SerializationEntry-1.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.AgentTasks.SerializationEntry<T>",
+      "Summary": "<p sourcefile=\"api/i5.VirtualAgents.AgentTasks.SerializationEntry-1.yml\" sourcestartlinenumber=\"1\">Serialized data identified by a key.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.AgentTasks.SerializedAudioClips.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.AgentTasks.SerializedAudioClips.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.AgentTasks.SerializedAudioClips",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.AgentTasks.SerializedAudioSources.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.AgentTasks.SerializedAudioSources.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.AgentTasks.SerializedAudioSources",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.AgentTasks.SerializedBools.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.AgentTasks.SerializedBools.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.AgentTasks.SerializedBools",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.AgentTasks.SerializedFloats.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.AgentTasks.SerializedFloats.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.AgentTasks.SerializedFloats",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.AgentTasks.SerializedGameObjects.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.AgentTasks.SerializedGameObjects.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.AgentTasks.SerializedGameObjects",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.AgentTasks.SerializedInts.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.AgentTasks.SerializedInts.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.AgentTasks.SerializedInts",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.AgentTasks.SerializedListFloats.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.AgentTasks.SerializedListFloats.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.AgentTasks.SerializedListFloats",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.AgentTasks.SerializedQuaternions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.AgentTasks.SerializedQuaternions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.AgentTasks.SerializedQuaternions",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.AgentTasks.SerializedStrings.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.AgentTasks.SerializedStrings.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.AgentTasks.SerializedStrings",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.AgentTasks.SerializedTransform.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.AgentTasks.SerializedTransform.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.AgentTasks.SerializedTransform",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.AgentTasks.SerializedTrees.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.AgentTasks.SerializedTrees.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.AgentTasks.SerializedTrees",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.AgentTasks.SerializedVectors.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.AgentTasks.SerializedVectors.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.AgentTasks.SerializedVectors",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.AgentTasks.SittingDirection.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.AgentTasks.SittingDirection.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.AgentTasks.SittingDirection",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.AgentTasks.TaskSerializer.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.AgentTasks.TaskSerializer.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.AgentTasks.TaskSerializer",
+      "Summary": "<p sourcefile=\"api/i5.VirtualAgents.AgentTasks.TaskSerializer.yml\" sourcestartlinenumber=\"1\">Allows to serialize tasks that implement the ISerializable interface.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.AgentTasks.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.AgentTasks.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.AgentTasks",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.AimAt.AimAxisAlignmentMode.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.AimAt.AimAxisAlignmentMode.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.AimAt.AimAxisAlignmentMode",
+      "Summary": "<p sourcefile=\"api/i5.VirtualAgents.AimAt.AimAxisAlignmentMode.yml\" sourcestartlinenumber=\"1\">Defines the strategy used to automatically calculate the correct local forward axis for an aiming bone.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.AimAt.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.AimAt.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.AimAt",
+      "Summary": "<p sourcefile=\"api/i5.VirtualAgents.AimAt.yml\" sourcestartlinenumber=\"1\">Implements the functionality of aiming at a target</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.BaseLayerPreset.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.BaseLayerPreset.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.BaseLayerPreset",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.BaseTask.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.BaseTask.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.BaseTask",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.BehaviourTrees.AlwaysSucceedNode.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.BehaviourTrees.AlwaysSucceedNode.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.BehaviourTrees.AlwaysSucceedNode",
+      "Summary": "<p sourcefile=\"api/i5.VirtualAgents.BehaviourTrees.AlwaysSucceedNode.yml\" sourcestartlinenumber=\"1\">Converts the child end state to Success or successes automatically when there is no child</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.BehaviourTrees.BehaviourTreeRunner.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.BehaviourTrees.BehaviourTreeRunner.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.BehaviourTrees.BehaviourTreeRunner",
+      "Summary": "<p sourcefile=\"api/i5.VirtualAgents.BehaviourTrees.BehaviourTreeRunner.yml\" sourcestartlinenumber=\"1\">Executes a given Behaviour Tree until the root node reports success or failure. Can either be provided with a Behaviour Tree Asset or can be given an AbstractTree manually constructed using the ITask interface.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.BehaviourTrees.CompositeNode.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.BehaviourTrees.CompositeNode.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.BehaviourTrees.CompositeNode",
+      "Summary": "<p sourcefile=\"api/i5.VirtualAgents.BehaviourTrees.CompositeNode.yml\" sourcestartlinenumber=\"1\">Default implementation of the ICompositeNode interface</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.BehaviourTrees.DecoratorNode.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.BehaviourTrees.DecoratorNode.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.BehaviourTrees.DecoratorNode",
+      "Summary": "<p sourcefile=\"api/i5.VirtualAgents.BehaviourTrees.DecoratorNode.yml\" sourcestartlinenumber=\"1\">Default implementation of the IDecoratorNode interface</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.BehaviourTrees.ICompositeNode.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.BehaviourTrees.ICompositeNode.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.BehaviourTrees.ICompositeNode",
+      "Summary": "<p sourcefile=\"api/i5.VirtualAgents.BehaviourTrees.ICompositeNode.yml\" sourcestartlinenumber=\"1\">Nodes that execute other nodes</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.BehaviourTrees.IDecoratorNode.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.BehaviourTrees.IDecoratorNode.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.BehaviourTrees.IDecoratorNode",
+      "Summary": "<p sourcefile=\"api/i5.VirtualAgents.BehaviourTrees.IDecoratorNode.yml\" sourcestartlinenumber=\"1\">Nodes that change the execution behaviour of attached nodes</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.BehaviourTrees.IRootNode.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.BehaviourTrees.IRootNode.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.BehaviourTrees.IRootNode",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.BehaviourTrees.InverterNode.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.BehaviourTrees.InverterNode.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.BehaviourTrees.InverterNode",
+      "Summary": "<p sourcefile=\"api/i5.VirtualAgents.BehaviourTrees.InverterNode.yml\" sourcestartlinenumber=\"1\">Inverts tasks end states</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.BehaviourTrees.NodesOverwriteData.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.BehaviourTrees.NodesOverwriteData.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.BehaviourTrees.NodesOverwriteData",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.BehaviourTrees.RandomNode.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.BehaviourTrees.RandomNode.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.BehaviourTrees.RandomNode",
+      "Summary": "<p sourcefile=\"api/i5.VirtualAgents.BehaviourTrees.RandomNode.yml\" sourcestartlinenumber=\"1\">Executes one of its child tasks at random</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.BehaviourTrees.RepeatUntilSuccessNode.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.BehaviourTrees.RepeatUntilSuccessNode.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.BehaviourTrees.RepeatUntilSuccessNode",
+      "Summary": "<p sourcefile=\"api/i5.VirtualAgents.BehaviourTrees.RepeatUntilSuccessNode.yml\" sourcestartlinenumber=\"1\">Repeats its child until it succeeds</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.BehaviourTrees.SelectorNode.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.BehaviourTrees.SelectorNode.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.BehaviourTrees.SelectorNode",
+      "Summary": "<p sourcefile=\"api/i5.VirtualAgents.BehaviourTrees.SelectorNode.yml\" sourcestartlinenumber=\"1\">Executes its child one after another, until one succeeds</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.BehaviourTrees.SequencerNode.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.BehaviourTrees.SequencerNode.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.BehaviourTrees.SequencerNode",
+      "Summary": "<p sourcefile=\"api/i5.VirtualAgents.BehaviourTrees.SequencerNode.yml\" sourcestartlinenumber=\"1\">Executes all its children one after another, but aborts if one child fails</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.BehaviourTrees.TimeOutNode.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.BehaviourTrees.TimeOutNode.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.BehaviourTrees.TimeOutNode",
+      "Summary": "<p sourcefile=\"api/i5.VirtualAgents.BehaviourTrees.TimeOutNode.yml\" sourcestartlinenumber=\"1\">If its child doesn't finish in timeOutInSeconds, it fails</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.BehaviourTrees.Visual.BehaviourTreeAsset.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.BehaviourTrees.Visual.BehaviourTreeAsset.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.BehaviourTrees.Visual.BehaviourTreeAsset",
+      "Summary": "<p sourcefile=\"api/i5.VirtualAgents.BehaviourTrees.Visual.BehaviourTreeAsset.yml\" sourcestartlinenumber=\"1\">Asset that can be used to create Behaviour Trees that are saved persistently. The tree is not executable, but an executable abstract copy can be retried.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.BehaviourTrees.Visual.RootNode.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.BehaviourTrees.Visual.RootNode.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.BehaviourTrees.Visual.RootNode",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.BehaviourTrees.Visual.VisualNode.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.BehaviourTrees.Visual.VisualNode.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.BehaviourTrees.Visual.VisualNode",
+      "Summary": "<p sourcefile=\"api/i5.VirtualAgents.BehaviourTrees.Visual.VisualNode.yml\" sourcestartlinenumber=\"1\">Allows a node to be used in the visual Behaviour Tree Editor.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.BehaviourTrees.Visual.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.BehaviourTrees.Visual.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.BehaviourTrees.Visual",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.BehaviourTrees.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.BehaviourTrees.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.BehaviourTrees",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.Editor.BehaviourTreeRunnerInspector.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.Editor.BehaviourTreeRunnerInspector.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.Editor.BehaviourTreeRunnerInspector",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.Editor.BehaviourTrees.AssetManager.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.Editor.BehaviourTrees.AssetManager.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.Editor.BehaviourTrees.AssetManager",
+      "Summary": "<p sourcefile=\"api/i5.VirtualAgents.Editor.BehaviourTrees.AssetManager.yml\" sourcestartlinenumber=\"1\">Manages the changing paths depending on if the main project is used or if the VAF is included as package.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.Editor.BehaviourTrees.BehaviourTreeEditor.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.Editor.BehaviourTrees.BehaviourTreeEditor.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.Editor.BehaviourTrees.BehaviourTreeEditor",
+      "Summary": "<p sourcefile=\"api/i5.VirtualAgents.Editor.BehaviourTrees.BehaviourTreeEditor.yml\" sourcestartlinenumber=\"1\">Provides a visual Behaviour Tree Editor.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.Editor.BehaviourTrees.BehaviourTreeView.UxmlFactory.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.Editor.BehaviourTrees.BehaviourTreeView.UxmlFactory.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.Editor.BehaviourTrees.BehaviourTreeView.UxmlFactory",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.Editor.BehaviourTrees.BehaviourTreeView.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.Editor.BehaviourTrees.BehaviourTreeView.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.Editor.BehaviourTrees.BehaviourTreeView",
+      "Summary": "<p sourcefile=\"api/i5.VirtualAgents.Editor.BehaviourTrees.BehaviourTreeView.yml\" sourcestartlinenumber=\"1\">Displays a Behaviour Tree in the Behaviour Tree Editor and provides the means to manipulate it.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.Editor.BehaviourTrees.InspectorView.UxmlFactory.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.Editor.BehaviourTrees.InspectorView.UxmlFactory.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.Editor.BehaviourTrees.InspectorView.UxmlFactory",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.Editor.BehaviourTrees.InspectorView.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.Editor.BehaviourTrees.InspectorView.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.Editor.BehaviourTrees.InspectorView",
+      "Summary": "<p sourcefile=\"api/i5.VirtualAgents.Editor.BehaviourTrees.InspectorView.yml\" sourcestartlinenumber=\"1\">Provides an inspector view for a node view</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.Editor.BehaviourTrees.NodeView.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.Editor.BehaviourTrees.NodeView.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.Editor.BehaviourTrees.NodeView",
+      "Summary": "<p sourcefile=\"api/i5.VirtualAgents.Editor.BehaviourTrees.NodeView.yml\" sourcestartlinenumber=\"1\">Displays a Behaviour Tree node in the visual editor</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.Editor.BehaviourTrees.VisualNodeInspector.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.Editor.BehaviourTrees.VisualNodeInspector.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.Editor.BehaviourTrees.VisualNodeInspector",
+      "Summary": "<p sourcefile=\"api/i5.VirtualAgents.Editor.BehaviourTrees.VisualNodeInspector.yml\" sourcestartlinenumber=\"1\">Exposes the data that was serialized via the ISerializable interface in the original serialization order</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.Editor.BehaviourTrees.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.Editor.BehaviourTrees.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.Editor.BehaviourTrees",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.Editor.SplitView.UxmlFactory.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.Editor.SplitView.UxmlFactory.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.Editor.SplitView.UxmlFactory",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.Editor.SplitView.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.Editor.SplitView.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.Editor.SplitView",
+      "Summary": "<p sourcefile=\"api/i5.VirtualAgents.Editor.SplitView.yml\" sourcestartlinenumber=\"1\">Exposes TwoPaneSplitView to the UI builder via UxmlElement registration.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.Editor.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.Editor.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.Editor",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.HeadPreset.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.HeadPreset.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.HeadPreset",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.HumanBone.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.HumanBone.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.HumanBone",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.ITask.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.ITask.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.ITask",
+      "Summary": "<p sourcefile=\"api/i5.VirtualAgents.ITask.yml\" sourcestartlinenumber=\"1\">Task that can be executed by ITaskSystems. Needs to be updated with FullUpdate() in order to perform work.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.ITaskSystem.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.ITaskSystem.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.ITaskSystem",
+      "Summary": "<p sourcefile=\"api/i5.VirtualAgents.ITaskSystem.yml\" sourcestartlinenumber=\"1\">Provides means for updating a task system and scheduling new tasks.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.Item.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.Item.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.Item",
+      "Summary": "<p sourcefile=\"api/i5.VirtualAgents.Item.yml\" sourcestartlinenumber=\"1\">Represents an item which can be picked up by an agent</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.LeftArmPreset.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.LeftArmPreset.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.LeftArmPreset",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.LeftLegPreset.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.LeftLegPreset.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.LeftLegPreset",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.MeshSocket.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.MeshSocket.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.MeshSocket",
+      "Summary": "<p sourcefile=\"api/i5.VirtualAgents.MeshSocket.yml\" sourcestartlinenumber=\"1\">Socket on the agent to which items can be attached, e.g., for hands or item belts on the agent</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.MeshSockets.SocketId.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.MeshSockets.SocketId.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.MeshSockets.SocketId",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.MeshSockets.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.MeshSockets.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.MeshSockets",
+      "Summary": "<p sourcefile=\"api/i5.VirtualAgents.MeshSockets.yml\" sourcestartlinenumber=\"1\">Collects and advertises the available mesh sockets to other scripts</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.RightArmPreset.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.RightArmPreset.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.RightArmPreset",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.RightLegPreset.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.RightLegPreset.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.RightLegPreset",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.ScheduleBasedExecution.AgentTaskManager.TaskFinishedEvent.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.ScheduleBasedExecution.AgentTaskManager.TaskFinishedEvent.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.ScheduleBasedExecution.AgentTaskManager.TaskFinishedEvent",
+      "Summary": "<p sourcefile=\"api/i5.VirtualAgents.ScheduleBasedExecution.AgentTaskManager.TaskFinishedEvent.yml\" sourcestartlinenumber=\"1\">Event handler for finished tasks</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.ScheduleBasedExecution.AgentTaskManager.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.ScheduleBasedExecution.AgentTaskManager.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.ScheduleBasedExecution.AgentTaskManager",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.ScheduleBasedExecution.AgentTaskQueue.TaskEntry.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.ScheduleBasedExecution.AgentTaskQueue.TaskEntry.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.ScheduleBasedExecution.AgentTaskQueue.TaskEntry",
+      "Summary": "<p sourcefile=\"api/i5.VirtualAgents.ScheduleBasedExecution.AgentTaskQueue.TaskEntry.yml\" sourcestartlinenumber=\"1\">Contains a task and its corresponding priority</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.ScheduleBasedExecution.AgentTaskQueue.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.ScheduleBasedExecution.AgentTaskQueue.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.ScheduleBasedExecution.AgentTaskQueue",
+      "Summary": "<p sourcefile=\"api/i5.VirtualAgents.ScheduleBasedExecution.AgentTaskQueue.yml\" sourcestartlinenumber=\"1\">Holds an IAgentTask queue</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.ScheduleBasedExecution.ScheduleBasedTaskSystem.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.ScheduleBasedExecution.ScheduleBasedTaskSystem.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.ScheduleBasedExecution.ScheduleBasedTaskSystem",
+      "Summary": "<p sourcefile=\"api/i5.VirtualAgents.ScheduleBasedExecution.ScheduleBasedTaskSystem.yml\" sourcestartlinenumber=\"1\">Executes tasks by scheduling them in a priority queue</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.ScheduleBasedExecution.TaskActions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.ScheduleBasedExecution.TaskActions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.ScheduleBasedExecution.TaskActions",
+      "Summary": "<p sourcefile=\"api/i5.VirtualAgents.ScheduleBasedExecution.TaskActions.yml\" sourcestartlinenumber=\"1\">List of shortcuts to schedule actions on an agent</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.ScheduleBasedExecution.TaskManagerState.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.ScheduleBasedExecution.TaskManagerState.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.ScheduleBasedExecution.TaskManagerState",
+      "Summary": "<p sourcefile=\"api/i5.VirtualAgents.ScheduleBasedExecution.TaskManagerState.yml\" sourcestartlinenumber=\"1\">The different states that the agent's task manager can be in</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.ScheduleBasedExecution.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.ScheduleBasedExecution.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.ScheduleBasedExecution",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.TaskBundle.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.TaskBundle.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.TaskBundle",
+      "Summary": "<p sourcefile=\"api/i5.VirtualAgents.TaskBundle.yml\" sourcestartlinenumber=\"1\">A task which consists of multiple subtasks.\nIt allows for checking of preconditions and then executing a sequence of tasks.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.TaskState.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.TaskState.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.TaskState",
+      "Summary": "<p sourcefile=\"api/i5.VirtualAgents.TaskState.yml\" sourcestartlinenumber=\"1\">The state of a task, one out of five possible states: waiting, running, failure, success, aborted</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.TaskSystem.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.TaskSystem.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.TaskSystem",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.Utilities.DebugDrawTransformAxes.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.Utilities.DebugDrawTransformAxes.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.Utilities.DebugDrawTransformAxes",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.Utilities.DebugDrawTransformSphere.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.Utilities.DebugDrawTransformSphere.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.Utilities.DebugDrawTransformSphere",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.Utilities.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.Utilities.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents.Utilities",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/i5.VirtualAgents.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.VirtualAgents.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "i5.VirtualAgents",
+      "Summary": null
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "api/toc.yml",
+      "output": {
+        ".json": {
+          "relative_path": "api/toc.json"
+        },
+        ".html": {
+          "relative_path": "api/toc.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "index.md",
+      "output": {
+        ".html": {
+          "relative_path": "index.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "manual/adaptive-gaze.md",
+      "output": {
+        ".html": {
+          "relative_path": "manual/adaptive-gaze.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "manual/aiming.md",
+      "output": {
+        ".html": {
+          "relative_path": "manual/aiming.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "manual/audio.md",
+      "output": {
+        ".html": {
+          "relative_path": "manual/audio.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "manual/behaviour-tree.md",
+      "output": {
+        ".html": {
+          "relative_path": "manual/behaviour-tree.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "manual/items.md",
+      "output": {
+        ".html": {
+          "relative_path": "manual/items.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "manual/own-agents.md",
+      "output": {
+        ".html": {
+          "relative_path": "manual/own-agents.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "manual/parallel-tasks.md",
+      "output": {
+        ".html": {
+          "relative_path": "manual/parallel-tasks.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "manual/quickstart-guide.md",
+      "output": {
+        ".html": {
+          "relative_path": "manual/quickstart-guide.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "manual/rotation.md",
+      "output": {
+        ".html": {
+          "relative_path": "manual/rotation.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "manual/sitting.md",
+      "output": {
+        ".html": {
+          "relative_path": "manual/sitting.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "manual/task-bundle.md",
+      "output": {
+        ".html": {
+          "relative_path": "manual/task-bundle.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "manual/task-system.md",
+      "output": {
+        ".html": {
+          "relative_path": "manual/task-system.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "manual/toc.yml",
+      "output": {
+        ".json": {
+          "relative_path": "manual/toc.json"
+        },
+        ".html": {
+          "relative_path": "manual/toc.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "namespaces/i5.md",
+      "output": {
+        ".html": {
+          "relative_path": "api/i5.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "resources/BehaviourTree.png",
+      "output": {
+        "resource": {
+          "relative_path": "resources/BehaviourTree.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "resources/BehaviourTreeClassDiagram.png",
+      "output": {
+        "resource": {
+          "relative_path": "resources/BehaviourTreeClassDiagram.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "resources/Logos/Logo_whiteBg.svg",
+      "output": {
+        "resource": {
+          "relative_path": "resources/Logos/Logo_whiteBg.svg"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "resources/NodeDebugging.png",
+      "output": {
+        "resource": {
+          "relative_path": "resources/NodeDebugging.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "resources/rotation_illustration.svg",
+      "output": {
+        "resource": {
+          "relative_path": "resources/rotation_illustration.svg"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "toc.yml",
+      "output": {
+        ".json": {
+          "relative_path": "toc.json"
+        },
+        ".html": {
+          "relative_path": "toc.html"
+        }
+      },
+      "version": ""
+    }
+  ],
+  "groups": [
+    {
+      "xrefmap": "xrefmap.yml"
+    }
+  ]
+}
