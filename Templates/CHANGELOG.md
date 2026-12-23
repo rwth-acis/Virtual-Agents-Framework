@@ -2,7 +2,7 @@
 
 This document keeps track of the changes between versions of the framework.
 
-## 1.5.0 (unreleased)
+## 1.5.0 (2026-12-23)
 
 ### Added
 

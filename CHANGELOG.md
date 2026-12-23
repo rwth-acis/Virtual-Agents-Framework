@@ -2,6 +2,51 @@
 
 This document keeps track of the changes between versions of the framework.
 
+## 1.5.0 (2026-12-23)
+
+### Added
+
+- FrameworkPlayground sample: an interactive scene to try out the framework (interact, pick up, put down, drop, sit, gaze)
+- Interaction task (`AgentInteractionTask`) with `Interactable` component and `GoToAndInteract` task action, including full-body IK reaching
+- Body IK for pick up, put down and interaction tasks; the IK defaults are configured on the agent's `MeshSockets`
+- Item put down task and item drop task
+- `OnTaskAborted` event on tasks
+- Adaptive gaze: agents can look at each other, gaze targets are registered in a registry and can be grouped in categories
+- Chair occupancy management, automatic standing up from chairs, movable chairs
+- Automatic assignment of the NavMesh avoidance priority of agents
+- `Create Agent from Humanoid Model` offers to straighten spread legs in the T-pose of a model, e.g. from MPFB, which made agents bowlegged. For existing agents there is the menu entry `Straighten Legs of Humanoid Model`
+- Motion-captured animation clip `Crouch` in `MoCap3_crouch1.fbx`: crouching down and standing up again. It isn't used by the animator controller yet
+
+### Changes
+
+- The minimum Unity version is now 6000.3 (Unity 6.3 LTS)
+- Queued tasks whose prerequisites failed or were aborted are now aborted instead of waiting forever
+- Aborting tasks cleans up properly (sitting, rotation, animation, interaction)
+- Sample folders were renamed to match the recommended order
+- Sample assets were moved to `Runtime/SampleAssets`
+- Interactions never change the agent's `AnimatorOverrideController` asset any more: each agent works on its own copy (`Agent.EnsureOverrideController()`)
+- During body IK (interact, pick up, put down) legs and hips are released as soon as the agent moves, and spine and arm fade out for targets to the side of or behind the agent
+- Adaptive gaze drops targets that were disabled or can't be looked at any more in the next frame
+- Replaced the turn animations `Left Turn.anim` and `Right Turn.anim` with new clips in `AgentStandard@TurnLeft.fbx` and `AgentStandard@TurnRight.fbx`
+- Removed the unused animation clips `Stand To Sit.anim` and `Sitting Idle.anim`. Sitting uses the clips in `MoCap3.5_sitting_refinement.fbx`
+- Cleaned up the sitting animations: removed jitter and jumps of the hands and fingers. Seated agents now rest their hands on their thighs
+- Straightened the legs in the T-poses of `human001.fbx` and `human003.fbx`, so that these agents are no longer bowlegged
+
+### Breaking changes
+
+- The minimum Unity version is now 6000.3 (Unity 6.3 LTS)
+- `AdaptiveGaze.seeLayers` is obsolete and ignored. Gaze targets no longer need colliders and `AdaptiveGazeTarget` no longer adds a `BoxCollider`
+- The default of `AdaptiveGaze.occlusionLayers` changed from Nothing (0) to Default (1) for new components
+- `new AgentRotationTask(null)` is ambiguous now because of the new `Transform` overload. Cast the argument, e.g. `new AgentRotationTask((GameObject)null)`
+- Sample folders were renamed. Re-import the samples after updating
+- Task bundles now fail as soon as any subtask fails or is aborted, and abort the remaining subtasks
+- Tasks whose prerequisites failed or were aborted are aborted instead of waiting forever
+- `AgentSittingTask` and its `Chair` property use the `Chair` component instead of a `GameObject`. Add a `Chair` component to the chair and assign `SeatedHipPosition` and `StandingFeetPosition` (check the component for further required fields)
+- `AgentPickUpTask.IKWeightIncrease` was removed
+- `AgentWaitTask` uses scaled time, so it pauses at `Time.timeScale = 0`
+- Standing up from a chair the agent isn't sitting on fails. Standing up while already standing succeeds
+- A pick up fails if the item has moved out of range during the reach
+
 ## 1.4.0 (2026-06-15)
 
 ### Added
