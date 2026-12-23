@@ -8,13 +8,15 @@
                         "Assets/**/*.cs"
                     ],
                     "exclude": [
-                        "Assets/Plugins/**"
+                        "Assets/Plugins/**",
+                        "Assets/Virtual Agents Framework/Tests/**"
                     ]
         }
       ],
       "globalNamespaceId": "Global",
       "filter": "filterConfig.yml",
-      "dest": "api"
+      "dest": "api",
+      "allowCompilationErrors": true
     }
   ],
   "build": {
@@ -51,7 +53,7 @@
     ],
     "resource": [
       {
-        "files": [ "resources/**/*" ],
+        "files": [ "resources/**/*" ]
       }
     ],
     "sitemap": {
