@@ -376,6 +376,7 @@ namespace i5.VirtualAgents.Tests
                 maxLegWeight = Mathf.Max(maxLegWeight, sockets.TwoBoneIKConstraintLeftLeg.weight);
                 return agentGameObject.transform.position.z > 1f;
             }, 5f);
+            Assert.That(agentGameObject.transform.position.z, Is.GreaterThan(1f), "The agent didn't walk far enough, so the test checks nothing.");
             yield return new WaitForSeconds(0.4f);
 
             Assert.That(task.State, Is.EqualTo(TaskState.Running), "The interaction should still run while the agent walks.");
@@ -401,6 +402,7 @@ namespace i5.VirtualAgents.Tests
             taskActions.GoTo(new Vector3(0f, 0f, 8f));
             AgentBaseTask task = taskActions.Interact(interactable);
             yield return TestSceneBuilder.WaitUntil(() => agentGameObject.transform.position.z > 4f, 10f);
+            Assert.That(agentGameObject.transform.position.z, Is.GreaterThan(4f), "The agent didn't walk far enough, so the test checks nothing.");
             yield return new WaitForSeconds(0.5f);
 
             Assert.That(task.State, Is.EqualTo(TaskState.Running), "The interaction should still run.");
@@ -428,6 +430,7 @@ namespace i5.VirtualAgents.Tests
             taskActions.GoTo(new Vector3(0f, 0f, 8f));
             AgentBaseTask task = taskActions.Interact(interactable);
             yield return TestSceneBuilder.WaitUntil(() => agentGameObject.transform.position.z > 4.5f, 10f);
+            Assert.That(agentGameObject.transform.position.z, Is.GreaterThan(4.5f), "The agent didn't walk far enough, so the test checks nothing.");
 
             float maxArmWeight = 0f;
             yield return TestSceneBuilder.WaitUntil(() =>
