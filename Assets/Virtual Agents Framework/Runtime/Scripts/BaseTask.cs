@@ -84,7 +84,7 @@ namespace i5.VirtualAgents
         public TaskState Tick(Agent executingAgent)
         {
             // Is the task already finished?
-            if (State == TaskState.Success || State == TaskState.Failure)
+            if (State == TaskState.Success || State == TaskState.Failure || State == TaskState.Aborted)
             {
                 return State; // Don't update the task any further
             }
@@ -95,7 +95,7 @@ namespace i5.VirtualAgents
                 State = TaskState.Running;
                 StartExecution(executingAgent);
                 // Check if the task already finished in the Execute()
-                if (State == TaskState.Success || State == TaskState.Failure)
+                if (State == TaskState.Success || State == TaskState.Failure || State == TaskState.Aborted)
                 {
                     return State;
                 }

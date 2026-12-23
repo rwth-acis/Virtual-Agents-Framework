@@ -1,7 +1,7 @@
 fileFormatVersion: 2
 guid: 10756e802a0e4e04ebc9e4276377045c
 ModelImporter:
-  serializedVersion: 22200
+  serializedVersion: 24200
   internalIDToNameTable: []
   externalObjects:
   - first:
@@ -66,8 +66,6 @@ ModelImporter:
     optimizeGameObjects: 0
     removeConstantScaleCurves: 0
     motionNodeName: 
-    rigImportErrors: 
-    rigImportWarnings: 
     animationImportErrors: 
     animationImportWarnings: 
     animationRetargetingWarnings: 
@@ -108,6 +106,9 @@ ModelImporter:
     maxBonesPerVertex: 4
     minBoneWeight: 0.001
     optimizeBones: 1
+    generateMeshLods: 0
+    meshLodGenerationFlags: 0
+    maximumMeshLod: -1
     meshOptimizationFlags: -1
     indexFormat: 0
     secondaryUVAngleDistortion: 8
@@ -566,7 +567,7 @@ ModelImporter:
       scale: {x: 1, y: 1.0000012, z: 1.0000012}
     - name: pelvis
       parentName: Root
-      position: {x: -0, y: -0.000032745393, z: 0.00922997}
+      position: {x: 0, y: -0.000032745676, z: 0.009277347}
       rotation: {x: 0.572668, y: -0, z: -0, w: 0.8197874}
       scale: {x: 1, y: 0.9999989, z: 0.9999989}
     - name: spine_01
@@ -667,7 +668,7 @@ ModelImporter:
     - name: ring_01_l
       parentName: hand_l
       position: {x: -0.00018935192, y: 0.0010279795, z: -0.00026482396}
-      rotation: {x: -0.0117589915, y: -0.3985645, z: 0.10473, w: 0.9110651}
+      rotation: {x: -0.011758992, y: -0.39856452, z: 0.10473001, w: 0.91106516}
       scale: {x: 1.0000267, y: 0.9999926, z: 0.9999857}
     - name: ring_02_l
       parentName: ring_01_l
@@ -692,7 +693,7 @@ ModelImporter:
     - name: thumb_02_l
       parentName: thumb_01_l
       position: {x: 1.3038516e-10, y: 0.00033529996, z: -5.587935e-10}
-      rotation: {x: 0.009036657, y: 0.024820138, z: 0.032518394, w: 0.999122}
+      rotation: {x: 0.009036658, y: 0.02482014, z: 0.032518398, w: 0.9991221}
       scale: {x: 1.0000015, y: 1.0000004, z: 1.0000103}
     - name: thumb_03_l
       parentName: thumb_02_l
@@ -787,7 +788,7 @@ ModelImporter:
     - name: ring_01_r
       parentName: hand_r
       position: {x: 0.00018935192, y: 0.0010279795, z: -0.00026482396}
-      rotation: {x: 0.0117589915, y: -0.3985645, z: 0.10473, w: -0.9110651}
+      rotation: {x: 0.011758992, y: -0.39856452, z: 0.10473001, w: -0.91106516}
       scale: {x: 1.0000267, y: 0.9999926, z: 0.9999857}
     - name: ring_02_r
       parentName: ring_01_r
@@ -812,7 +813,7 @@ ModelImporter:
     - name: thumb_02_r
       parentName: thumb_01_r
       position: {x: -1.3038516e-10, y: 0.00033529996, z: -5.587935e-10}
-      rotation: {x: 0.009036657, y: -0.024820138, z: -0.032518394, w: 0.999122}
+      rotation: {x: 0.009036658, y: -0.02482014, z: -0.032518398, w: 0.9991221}
       scale: {x: 1.0000015, y: 1.0000004, z: 1.0000103}
     - name: thumb_03_r
       parentName: thumb_02_r
@@ -842,17 +843,17 @@ ModelImporter:
     - name: thigh_l
       parentName: pelvis
       position: {x: -0.0010853513, y: -0.000014180334, z: -0.0001171541}
-      rotation: {x: 0.9651156, y: -0.080176204, z: 0.21919014, w: -0.118656404}
+      rotation: {x: 0.96478844, y: -0.030638233, z: 0.22620475, w: -0.13067535}
       scale: {x: 1.0000002, y: 1.0000051, z: 1.0000042}
     - name: calf_l
       parentName: thigh_l
       position: {x: -2.7939677e-11, y: 0.0041764732, z: -1.862645e-10}
-      rotation: {x: 0.052983925, y: -0.2396657, z: 0.014489487, w: 0.9693004}
+      rotation: {x: 0.05356182, y: -0.23952425, z: 0.011884934, w: 0.969339}
       scale: {x: 0.9999997, y: 1.0000043, z: 1.0000079}
     - name: foot_l
       parentName: calf_l
       position: {x: -1.0739313e-10, y: 0.004351048, z: -2.3283064e-12}
-      rotation: {x: -0.5354673, y: 0.028092846, z: -0.021359526, w: 0.84381837}
+      rotation: {x: -0.53540105, y: 0.00402975, z: 0.0271068, w: 0.8441533}
       scale: {x: 1.0000013, y: 1.0000032, z: 1.0000008}
     - name: ball_l
       parentName: foot_l
@@ -867,17 +868,17 @@ ModelImporter:
     - name: thigh_r
       parentName: pelvis
       position: {x: 0.0010853513, y: -0.000014180334, z: -0.0001171541}
-      rotation: {x: 0.9651156, y: 0.080176204, z: -0.21919014, w: -0.118656404}
+      rotation: {x: 0.96478844, y: 0.030638233, z: -0.22620475, w: -0.13067535}
       scale: {x: 1.0000002, y: 1.0000051, z: 1.0000042}
     - name: calf_r
       parentName: thigh_r
       position: {x: 2.7939677e-11, y: 0.0041764732, z: -1.862645e-10}
-      rotation: {x: 0.052983925, y: 0.2396657, z: -0.014489487, w: 0.9693004}
+      rotation: {x: 0.05356182, y: 0.23952425, z: -0.011884934, w: 0.969339}
       scale: {x: 0.9999997, y: 1.0000043, z: 1.0000079}
     - name: foot_r
       parentName: calf_r
       position: {x: 1.0739313e-10, y: 0.004351048, z: -2.3283064e-12}
-      rotation: {x: -0.5354673, y: -0.028092846, z: 0.021359526, w: 0.84381837}
+      rotation: {x: -0.53540105, y: -0.00402975, z: -0.0271068, w: 0.8441533}
       scale: {x: 1.0000013, y: 1.0000032, z: 1.0000008}
     - name: ball_r
       parentName: foot_r

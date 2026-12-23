@@ -22,9 +22,13 @@
           href: rotation.md
         - name: Sitting
           href: sitting.md
+        - name: Interaction
+          href: interaction.md
     - name: Behaviour Tree
       href: behaviour-tree.md
 - name: Customization
   items:
     - name: Adding Own Agent Models and Animations
       href: own-agents.md
+    - name: Creating Animations with FreeMocap
+      href: freemocap-guide.md

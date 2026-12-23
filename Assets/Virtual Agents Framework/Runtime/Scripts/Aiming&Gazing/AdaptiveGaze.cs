@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using Random = UnityEngine.Random;
 
 namespace i5.VirtualAgents
@@ -56,10 +55,55 @@ namespace i5.VirtualAgents
         public Transform OverwriteGazeTarget = null;
 
         /// <summary>
+        /// Enables or disables debug console logs and visual debugging (gizmos) for the adaptive gaze component
+        /// </summary>
+        [Tooltip("Enables or disables debug console logs and visual debugging (gizmos) for the adaptive gaze component")]
+        [SerializeField] private bool debugMode = false;
+
+        /// <summary>
+        /// Enables or disables debug console logs and visual debugging (gizmos) for the adaptive gaze component
+        /// </summary>
+        public bool DebugMode
+        {
+            get => debugMode;
+            set
+            {
+                debugMode = value;
+                if (aimScript != null)
+                    aimScript.DebugMode = value;
+            }
+        }
+
+        /// <summary>
         /// The radius in which the agent looks for gaze targets
         /// </summary>
         [Tooltip("The radius in which the agent looks for gaze targets")]
         [SerializeField] private float detectionRadius = 10f;
+
+        /// <summary>
+        /// Gets or sets the radius in which the agent looks for gaze targets.
+        /// </summary>
+        public float DetectionRadius
+        {
+            get => detectionRadius;
+            set => detectionRadius = Mathf.Max(0.1f, value);
+        }
+
+        /// <summary>
+        /// The field of view angle in degrees for the gaze cone
+        /// </summary>
+        [Tooltip("The field of view angle in degrees for the gaze cone")]
+        [Range(10f, 180f)]
+        [SerializeField] private float detectionAngle = 90f;
+
+        /// <summary>
+        /// Gets or sets the field of view angle in degrees for the gaze cone.
+        /// </summary>
+        public float DetectionAngle
+        {
+            get => detectionAngle;
+            set => detectionAngle = Mathf.Clamp(value, 10f, 180f);
+        }
 
         /// <summary>
         /// The maximum number of targets in range that are considered for the gaze
@@ -72,12 +116,14 @@ namespace i5.VirtualAgents
         /// The interval in seconds in which the agent looks for new targets when not moving
         /// </summary>
         [Tooltip("The interval in seconds in which the agent looks for new targets when not moving")]
+        [Min(0.01f)]
         [SerializeField] private float detectionIntervalWhenIdle = 3f;
 
         /// <summary>
         /// The interval in seconds in which the agent looks for new targets when moving
         /// </summary>
         [Tooltip("The interval in seconds in which the agent looks for new targets when moving")]
+        [Min(0.01f)]
         [SerializeField] private float detectionIntervalWhenWalking = 0.5f;
 
         private float detectionInterval = 3f;
@@ -127,62 +173,82 @@ namespace i5.VirtualAgents
         private AdaptiveGazeTargetInfo currentTargetOfInterest;
 
         /// <summary>
-        /// The object layers that are checked for gaze targets, default is everything for the sake of simplicity.
-        /// It is recommended to set this to a more specific layer mask to improve performance.
+        /// The gaze categories that are checked for gaze targets. If empty, all categories are considered.
         /// </summary>
-        [Tooltip("The object layers that are checked for gaze targets. It is recommended to set this to a more specific layer mask to improve performance.")]
-        [SerializeField] public LayerMask seeLayers = -1;
+        [Tooltip("The gaze categories that are checked for gaze targets. If empty, all categories are considered.")]
+        [SerializeField] private List<string> seeCategories = new();
+
+        /// <summary>
+        /// Gets the list of gaze categories that are checked for gaze targets.
+        /// </summary>
+        public List<string> SeeCategories => seeCategories;
 
         /// <summary>	
         /// The layers that can block the view between a gaze target and the agent
         /// The default is the default layer mask
         /// </summary>
         [Tooltip("The layers that can block the view between a gaze target and the agent")]
-        [SerializeField] public LayerMask occlusionLayers = 0;
+        public LayerMask occlusionLayers = 1;
+
+        /// <summary>
+        /// No longer used. Only kept so that existing code and serialized data still compile and load.
+        /// </summary>
+        [System.Obsolete("seeLayers is no longer used: gaze targets are found via the AdaptiveGazeTarget registry. Use occlusionLayers for occlusion.")]
+        [HideInInspector]
+        public LayerMask seeLayers = -1;
 
         private List<AdaptiveGazeTargetInfo> nearbyLookAtTargets = new();
-        private Collider[] colliders;
+#if UNITY_EDITOR
+        private Mesh planarVisionMesh;
+#endif
         private float timer = 0f;
-        [Range(0f, 1f)]
         private float maxWeight = 0.8f;
 
         private AimAt aimScript;
+        private UnityEngine.AI.NavMeshAgent navMeshAgent;
+        private float cumulativeHighestChance;
+        private float cumulativeSecondChance;
+        private float cumulativeThirdChance;
+        private float cumulativeRandomChance;
+        private float cumulativeIdleChance;
 
         private void Awake()
         {
             maxNumberOfTargetsInRange = Mathf.Max(1, maxNumberOfTargetsInRange);
-            colliders = new Collider[maxNumberOfTargetsInRange];
+            detectionIntervalWhenIdle = Mathf.Max(0.01f, detectionIntervalWhenIdle);
+            detectionIntervalWhenWalking = Mathf.Max(0.01f, detectionIntervalWhenWalking);
+            detectionInterval = detectionIntervalWhenIdle;
+            navMeshAgent = GetComponent<UnityEngine.AI.NavMeshAgent>();
         }
 
         // initialization of the script
         private void Start()
         {
-            // Check if the seeLayers are set to Everything (-1)
-            if (seeLayers.value == -1)
-            {
-                // Check if scene is not one of the sample or test scenes
-                if (!(SceneManager.GetActiveScene().name.ToLower().Contains("sample") || SceneManager.GetActiveScene().name.ToLower().Contains("test")))
-                {
-                    Debug.LogWarning("The seeLayers of AdaptiveGaze component of the agent are still set to Everything. This might cause performance issues. Please set the seeLayers to a more specific layer mask or deactivate the AdaptiveGaze component. See AdaptiveGaze in the documentation manual.");
-                }
-            }
             aimScript = this.gameObject.AddComponent<HeadPreset>();
-            aimScript.Setup(false,lookSpeed);
+            aimScript.Setup(false, lookSpeed, debugMode);
             
-            // Normalize chances
+            // Normalize chances into runtime cumulative thresholds without mutating Inspector values
             float sum = chanceHighestRankedTarget + chanceSecondHighestTarget + chanceThirdHighestTarget + chanceRandomTarget + chanceIdleTarget;
-            chanceHighestRankedTarget /= sum;
-            chanceSecondHighestTarget /= sum;
-            chanceThirdHighestTarget /= sum;
-            chanceRandomTarget /= sum;
-            chanceIdleTarget /= sum;
-            chanceSecondHighestTarget += chanceHighestRankedTarget;
-            chanceThirdHighestTarget += chanceSecondHighestTarget;
-            chanceRandomTarget += chanceThirdHighestTarget;
-            chanceIdleTarget += chanceRandomTarget;
-            if (!Mathf.Approximately(chanceIdleTarget, 1f))
+            if (sum <= 0f)
             {
-                Debug.LogWarning("Normalisation of gaze chances went wrong");
+                Debug.LogWarning($"[Adaptive Gaze] Total selection chance is <= 0 on {gameObject.name}. Defaulting to idle gaze.", this);
+                cumulativeHighestChance = 0f;
+                cumulativeSecondChance = 0f;
+                cumulativeThirdChance = 0f;
+                cumulativeRandomChance = 0f;
+                cumulativeIdleChance = 1f;
+            }
+            else
+            {
+                cumulativeHighestChance = chanceHighestRankedTarget / sum;
+                cumulativeSecondChance = cumulativeHighestChance + (chanceSecondHighestTarget / sum);
+                cumulativeThirdChance = cumulativeSecondChance + (chanceThirdHighestTarget / sum);
+                cumulativeRandomChance = cumulativeThirdChance + (chanceRandomTarget / sum);
+                cumulativeIdleChance = cumulativeRandomChance + (chanceIdleTarget / sum);
+                if (!Mathf.Approximately(cumulativeIdleChance, 1f))
+                {
+                    Debug.LogWarning("[Adaptive Gaze] Normalisation of gaze chances went wrong");
+                }
             }
         }
         /// <summary>
@@ -211,14 +277,28 @@ namespace i5.VirtualAgents
         private void OnValidate()
         {
             maxNumberOfTargetsInRange = Mathf.Max(1, maxNumberOfTargetsInRange);
-
-            if (colliders == null || colliders.Length != maxNumberOfTargetsInRange)
-            {
-                colliders = new Collider[maxNumberOfTargetsInRange];
-            }
+            detectionIntervalWhenIdle = Mathf.Max(0.01f, detectionIntervalWhenIdle);
+            detectionIntervalWhenWalking = Mathf.Max(0.01f, detectionIntervalWhenWalking);
 
             if (aimScript != null)
+            {
                 aimScript.LookSpeed = lookSpeed;
+                aimScript.DebugMode = debugMode;
+            }
+        }
+
+        private Vector3 GetGazeOrigin()
+        {
+            return transform.position + Vector3.up * 1.5f;
+        }
+
+        private bool CanSeeCategory(AdaptiveGazeTarget target)
+        {
+            if (seeCategories == null || seeCategories.Count == 0)
+            {
+                return true;
+            }
+            return seeCategories.Contains(target.GazeCategory);
         }
 
         private void Update()
@@ -235,14 +315,17 @@ namespace i5.VirtualAgents
 
         private void AdjustIntervalBasedOnWalkingSpeed()
         {
-            if (GetComponent<UnityEngine.AI.NavMeshAgent>()?.velocity.magnitude > 0.1f)
-            {
-                detectionInterval = detectionIntervalWhenWalking;
-            }
-            else
-            {
-                detectionInterval = detectionIntervalWhenIdle;
-            }
+            detectionInterval = Mathf.Max(
+                0.01f,
+                navMeshAgent != null && navMeshAgent.velocity.magnitude > 0.1f
+                    ? detectionIntervalWhenWalking
+                    : detectionIntervalWhenIdle
+            );
+        }
+
+        private static bool IsStillLookableAt(AdaptiveGazeTarget target)
+        {
+            return target != null && target.isActiveAndEnabled && target.canCurrentlyBeLookedAt;
         }
 
         private void UpdatePositionOfTarget()
@@ -251,12 +334,14 @@ namespace i5.VirtualAgents
             {
                 aimScript.SetTargetTransform(OverwriteGazeTarget);
             }
-            else if (currentTargetOfInterest != null)
+            else if (currentTargetOfInterest != null && IsStillLookableAt(currentTargetOfInterest.lookAtTarget))
             {
-                aimScript.SetTargetTransform(currentTargetOfInterest.lookAtTarget.transform);
+                aimScript.SetTargetTransform(currentTargetOfInterest.lookAtTarget.Target);
             }
             else
             {
+                // The target was destroyed, disabled or picked up since the last detection
+                currentTargetOfInterest = null;
                 aimScript.Stop();
             }
         }
@@ -276,42 +361,57 @@ namespace i5.VirtualAgents
                 targetInfo.isCurrentlyNearby = false;
             }
 
+            Vector3 eyeOrigin = GetGazeOrigin();
+            float sqrRadius = detectionRadius * detectionRadius;
+            float halfAngle = detectionAngle * 0.5f;
+            int count = 0;
 
-            // Check for nearby targets
-            Array.Clear(colliders, 0, colliders.Length);
-            // center is calculated so that corner of the bounding cube is at the position of the agent
-            Vector3 center = transform.position + transform.forward * Mathf.Sqrt(2 * detectionRadius * detectionRadius);
-
-            Vector3 halfExtents = new Vector3(detectionRadius, 2, detectionRadius);
-            Quaternion rotation = transform.rotation * Quaternion.Euler(0, 45, 0);
-
-            int count = Physics.OverlapBoxNonAlloc(center, halfExtents, colliders, rotation, seeLayers);
-            // Use Window > Analysis > Physics Debug > Queries to see the detection radius, decrease detection Interval to see the cube on every frame
-            if (count == maxNumberOfTargetsInRange)
+            foreach (AdaptiveGazeTarget target in AdaptiveGazeTarget.ActiveTargets)
             {
-                Debug.LogWarning("Max number of targets in range reached. Increase the max number of targets in range or decrease the detection radius");
-            }
+                if (count >= maxNumberOfTargetsInRange)
+                {
+                    break;
+                }
 
-            for (int i = 0; i < count; i++)
-            {
-                AdaptiveGazeTarget target = colliders[i].GetComponent<AdaptiveGazeTarget>();
-                // Check that the object has an AdaptiveGazeTarget component and that it is not picked up
-                if (!target || !target.canCurrentlyBeLookedAt)
+                if (target == null || !target.canCurrentlyBeLookedAt || IsSelf(target))
                 {
                     continue;
                 }
-                // Check if the target is in sight
-                if (!IsInSight(target.gameObject))
+
+                if (!CanSeeCategory(target))
                 {
                     continue;
                 }
-                // If the target is not in the array yet, add it
-                if (nearbyLookAtTargets.Find(x => x.lookAtTarget == target) == null)
+
+                Vector3 targetPos = target.Target.position;
+                Vector3 toTarget = targetPos - eyeOrigin;
+                float sqrDist = toTarget.sqrMagnitude;
+
+                if (sqrDist > sqrRadius || sqrDist < 0.0001f)
+                {
+                    continue;
+                }
+
+                float angle = Vector3.Angle(transform.forward, toTarget);
+                if (angle > halfAngle)
+                {
+                    continue;
+                }
+
+                if (!IsInSight(target.Target.gameObject))
+                {
+                    continue;
+                }
+
+                count++;
+
+                AdaptiveGazeTargetInfo existingInfo = nearbyLookAtTargets.Find(x => x.lookAtTarget == target);
+                if (existingInfo == null)
                 {
                     AdaptiveGazeTargetInfo targetInfo = new AdaptiveGazeTargetInfo
                     {
                         lookAtTarget = target,
-                        distance = Vector3.Distance(transform.position, target.transform.position),
+                        distance = Mathf.Sqrt(sqrDist),
                         importance = target.importance,
                         timeLookedAt = 0f,
                         novelty = 0f,
@@ -322,19 +422,17 @@ namespace i5.VirtualAgents
                 }
                 else
                 {
-                    // If the target is already in the array, update info
-                    AdaptiveGazeTargetInfo targetInfo = nearbyLookAtTargets.Find(x => x.lookAtTarget == target);
-                    targetInfo.distance = Vector3.Distance(transform.position, target.transform.position);
+                    existingInfo.distance = Mathf.Sqrt(sqrDist);
 
                     // If importance of the target increased, reset time looked at
-                    if (targetInfo.importance < target.importance)
+                    if (existingInfo.importance < target.importance)
                     {
-                        targetInfo.novelty += (10 / detectionInterval);
+                        existingInfo.novelty += (10 / detectionInterval);
                     }
-                    targetInfo.importance = target.importance;
-                    targetInfo.isCurrentlyNearby = true;
+                    existingInfo.importance = target.importance;
+                    existingInfo.isCurrentlyNearby = true;
                     // Decrease time looked at by the detection interval
-                    targetInfo.timeLookedAt = Mathf.Max(0f, targetInfo.timeLookedAt - detectionInterval);
+                    existingInfo.timeLookedAt = Mathf.Max(0f, existingInfo.timeLookedAt - detectionInterval);
                 }
             }
 
@@ -375,20 +473,43 @@ namespace i5.VirtualAgents
 
         private bool IsInSight(GameObject obj)
         {
-            Vector3 origin = transform.position + transform.forward;
-            origin.y += 1.5f;
+            Vector3 origin = GetGazeOrigin();
             Vector3 dest = obj.transform.position;
-            if (Physics.Linecast(origin, dest, occlusionLayers))
+            if (Physics.Linecast(origin, dest, out RaycastHit hit, occlusionLayers))
             {
+                // If the collider hit is the agent itself, the target itself, or a child of the target, it's not occluded
+                if (hit.collider.transform.IsChildOf(transform) || hit.collider.gameObject == obj || hit.collider.transform.IsChildOf(obj.transform))
+                {
 #if UNITY_EDITOR
-                Debug.DrawLine(origin, dest, Color.red, 2f);
+                    if (debugMode)
+                    {
+                        Debug.DrawLine(origin, dest, Color.green, 2f);
+                    }
+#endif
+                    return true;
+                }
+
+#if UNITY_EDITOR
+                if (debugMode)
+                {
+                    Debug.DrawLine(origin, dest, Color.red, 2f);
+                    Debug.Log($"Gaze target is occluded: {obj.name} blocked by {hit.collider.name}", hit.collider);
+                }
 #endif
                 return false;
             }
 #if UNITY_EDITOR
-            Debug.DrawLine(origin, dest, Color.green, 2f);
+            if (debugMode)
+            {
+                Debug.DrawLine(origin, dest, Color.green, 2f);
+            }
 #endif
             return true;
+        }
+
+        private bool IsSelf(AdaptiveGazeTarget target)
+        {
+            return target.transform.IsChildOf(transform) || (target.Target != null && target.Target.IsChildOf(transform));
         }
 
         private AdaptiveGazeTargetInfo SelectFromListWithProbability()
@@ -401,13 +522,13 @@ namespace i5.VirtualAgents
 
             double randomValue = Random.value;
 
-            if (randomValue <= chanceHighestRankedTarget)
+            if (randomValue <= cumulativeHighestChance)
             {
                 // Select the first target
                 return nearbyLookAtTargets[0];
             }
 
-            if (chanceHighestRankedTarget < randomValue && randomValue <= chanceSecondHighestTarget)
+            if (cumulativeHighestChance < randomValue && randomValue <= cumulativeSecondChance)
             {
                 // Select the second target or first target when second target is not available
                 if (nearbyLookAtTargets.Count > 1)
@@ -415,7 +536,7 @@ namespace i5.VirtualAgents
                 return nearbyLookAtTargets[0];
             }
 
-            if (chanceSecondHighestTarget < randomValue && randomValue <= chanceThirdHighestTarget)
+            if (cumulativeSecondChance < randomValue && randomValue <= cumulativeThirdChance)
             {
                 // Select the third target or first target when second target is not available
                 if (nearbyLookAtTargets.Count > 2)
@@ -423,19 +544,200 @@ namespace i5.VirtualAgents
                 return nearbyLookAtTargets[0];
             }
 
-            if (chanceThirdHighestTarget < randomValue && randomValue <= chanceRandomTarget)
+            if (cumulativeThirdChance < randomValue && randomValue <= cumulativeRandomChance)
             {
                 // Select a random target
                 int randomIndex = Random.Range(0, nearbyLookAtTargets.Count);
                 return nearbyLookAtTargets[randomIndex];
             }
 
-            if (chanceRandomTarget < randomValue && randomValue <= chanceIdleTarget)
+            if (cumulativeRandomChance < randomValue && randomValue <= cumulativeIdleChance)
             {
                 // Select no target and idle
                 return null;
             }
             return null;
         }
+
+#if UNITY_EDITOR
+        private void OnDrawGizmos()
+        {
+            if (debugMode)
+            {
+                DrawGazeConeGizmo();
+            }
+        }
+
+        private void DrawGazeConeGizmo()
+        {
+            Vector3 origin = GetGazeOrigin();
+            float halfAngleRad = detectionAngle * 0.5f * Mathf.Deg2Rad;
+            float sinHalf = Mathf.Sin(halfAngleRad);
+            float cosHalf = Mathf.Cos(halfAngleRad);
+
+            // Draw 3D wireframe cone
+            Gizmos.color = new Color(1f, 0.92f, 0.016f, 0.4f);
+
+            // Draw rays from eye origin along the cone boundary
+            const int numRays = 8;
+            for (int i = 0; i < numRays; i++)
+            {
+                float phi = i * 2f * Mathf.PI / numRays;
+                Vector3 localDir = new Vector3(Mathf.Cos(phi) * sinHalf, Mathf.Sin(phi) * sinHalf, cosHalf);
+                Vector3 worldDir = transform.rotation * localDir;
+                Gizmos.DrawLine(origin, origin + worldDir * detectionRadius);
+            }
+
+            // Draw circular base at detectionRadius
+            const int numCircleSegments = 24;
+            Vector3 prevPoint = Vector3.zero;
+            for (int i = 0; i <= numCircleSegments; i++)
+            {
+                float phi = i * 2f * Mathf.PI / numCircleSegments;
+                Vector3 localDir = new Vector3(Mathf.Cos(phi) * sinHalf, Mathf.Sin(phi) * sinHalf, cosHalf);
+                Vector3 worldPoint = origin + transform.rotation * localDir * detectionRadius;
+
+                if (i > 0)
+                {
+                    Gizmos.DrawLine(prevPoint, worldPoint);
+                }
+                prevPoint = worldPoint;
+            }
+
+            // Draw planar visualization reflecting occlusions
+            DrawPlanarVisionGizmo(origin);
+
+            // Draw current target indicator in play mode
+            if (Application.isPlaying && currentTargetOfInterest != null && currentTargetOfInterest.lookAtTarget != null && currentTargetOfInterest.lookAtTarget.Target != null)
+            {
+                Gizmos.color = Color.cyan;
+                Vector3 targetPos = currentTargetOfInterest.lookAtTarget.Target.position;
+                Gizmos.DrawLine(origin, targetPos);
+                Gizmos.DrawWireSphere(targetPos, 0.2f);
+            }
+        }
+
+        private void DrawPlanarVisionGizmo(Vector3 origin)
+        {
+            Vector3 forward = Vector3.ProjectOnPlane(transform.forward, Vector3.up).normalized;
+            if (forward == Vector3.zero)
+            {
+                forward = transform.forward;
+            }
+
+            const int rayCount = 60;
+            float halfAngle = detectionAngle * 0.5f;
+            float stepAngle = detectionAngle / rayCount;
+
+            Vector3[] points = new Vector3[rayCount + 1];
+            bool[] hitObstacle = new bool[rayCount + 1];
+
+            for (int i = 0; i <= rayCount; i++)
+            {
+                float angle = -halfAngle + i * stepAngle;
+                Vector3 rayDir = Quaternion.AngleAxis(angle, Vector3.up) * forward;
+
+                if (occlusionLayers != 0 && Physics.Raycast(origin, rayDir, out RaycastHit hit, detectionRadius, occlusionLayers))
+                {
+                    if (!hit.collider.transform.IsChildOf(transform))
+                    {
+                        points[i] = hit.point;
+                        hitObstacle[i] = true;
+                        continue;
+                    }
+                }
+
+                points[i] = origin + rayDir * detectionRadius;
+                hitObstacle[i] = false;
+            }
+
+            // Build or update planar mesh for translucent fill
+            if (planarVisionMesh == null)
+            {
+                planarVisionMesh = new Mesh
+                {
+                    name = "AdaptiveGazePlanarMesh",
+                    hideFlags = HideFlags.HideAndDontSave
+                };
+            }
+
+            Vector3[] vertices = new Vector3[rayCount + 2];
+            vertices[0] = origin;
+            for (int i = 0; i <= rayCount; i++)
+            {
+                vertices[i + 1] = points[i];
+            }
+
+            int[] triangles = new int[rayCount * 6];
+            for (int i = 0; i < rayCount; i++)
+            {
+                int baseIdx = i * 6;
+                // Front face
+                triangles[baseIdx] = 0;
+                triangles[baseIdx + 1] = i + 1;
+                triangles[baseIdx + 2] = i + 2;
+                // Back face (so it renders from both top and bottom)
+                triangles[baseIdx + 3] = 0;
+                triangles[baseIdx + 4] = i + 2;
+                triangles[baseIdx + 5] = i + 1;
+            }
+
+            planarVisionMesh.Clear();
+            planarVisionMesh.vertices = vertices;
+            planarVisionMesh.triangles = triangles;
+            planarVisionMesh.RecalculateNormals();
+
+            Gizmos.color = new Color(0f, 1f, 0.4f, 0.15f);
+            Gizmos.DrawMesh(planarVisionMesh);
+
+            // Draw outer perimeter lines (green for open sight, red for obstacle hit, yellow for shadow transition)
+            for (int i = 0; i < rayCount; i++)
+            {
+                if (hitObstacle[i] && hitObstacle[i + 1])
+                {
+                    Gizmos.color = new Color(1f, 0.2f, 0.2f, 0.9f);
+                }
+                else if (!hitObstacle[i] && !hitObstacle[i + 1])
+                {
+                    Gizmos.color = new Color(0f, 1f, 0.5f, 0.8f);
+                }
+                else
+                {
+                    Gizmos.color = new Color(1f, 0.92f, 0.016f, 0.8f);
+                }
+
+                Gizmos.DrawLine(points[i], points[i + 1]);
+            }
+
+            // Draw side boundary rays
+            Gizmos.color = hitObstacle[0] ? new Color(1f, 0.2f, 0.2f, 0.8f) : new Color(0f, 1f, 0.5f, 0.8f);
+            Gizmos.DrawLine(origin, points[0]);
+
+            Gizmos.color = hitObstacle[rayCount] ? new Color(1f, 0.2f, 0.2f, 0.8f) : new Color(0f, 1f, 0.5f, 0.8f);
+            Gizmos.DrawLine(origin, points[rayCount]);
+
+            // Subtle interior rays
+            Gizmos.color = new Color(0f, 1f, 0.5f, 0.1f);
+            for (int i = 10; i < rayCount; i += 10)
+            {
+                Gizmos.DrawLine(origin, points[i]);
+            }
+        }
+
+        private void OnDestroy()
+        {
+            if (planarVisionMesh != null)
+            {
+                if (Application.isPlaying)
+                {
+                    Destroy(planarVisionMesh);
+                }
+                else
+                {
+                    DestroyImmediate(planarVisionMesh);
+                }
+            }
+        }
+#endif
     }
 }

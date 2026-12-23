@@ -41,12 +41,21 @@ namespace i5.VirtualAgents.AgentTasks
         /// <summary>
         /// The angular speed at which the agent should rotate (degrees per second)
         /// </summary>
-        public float AngularSpeed { get; protected set; } = 100f;
+        public float AngularSpeed { get; protected set; } = 110f;
 
         /// <summary>
         /// The angle difference (in degrees) at which the task is considered finished
         /// </summary>
         public float AngleThresholdDeg { get; set; } = 0.5f;
+
+        /// <summary>
+        /// Determines whether the agent should automatically stand up from a non-mobile chair before beginning rotation.
+        /// </summary>
+        public bool AutoStandUpIfSeated { get; set; } = true;
+
+        private bool isStandingUp;
+        private AgentSittingTask standUpTask;
+        private Coroutine rotateCoroutine;
 
         // Only used for serialization purposes
         public AgentRotationTask()
@@ -61,7 +70,20 @@ namespace i5.VirtualAgents.AgentTasks
         /// <param name="angularSpeed">Angular speed in degrees per second</param>
         public AgentRotationTask(GameObject target, float angularSpeed = 110f)
         {
-            TargetTransform = target.transform;
+            TargetTransform = target != null ? target.transform : null;
+            IsRotationByAngle = false;
+            AngularSpeed = angularSpeed;
+            TargetPosition = null;
+        }
+
+        /// <summary>
+        /// Create an AgentRotationTask using a target transform to turn towards, position will be evaluated when task is started
+        /// </summary>
+        /// <param name="target">Target transform of the rotation task</param>
+        /// <param name="angularSpeed">Angular speed in degrees per second</param>
+        public AgentRotationTask(Transform target, float angularSpeed = 110f)
+        {
+            TargetTransform = target;
             IsRotationByAngle = false;
             AngularSpeed = angularSpeed;
             TargetPosition = null;
@@ -112,33 +134,124 @@ namespace i5.VirtualAgents.AgentTasks
         public override void StartExecution(Agent agent)
         {
             base.StartExecution(agent);
+
+            if (AutoStandUpIfSeated && agent.CurrentChair != null && !agent.CurrentChair.CanMove)
+            {
+                isStandingUp = true;
+                standUpTask = new AgentSittingTask(agent.CurrentChair, SittingDirection.STANDUP);
+                standUpTask.Tick(agent);
+                return;
+            }
+
+            StartRotation();
+        }
+
+        private void StartRotation()
+        {
+            if (executingAgent == null)
+            {
+                return;
+            }
+
             // Calculate target rotation based on task parameters
             if (!IsRotationTowardsAngle && !IsRotationByAngle)
             {
+                if (TargetPosition == null && TargetTransform == null)
+                {
+                    Debug.LogWarning($"[AgentRotationTask] No valid rotation target assigned on agent {executingAgent.name}. Aborting task.");
+                    FinishTaskAsFailed();
+                    return;
+                }
+
                 Vector3 targetPos = TargetPosition ?? TargetTransform.position;
                 Vector3 newTargetPosition = new Vector3(targetPos.x, 0, targetPos.z);
-                Vector3 newAgentPosition = new Vector3(agent.transform.position.x, 0, agent.transform.position.z);
-                float angle = Vector3.SignedAngle(agent.transform.forward, newTargetPosition - newAgentPosition, Vector3.up);
-                TargetRotation = agent.transform.rotation * Quaternion.Euler(0, angle, 0);
+                Vector3 newAgentPosition = new Vector3(executingAgent.transform.position.x, 0, executingAgent.transform.position.z);
+                float angle = Vector3.SignedAngle(executingAgent.transform.forward, newTargetPosition - newAgentPosition, Vector3.up);
+                TargetRotation = executingAgent.transform.rotation * Quaternion.Euler(0, angle, 0);
             }
 
             if (IsRotationByAngle)
             {
-                TargetRotation = agent.transform.rotation * Quaternion.Euler(0, Angle, 0);
+                TargetRotation = executingAgent.transform.rotation * Quaternion.Euler(0, Angle, 0);
             }
 
             // Delegate execution to the AgentAnimationUpdater
-            if (agent.TryGetComponent(out AgentAnimationUpdater updater))
+            if (executingAgent.TryGetComponent(out AgentAnimationUpdater updater))
             {
                 // Pass FinishTask as an Action delegate so the task resolves when the Coroutine ends
-                agent.StartCoroutine(updater.RotateTowardsTarget(TargetRotation, AngularSpeed, AngleThresholdDeg, FinishTask));
+                rotateCoroutine = executingAgent.StartCoroutine(updater.RotateTowardsTarget(TargetRotation, AngularSpeed, AngleThresholdDeg, FinishTask));
             }
             else
             {
-                Debug.LogWarning("AgentAnimationUpdater missing. Snapping to target rotation instantly.");
-                agent.transform.rotation = TargetRotation;
+                Debug.LogWarning($"[AgentRotationTask] AgentAnimationUpdater missing on agent {executingAgent.name}. Snapping to target rotation instantly.");
+                executingAgent.transform.rotation = TargetRotation;
                 FinishTask();
             }
+        }
+
+        public override TaskState EvaluateTaskState()
+        {
+            if (isStandingUp)
+            {
+                TaskState standUpState = standUpTask.Tick(executingAgent);
+                if (standUpState == TaskState.Running)
+                {
+                    return TaskState.Running;
+                }
+
+                if (standUpState == TaskState.Failure || standUpState == TaskState.Aborted)
+                {
+                    Debug.LogWarning($"[AgentRotationTask] Automatic stand-up failed on agent {executingAgent.name}. Rotation task aborted.");
+                    FinishTaskAsFailed();
+                    return TaskState.Failure;
+                }
+
+                isStandingUp = false;
+                standUpTask = null;
+                StartRotation();
+                return State;
+            }
+
+            return base.EvaluateTaskState();
+        }
+
+        public override void StopExecution()
+        {
+            base.StopExecution();
+            if (rotateCoroutine != null && executingAgent != null)
+            {
+                executingAgent.StopCoroutine(rotateCoroutine);
+                rotateCoroutine = null;
+                if (executingAgent.TryGetComponent(out AgentAnimationUpdater updater))
+                {
+                    updater.StopRotation();
+                }
+            }
+        }
+
+        public override void Abort()
+        {
+            if (State != TaskState.Running && State != TaskState.Waiting)
+            {
+                return;
+            }
+
+            if (isStandingUp && standUpTask != null)
+            {
+                standUpTask.Abort();
+            }
+            isStandingUp = false;
+            standUpTask = null;
+
+            base.Abort();
+        }
+
+        public override void Reset()
+        {
+            base.Reset();
+            isStandingUp = false;
+            standUpTask = null;
+            rotateCoroutine = null;
         }
 
         public void Serialize(SerializationDataContainer serializer)

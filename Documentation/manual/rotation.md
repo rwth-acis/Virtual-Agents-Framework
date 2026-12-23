@@ -20,7 +20,7 @@ AgentRotationTask rotationTarget= new AgentRotationTask(waypoints[1].gameObject)
 AgentRotationTask rotationCoordinate= new AgentRotationTask(waypoints[2].position);
 
 // Rotate by a specific angle, by leaving the second parameter on its default
-AgentRotationTask rotationAngle1= new AgentRotationTask(90);
+AgentRotationTask rotationAngle1= new AgentRotationTask(45);
 
 // Change the rotation value of the agent to a specific angle
 AgentRotationTask rotationAngle2= new AgentRotationTask(90, false);

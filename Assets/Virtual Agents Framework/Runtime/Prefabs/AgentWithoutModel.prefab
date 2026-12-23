@@ -1201,7 +1201,7 @@ MonoBehaviour:
       y: 1
       z: 1
     m_MaintainPositionOffset: 0
-    m_MaintainRotationOffset: 1
+    m_MaintainRotationOffset: 0
 --- !u!1 &6366591362562935619
 GameObject:
   m_ObjectHideFlags: 0
@@ -1232,12 +1232,12 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 7942832833635756771}
+  - {fileID: 1431800264347431279}
   - {fileID: 1700170329982813235}
   - {fileID: 128985551231859547}
   - {fileID: 1104326176079854655}
-  - {fileID: 1431800264347431279}
   - {fileID: 4803157871810863022}
-  - {fileID: 7942832833635756771}
   m_Father: {fileID: 485173572849798641}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &6236198718674910226
@@ -1316,6 +1316,37 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1431800264347431279}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &6782973094500773312
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6375593651290769229}
+  m_Layer: 0
+  m_Name: Spine Aim_target
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6375593651290769229
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6782973094500773312}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7942832833635756771}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &6858730081192540208
 GameObject:
@@ -1895,7 +1926,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 6375593651290769229}
   m_Father: {fileID: 2911690318089215754}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &835526732854190115
@@ -1930,7 +1962,7 @@ MonoBehaviour:
     m_SourceObjects:
       m_Length: 1
       m_Item0:
-        transform: {fileID: 0}
+        transform: {fileID: 6375593651290769229}
         weight: 1
       m_Item1:
         transform: {fileID: 0}
@@ -1961,7 +1993,7 @@ MonoBehaviour:
     m_WorldUpType: 0
     m_WorldUpObject: {fileID: 0}
     m_WorldUpAxis: 2
-    m_MaintainOffset: 1
+    m_MaintainOffset: 0
     m_ConstrainedAxes:
       x: 1
       y: 1
@@ -2245,7 +2277,7 @@ PrefabInstance:
       value: AgentWithoutModel
       objectReference: {fileID: 0}
     - target: {fileID: 2021133116110439406, guid: 26f8cd740528f3b469c4f32fe28b8306, type: 3}
-      propertyPath: m_Materials.Array.data[0]
+      propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: fb4b7816a049cf244af9684f69d89b92, type: 2}
     - target: {fileID: 5866666021909216657, guid: 26f8cd740528f3b469c4f32fe28b8306, type: 3}
@@ -2345,6 +2377,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 26f8cd740528f3b469c4f32fe28b8306, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8651058445503294158}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 26f8cd740528f3b469c4f32fe28b8306, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4204260238702964467}
   m_SourcePrefab: {fileID: 100100000, guid: 26f8cd740528f3b469c4f32fe28b8306, type: 3}
 --- !u!1 &212402951927973884 stripped
 GameObject:
@@ -2419,6 +2454,13 @@ MonoBehaviour:
   <TwoBoneIKConstraintLeftLeg>k__BackingField: {fileID: 252009011583750856}
   <TwoBoneIKConstraintRightLeg>k__BackingField: {fileID: 2053953770899612931}
   <MultiAimConstraintSpine>k__BackingField: {fileID: 4214997435703686219}
+  defaultMaxHipDrop: 0.5
+  defaultMaxSpineWeight: 0.6
+  defaultGroundReachThreshold: 1.3
+  defaultMaxHipForwardShift: 0.25
+  defaultMaxHipBackwardShift: 0.15
+  defaultComfortableArmReach: 0.5
+  defaultMaxArcHeight: 0.12
 --- !u!114 &1372687343423552459
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2432,9 +2474,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_RigLayers:
-  - m_Rig: {fileID: 5593429887882419193}
-    m_Active: 1
   - m_Rig: {fileID: 6236198718674910226}
+    m_Active: 1
+  - m_Rig: {fileID: 5593429887882419193}
     m_Active: 1
   m_Effectors: []
 --- !u!114 &2054765473159481603
@@ -2450,7 +2492,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   OverwriteGazeTarget: {fileID: 0}
-  detectionRadius: 2.5
+  debugMode: 0
+  detectionRadius: 10
+  detectionAngle: 90
   maxNumberOfTargetsInRange: 50
   detectionIntervalWhenIdle: 3
   detectionIntervalWhenWalking: 0.5
@@ -2460,9 +2504,7 @@ MonoBehaviour:
   chanceRandomTarget: 0.05
   chanceIdleTarget: 0.25
   lookSpeed: 2
-  seeLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
+  seeCategories: []
   occlusionLayers:
     serializedVersion: 2
     m_Bits: 1
@@ -2489,6 +2531,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
@@ -2574,6 +2617,22 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &4204260238702964467
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 212402951927973884}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 600ff3911b75ade408172fdb8bfe3a70, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: i5.VirtualAgents.Runtime::i5.VirtualAgents.AdaptiveGazeTarget
+  gazeCategory: Default
+  importance: 1
+  canCurrentlyBeLookedAt: 1
+  targetObject: {fileID: 0}
 --- !u!4 &700674713753034054 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 26f8cd740528f3b469c4f32fe28b8306, type: 3}

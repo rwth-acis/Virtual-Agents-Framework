@@ -44,14 +44,14 @@ namespace InternalTools
             {
                 case 0:
                     TestRunnerApi api = RunAllTests(BuildTarget.StandaloneWindows);
-                    api.RegisterCallbacks(new RenameForReleaseTestCallbacks());
+                    api.RegisterCallbacks(new RenameForReleaseTestCallbacks(api));
                     break;
                 case 1:
                     UnityEngine.Debug.LogWarning("Preparation for release cancelled.");
                     return;
                 case 2:
                     TestRunnerApi api2 = RunAllTests();
-                    api2.RegisterCallbacks(new RenameForReleaseTestCallbacks());
+                    api2.RegisterCallbacks(new RenameForReleaseTestCallbacks(api2));
                     break;
             }
         }
@@ -84,8 +84,15 @@ namespace InternalTools
             }
         }
 
-        private class RenameForReleaseTestCallbacks : ICallbacks
+        private class RenameForReleaseTestCallbacks : IErrorCallbacks
         {
+            private readonly TestRunnerApi api;
+
+            public RenameForReleaseTestCallbacks(TestRunnerApi api)
+            {
+                this.api = api;
+            }
+
             public void RunStarted(ITestAdaptor testsToRun)
             {
                 Debug.Log("Running all scene validations...");
@@ -93,11 +100,27 @@ namespace InternalTools
 
             public void RunFinished(ITestResultAdaptor result)
             {
+                // Callbacks stay registered globally, so without this they would also react to later, unrelated test runs
+                api.UnregisterCallbacks(this);
                 Debug.Log($"Done with scene validation. Overall result: {result.TestStatus}");
                 if (result.TestStatus == TestStatus.Passed)
                 {
                     EditorCoroutineUtility.StartCoroutineOwnerless(AllTestsPassed());
                 }
+                else
+                {
+                    UnityEngine.Debug.LogWarning("Preparation for release cancelled.");
+                    EditorUtility.DisplayDialog($"Prepare For Release: Tests {result.TestStatus}",
+                        $"The test run finished with result \"{result.TestStatus}\" (failed: {result.FailCount}, skipped: {result.SkipCount}, inconclusive: {result.InconclusiveCount}). Preparation for release was cancelled. Check the console for details.",
+                        "OK");
+                }
+            }
+
+            // Invoked instead of RunFinished if the run couldn't be executed, e.g. because of a build error
+            public void OnError(string message)
+            {
+                api.UnregisterCallbacks(this);
+                Debug.LogError($"The test run could not be executed: {message}");
             }
 
             public void TestStarted(ITestAdaptor test)
@@ -190,16 +213,23 @@ namespace InternalTools
         public static void RunAllTestsFromMenu()
         {
             TestRunnerApi api = RunAllTests();
-            api.RegisterCallbacks(new Callbacks());
+            api.RegisterCallbacks(new Callbacks(api));
         }
         [MenuItem("Virtual Agents Framework/Tests/Run all tests in build")]
         public static void RunAllTestsFromMenuBuild()
         {
             TestRunnerApi api = RunAllTests(BuildTarget.StandaloneWindows);
-            api.RegisterCallbacks(new Callbacks());
+            api.RegisterCallbacks(new Callbacks(api));
         }
-        private class Callbacks : ICallbacks
+        private class Callbacks : IErrorCallbacks
         {
+            private readonly TestRunnerApi api;
+
+            public Callbacks(TestRunnerApi api)
+            {
+                this.api = api;
+            }
+
             public void RunStarted(ITestAdaptor testsToRun)
             {
                 Debug.Log("Running all scene validations...");
@@ -207,7 +237,16 @@ namespace InternalTools
 
             public void RunFinished(ITestResultAdaptor result)
             {
+                // Callbacks stay registered globally, so without this they would also react to later, unrelated test runs
+                api.UnregisterCallbacks(this);
                 Debug.Log($"Done with scene validation. Overall result: {result.TestStatus}");
+            }
+
+            // Invoked instead of RunFinished if the run couldn't be executed, e.g. because of a build error
+            public void OnError(string message)
+            {
+                api.UnregisterCallbacks(this);
+                Debug.LogError($"The test run could not be executed: {message}");
             }
 
             public void TestStarted(ITestAdaptor test)

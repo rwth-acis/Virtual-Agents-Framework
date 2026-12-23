@@ -121,12 +121,15 @@ namespace i5.VirtualAgents
                 yield break;
             }
 
+            // safe-guard against non-positive thresholds that could cause an infinite loop due to floating-point precision
+            float effectiveThreshold = Mathf.Max(threshold, 0.01f);
+
             // Determine target rotation direction for blending to the rotation animation in UpdateAnimatorParameters
             Vector3 cross = Vector3.Cross(transform.forward, targetRotation * Vector3.forward);
             rotationAnimationDirection = cross.y < 0 ? -1f : 1f;
             
             // Do the physical rotation according to speed
-            while (Quaternion.Angle(transform.rotation, targetRotation) > threshold)
+            while (Quaternion.Angle(transform.rotation, targetRotation) > effectiveThreshold)
             {
                 float step = speed * Time.deltaTime; // degrees to rotate this frame
                 transform.rotation = Quaternion.RotateTowards(transform.rotation, targetRotation, step);
@@ -141,6 +144,14 @@ namespace i5.VirtualAgents
 
             // Signal the task that the physical rotation is finished
             onComplete?.Invoke();
+        }
+
+        /// <summary>
+        /// Resets the rotation animation direction so the animator blends out of the rotation state.
+        /// </summary>
+        public void StopRotation()
+        {
+            rotationAnimationDirection = 0f;
         }
 
         private void Update()

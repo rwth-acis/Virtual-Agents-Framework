@@ -3,7 +3,9 @@
     "rootNamespace": "i5.VirtualAgents.Editor.Tests",
     "references": [
         "UnityEngine.TestRunner",
-        "UnityEditor.TestRunner"
+        "UnityEditor.TestRunner",
+        "i5.VirtualAgents.Runtime",
+        "i5.VirtualAgents.Editor"
     ],
     "includePlatforms": [
         "Editor"
