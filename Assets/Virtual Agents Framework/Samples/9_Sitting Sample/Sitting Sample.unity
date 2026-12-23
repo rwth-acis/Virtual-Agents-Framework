@@ -942,14 +942,6 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 8734292621688248755, guid: aae9508f98a9c0c4fa06405abd498617, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: 6212c0d5b1564e94c8526bb6a24993d4, type: 2}
-    - target: {fileID: 8871989421482043536, guid: aae9508f98a9c0c4fa06405abd498617, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: 6212c0d5b1564e94c8526bb6a24993d4, type: 2}
     - target: {fileID: 9106896588645506750, guid: aae9508f98a9c0c4fa06405abd498617, type: 3}
       propertyPath: distanceBetweenFeet
       value: 0.3
