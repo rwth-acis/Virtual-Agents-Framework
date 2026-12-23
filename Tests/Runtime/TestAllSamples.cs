@@ -100,6 +100,25 @@ namespace i5.VirtualAgents
             Time.timeScale = 1f;
         }
 
+        /// <summary>
+        /// Unloads the sample scene, so that its NavMesh and objects don't affect the tests that run afterwards
+        /// </summary>
+        [UnityTearDown]
+        public IEnumerator UnloadSampleScene()
+        {
+            // Unity can't unload the last scene, so an empty one takes its place. Scene names have to be unique
+            Scene emptyScene = SceneManager.CreateScene($"Empty Test Scene {System.Guid.NewGuid()}");
+            SceneManager.SetActiveScene(emptyScene);
+            for (int i = SceneManager.sceneCount - 1; i >= 0; i--)
+            {
+                Scene scene = SceneManager.GetSceneAt(i);
+                if (scene != emptyScene && scene.isLoaded)
+                {
+                    yield return SceneManager.UnloadSceneAsync(scene);
+                }
+            }
+        }
+
         private static GameObject FindControlledAgent<TController>(string sampleName) where TController : SampleScheduleController
         {
             var controller = Object.FindAnyObjectByType<TController>();
