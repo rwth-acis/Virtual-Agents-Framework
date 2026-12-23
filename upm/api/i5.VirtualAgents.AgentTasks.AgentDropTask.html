@@ -9,7 +9,7 @@
       <meta name="viewport" content="width=device-width">
       <meta name="title" content="Class AgentDropTask | Documentation of the Virtual Agents Framework ">
     
-    <meta name="description" content="Defines pick up tasks for picking up objects that are near to the agent Uses the NavMeshAgent component">
+    <meta name="description" content="Defines tasks for dropping one carried object or all objects carried by the agent.">
       <link rel="shortcut icon" href="../resources/Logos/Logo_whiteBg.svg">
       <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
       <link rel="stylesheet" href="../styles/docfx.css">
@@ -81,13 +81,12 @@
 
 
   <h1 id="i5_VirtualAgents_AgentTasks_AgentDropTask" data-uid="i5.VirtualAgents.AgentTasks.AgentDropTask" class="text-break">Class AgentDropTask</h1>
-  <div class="markdown level0 summary"><p>Defines pick up tasks for picking up objects that are near to the agent
-Uses the NavMeshAgent component</p>
+  <div class="markdown level0 summary"><p>Defines tasks for dropping one carried object or all objects carried by the agent.</p>
 </div>
   <div class="markdown level0 conceptual"></div>
   <div class="inheritance">
     <h5>Inheritance</h5>
-    <div class="level0"><span class="xref">object</span></div>
+    <div class="level0"><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
     <div class="level1"><a class="xref" href="i5.VirtualAgents.BaseTask.html">BaseTask</a></div>
     <div class="level2"><a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBaseTask.html">AgentBaseTask</a></div>
     <div class="level3"><span class="xref">AgentDropTask</span></div>
@@ -107,7 +106,13 @@ Uses the NavMeshAgent component</p>
       <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBaseTask.html#i5_VirtualAgents_AgentTasks_AgentBaseTask_OnTaskFinished">AgentBaseTask.OnTaskFinished</a>
     </div>
     <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBaseTask.html#i5_VirtualAgents_AgentTasks_AgentBaseTask_OnTaskAborted">AgentBaseTask.OnTaskAborted</a>
+    </div>
+    <div>
       <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBaseTask.html#i5_VirtualAgents_AgentTasks_AgentBaseTask_CanStart">AgentBaseTask.CanStart</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBaseTask.html#i5_VirtualAgents_AgentTasks_AgentBaseTask_HasFailedOrAbortedDependency">AgentBaseTask.HasFailedOrAbortedDependency</a>
     </div>
     <div>
       <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBaseTask.html#i5_VirtualAgents_AgentTasks_AgentBaseTask_IsFinished">AgentBaseTask.IsFinished</a>
@@ -122,10 +127,22 @@ Uses the NavMeshAgent component</p>
       <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBaseTask.html#i5_VirtualAgents_AgentTasks_AgentBaseTask_WaitFor_i5_VirtualAgents_AgentTasks_AgentBaseTask___">AgentBaseTask.WaitFor(params AgentBaseTask[])</a>
     </div>
     <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBaseTask.html#i5_VirtualAgents_AgentTasks_AgentBaseTask_NotifyTaskAborted">AgentBaseTask.NotifyTaskAborted()</a>
+    </div>
+    <div>
       <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBaseTask.html#i5_VirtualAgents_AgentTasks_AgentBaseTask_Abort">AgentBaseTask.Abort()</a>
     </div>
     <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBaseTask.html#i5_VirtualAgents_AgentTasks_AgentBaseTask_Reset">AgentBaseTask.Reset()</a>
+    </div>
+    <div>
       <a class="xref" href="i5.VirtualAgents.BaseTask.html#i5_VirtualAgents_BaseTask_State">BaseTask.State</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.BaseTask.html#i5_VirtualAgents_BaseTask_executingAgent">BaseTask.executingAgent</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.BaseTask.html#i5_VirtualAgents_BaseTask_description">BaseTask.description</a>
     </div>
     <div>
       <a class="xref" href="i5.VirtualAgents.BaseTask.html#i5_VirtualAgents_BaseTask_OnTaskStarted">BaseTask.OnTaskStarted</a>
@@ -148,17 +165,43 @@ Uses the NavMeshAgent component</p>
     <div>
       <a class="xref" href="i5.VirtualAgents.BaseTask.html#i5_VirtualAgents_BaseTask_Tick_i5_VirtualAgents_Agent_">BaseTask.Tick(Agent)</a>
     </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
   </div>
-  <h6><strong>Namespace</strong>: <span class="xref">i5</span>.<a class="xref" href="i5.VirtualAgents.html">VirtualAgents</a>.<a class="xref" href="i5.VirtualAgents.AgentTasks.html">AgentTasks</a></h6>
-  <h6><strong>Assembly</strong>: cs.temp.dll.dll</h6>
+  <h6><strong>Namespace</strong>: <a class="xref" href="i5.html">i5</a>.<a class="xref" href="i5.VirtualAgents.html">VirtualAgents</a>.<a class="xref" href="i5.VirtualAgents.AgentTasks.html">AgentTasks</a></h6>
+  <h6><strong>Assembly</strong>: .dll</h6>
   <h5 id="i5_VirtualAgents_AgentTasks_AgentDropTask_syntax">Syntax</h5>
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">public class AgentDropTask : AgentBaseTask, IAgentTask, ITask, ISerializable</code></pre>
   </div>
   <h3 id="constructors">Constructors
 </h3>
-
-
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentDropTask__ctor.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentDropTask.%23ctor%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentDropTask.cs/#L17">View Source</a>
+  </span>
   <a id="i5_VirtualAgents_AgentTasks_AgentDropTask__ctor_" data-uid="i5.VirtualAgents.AgentTasks.AgentDropTask.#ctor*"></a>
   <h4 id="i5_VirtualAgents_AgentTasks_AgentDropTask__ctor" data-uid="i5.VirtualAgents.AgentTasks.AgentDropTask.#ctor">AgentDropTask()</h4>
   <div class="markdown level1 summary"></div>
@@ -167,12 +210,17 @@ Uses the NavMeshAgent component</p>
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">public AgentDropTask()</code></pre>
   </div>
-
-
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentDropTask__ctor_UnityEngine_GameObject_.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentDropTask.%23ctor(UnityEngine.GameObject)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentDropTask.cs/#L26">View Source</a>
+  </span>
   <a id="i5_VirtualAgents_AgentTasks_AgentDropTask__ctor_" data-uid="i5.VirtualAgents.AgentTasks.AgentDropTask.#ctor*"></a>
-  <h4 id="i5_VirtualAgents_AgentTasks_AgentDropTask__ctor_GameObject_" data-uid="i5.VirtualAgents.AgentTasks.AgentDropTask.#ctor(GameObject)">AgentDropTask(GameObject)</h4>
-  <div class="markdown level1 summary"><p>Create an AgentDropTask using the object that is currently carried and should be dropped,
-if no object is given, the agent will drop all objects that are currently carried</p>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentDropTask__ctor_UnityEngine_GameObject_" data-uid="i5.VirtualAgents.AgentTasks.AgentDropTask.#ctor(UnityEngine.GameObject)">AgentDropTask(GameObject)</h4>
+  <div class="markdown level1 summary"><p>Creates an AgentDropTask using the object that should be dropped.
+If no object is given, the agent drops all objects that it is carrying.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
@@ -190,20 +238,26 @@ if no object is given, the agent will drop all objects that are currently carrie
     </thead>
     <tbody>
       <tr>
-        <td><span class="xref">GameObject</span></td>
+        <td><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/gameobject">GameObject</a></td>
         <td><span class="parametername">dropObject</span></td>
-        <td><p>The object that the agent should drop</p>
+        <td><p>The object that the agent should drop. If null, all carried objects are dropped.</p>
 </td>
       </tr>
     </tbody>
   </table>
   <h3 id="properties">Properties
 </h3>
-
-
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentDropTask_DropObject.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentDropTask.DropObject%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentDropTask.cs/#L15">View Source</a>
+  </span>
   <a id="i5_VirtualAgents_AgentTasks_AgentDropTask_DropObject_" data-uid="i5.VirtualAgents.AgentTasks.AgentDropTask.DropObject*"></a>
   <h4 id="i5_VirtualAgents_AgentTasks_AgentDropTask_DropObject" data-uid="i5.VirtualAgents.AgentTasks.AgentDropTask.DropObject">DropObject</h4>
-  <div class="markdown level1 summary"><p>Object that should be picked up</p>
+  <div class="markdown level1 summary"><p>The specific object that should be dropped. If this is null, all objects
+carried by the agent are dropped.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
@@ -220,18 +274,24 @@ if no object is given, the agent will drop all objects that are currently carrie
     </thead>
     <tbody>
       <tr>
-        <td><span class="xref">GameObject</span></td>
+        <td><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/gameobject">GameObject</a></td>
         <td></td>
       </tr>
     </tbody>
   </table>
   <h3 id="methods">Methods
 </h3>
-
-
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentDropTask_Deserialize_i5_VirtualAgents_AgentTasks_SerializationDataContainer_.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentDropTask.Deserialize(i5.VirtualAgents.AgentTasks.SerializationDataContainer)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentDropTask.cs/#L96">View Source</a>
+  </span>
   <a id="i5_VirtualAgents_AgentTasks_AgentDropTask_Deserialize_" data-uid="i5.VirtualAgents.AgentTasks.AgentDropTask.Deserialize*"></a>
   <h4 id="i5_VirtualAgents_AgentTasks_AgentDropTask_Deserialize_i5_VirtualAgents_AgentTasks_SerializationDataContainer_" data-uid="i5.VirtualAgents.AgentTasks.AgentDropTask.Deserialize(i5.VirtualAgents.AgentTasks.SerializationDataContainer)">Deserialize(SerializationDataContainer)</h4>
-  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 summary"><p>Deserializes the task to be used in the Behaviour Tree Editor</p>
+</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
@@ -254,11 +314,17 @@ if no object is given, the agent will drop all objects that are currently carrie
       </tr>
     </tbody>
   </table>
-
-
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentDropTask_Serialize_i5_VirtualAgents_AgentTasks_SerializationDataContainer_.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentDropTask.Serialize(i5.VirtualAgents.AgentTasks.SerializationDataContainer)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentDropTask.cs/#L91">View Source</a>
+  </span>
   <a id="i5_VirtualAgents_AgentTasks_AgentDropTask_Serialize_" data-uid="i5.VirtualAgents.AgentTasks.AgentDropTask.Serialize*"></a>
   <h4 id="i5_VirtualAgents_AgentTasks_AgentDropTask_Serialize_i5_VirtualAgents_AgentTasks_SerializationDataContainer_" data-uid="i5.VirtualAgents.AgentTasks.AgentDropTask.Serialize(i5.VirtualAgents.AgentTasks.SerializationDataContainer)">Serialize(SerializationDataContainer)</h4>
-  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 summary"><p>Serializes the task to be used in the Behaviour Tree Editor</p>
+</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
@@ -281,8 +347,13 @@ if no object is given, the agent will drop all objects that are currently carrie
       </tr>
     </tbody>
   </table>
-
-
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentDropTask_StartExecution_i5_VirtualAgents_Agent_.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentDropTask.StartExecution(i5.VirtualAgents.Agent)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentDropTask.cs/#L35">View Source</a>
+  </span>
   <a id="i5_VirtualAgents_AgentTasks_AgentDropTask_StartExecution_" data-uid="i5.VirtualAgents.AgentTasks.AgentDropTask.StartExecution*"></a>
   <h4 id="i5_VirtualAgents_AgentTasks_AgentDropTask_StartExecution_i5_VirtualAgents_Agent_" data-uid="i5.VirtualAgents.AgentTasks.AgentDropTask.StartExecution(i5.VirtualAgents.Agent)">StartExecution(Agent)</h4>
   <div class="markdown level1 summary"><p>Starts the drop task</p>
@@ -330,6 +401,12 @@ if no object is given, the agent will drop all objects that are currently carrie
             <div class="sideaffix">
               <div class="contribution">
                 <ul class="nav">
+                  <li>
+                    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentDropTask.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentDropTask%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" class="contribution-link">Edit this page</a>
+                  </li>
+                  <li>
+                    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentDropTask.cs/#L9" class="contribution-link">View Source</a>
+                  </li>
                 </ul>
               </div>
               <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">

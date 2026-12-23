@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+
+  <head>
+    <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+      <title>Interaction | Documentation of the Virtual Agents Framework </title>
+      <meta name="viewport" content="width=device-width">
+      <meta name="title" content="Interaction | Documentation of the Virtual Agents Framework ">
+    
+    
+      <link rel="shortcut icon" href="../resources/Logos/Logo_whiteBg.svg">
+      <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
+      <link rel="stylesheet" href="../styles/docfx.css">
+      <link rel="stylesheet" href="../styles/main.css">
+      <meta property="docfx:navrel" content="../toc.html">
+      <meta property="docfx:tocrel" content="toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+
+              <a class="navbar-brand" href="../index.html">
+                <img id="logo" class="svg" src="../resources/Logos/Logo_whiteBg.svg" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first=First data-prev=Previous data-next=Next data-last=Last></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="">
+<h1 id="interaction">Interaction</h1>
+
+<p>The framework allows agents to interact with environment objects (like wall-mounted buttons, computer screens, plants, or light switches) in the background. This is handled using the <a class="xref" href="../api/i5.VirtualAgents.Interactable.html">Interactable</a> component and the <a class="xref" href="../api/i5.VirtualAgents.AgentTasks.AgentInteractionTask.html">AgentInteractionTask</a>.</p>
+<p>The interaction task uses <code>AnimatorOverrideController</code> to dynamically swap the interaction animation clip at runtime without requiring any modifications to the agent's main Animator Controller.</p>
+<hr>
+<h2 id="the-interactable-component">The <code>Interactable</code> Component</h2>
+<p>The easiest way to define an interactive object in the scene is by adding the <strong>Interactable</strong> component to it.</p>
+<h3 id="parameters">Parameters:</h3>
+<ol>
+<li><strong>Interaction Target</strong>: The precise <code>Transform</code> that the agent's hand or head should target during the interaction (defaults to the object itself if left empty).</li>
+<li><strong>Interaction Clip</strong>: The <code>AnimationClip</code> to play (e.g., button pressing, typing, looking/gazing).</li>
+<li><strong>Layer Name</strong>: The Animator controller layer to play the animation on (typically <code>&quot;Right Arm&quot;</code>, <code>&quot;Left Arm&quot;</code>, or <code>&quot;Head&quot;</code>).</li>
+<li><strong>IK Mode</strong>:
+<ul>
+<li><code>None</code>: Play the animation clip without any IK targeting.</li>
+<li><code>Reach</code>: Smoothly move the agent's hand to touch the <code>Interaction Target</code> and return. Supports multi-constraint full-body IK (spine bending, hip crouching/leaning, leg pinning, and arc clearance) or lightweight arm-only IK.</li>
+<li><code>LookAt</code>: Align/aim the body part (using <code>AimAt</code> or adaptive gaze) to point at the target.</li>
+</ul>
+</li>
+<li><strong>Use Body IK</strong>: When using <code>Reach</code> mode, controls whether to engage full-body IK (spine bending, hip drop/counterbalance, leg pinning). Enabled by default. When unchecked, only the arm constraint is used.</li>
+<li><strong>Override Body IK</strong>: Optionally override default arc clearance height (<code>Custom Arc Height</code>) or spine aim weight (<code>Custom Spine Weight</code>) for confined or obstacle-dense spaces.</li>
+<li><strong>Duration</strong>: The total time of the interaction in seconds.</li>
+<li><strong>Animation Speed</strong>: The speed of the reaching/touching transitions.</li>
+<li><strong>Approach Position</strong>: Optional <code>Transform</code> where the agent should stand when navigating to the interactable via <a class="xref" href="../api/i5.VirtualAgents.ScheduleBasedExecution.TaskActions.html#i5_VirtualAgents_ScheduleBasedExecution_TaskActions_GoToAndInteract_">GoToAndInteract</a>.</li>
+<li><strong>On Interaction Started / Contact / Ended</strong>: UnityEvents triggered when the agent begins, reaches peak contact, or finishes the interaction (useful for activating screens, playing sounds, turning on lights, etc.).</li>
+</ol>
+<hr>
+<h2 id="usage">Usage</h2>
+<p>You can trigger interactions in code either by passing the <code>Interactable</code> component directly, or by passing explicit parameters. Use <a class="xref" href="../api/i5.VirtualAgents.ScheduleBasedExecution.TaskActions.html#i5_VirtualAgents_ScheduleBasedExecution_TaskActions_GoToAndInteract_">GoToAndInteract</a> to have the agent walk to the interactable (or its <code>ApproachPosition</code>), rotate towards it, and interact, or <a class="xref" href="../api/i5.VirtualAgents.ScheduleBasedExecution.TaskActions.html#i5_VirtualAgents_ScheduleBasedExecution_TaskActions_Interact_">Interact</a> if the agent is already in position.</p>
+<h3 id="1-using-the-interactable-component-recommended">1. Using the <code>Interactable</code> Component (Recommended)</h3>
+<p>Add the <a class="xref" href="../api/i5.VirtualAgents.Interactable.html">Interactable</a> component to your scene object, configure it in the Inspector, and trigger it via <a class="xref" href="../api/i5.VirtualAgents.ScheduleBasedExecution.TaskActions.html">TaskActions</a>:</p>
+<pre><code class="lang-csharp">using i5.VirtualAgents;
+using i5.VirtualAgents.ScheduleBasedExecution;
+using UnityEngine;
+
+public class InteractionTrigger : MonoBehaviour
+{
+    [SerializeField] private ScheduleBasedTaskSystem taskSystem;
+    [SerializeField] private Interactable buttonInteractable;
+
+    private void Start()
+    {
+        // Agent walks to the button (or its ApproachPosition), turns towards it, and interacts with it
+        taskSystem.Tasks.GoToAndInteract(buttonInteractable);
+
+        // Or interact directly if the agent is already in reach:
+        // taskSystem.Tasks.Interact(buttonInteractable);
+    }
+}
+</code></pre>
+<h3 id="2-using-explicit-parameters">2. Using Explicit Parameters</h3>
+<p>You can also construct the task programmatically using custom animations and targets without an <code>Interactable</code> component:</p>
+<pre><code class="lang-csharp">AnimationClip buttonPressClip; // Reference to your animation clip
+GameObject screenObject;      // Screen target to point/look at
+
+// Schedule using TaskActions:
+taskSystem.Tasks.Interact(buttonPressClip, screenObject, InteractionIKMode.Reach, &quot;Right Arm&quot;, duration: 3.0f);
+
+// Or walk to the target, rotate towards it, and then interact:
+taskSystem.Tasks.GoToAndInteract(buttonPressClip, screenObject, InteractionIKMode.Reach, &quot;Right Arm&quot;, duration: 3.0f);
+</code></pre>
+<hr>
+<h2 id="how-it-works-dynamic-animations">How It Works (Dynamic Animations)</h2>
+<p>To avoid modifying the Animator Controller for every new animation clip, <a class="xref" href="../api/i5.VirtualAgents.AgentTasks.AgentInteractionTask.html">AgentInteractionTask</a> uses Unity's <strong><code>AnimatorOverrideController</code></strong>:</p>
+<ol>
+<li>At runtime, the task wraps the agent's runtime controller in an override controller.</li>
+<li>It overrides the default placeholder clip assigned to the target layer (e.g., <code>&quot;LeftPlaceholder&quot;</code> for the Left Arm layer, <code>&quot;RightPlaceholder&quot;</code> for the Right Arm layer, etc.) with the custom <code>InteractionClip</code> provided by the task or the <code>Interactable</code> component.</li>
+<li>It blends into the state via <code>animator.CrossFadeInFixedTime(StateName, 0.25f, layerIndex)</code> (deferring if the layer is currently in transition).</li>
+<li>When the task finishes or gets aborted, it automatically blends back into <code>Idle</code> using <code>CrossFade</code> while maintaining other concurrent layer animations.</li>
+</ol>
+<hr>
+<h2 id="trying-the-framework-playground-sample">Trying the Framework Playground Sample</h2>
+<p>To explore interactions and other framework features in action, import the <strong>Framework Playground</strong> sample from Unity's Package Manager (<code>Window &gt; Package Manager &gt; Virtual Agents Framework &gt; Samples</code>) and open <code>FrameworkPlayground.unity</code>.</p>
+<p>The sample is set up as a beginner-friendly interactive playground:</p>
+<ol>
+<li><strong>Multi-Step Introduction &amp; Full Sequence</strong>: Press Play to step through a guided 4-step introduction that automatically reveals the <strong>Action Playground</strong> and <strong>Task Queue</strong> as they are introduced, and click <strong>Run Full Sequence</strong> in the top bar to watch an agent press buttons, pick up a watering can, water a plant, sit at a desk, and use a keyboard and screen.</li>
+<li><strong>Action Playground &amp; Live Code Hints</strong>: Switch between the <code>Interact &amp; Sit</code>, <code>Move &amp; Items</code>, and <code>Gaze &amp; Queues</code> tabs, control execution with <code>Pause</code>, <code>Abort</code>, and <code>Clear</code>, and inspect the corresponding <a class="xref" href="../api/i5.VirtualAgents.ScheduleBasedExecution.TaskActions.html">TaskActions</a> C# snippet as you click.</li>
+<li><strong>Live Task Queue</strong>: Monitor active and queued tasks across every Animator layer (including nested <a class="xref" href="../api/i5.VirtualAgents.TaskBundle.html">TaskBundle</a> hierarchies) on the right panel.</li>
+<li><strong>Interactive Controls</strong>: Left-click the ground to send the active agent to any NavMesh position, press <code>Space</code> to switch agents, and right-drag/scroll/use <code>WASD</code> to orbit, zoom, and pan the camera.</li>
+</ol>
+
+</article>
+          </div>
+
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="contribution">
+                <ul class="nav">
+                  <li>
+                    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Documentation/manual/interaction.md/#L1" class="contribution-link">Edit this page</a>
+                  </li>
+                </ul>
+              </div>
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In this article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+      Documentation of the Virtual Agents Framework
+      
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="text/javascript" src="../styles/docfx.vendor.min.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+  </body>
+</html>

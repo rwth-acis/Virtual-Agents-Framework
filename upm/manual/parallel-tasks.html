@@ -107,14 +107,15 @@ A task can, e.g., wait for another task but it can also wait for a specific cond
 <p>Apart from this general purpose start-condition, the <a class="xref" href="../api/i5.VirtualAgents.AgentTasks.AgentBaseTask.html">AgentBaseTask</a> also implements a dependency system where tasks can automatically wait for each other.
 If task <code>a</code> depends on the completion of task <code>b</code> and both inherit from <a class="xref" href="../api/i5.VirtualAgents.AgentTasks.AgentBaseTask.html">AgentBaseTask</a>, call <code>a.WaitFor(b)</code>.
 Internally, <a class="xref" href="../api/i5.VirtualAgents.AgentTasks.AgentBaseTask.html#i5_VirtualAgents_AgentTasks_AgentBaseTask_WaitFor_">WaitFor</a> creates a pre-condition for task <code>a</code>.
-The <a class="xref" href="../api/i5.VirtualAgents.AgentTasks.IAgentTask.html#i5_VirtualAgents_AgentTasks_IAgentTask_CanStart_">CanStart</a> property of <code>a</code> will only become <code>true</code>, once <code>b</code> has finished its execution, indicated by its <a class="xref" href="../api/i5.VirtualAgents.AgentTasks.AgentBaseTask.html#i5_VirtualAgents_AgentTasks_AgentBaseTask_IsFinished">IsFinished</a> property.</p>
+The <a class="xref" href="../api/i5.VirtualAgents.AgentTasks.IAgentTask.html#i5_VirtualAgents_AgentTasks_IAgentTask_CanStart_">CanStart</a> property of <code>a</code> will only become <code>true</code> once <code>b</code> has finished successfully (<code>TaskState.Success</code>).
+If a prerequisite task fails (<code>TaskState.Failure</code>) or is aborted (<code>TaskState.Aborted</code>), any queued task depending on it (as well as tasks transitively depending on those) is automatically cancelled (aborted and removed from its queue), while independent queued tasks continue to execute.</p>
 <p>If task <code>a</code> depends on multiple tasks <code>b</code> and <code>c</code>, they can quickly be defined in <a class="xref" href="../api/i5.VirtualAgents.AgentTasks.AgentBaseTask.html#i5_VirtualAgents_AgentTasks_AgentBaseTask_WaitFor_">WaitFor</a> by listing all depending tasks as <code>a.WaitFor(b, c)</code>.</p>
 <h2 id="example-scenes">Example Scenes</h2>
 <p>The framework contains two example scenes for parallel tasks: One of them demonstrates the independent execution of parallel tasks.
 Here, the agent is assigned a series of walking tasks on its base layer and a combination of waiting and waving tasks on its left arm layer, as well as a head-shaking animation for the head.
 The tasks are just executed but do not contain any synchronization.
 In contract to this, the synchronization sample contains the same task sequence but here, the second waving animation will wait for the head shaking animation to complete.
-Both samples contain a TasksSampleController which demonstrates how to schedule the tasks and how to set the dependencies.</p>
+The samples contain <code>IndependentTasksSampleController</code> and <code>SynchronizedTasksSampleController</code>, respectively, which demonstrate how to schedule the tasks and how to set the dependencies.</p>
 
 </article>
           </div>
@@ -124,7 +125,7 @@ Both samples contain a TasksSampleController which demonstrates how to schedule 
               <div class="contribution">
                 <ul class="nav">
                   <li>
-                    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/master/Documentation/manual/parallel-tasks.md/#L1" class="contribution-link">Edit this page</a>
+                    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Documentation/manual/parallel-tasks.md/#L1" class="contribution-link">Edit this page</a>
                   </li>
                 </ul>
               </div>

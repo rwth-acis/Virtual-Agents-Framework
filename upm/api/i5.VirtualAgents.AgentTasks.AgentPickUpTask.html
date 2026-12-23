@@ -9,7 +9,7 @@
       <meta name="viewport" content="width=device-width">
       <meta name="title" content="Class AgentPickUpTask | Documentation of the Virtual Agents Framework ">
     
-    <meta name="description" content="Defines pick up tasks for picking up objects that are near to the agent Uses the NavMeshAgent component">
+    <meta name="description" content="Defines pick up tasks for picking up objects that are near to the agent. Utilizes full-body inverse kinematics (IK) animations with adaptive ground crouching, spine bending, and leg pinning.">
       <link rel="shortcut icon" href="../resources/Logos/Logo_whiteBg.svg">
       <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
       <link rel="stylesheet" href="../styles/docfx.css">
@@ -81,16 +81,17 @@
 
 
   <h1 id="i5_VirtualAgents_AgentTasks_AgentPickUpTask" data-uid="i5.VirtualAgents.AgentTasks.AgentPickUpTask" class="text-break">Class AgentPickUpTask</h1>
-  <div class="markdown level0 summary"><p>Defines pick up tasks for picking up objects that are near to the agent
-Uses the NavMeshAgent component</p>
+  <div class="markdown level0 summary"><p>Defines pick up tasks for picking up objects that are near to the agent.
+Utilizes full-body inverse kinematics (IK) animations with adaptive ground crouching, spine bending, and leg pinning.</p>
 </div>
   <div class="markdown level0 conceptual"></div>
   <div class="inheritance">
     <h5>Inheritance</h5>
-    <div class="level0"><span class="xref">object</span></div>
+    <div class="level0"><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
     <div class="level1"><a class="xref" href="i5.VirtualAgents.BaseTask.html">BaseTask</a></div>
     <div class="level2"><a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBaseTask.html">AgentBaseTask</a></div>
-    <div class="level3"><span class="xref">AgentPickUpTask</span></div>
+    <div class="level3"><a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.html">AgentBodyIKTask</a></div>
+    <div class="level4"><span class="xref">AgentPickUpTask</span></div>
   </div>
   <div class="implements">
     <h5>Implements</h5>
@@ -101,13 +102,202 @@ Uses the NavMeshAgent component</p>
   <div class="inheritedMembers">
     <h5>Inherited Members</h5>
     <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.html#i5_VirtualAgents_AgentTasks_AgentBodyIKTask_MovementReleaseDistance">AgentBodyIKTask.MovementReleaseDistance</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.html#i5_VirtualAgents_AgentTasks_AgentBodyIKTask_MovementReleaseAngle">AgentBodyIKTask.MovementReleaseAngle</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.html#i5_VirtualAgents_AgentTasks_AgentBodyIKTask_ReachAngleFullDegrees">AgentBodyIKTask.ReachAngleFullDegrees</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.html#i5_VirtualAgents_AgentTasks_AgentBodyIKTask_ReachAngleZeroDegrees">AgentBodyIKTask.ReachAngleZeroDegrees</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.html#i5_VirtualAgents_AgentTasks_AgentBodyIKTask_ReachAngleFadeSpeed">AgentBodyIKTask.ReachAngleFadeSpeed</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.html#i5_VirtualAgents_AgentTasks_AgentBodyIKTask_MovementReleaseDuration">AgentBodyIKTask.MovementReleaseDuration</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.html#i5_VirtualAgents_AgentTasks_AgentBodyIKTask_AnimationSpeed">AgentBodyIKTask.AnimationSpeed</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.html#i5_VirtualAgents_AgentTasks_AgentBodyIKTask_animationSpeed">AgentBodyIKTask.animationSpeed</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.html#i5_VirtualAgents_AgentTasks_AgentBodyIKTask_ProximityThreshold">AgentBodyIKTask.ProximityThreshold</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.html#i5_VirtualAgents_AgentTasks_AgentBodyIKTask_MaxHipDrop">AgentBodyIKTask.MaxHipDrop</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.html#i5_VirtualAgents_AgentTasks_AgentBodyIKTask_MaxSpineWeight">AgentBodyIKTask.MaxSpineWeight</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.html#i5_VirtualAgents_AgentTasks_AgentBodyIKTask_GroundReachThreshold">AgentBodyIKTask.GroundReachThreshold</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.html#i5_VirtualAgents_AgentTasks_AgentBodyIKTask_MaxHipForwardShift">AgentBodyIKTask.MaxHipForwardShift</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.html#i5_VirtualAgents_AgentTasks_AgentBodyIKTask_MaxHipBackwardShift">AgentBodyIKTask.MaxHipBackwardShift</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.html#i5_VirtualAgents_AgentTasks_AgentBodyIKTask_ComfortableArmReach">AgentBodyIKTask.ComfortableArmReach</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.html#i5_VirtualAgents_AgentTasks_AgentBodyIKTask_MaxArcHeight">AgentBodyIKTask.MaxArcHeight</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.html#i5_VirtualAgents_AgentTasks_AgentBodyIKTask_IsFrozenAtPeak">AgentBodyIKTask.IsFrozenAtPeak</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.html#i5_VirtualAgents_AgentTasks_AgentBodyIKTask_FreezeAtPeak">AgentBodyIKTask.FreezeAtPeak</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.html#i5_VirtualAgents_AgentTasks_AgentBodyIKTask_HasCustomIKLimits">AgentBodyIKTask.HasCustomIKLimits</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.html#i5_VirtualAgents_AgentTasks_AgentBodyIKTask_meshSockets">AgentBodyIKTask.meshSockets</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.html#i5_VirtualAgents_AgentTasks_AgentBodyIKTask_armConstraint">AgentBodyIKTask.armConstraint</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.html#i5_VirtualAgents_AgentTasks_AgentBodyIKTask_leftLegIK">AgentBodyIKTask.leftLegIK</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.html#i5_VirtualAgents_AgentTasks_AgentBodyIKTask_rightLegIK">AgentBodyIKTask.rightLegIK</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.html#i5_VirtualAgents_AgentTasks_AgentBodyIKTask_hipConstraint">AgentBodyIKTask.hipConstraint</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.html#i5_VirtualAgents_AgentTasks_AgentBodyIKTask_spineConstraint">AgentBodyIKTask.spineConstraint</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.html#i5_VirtualAgents_AgentTasks_AgentBodyIKTask_hipIKTarget">AgentBodyIKTask.hipIKTarget</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.html#i5_VirtualAgents_AgentTasks_AgentBodyIKTask_spineAimTarget">AgentBodyIKTask.spineAimTarget</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.html#i5_VirtualAgents_AgentTasks_AgentBodyIKTask_initialHipPos">AgentBodyIKTask.initialHipPos</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.html#i5_VirtualAgents_AgentTasks_AgentBodyIKTask_initialHipRot">AgentBodyIKTask.initialHipRot</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.html#i5_VirtualAgents_AgentTasks_AgentBodyIKTask_isInitialHipPoseSaved">AgentBodyIKTask.isInitialHipPoseSaved</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.html#i5_VirtualAgents_AgentTasks_AgentBodyIKTask_isSitting">AgentBodyIKTask.isSitting</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.html#i5_VirtualAgents_AgentTasks_AgentBodyIKTask_initialHipWeight">AgentBodyIKTask.initialHipWeight</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.html#i5_VirtualAgents_AgentTasks_AgentBodyIKTask_initialLeftLegWeight">AgentBodyIKTask.initialLeftLegWeight</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.html#i5_VirtualAgents_AgentTasks_AgentBodyIKTask_initialRightLegWeight">AgentBodyIKTask.initialRightLegWeight</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.html#i5_VirtualAgents_AgentTasks_AgentBodyIKTask_leftFootPinnedPos">AgentBodyIKTask.leftFootPinnedPos</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.html#i5_VirtualAgents_AgentTasks_AgentBodyIKTask_leftFootPinnedRot">AgentBodyIKTask.leftFootPinnedRot</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.html#i5_VirtualAgents_AgentTasks_AgentBodyIKTask_rightFootPinnedPos">AgentBodyIKTask.rightFootPinnedPos</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.html#i5_VirtualAgents_AgentTasks_AgentBodyIKTask_rightFootPinnedRot">AgentBodyIKTask.rightFootPinnedRot</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.html#i5_VirtualAgents_AgentTasks_AgentBodyIKTask_activeIKCoroutine">AgentBodyIKTask.activeIKCoroutine</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.html#i5_VirtualAgents_AgentTasks_AgentBodyIKTask_LegsAndHipsReleased">AgentBodyIKTask.LegsAndHipsReleased</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.html#i5_VirtualAgents_AgentTasks_AgentBodyIKTask_ReachAngleFactor">AgentBodyIKTask.ReachAngleFactor</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.html#i5_VirtualAgents_AgentTasks_AgentBodyIKTask_SetupBodyRig_i5_VirtualAgents_Agent_i5_VirtualAgents_MeshSockets_SocketId_UnityEngine_Animations_Rigging_TwoBoneIKConstraint__">AgentBodyIKTask.SetupBodyRig(Agent, MeshSockets.SocketId, out TwoBoneIKConstraint)</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.html#i5_VirtualAgents_AgentTasks_AgentBodyIKTask_BeginBodyIKTracking_i5_VirtualAgents_Agent_">AgentBodyIKTask.BeginBodyIKTracking(Agent)</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.html#i5_VirtualAgents_AgentTasks_AgentBodyIKTask_CalculateReachAngleFactor_UnityEngine_Vector3_UnityEngine_Vector3_UnityEngine_Vector3_">AgentBodyIKTask.CalculateReachAngleFactor(Vector3, Vector3, Vector3)</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.html#i5_VirtualAgents_AgentTasks_AgentBodyIKTask_HasMovedFromStart_UnityEngine_Vector3_UnityEngine_Quaternion_UnityEngine_Vector3_UnityEngine_Quaternion_">AgentBodyIKTask.HasMovedFromStart(Vector3, Quaternion, Vector3, Quaternion)</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.html#i5_VirtualAgents_AgentTasks_AgentBodyIKTask_UpdateReachAngleFactor_i5_VirtualAgents_Agent_UnityEngine_Vector3_">AgentBodyIKTask.UpdateReachAngleFactor(Agent, Vector3)</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.html#i5_VirtualAgents_AgentTasks_AgentBodyIKTask_WriteHipTarget_UnityEngine_Vector3_">AgentBodyIKTask.WriteHipTarget(Vector3)</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.html#i5_VirtualAgents_AgentTasks_AgentBodyIKTask_ApplyPeakBodyWeights_UnityEngine_Vector3_System_Single_System_Single_">AgentBodyIKTask.ApplyPeakBodyWeights(Vector3, float, float)</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.html#i5_VirtualAgents_AgentTasks_AgentBodyIKTask_UpdateArmIKHint_i5_VirtualAgents_Agent_">AgentBodyIKTask.UpdateArmIKHint(Agent)</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.html#i5_VirtualAgents_AgentTasks_AgentBodyIKTask_PinLegs_i5_VirtualAgents_Agent_">AgentBodyIKTask.PinLegs(Agent)</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.html#i5_VirtualAgents_AgentTasks_AgentBodyIKTask_ApplyMeshSocketsDefaults_i5_VirtualAgents_MeshSockets_">AgentBodyIKTask.ApplyMeshSocketsDefaults(MeshSockets)</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.html#i5_VirtualAgents_AgentTasks_AgentBodyIKTask_CalculateBodyIKFactors_UnityEngine_Vector3_UnityEngine_Vector3_UnityEngine_Vector3__System_Single__System_Single__">AgentBodyIKTask.CalculateBodyIKFactors(Vector3, Vector3, out Vector3, out float, out float)</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.html#i5_VirtualAgents_AgentTasks_AgentBodyIKTask_CalculateBodyIKFactors_UnityEngine_Vector3_UnityEngine_Vector3_System_Single_System_Single_System_Single_System_Single_System_Single_System_Single_System_Boolean_System_Single_UnityEngine_Vector3__System_Single__System_Single__">AgentBodyIKTask.CalculateBodyIKFactors(Vector3, Vector3, float, float, float, float, float, float, bool, float, out Vector3, out float, out float)</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.html#i5_VirtualAgents_AgentTasks_AgentBodyIKTask_CalculatePickupHandRotation_UnityEngine_Vector3_UnityEngine_Vector3_UnityEngine_Quaternion_">AgentBodyIKTask.CalculatePickupHandRotation(Vector3, Vector3, Quaternion)</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.html#i5_VirtualAgents_AgentTasks_AgentBodyIKTask_CalculateArcOffset_System_Single_System_Single_">AgentBodyIKTask.CalculateArcOffset(float, float)</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.html#i5_VirtualAgents_AgentTasks_AgentBodyIKTask_UpdateBodyConstraints_UnityEngine_Vector3_System_Single_System_Single_System_Single_">AgentBodyIKTask.UpdateBodyConstraints(Vector3, float, float, float)</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.html#i5_VirtualAgents_AgentTasks_AgentBodyIKTask_FreezeAtPeakRoutine_i5_VirtualAgents_Agent_System_Func_UnityEngine_Vector3__System_Func_UnityEngine_Quaternion__System_Func_UnityEngine_Vector3__System_Func_System_Boolean__System_Single_">AgentBodyIKTask.FreezeAtPeakRoutine(Agent, Func&lt;Vector3&gt;, Func&lt;Quaternion&gt;, Func&lt;Vector3&gt;, Func&lt;bool&gt;, float)</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.html#i5_VirtualAgents_AgentTasks_AgentBodyIKTask_RetractBodyIKRoutine_System_Single_">AgentBodyIKTask.RetractBodyIKRoutine(float)</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.html#i5_VirtualAgents_AgentTasks_AgentBodyIKTask_ResetConstraintWeights">AgentBodyIKTask.ResetConstraintWeights()</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.html#i5_VirtualAgents_AgentTasks_AgentBodyIKTask_SerializeBodyIK_i5_VirtualAgents_AgentTasks_SerializationDataContainer_">AgentBodyIKTask.SerializeBodyIK(SerializationDataContainer)</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.html#i5_VirtualAgents_AgentTasks_AgentBodyIKTask_DeserializeBodyIK_i5_VirtualAgents_AgentTasks_SerializationDataContainer_">AgentBodyIKTask.DeserializeBodyIK(SerializationDataContainer)</a>
+    </div>
+    <div>
       <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBaseTask.html#i5_VirtualAgents_AgentTasks_AgentBaseTask_DependsOnTasks">AgentBaseTask.DependsOnTasks</a>
     </div>
     <div>
       <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBaseTask.html#i5_VirtualAgents_AgentTasks_AgentBaseTask_OnTaskFinished">AgentBaseTask.OnTaskFinished</a>
     </div>
     <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBaseTask.html#i5_VirtualAgents_AgentTasks_AgentBaseTask_OnTaskAborted">AgentBaseTask.OnTaskAborted</a>
+    </div>
+    <div>
       <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBaseTask.html#i5_VirtualAgents_AgentTasks_AgentBaseTask_CanStart">AgentBaseTask.CanStart</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBaseTask.html#i5_VirtualAgents_AgentTasks_AgentBaseTask_HasFailedOrAbortedDependency">AgentBaseTask.HasFailedOrAbortedDependency</a>
     </div>
     <div>
       <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBaseTask.html#i5_VirtualAgents_AgentTasks_AgentBaseTask_IsFinished">AgentBaseTask.IsFinished</a>
@@ -122,19 +312,25 @@ Uses the NavMeshAgent component</p>
       <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBaseTask.html#i5_VirtualAgents_AgentTasks_AgentBaseTask_WaitFor_i5_VirtualAgents_AgentTasks_AgentBaseTask___">AgentBaseTask.WaitFor(params AgentBaseTask[])</a>
     </div>
     <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBaseTask.html#i5_VirtualAgents_AgentTasks_AgentBaseTask_NotifyTaskAborted">AgentBaseTask.NotifyTaskAborted()</a>
+    </div>
+    <div>
       <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBaseTask.html#i5_VirtualAgents_AgentTasks_AgentBaseTask_Abort">AgentBaseTask.Abort()</a>
     </div>
     <div>
       <a class="xref" href="i5.VirtualAgents.BaseTask.html#i5_VirtualAgents_BaseTask_State">BaseTask.State</a>
     </div>
     <div>
+      <a class="xref" href="i5.VirtualAgents.BaseTask.html#i5_VirtualAgents_BaseTask_executingAgent">BaseTask.executingAgent</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.BaseTask.html#i5_VirtualAgents_BaseTask_description">BaseTask.description</a>
+    </div>
+    <div>
       <a class="xref" href="i5.VirtualAgents.BaseTask.html#i5_VirtualAgents_BaseTask_OnTaskStarted">BaseTask.OnTaskStarted</a>
     </div>
     <div>
       <a class="xref" href="i5.VirtualAgents.BaseTask.html#i5_VirtualAgents_BaseTask_EvaluateTaskState">BaseTask.EvaluateTaskState()</a>
-    </div>
-    <div>
-      <a class="xref" href="i5.VirtualAgents.BaseTask.html#i5_VirtualAgents_BaseTask_StopExecution">BaseTask.StopExecution()</a>
     </div>
     <div>
       <a class="xref" href="i5.VirtualAgents.BaseTask.html#i5_VirtualAgents_BaseTask_StopAsFailed">BaseTask.StopAsFailed()</a>
@@ -148,17 +344,43 @@ Uses the NavMeshAgent component</p>
     <div>
       <a class="xref" href="i5.VirtualAgents.BaseTask.html#i5_VirtualAgents_BaseTask_Tick_i5_VirtualAgents_Agent_">BaseTask.Tick(Agent)</a>
     </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
   </div>
-  <h6><strong>Namespace</strong>: <span class="xref">i5</span>.<a class="xref" href="i5.VirtualAgents.html">VirtualAgents</a>.<a class="xref" href="i5.VirtualAgents.AgentTasks.html">AgentTasks</a></h6>
-  <h6><strong>Assembly</strong>: cs.temp.dll.dll</h6>
+  <h6><strong>Namespace</strong>: <a class="xref" href="i5.html">i5</a>.<a class="xref" href="i5.VirtualAgents.html">VirtualAgents</a>.<a class="xref" href="i5.VirtualAgents.AgentTasks.html">AgentTasks</a></h6>
+  <h6><strong>Assembly</strong>: .dll</h6>
   <h5 id="i5_VirtualAgents_AgentTasks_AgentPickUpTask_syntax">Syntax</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public class AgentPickUpTask : AgentBaseTask, IAgentTask, ITask, ISerializable</code></pre>
+    <pre><code class="lang-csharp hljs">public class AgentPickUpTask : AgentBodyIKTask, IAgentTask, ITask, ISerializable</code></pre>
   </div>
   <h3 id="constructors">Constructors
 </h3>
-
-
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentPickUpTask__ctor.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentPickUpTask.%23ctor%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentPickUpTask.cs/#L52">View Source</a>
+  </span>
   <a id="i5_VirtualAgents_AgentTasks_AgentPickUpTask__ctor_" data-uid="i5.VirtualAgents.AgentTasks.AgentPickUpTask.#ctor*"></a>
   <h4 id="i5_VirtualAgents_AgentTasks_AgentPickUpTask__ctor" data-uid="i5.VirtualAgents.AgentTasks.AgentPickUpTask.#ctor">AgentPickUpTask()</h4>
   <div class="markdown level1 summary"></div>
@@ -167,16 +389,21 @@ Uses the NavMeshAgent component</p>
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">public AgentPickUpTask()</code></pre>
   </div>
-
-
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentPickUpTask__ctor_UnityEngine_GameObject_i5_VirtualAgents_MeshSockets_SocketId_System_Single_System_Single_System_Nullable_System_Single__System_Nullable_System_Single__System_Nullable_System_Single__System_Nullable_System_Single__System_Nullable_System_Single__System_Nullable_System_Single__System_Nullable_System_Single__.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentPickUpTask.%23ctor(UnityEngine.GameObject%2Ci5.VirtualAgents.MeshSockets.SocketId%2CSystem.Single%2CSystem.Single%2CSystem.Nullable%7BSystem.Single%7D%2CSystem.Nullable%7BSystem.Single%7D%2CSystem.Nullable%7BSystem.Single%7D%2CSystem.Nullable%7BSystem.Single%7D%2CSystem.Nullable%7BSystem.Single%7D%2CSystem.Nullable%7BSystem.Single%7D%2CSystem.Nullable%7BSystem.Single%7D)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentPickUpTask.cs/#L70">View Source</a>
+  </span>
   <a id="i5_VirtualAgents_AgentTasks_AgentPickUpTask__ctor_" data-uid="i5.VirtualAgents.AgentTasks.AgentPickUpTask.#ctor*"></a>
-  <h4 id="i5_VirtualAgents_AgentTasks_AgentPickUpTask__ctor_GameObject_SocketId_" data-uid="i5.VirtualAgents.AgentTasks.AgentPickUpTask.#ctor(GameObject,SocketId)">AgentPickUpTask(GameObject, SocketId)</h4>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentPickUpTask__ctor_UnityEngine_GameObject_i5_VirtualAgents_MeshSockets_SocketId_System_Single_System_Single_System_Nullable_System_Single__System_Nullable_System_Single__System_Nullable_System_Single__System_Nullable_System_Single__System_Nullable_System_Single__System_Nullable_System_Single__System_Nullable_System_Single__" data-uid="i5.VirtualAgents.AgentTasks.AgentPickUpTask.#ctor(UnityEngine.GameObject,i5.VirtualAgents.MeshSockets.SocketId,System.Single,System.Single,System.Nullable{System.Single},System.Nullable{System.Single},System.Nullable{System.Single},System.Nullable{System.Single},System.Nullable{System.Single},System.Nullable{System.Single},System.Nullable{System.Single})">AgentPickUpTask(GameObject, SocketId, float, float, float?, float?, float?, float?, float?, float?, float?)</h4>
   <div class="markdown level1 summary"><p>Create an AgentPickUpTask using the object that should be picked up</p>
 </div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public AgentPickUpTask(GameObject pickupObject, SocketId socketId = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public AgentPickUpTask(GameObject pickupObject, MeshSockets.SocketId socketId = SocketId.RightHand, float minDistanceForPickup = 1, float animationSpeed = 2, float? maxHipDrop = null, float? maxSpineWeight = null, float? groundReachThreshold = null, float? maxHipForwardShift = null, float? maxHipBackwardShift = null, float? comfortableArmReach = null, float? maxArcHeight = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -189,23 +416,145 @@ Uses the NavMeshAgent component</p>
     </thead>
     <tbody>
       <tr>
-        <td><span class="xref">GameObject</span></td>
+        <td><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/gameobject">GameObject</a></td>
         <td><span class="parametername">pickupObject</span></td>
         <td><p>The object that the agent should pick up</p>
 </td>
       </tr>
       <tr>
-        <td><span class="xref">SocketId</span></td>
+        <td><a class="xref" href="i5.VirtualAgents.MeshSockets.html">MeshSockets</a>.<a class="xref" href="i5.VirtualAgents.MeshSockets.SocketId.html">SocketId</a></td>
         <td><span class="parametername">socketId</span></td>
         <td><p>Agent socket that the object should be attached to, standard is the right Hand</p>
 </td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></td>
+        <td><span class="parametername">minDistanceForPickup</span></td>
+        <td><p>Minimum distance of the agent to the target so that the target can be picked up</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></td>
+        <td><span class="parametername">animationSpeed</span></td>
+        <td><p>Speed of IK animations</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>?</td>
+        <td><span class="parametername">maxHipDrop</span></td>
+        <td><p>Maximum distance in meters the hips can drop to reach low targets</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>?</td>
+        <td><span class="parametername">maxSpineWeight</span></td>
+        <td><p>Maximum weight of the spine aim constraint when bending</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>?</td>
+        <td><span class="parametername">groundReachThreshold</span></td>
+        <td><p>Height threshold above ground below which body adjustment begins</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>?</td>
+        <td><span class="parametername">maxHipForwardShift</span></td>
+        <td><p>Maximum distance in meters the hips can shift horizontally forward towards distant targets</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>?</td>
+        <td><span class="parametername">maxHipBackwardShift</span></td>
+        <td><p>Maximum distance in meters the hips can shift backward (counterbalance) for close, low targets</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>?</td>
+        <td><span class="parametername">comfortableArmReach</span></td>
+        <td><p>Horizontal distance from the agent within which the arm can reach without requiring torso leaning</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>?</td>
+        <td><span class="parametername">maxArcHeight</span></td>
+        <td><p>Maximum vertical elevation of the reach trajectory arc for horizontal clearance</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="fields">Fields
+</h3>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentPickUpTask_PickupRangeTolerance.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentPickUpTask.PickupRangeTolerance%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentPickUpTask.cs/#L16">View Source</a>
+  </span>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentPickUpTask_PickupRangeTolerance" data-uid="i5.VirtualAgents.AgentTasks.AgentPickUpTask.PickupRangeTolerance">PickupRangeTolerance</h4>
+  <div class="markdown level1 summary"><p>Additional distance in meters by which an item may have moved away during the reach before the pickup fails.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public const float PickupRangeTolerance = 0.25</code></pre>
+  </div>
+  <h5 class="fieldValue">Field Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></td>
+        <td></td>
       </tr>
     </tbody>
   </table>
   <h3 id="properties">Properties
 </h3>
-
-
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentPickUpTask_MinDistanceForPickup.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentPickUpTask.MinDistanceForPickup%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentPickUpTask.cs/#L23">View Source</a>
+  </span>
+  <a id="i5_VirtualAgents_AgentTasks_AgentPickUpTask_MinDistanceForPickup_" data-uid="i5.VirtualAgents.AgentTasks.AgentPickUpTask.MinDistanceForPickup*"></a>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentPickUpTask_MinDistanceForPickup" data-uid="i5.VirtualAgents.AgentTasks.AgentPickUpTask.MinDistanceForPickup">MinDistanceForPickup</h4>
+  <div class="markdown level1 summary"><p>Minimum distance of the agent to the target so that the target can be picked up</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float MinDistanceForPickup { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentPickUpTask_PickupObject.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentPickUpTask.PickupObject%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentPickUpTask.cs/#L41">View Source</a>
+  </span>
   <a id="i5_VirtualAgents_AgentTasks_AgentPickUpTask_PickupObject_" data-uid="i5.VirtualAgents.AgentTasks.AgentPickUpTask.PickupObject*"></a>
   <h4 id="i5_VirtualAgents_AgentTasks_AgentPickUpTask_PickupObject" data-uid="i5.VirtualAgents.AgentTasks.AgentPickUpTask.PickupObject">PickupObject</h4>
   <div class="markdown level1 summary"><p>Object that should be picked up</p>
@@ -225,21 +574,26 @@ Uses the NavMeshAgent component</p>
     </thead>
     <tbody>
       <tr>
-        <td><span class="xref">GameObject</span></td>
+        <td><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/gameobject">GameObject</a></td>
         <td></td>
       </tr>
     </tbody>
   </table>
-
-
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentPickUpTask_SocketId.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentPickUpTask.SocketId%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentPickUpTask.cs/#L46">View Source</a>
+  </span>
   <a id="i5_VirtualAgents_AgentTasks_AgentPickUpTask_SocketId_" data-uid="i5.VirtualAgents.AgentTasks.AgentPickUpTask.SocketId*"></a>
   <h4 id="i5_VirtualAgents_AgentTasks_AgentPickUpTask_SocketId" data-uid="i5.VirtualAgents.AgentTasks.AgentPickUpTask.SocketId">SocketId</h4>
-  <div class="markdown level1 summary"><p>Agents socket that the object should attached to</p>
+  <div class="markdown level1 summary"><p>Agent socket that the object should be attached to</p>
 </div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public SocketId SocketId { get; protected set; }</code></pre>
+    <pre><code class="lang-csharp hljs">public MeshSockets.SocketId SocketId { get; protected set; }</code></pre>
   </div>
   <h5 class="propertyValue">Property Value</h5>
   <table class="table table-bordered table-condensed">
@@ -251,22 +605,59 @@ Uses the NavMeshAgent component</p>
     </thead>
     <tbody>
       <tr>
-        <td><span class="xref">SocketId</span></td>
+        <td><a class="xref" href="i5.VirtualAgents.MeshSockets.html">MeshSockets</a>.<a class="xref" href="i5.VirtualAgents.MeshSockets.SocketId.html">SocketId</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentPickUpTask_minDistanceForPickup.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentPickUpTask.minDistanceForPickup%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentPickUpTask.cs/#L32">View Source</a>
+  </span>
+  <a id="i5_VirtualAgents_AgentTasks_AgentPickUpTask_minDistanceForPickup_" data-uid="i5.VirtualAgents.AgentTasks.AgentPickUpTask.minDistanceForPickup*"></a>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentPickUpTask_minDistanceForPickup" data-uid="i5.VirtualAgents.AgentTasks.AgentPickUpTask.minDistanceForPickup">minDistanceForPickup</h4>
+  <div class="markdown level1 summary"><p>Minimum distance of the agent to the target (backwards-compatible alias)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float minDistanceForPickup { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></td>
         <td></td>
       </tr>
     </tbody>
   </table>
   <h3 id="methods">Methods
 </h3>
-
-
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentPickUpTask_Deserialize_i5_VirtualAgents_AgentTasks_SerializationDataContainer_.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentPickUpTask.Deserialize(i5.VirtualAgents.AgentTasks.SerializationDataContainer)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentPickUpTask.cs/#L332">View Source</a>
+  </span>
   <a id="i5_VirtualAgents_AgentTasks_AgentPickUpTask_Deserialize_" data-uid="i5.VirtualAgents.AgentTasks.AgentPickUpTask.Deserialize*"></a>
   <h4 id="i5_VirtualAgents_AgentTasks_AgentPickUpTask_Deserialize_i5_VirtualAgents_AgentTasks_SerializationDataContainer_" data-uid="i5.VirtualAgents.AgentTasks.AgentPickUpTask.Deserialize(i5.VirtualAgents.AgentTasks.SerializationDataContainer)">Deserialize(SerializationDataContainer)</h4>
-  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 summary"><p>Deserializes the task to be used in the Behaviour Tree Editor</p>
+</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public void Deserialize(SerializationDataContainer serializer)</code></pre>
+    <pre><code class="lang-csharp hljs">public override void Deserialize(SerializationDataContainer serializer)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -285,58 +676,19 @@ Uses the NavMeshAgent component</p>
       </tr>
     </tbody>
   </table>
-
-
-  <a id="i5_VirtualAgents_AgentTasks_AgentPickUpTask_IKWeightIncrease_" data-uid="i5.VirtualAgents.AgentTasks.AgentPickUpTask.IKWeightIncrease*"></a>
-  <h4 id="i5_VirtualAgents_AgentTasks_AgentPickUpTask_IKWeightIncrease_i5_VirtualAgents_Agent_i5_VirtualAgents_Item_" data-uid="i5.VirtualAgents.AgentTasks.AgentPickUpTask.IKWeightIncrease(i5.VirtualAgents.Agent,i5.VirtualAgents.Item)">IKWeightIncrease(Agent, Item)</h4>
-  <div class="markdown level1 summary"></div>
-  <div class="markdown level1 conceptual"></div>
-  <h5 class="declaration">Declaration</h5>
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public IEnumerator IKWeightIncrease(Agent agent, Item item)</code></pre>
-  </div>
-  <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="i5.VirtualAgents.Agent.html">Agent</a></td>
-        <td><span class="parametername">agent</span></td>
-        <td></td>
-      </tr>
-      <tr>
-        <td><a class="xref" href="i5.VirtualAgents.Item.html">Item</a></td>
-        <td><span class="parametername">item</span></td>
-        <td></td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 class="returns">Returns</h5>
-  <table class="table table-bordered table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="xref">IEnumerator</span></td>
-        <td></td>
-      </tr>
-    </tbody>
-  </table>
-
-
+  <h5 class="overrides">Overrides</h5>
+  <div><a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.html#i5_VirtualAgents_AgentTasks_AgentBodyIKTask_Deserialize_i5_VirtualAgents_AgentTasks_SerializationDataContainer_">AgentBodyIKTask.Deserialize(SerializationDataContainer)</a></div>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentPickUpTask_PickUpObject_i5_VirtualAgents_Agent_i5_VirtualAgents_Item_.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentPickUpTask.PickUpObject(i5.VirtualAgents.Agent%2Ci5.VirtualAgents.Item)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentPickUpTask.cs/#L293">View Source</a>
+  </span>
   <a id="i5_VirtualAgents_AgentTasks_AgentPickUpTask_PickUpObject_" data-uid="i5.VirtualAgents.AgentTasks.AgentPickUpTask.PickUpObject*"></a>
   <h4 id="i5_VirtualAgents_AgentTasks_AgentPickUpTask_PickUpObject_i5_VirtualAgents_Agent_i5_VirtualAgents_Item_" data-uid="i5.VirtualAgents.AgentTasks.AgentPickUpTask.PickUpObject(i5.VirtualAgents.Agent,i5.VirtualAgents.Item)">PickUpObject(Agent, Item)</h4>
-  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 summary"><p>Attaches the object to the agent's mesh socket.</p>
+</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
@@ -355,24 +707,50 @@ Uses the NavMeshAgent component</p>
       <tr>
         <td><a class="xref" href="i5.VirtualAgents.Agent.html">Agent</a></td>
         <td><span class="parametername">agent</span></td>
-        <td></td>
+        <td><p>The agent executing the pickup.</p>
+</td>
       </tr>
       <tr>
         <td><a class="xref" href="i5.VirtualAgents.Item.html">Item</a></td>
         <td><span class="parametername">item</span></td>
-        <td></td>
+        <td><p>The item to attach.</p>
+</td>
       </tr>
     </tbody>
   </table>
-
-
-  <a id="i5_VirtualAgents_AgentTasks_AgentPickUpTask_Serialize_" data-uid="i5.VirtualAgents.AgentTasks.AgentPickUpTask.Serialize*"></a>
-  <h4 id="i5_VirtualAgents_AgentTasks_AgentPickUpTask_Serialize_i5_VirtualAgents_AgentTasks_SerializationDataContainer_" data-uid="i5.VirtualAgents.AgentTasks.AgentPickUpTask.Serialize(i5.VirtualAgents.AgentTasks.SerializationDataContainer)">Serialize(SerializationDataContainer)</h4>
-  <div class="markdown level1 summary"></div>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentPickUpTask_Reset.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentPickUpTask.Reset%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentPickUpTask.cs/#L316">View Source</a>
+  </span>
+  <a id="i5_VirtualAgents_AgentTasks_AgentPickUpTask_Reset_" data-uid="i5.VirtualAgents.AgentTasks.AgentPickUpTask.Reset*"></a>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentPickUpTask_Reset" data-uid="i5.VirtualAgents.AgentTasks.AgentPickUpTask.Reset">Reset()</h4>
+  <div class="markdown level1 summary"><p>Resets the task to be started again</p>
+</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public void Serialize(SerializationDataContainer serializer)</code></pre>
+    <pre><code class="lang-csharp hljs">public override void Reset()</code></pre>
+  </div>
+  <h5 class="overrides">Overrides</h5>
+  <div><a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBaseTask.html#i5_VirtualAgents_AgentTasks_AgentBaseTask_Reset">AgentBaseTask.Reset()</a></div>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentPickUpTask_Serialize_i5_VirtualAgents_AgentTasks_SerializationDataContainer_.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentPickUpTask.Serialize(i5.VirtualAgents.AgentTasks.SerializationDataContainer)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentPickUpTask.cs/#L324">View Source</a>
+  </span>
+  <a id="i5_VirtualAgents_AgentTasks_AgentPickUpTask_Serialize_" data-uid="i5.VirtualAgents.AgentTasks.AgentPickUpTask.Serialize*"></a>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentPickUpTask_Serialize_i5_VirtualAgents_AgentTasks_SerializationDataContainer_" data-uid="i5.VirtualAgents.AgentTasks.AgentPickUpTask.Serialize(i5.VirtualAgents.AgentTasks.SerializationDataContainer)">Serialize(SerializationDataContainer)</h4>
+  <div class="markdown level1 summary"><p>Serializes the task to be used in the Behaviour Tree Editor</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override void Serialize(SerializationDataContainer serializer)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -391,8 +769,15 @@ Uses the NavMeshAgent component</p>
       </tr>
     </tbody>
   </table>
-
-
+  <h5 class="overrides">Overrides</h5>
+  <div><a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.html#i5_VirtualAgents_AgentTasks_AgentBodyIKTask_Serialize_i5_VirtualAgents_AgentTasks_SerializationDataContainer_">AgentBodyIKTask.Serialize(SerializationDataContainer)</a></div>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentPickUpTask_StartExecution_i5_VirtualAgents_Agent_.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentPickUpTask.StartExecution(i5.VirtualAgents.Agent)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentPickUpTask.cs/#L93">View Source</a>
+  </span>
   <a id="i5_VirtualAgents_AgentTasks_AgentPickUpTask_StartExecution_" data-uid="i5.VirtualAgents.AgentTasks.AgentPickUpTask.StartExecution*"></a>
   <h4 id="i5_VirtualAgents_AgentTasks_AgentPickUpTask_StartExecution_i5_VirtualAgents_Agent_" data-uid="i5.VirtualAgents.AgentTasks.AgentPickUpTask.StartExecution(i5.VirtualAgents.Agent)">StartExecution(Agent)</h4>
   <div class="markdown level1 summary"><p>Starts the pickUp task</p>
@@ -415,13 +800,31 @@ Uses the NavMeshAgent component</p>
       <tr>
         <td><a class="xref" href="i5.VirtualAgents.Agent.html">Agent</a></td>
         <td><span class="parametername">agent</span></td>
-        <td><p>The agent which should execute the pickUP task</p>
+        <td><p>The agent which should execute the pickUp task</p>
 </td>
       </tr>
     </tbody>
   </table>
   <h5 class="overrides">Overrides</h5>
   <div><a class="xref" href="i5.VirtualAgents.BaseTask.html#i5_VirtualAgents_BaseTask_StartExecution_i5_VirtualAgents_Agent_">BaseTask.StartExecution(Agent)</a></div>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentPickUpTask_StopExecution.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentPickUpTask.StopExecution%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentPickUpTask.cs/#L302">View Source</a>
+  </span>
+  <a id="i5_VirtualAgents_AgentTasks_AgentPickUpTask_StopExecution_" data-uid="i5.VirtualAgents.AgentTasks.AgentPickUpTask.StopExecution*"></a>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentPickUpTask_StopExecution" data-uid="i5.VirtualAgents.AgentTasks.AgentPickUpTask.StopExecution">StopExecution()</h4>
+  <div class="markdown level1 summary"><p>Stops execution of the task, cancelling any active IK routines and resetting weights.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override void StopExecution()</code></pre>
+  </div>
+  <h5 class="overrides">Overrides</h5>
+  <div><a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.html#i5_VirtualAgents_AgentTasks_AgentBodyIKTask_StopExecution">AgentBodyIKTask.StopExecution()</a></div>
   <h3 id="implements">Implements</h3>
   <div>
       <a class="xref" href="i5.VirtualAgents.AgentTasks.IAgentTask.html">IAgentTask</a>
@@ -440,6 +843,12 @@ Uses the NavMeshAgent component</p>
             <div class="sideaffix">
               <div class="contribution">
                 <ul class="nav">
+                  <li>
+                    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentPickUpTask.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentPickUpTask%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" class="contribution-link">Edit this page</a>
+                  </li>
+                  <li>
+                    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentPickUpTask.cs/#L13" class="contribution-link">View Source</a>
+                  </li>
                 </ul>
               </div>
               <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">

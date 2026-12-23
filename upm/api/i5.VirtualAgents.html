@@ -107,10 +107,16 @@ responding to task execution statuses and changing one's state accordingly</p>
       <section></section>
       <h4><a class="xref" href="i5.VirtualAgents.BaseTask.html">BaseTask</a></h4>
       <section></section>
+      <h4><a class="xref" href="i5.VirtualAgents.Chair.html">Chair</a></h4>
+      <section><p>Represents a chair item with seated and standing alignment points.</p>
+</section>
       <h4><a class="xref" href="i5.VirtualAgents.HeadPreset.html">HeadPreset</a></h4>
       <section></section>
       <h4><a class="xref" href="i5.VirtualAgents.HumanBone.html">HumanBone</a></h4>
       <section></section>
+      <h4><a class="xref" href="i5.VirtualAgents.Interactable.html">Interactable</a></h4>
+      <section><p>Represents an object in the scene that an agent can interact with.</p>
+</section>
       <h4><a class="xref" href="i5.VirtualAgents.Item.html">Item</a></h4>
       <section><p>Represents an item which can be picked up by an agent</p>
 </section>
@@ -130,12 +136,17 @@ responding to task execution statuses and changing one's state accordingly</p>
       <section></section>
       <h4><a class="xref" href="i5.VirtualAgents.TaskBundle.html">TaskBundle</a></h4>
       <section><p>A task which consists of multiple subtasks.
-It allows for checking of preconditions and then executing a sequence of tasks.</p>
+It allows for checking of preconditions and then executing a sequence of tasks.
+If a subtask fails or is aborted, the bundle fails and the remaining subtasks are aborted.</p>
 </section>
       <h4><a class="xref" href="i5.VirtualAgents.TaskSystem.html">TaskSystem</a></h4>
       <section></section>
-      <h4><a class="xref" href="i5.VirtualAgents.TestAllSamples.html">TestAllSamples</a></h4>
-      <section></section>
+      <h4><a class="xref" href="i5.VirtualAgents.TireAnimation.html">TireAnimation</a></h4>
+      <section><p>Animates the tires of a vehicle or wheelchair based on the movement of a NavMeshAgent.
+Uses differential drive math to rotate the left and right rear wheels independently during turns,
+and animates the front caster wheels according to linear speed.</p>
+<p>Note: The script is not completely accurate and only for demonstration purposes.</p>
+</section>
     <h3 id="interfaces">
 Interfaces
 </h3>
@@ -148,8 +159,11 @@ Interfaces
     <h3 id="enums">
 Enums
 </h3>
-      <h4><a class="xref" href="i5.VirtualAgents.AimAt.AimDirection.html">AimAt.AimDirection</a></h4>
-      <section><p>The direction of the aimTransform that should aim at the target</p>
+      <h4><a class="xref" href="i5.VirtualAgents.AimAt.AimAxisAlignmentMode.html">AimAt.AimAxisAlignmentMode</a></h4>
+      <section><p>Defines the strategy used to automatically calculate the correct local forward axis for an aiming bone.</p>
+</section>
+      <h4><a class="xref" href="i5.VirtualAgents.InteractionIKMode.html">InteractionIKMode</a></h4>
+      <section><p>Defines the IK mode used during agent interaction.</p>
 </section>
       <h4><a class="xref" href="i5.VirtualAgents.MeshSockets.SocketId.html">MeshSockets.SocketId</a></h4>
       <section></section>

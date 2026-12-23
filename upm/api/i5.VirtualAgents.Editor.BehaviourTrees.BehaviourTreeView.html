@@ -1,23 +1,21 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <!--[if IE]><![endif]-->
 <html>
-  
+
   <head>
     <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
-    <title>Class BehaviourTreeView
-   | Documentation of the Virtual Agents Framework </title>
-    <meta name="viewport" content="width=device-width">
-    <meta name="title" content="Class BehaviourTreeView
-   | Documentation of the Virtual Agents Framework ">
-    <meta name="generator" content="docfx 2.59.2.0">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+      <title>Class BehaviourTreeView | Documentation of the Virtual Agents Framework </title>
+      <meta name="viewport" content="width=device-width">
+      <meta name="title" content="Class BehaviourTreeView | Documentation of the Virtual Agents Framework ">
     
-    <link rel="shortcut icon" href="../resources/Logos/Logo_whiteBg.svg">
-    <link rel="stylesheet" href="../styles/docfx.vendor.css">
-    <link rel="stylesheet" href="../styles/docfx.css">
-    <link rel="stylesheet" href="../styles/main.css">
-    <meta property="docfx:navrel" content="../toc.html">
-    <meta property="docfx:tocrel" content="toc.html">
+    <meta name="description" content="Displays a Behaviour Tree in the Behaviour Tree Editor and provides the means to manipulate it.">
+      <link rel="shortcut icon" href="../resources/Logos/Logo_whiteBg.svg">
+      <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
+      <link rel="stylesheet" href="../styles/docfx.css">
+      <link rel="stylesheet" href="../styles/main.css">
+      <meta property="docfx:navrel" content="../toc.html">
+      <meta property="docfx:tocrel" content="toc.html">
     
     <meta property="docfx:rel" content="../">
     
@@ -25,7 +23,7 @@
   <body data-spy="scroll" data-target="#affix" data-offset="120">
     <div id="wrapper">
       <header>
-        
+
         <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
           <div class="container">
             <div class="navbar-header">
@@ -35,7 +33,7 @@
                 <span class="icon-bar"></span>
                 <span class="icon-bar"></span>
               </button>
-              
+
               <a class="navbar-brand" href="../index.html">
                 <img id="logo" class="svg" src="../resources/Logos/Logo_whiteBg.svg" alt="">
               </a>
@@ -49,7 +47,7 @@
             </div>
           </div>
         </nav>
-        
+
         <div class="subnav navbar navbar-default">
           <div class="container hide-when-search" id="breadcrumb">
             <ul class="breadcrumb">
@@ -59,17 +57,17 @@
         </div>
       </header>
       <div class="container body-content">
-        
+
         <div id="search-results">
           <div class="search-list">Search Results for <span></span></div>
           <div class="sr-items">
             <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
           </div>
-          <ul id="pagination" data-first="First" data-prev="Previous" data-next="Next" data-last="Last"></ul>
+          <ul id="pagination" data-first=First data-prev=Previous data-next=Next data-last=Last></ul>
         </div>
       </div>
       <div role="main" class="container body-content hide-when-search">
-        
+
         <div class="sidenav hide-when-search">
           <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
           <div class="sidetoggle collapse" id="sidetoggle">
@@ -79,49 +77,668 @@
         <div class="article row grid-right">
           <div class="col-md-10">
             <article class="content wrap" id="_content" data-uid="i5.VirtualAgents.Editor.BehaviourTrees.BehaviourTreeView">
-  
-  
-  <h1 id="i5_VirtualAgents_Editor_BehaviourTrees_BehaviourTreeView" data-uid="i5.VirtualAgents.Editor.BehaviourTrees.BehaviourTreeView" class="text-break">Class BehaviourTreeView
-  </h1>
-  <div class="markdown level0 summary"><p>Displays a behaviour tree in the behaviour tree editor and provides the means to manipulate it.</p>
+
+
+
+  <h1 id="i5_VirtualAgents_Editor_BehaviourTrees_BehaviourTreeView" data-uid="i5.VirtualAgents.Editor.BehaviourTrees.BehaviourTreeView" class="text-break">Class BehaviourTreeView</h1>
+  <div class="markdown level0 summary"><p>Displays a Behaviour Tree in the Behaviour Tree Editor and provides the means to manipulate it.</p>
 </div>
   <div class="markdown level0 conceptual"></div>
   <div class="inheritance">
     <h5>Inheritance</h5>
-    <div class="level0"><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">Object</a></div>
-    <div class="level1"><span class="xref">BehaviourTreeView</span></div>
+    <div class="level0"><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+    <div class="level1"><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/callbackeventhandler">CallbackEventHandler</a></div>
+    <div class="level2"><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/focusable">Focusable</a></div>
+    <div class="level3"><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement">VisualElement</a></div>
+    <div class="level4"><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/experimental/graphview/graphview">GraphView</a></div>
+    <div class="level5"><span class="xref">BehaviourTreeView</span></div>
   </div>
-  <h6><strong>Namespace</strong>: <a class="xref" href="i5.VirtualAgents.Editor.BehaviourTrees.html">i5.VirtualAgents.Editor.BehaviourTrees</a></h6>
-  <h6><strong>Assembly</strong>: cs.temp.dll.dll</h6>
+  <div class="implements">
+    <h5>Implements</h5>
+    <div><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/ieventhandler">IEventHandler</a></div>
+    <div><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/iresolvedstyle">IResolvedStyle</a></div>
+    <div><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/itransform">ITransform</a></div>
+    <div><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/experimental/itransitionanimations">ITransitionAnimations</a></div>
+    <div><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/iexperimentalfeatures">IExperimentalFeatures</a></div>
+    <div><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/ivisualelementscheduler">IVisualElementScheduler</a></div>
+    <div><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/experimental/graphview/iselection">ISelection</a></div>
+  </div>
+  <div class="inheritedMembers">
+    <h5>Inherited Members</h5>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/experimental/graphview/graphview/ports">GraphView.ports</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/experimental/graphview/graphview/updateviewtransform">GraphView.UpdateViewTransform(Vector3, Vector3)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/experimental/graphview/graphview/getportcenteroverride">GraphView.GetPortCenterOverride(Port, out Vector2)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">GraphView.AddLayer(int)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">GraphView.GetElementByGuid(string)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">GraphView.GetNodeByGuid(string)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">GraphView.GetPortByGuid(string)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">GraphView.GetEdgeByGuid(string)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">GraphView.SetupZoom(float, float)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">GraphView.SetupZoom(float, float, float, float)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/experimental/graphview/graphview/validatetransform">GraphView.ValidateTransform()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/experimental/graphview/graphview/addtoselection">GraphView.AddToSelection(ISelectable)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/experimental/graphview/graphview/removefromselection">GraphView.RemoveFromSelection(ISelectable)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/experimental/graphview/graphview/clearselection">GraphView.ClearSelection()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/experimental/graphview/graphview/handleeventbubbleup">GraphView.HandleEventBubbleUp(EventBase)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/experimental/graphview/graphview/executedefaultaction">GraphView.ExecuteDefaultAction(EventBase)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/experimental/graphview/graphview/executedefaultactionattarget">GraphView.ExecuteDefaultActionAtTarget(EventBase)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">GraphView.CollectElements(IEnumerable&lt;GraphElement&gt;, HashSet&lt;GraphElement&gt;, Func&lt;GraphElement, bool&gt;)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">GraphView.CollectCopyableGraphElements(IEnumerable&lt;GraphElement&gt;, HashSet&lt;GraphElement&gt;)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/experimental/graphview/graphview/copyselectioncallback">GraphView.CopySelectionCallback()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/experimental/graphview/graphview/cutselectioncallback">GraphView.CutSelectionCallback()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/experimental/graphview/graphview/pastecallback">GraphView.PasteCallback()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/experimental/graphview/graphview/duplicateselectioncallback">GraphView.DuplicateSelectionCallback()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/experimental/graphview/graphview/deleteselectioncallback">GraphView.DeleteSelectionCallback(GraphView.AskUser)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">GraphView.SerializeGraphElements(IEnumerable&lt;GraphElement&gt;)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">GraphView.CanPasteSerializedData(string)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">GraphView.UnserializeAndPasteOperation(string, string)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">GraphView.DeleteSelectionOperation(string, GraphView.AskUser)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/experimental/graphview/graphview/addelement">GraphView.AddElement(GraphElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/experimental/graphview/graphview/removeelement">GraphView.RemoveElement(GraphElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/experimental/graphview/graphview/deleteselection">GraphView.DeleteSelection()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">GraphView.DeleteElements(IEnumerable&lt;GraphElement&gt;)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/experimental/graphview/graphview/frameall">GraphView.FrameAll()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/experimental/graphview/graphview/frameselection">GraphView.FrameSelection()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/experimental/graphview/graphview/frameorigin">GraphView.FrameOrigin()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/experimental/graphview/graphview/frameprev">GraphView.FramePrev()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/experimental/graphview/graphview/framenext">GraphView.FrameNext()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-2">GraphView.FramePrev(Func&lt;GraphElement, bool&gt;)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-2">GraphView.FrameNext(Func&lt;GraphElement, bool&gt;)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/experimental/graphview/graphview/calculaterecttofitall">GraphView.CalculateRectToFitAll(VisualElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">GraphView.CalculateFrameTransform(Rect, Rect, int, out Vector3, out Vector3)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/experimental/graphview/graphview/getblackboard">GraphView.GetBlackboard()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/experimental/graphview/graphview/releaseblackboard">GraphView.ReleaseBlackboard(Blackboard)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/experimental/graphview/graphview/createplacematcontainer">GraphView.CreatePlacematContainer()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/experimental/graphview/graphview/nodecreationrequest">GraphView.nodeCreationRequest</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/experimental/graphview/graphview/graphviewchanged">GraphView.graphViewChanged</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/experimental/graphview/graphview/grouptitlechanged">GraphView.groupTitleChanged</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/experimental/graphview/graphview/elementsaddedtogroup">GraphView.elementsAddedToGroup</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/experimental/graphview/graphview/elementsremovedfromgroup">GraphView.elementsRemovedFromGroup</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/experimental/graphview/graphview/elementsinsertedtostacknode">GraphView.elementsInsertedToStackNode</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/experimental/graphview/graphview/elementsremovedfromstacknode">GraphView.elementsRemovedFromStackNode</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/experimental/graphview/graphview/elementresized">GraphView.elementResized</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/experimental/graphview/graphview/viewtransformchanged">GraphView.viewTransformChanged</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/experimental/graphview/graphview/supportswindowedblackboard">GraphView.supportsWindowedBlackboard</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/experimental/graphview/graphview/contentviewcontainer">GraphView.contentViewContainer</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/experimental/graphview/graphview/viewport">GraphView.viewport</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/experimental/graphview/graphview/viewtransform">GraphView.viewTransform</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/experimental/graphview/graphview/isreframable">GraphView.isReframable</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/experimental/graphview/graphview/contentcontainer">GraphView.contentContainer</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/experimental/graphview/graphview/placematcontainer">GraphView.placematContainer</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/experimental/graphview/graphview/graphelements">GraphView.graphElements</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/experimental/graphview/graphview/nodes">GraphView.nodes</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/experimental/graphview/graphview/edges">GraphView.edges</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/experimental/graphview/graphview/minscale">GraphView.minScale</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/experimental/graphview/graphview/maxscale">GraphView.maxScale</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/experimental/graphview/graphview/scalestep">GraphView.scaleStep</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/experimental/graphview/graphview/referencescale">GraphView.referenceScale</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/experimental/graphview/graphview/scale">GraphView.scale</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/experimental/graphview/graphview/zoomermaxelementcountwithpixelcacheregen">GraphView.zoomerMaxElementCountWithPixelCacheRegen</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/experimental/graphview/graphview/selection">GraphView.selection</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/experimental/graphview/graphview/cancopyselection">GraphView.canCopySelection</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/experimental/graphview/graphview/cancutselection">GraphView.canCutSelection</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/experimental/graphview/graphview/canpaste">GraphView.canPaste</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/experimental/graphview/graphview/canduplicateselection">GraphView.canDuplicateSelection</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/experimental/graphview/graphview/candeleteselection">GraphView.canDeleteSelection</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/experimental/graphview/graphview/serializegraphelements">GraphView.serializeGraphElements</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/experimental/graphview/graphview/canpasteserializeddata">GraphView.canPasteSerializedData</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/experimental/graphview/graphview/unserializeandpaste">GraphView.unserializeAndPaste</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/experimental/graphview/graphview/deleteselection">GraphView.deleteSelection</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement/disabledussclassname">VisualElement.disabledUssClassName</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">VisualElement.SetActivePseudoState(bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">VisualElement.SetCheckedPseudoState(bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement/focus">VisualElement.Focus()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement/sendevent">VisualElement.SendEvent(EventBase)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">VisualElement.SetEnabledFromHierarchy(bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">VisualElement.SetEnabled(bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement/markdirtyrepaint">VisualElement.MarkDirtyRepaint()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement/ismarkedforrepaint">VisualElement.IsMarkedForRepaint()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement/containspoint">VisualElement.ContainsPoint(Vector2)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement/overlaps">VisualElement.Overlaps(Rect)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">VisualElement.DoMeasure(float, VisualElement.MeasureMode, float, VisualElement.MeasureMode)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement/tostring">VisualElement.ToString()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement/getclasses">VisualElement.GetClasses()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement/clearclasslist">VisualElement.ClearClassList()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">VisualElement.AddToClassList(string)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">VisualElement.RemoveFromClassList(string)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">VisualElement.ToggleInClassList(string)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">VisualElement.EnableInClassList(string, bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">VisualElement.ClassListContains(string)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement/findancestoruserdata">VisualElement.FindAncestorUserData()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement/setbinding">VisualElement.SetBinding(BindingId, Binding)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement/getbinding">VisualElement.GetBinding(BindingId)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement/trygetbinding">VisualElement.TryGetBinding(BindingId, out Binding)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement/getbindinginfos">VisualElement.GetBindingInfos()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">VisualElement.GetBindingInfos(List&lt;BindingInfo&gt;)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement/hasbinding">VisualElement.HasBinding(BindingId)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement/clearbinding">VisualElement.ClearBinding(BindingId)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement/clearbindings">VisualElement.ClearBindings()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement/gethierarchicaldatasourcecontext">VisualElement.GetHierarchicalDataSourceContext()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement/getdatasourcecontext">VisualElement.GetDataSourceContext(BindingId)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement/trygetdatasourcecontext">VisualElement.TryGetDataSourceContext(BindingId, out DataSourceContext)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement/trygetlastbindingtouiresult">VisualElement.TryGetLastBindingToUIResult(in BindingId, out BindingResult)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement/trygetlastbindingtosourceresult">VisualElement.TryGetLastBindingToSourceResult(in BindingId, out BindingResult)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement/add">VisualElement.Add(VisualElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">VisualElement.Insert(int, VisualElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement/remove">VisualElement.Remove(VisualElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">VisualElement.RemoveAt(int)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement/clear">VisualElement.Clear()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">VisualElement.ElementAt(int)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement/indexof">VisualElement.IndexOf(VisualElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement/children">VisualElement.Children()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.comparison-1">VisualElement.Sort(Comparison&lt;VisualElement&gt;)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement/bringtofront">VisualElement.BringToFront()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement/sendtoback">VisualElement.SendToBack()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement/placebehind">VisualElement.PlaceBehind(VisualElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement/placeinfront">VisualElement.PlaceInFront(VisualElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement/removefromhierarchy">VisualElement.RemoveFromHierarchy()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement/getfirstoftype">VisualElement.GetFirstOfType&lt;T&gt;()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement/getfirstancestoroftype">VisualElement.GetFirstAncestorOfType&lt;T&gt;()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement/contains">VisualElement.Contains(VisualElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement/findcommonancestor">VisualElement.FindCommonAncestor(VisualElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement/viewdatakey">VisualElement.viewDataKey</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement/userdata">VisualElement.userData</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement/cangrabfocus">VisualElement.canGrabFocus</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement/focuscontroller">VisualElement.focusController</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement/disableplaymodetint">VisualElement.disablePlayModeTint</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement/usagehints">VisualElement.usageHints</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement/transform">VisualElement.transform</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement/scaledpixelsperpoint">VisualElement.scaledPixelsPerPoint</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement/layout">VisualElement.layout</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement/contentrect">VisualElement.contentRect</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement/paddingrect">VisualElement.paddingRect</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement/worldbound">VisualElement.worldBound</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement/localbound">VisualElement.localBound</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement/worldtransform">VisualElement.worldTransform</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement/hasactivepseudostate">VisualElement.hasActivePseudoState</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement/hasinactivepseudostate">VisualElement.hasInactivePseudoState</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement/hashoverpseudostate">VisualElement.hasHoverPseudoState</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement/hascheckedpseudostate">VisualElement.hasCheckedPseudoState</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement/hasenabledpseudostate">VisualElement.hasEnabledPseudoState</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement/hasdisabledpseudostate">VisualElement.hasDisabledPseudoState</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement/hasfocuspseudostate">VisualElement.hasFocusPseudoState</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement/hasrootpseudostate">VisualElement.hasRootPseudoState</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement/pickingmode">VisualElement.pickingMode</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement/name">VisualElement.name</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement/enabledinhierarchy">VisualElement.enabledInHierarchy</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement/enabledself">VisualElement.enabledSelf</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement/languagedirection">VisualElement.languageDirection</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement/visible">VisualElement.visible</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement/generatevisualcontent">VisualElement.generateVisualContent</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement/datasource">VisualElement.dataSource</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement/datasourcepath">VisualElement.dataSourcePath</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement/datasourcetype">VisualElement.dataSourceType</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement/experimental">VisualElement.experimental</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement/hierarchy">VisualElement.hierarchy</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement/cacheasbitmap">VisualElement.cacheAsBitmap</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement/parent">VisualElement.parent</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement/panel">VisualElement.panel</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement/visualtreeassetsource">VisualElement.visualTreeAssetSource</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">VisualElement.this[int]</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement/childcount">VisualElement.childCount</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement/schedule">VisualElement.schedule</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement/style">VisualElement.style</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement/resolvedstyle">VisualElement.resolvedStyle</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement/customstyle">VisualElement.customStyle</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement/stylesheets">VisualElement.styleSheets</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/visualelement/tooltip">VisualElement.tooltip</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/focusable/blur">Focusable.Blur()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/focusable/focusable">Focusable.focusable</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/focusable/tabindex">Focusable.tabIndex</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/focusable/delegatesfocus">Focusable.delegatesFocus</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/callbackeventhandler/registercallback">CallbackEventHandler.RegisterCallback&lt;TEventType&gt;(EventCallback&lt;TEventType&gt;, TrickleDown)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/callbackeventhandler/registercallbackonce">CallbackEventHandler.RegisterCallbackOnce&lt;TEventType&gt;(EventCallback&lt;TEventType&gt;, TrickleDown)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/callbackeventhandler/registercallback">CallbackEventHandler.RegisterCallback&lt;TEventType, TUserArgsType&gt;(EventCallback&lt;TEventType, TUserArgsType&gt;, TUserArgsType, TrickleDown)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/callbackeventhandler/registercallbackonce">CallbackEventHandler.RegisterCallbackOnce&lt;TEventType, TUserArgsType&gt;(EventCallback&lt;TEventType, TUserArgsType&gt;, TUserArgsType, TrickleDown)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/callbackeventhandler/unregistercallback">CallbackEventHandler.UnregisterCallback&lt;TEventType&gt;(EventCallback&lt;TEventType&gt;, TrickleDown)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/callbackeventhandler/unregistercallback">CallbackEventHandler.UnregisterCallback&lt;TEventType, TUserArgsType&gt;(EventCallback&lt;TEventType, TUserArgsType&gt;, TrickleDown)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/callbackeventhandler/hastrickledownhandlers">CallbackEventHandler.HasTrickleDownHandlers()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/callbackeventhandler/hasbubbleuphandlers">CallbackEventHandler.HasBubbleUpHandlers()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/callbackeventhandler/handleeventtrickledown">CallbackEventHandler.HandleEventTrickleDown(EventBase)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/callbackeventhandler/notifypropertychanged">CallbackEventHandler.NotifyPropertyChanged(in BindingId)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+  </div>
+  <h6><strong>Namespace</strong>: <a class="xref" href="i5.html">i5</a>.<a class="xref" href="i5.VirtualAgents.html">VirtualAgents</a>.<a class="xref" href="i5.VirtualAgents.Editor.html">Editor</a>.<a class="xref" href="i5.VirtualAgents.Editor.BehaviourTrees.html">BehaviourTrees</a></h6>
+  <h6><strong>Assembly</strong>: .dll</h6>
   <h5 id="i5_VirtualAgents_Editor_BehaviourTrees_BehaviourTreeView_syntax">Syntax</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public class BehaviourTreeView : GraphView</code></pre>
+    <pre><code class="lang-csharp hljs">[UxmlElement]
+public class BehaviourTreeView : GraphView, IEventHandler, IResolvedStyle, ITransform, ITransitionAnimations, IExperimentalFeatures, IVisualElementScheduler, ISelection</code></pre>
   </div>
   <h3 id="constructors">Constructors
-  </h3>
-  
-  
+</h3>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_Editor_BehaviourTrees_BehaviourTreeView__ctor.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.Editor.BehaviourTrees.BehaviourTreeView.%23ctor%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Editor/Scripts/Behaviour Tree/BehaviourTreeView.cs/#L29">View Source</a>
+  </span>
   <a id="i5_VirtualAgents_Editor_BehaviourTrees_BehaviourTreeView__ctor_" data-uid="i5.VirtualAgents.Editor.BehaviourTrees.BehaviourTreeView.#ctor*"></a>
   <h4 id="i5_VirtualAgents_Editor_BehaviourTrees_BehaviourTreeView__ctor" data-uid="i5.VirtualAgents.Editor.BehaviourTrees.BehaviourTreeView.#ctor">BehaviourTreeView()</h4>
   <div class="markdown level1 summary"></div>
   <div class="markdown level1 conceptual"></div>
-  <h5 class="decalaration">Declaration</h5>
+  <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">public BehaviourTreeView()</code></pre>
   </div>
   <h3 id="fields">Fields
-  </h3>
-  
-  
+</h3>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_Editor_BehaviourTrees_BehaviourTreeView_OnNodeSelect.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.Editor.BehaviourTrees.BehaviourTreeView.OnNodeSelect%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Editor/Scripts/Behaviour Tree/BehaviourTreeView.cs/#L20">View Source</a>
+  </span>
   <h4 id="i5_VirtualAgents_Editor_BehaviourTrees_BehaviourTreeView_OnNodeSelect" data-uid="i5.VirtualAgents.Editor.BehaviourTrees.BehaviourTreeView.OnNodeSelect">OnNodeSelect</h4>
   <div class="markdown level1 summary"></div>
   <div class="markdown level1 conceptual"></div>
-  <h5 class="decalaration">Declaration</h5>
+  <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">public Action&lt;NodeView&gt; OnNodeSelect</code></pre>
   </div>
   <h5 class="fieldValue">Field Value</h5>
-  <table class="table table-bordered table-striped table-condensed">
+  <table class="table table-bordered table-condensed">
     <thead>
       <tr>
         <th>Type</th>
@@ -130,22 +747,27 @@
     </thead>
     <tbody>
       <tr>
-        <td><span class="xref">Action</span>&lt;<a class="xref" href="i5.VirtualAgents.Editor.BehaviourTrees.NodeView.html">NodeView</a>&gt;</td>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a class="xref" href="i5.VirtualAgents.Editor.BehaviourTrees.NodeView.html">NodeView</a>&gt;</td>
         <td></td>
       </tr>
     </tbody>
   </table>
-  
-  
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_Editor_BehaviourTrees_BehaviourTreeView_Tree.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.Editor.BehaviourTrees.BehaviourTreeView.Tree%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Editor/Scripts/Behaviour Tree/BehaviourTreeView.cs/#L24">View Source</a>
+  </span>
   <h4 id="i5_VirtualAgents_Editor_BehaviourTrees_BehaviourTreeView_Tree" data-uid="i5.VirtualAgents.Editor.BehaviourTrees.BehaviourTreeView.Tree">Tree</h4>
   <div class="markdown level1 summary"></div>
   <div class="markdown level1 conceptual"></div>
-  <h5 class="decalaration">Declaration</h5>
+  <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public BehaviorTreeAsset Tree</code></pre>
+    <pre><code class="lang-csharp hljs">public BehaviourTreeAsset Tree</code></pre>
   </div>
   <h5 class="fieldValue">Field Value</h5>
-  <table class="table table-bordered table-striped table-condensed">
+  <table class="table table-bordered table-condensed">
     <thead>
       <tr>
         <th>Type</th>
@@ -154,27 +776,79 @@
     </thead>
     <tbody>
       <tr>
-        <td><a class="xref" href="i5.VirtualAgents.BehaviourTrees.Visual.BehaviorTreeAsset.html">BehaviorTreeAsset</a></td>
+        <td><a class="xref" href="i5.VirtualAgents.BehaviourTrees.Visual.BehaviourTreeAsset.html">BehaviourTreeAsset</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="properties">Properties
+</h3>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_Editor_BehaviourTrees_BehaviourTreeView_CurrentlySelectedAgent.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.Editor.BehaviourTrees.BehaviourTreeView.CurrentlySelectedAgent%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Editor/Scripts/Behaviour Tree/BehaviourTreeView.cs/#L22">View Source</a>
+  </span>
+  <a id="i5_VirtualAgents_Editor_BehaviourTrees_BehaviourTreeView_CurrentlySelectedAgent_" data-uid="i5.VirtualAgents.Editor.BehaviourTrees.BehaviourTreeView.CurrentlySelectedAgent*"></a>
+  <h4 id="i5_VirtualAgents_Editor_BehaviourTrees_BehaviourTreeView_CurrentlySelectedAgent" data-uid="i5.VirtualAgents.Editor.BehaviourTrees.BehaviourTreeView.CurrentlySelectedAgent">CurrentlySelectedAgent</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Agent CurrentlySelectedAgent { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="i5.VirtualAgents.Agent.html">Agent</a></td>
         <td></td>
       </tr>
     </tbody>
   </table>
   <h3 id="methods">Methods
-  </h3>
-  
-  
+</h3>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_Editor_BehaviourTrees_BehaviourTreeView_AutoLayoutTree.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.Editor.BehaviourTrees.BehaviourTreeView.AutoLayoutTree%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Editor/Scripts/Behaviour Tree/BehaviourTreeView.cs/#L239">View Source</a>
+  </span>
+  <a id="i5_VirtualAgents_Editor_BehaviourTrees_BehaviourTreeView_AutoLayoutTree_" data-uid="i5.VirtualAgents.Editor.BehaviourTrees.BehaviourTreeView.AutoLayoutTree*"></a>
+  <h4 id="i5_VirtualAgents_Editor_BehaviourTrees_BehaviourTreeView_AutoLayoutTree" data-uid="i5.VirtualAgents.Editor.BehaviourTrees.BehaviourTreeView.AutoLayoutTree">AutoLayoutTree()</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void AutoLayoutTree()</code></pre>
+  </div>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_Editor_BehaviourTrees_BehaviourTreeView_BuildContextualMenu_UnityEngine_UIElements_ContextualMenuPopulateEvent_.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.Editor.BehaviourTrees.BehaviourTreeView.BuildContextualMenu(UnityEngine.UIElements.ContextualMenuPopulateEvent)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Editor/Scripts/Behaviour Tree/BehaviourTreeView.cs/#L144">View Source</a>
+  </span>
   <a id="i5_VirtualAgents_Editor_BehaviourTrees_BehaviourTreeView_BuildContextualMenu_" data-uid="i5.VirtualAgents.Editor.BehaviourTrees.BehaviourTreeView.BuildContextualMenu*"></a>
-  <h4 id="i5_VirtualAgents_Editor_BehaviourTrees_BehaviourTreeView_BuildContextualMenu_ContextualMenuPopulateEvent_" data-uid="i5.VirtualAgents.Editor.BehaviourTrees.BehaviourTreeView.BuildContextualMenu(ContextualMenuPopulateEvent)">BuildContextualMenu(ContextualMenuPopulateEvent)</h4>
-  <div class="markdown level1 summary"><p>Builds a context menu with options for creating nodes. Every non abstract class that (1) implements IAgentTask, ICompositeNode or IDecoratorNode, (2) additionally implements ISerialiazble
-and (3) has an empty constructor will automatically get its own context menu entry and can be fully used as node in the behaviour tree.</p>
+  <h4 id="i5_VirtualAgents_Editor_BehaviourTrees_BehaviourTreeView_BuildContextualMenu_UnityEngine_UIElements_ContextualMenuPopulateEvent_" data-uid="i5.VirtualAgents.Editor.BehaviourTrees.BehaviourTreeView.BuildContextualMenu(UnityEngine.UIElements.ContextualMenuPopulateEvent)">BuildContextualMenu(ContextualMenuPopulateEvent)</h4>
+  <div class="markdown level1 summary"><p>Builds a context menu with options for creating nodes. Every non-abstract class that (1) implements IAgentTask, ICompositeNode or IDecoratorNode, (2) additionally implements ISerializable
+and (3) has an empty constructor will automatically get its own context menu entry and can be fully used as node in the Behaviour Tree.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
-  <h5 class="decalaration">Declaration</h5>
+  <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">public override void BuildContextualMenu(ContextualMenuPopulateEvent evt)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-striped table-condensed">
+  <table class="table table-bordered table-condensed">
     <thead>
       <tr>
         <th>Type</th>
@@ -184,25 +858,32 @@ and (3) has an empty constructor will automatically get its own context menu ent
     </thead>
     <tbody>
       <tr>
-        <td><span class="xref">ContextualMenuPopulateEvent</span></td>
+        <td><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/contextualmenupopulateevent">ContextualMenuPopulateEvent</a></td>
         <td><span class="parametername">evt</span></td>
         <td></td>
       </tr>
     </tbody>
   </table>
-  
-  
+  <h5 class="overrides">Overrides</h5>
+  <div><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/experimental/graphview/graphview/buildcontextualmenu">GraphView.BuildContextualMenu(ContextualMenuPopulateEvent)</a></div>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_Editor_BehaviourTrees_BehaviourTreeView_GetCompatiblePorts_UnityEditor_Experimental_GraphView_Port_UnityEditor_Experimental_GraphView_NodeAdapter_.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.Editor.BehaviourTrees.BehaviourTreeView.GetCompatiblePorts(UnityEditor.Experimental.GraphView.Port%2CUnityEditor.Experimental.GraphView.NodeAdapter)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Editor/Scripts/Behaviour Tree/BehaviourTreeView.cs/#L200">View Source</a>
+  </span>
   <a id="i5_VirtualAgents_Editor_BehaviourTrees_BehaviourTreeView_GetCompatiblePorts_" data-uid="i5.VirtualAgents.Editor.BehaviourTrees.BehaviourTreeView.GetCompatiblePorts*"></a>
-  <h4 id="i5_VirtualAgents_Editor_BehaviourTrees_BehaviourTreeView_GetCompatiblePorts_Port_NodeAdapter_" data-uid="i5.VirtualAgents.Editor.BehaviourTrees.BehaviourTreeView.GetCompatiblePorts(Port,NodeAdapter)">GetCompatiblePorts(Port, NodeAdapter)</h4>
+  <h4 id="i5_VirtualAgents_Editor_BehaviourTrees_BehaviourTreeView_GetCompatiblePorts_UnityEditor_Experimental_GraphView_Port_UnityEditor_Experimental_GraphView_NodeAdapter_" data-uid="i5.VirtualAgents.Editor.BehaviourTrees.BehaviourTreeView.GetCompatiblePorts(UnityEditor.Experimental.GraphView.Port,UnityEditor.Experimental.GraphView.NodeAdapter)">GetCompatiblePorts(Port, NodeAdapter)</h4>
   <div class="markdown level1 summary"><p>Get all ports compatible with given port. In theory this exact function is already provided by the GraphView class, but it contains an implementation error.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
-  <h5 class="decalaration">Declaration</h5>
+  <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">public override List&lt;Port&gt; GetCompatiblePorts(Port startPort, NodeAdapter nodeAdapter)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-striped table-condensed">
+  <table class="table table-bordered table-condensed">
     <thead>
       <tr>
         <th>Type</th>
@@ -212,19 +893,19 @@ and (3) has an empty constructor will automatically get its own context menu ent
     </thead>
     <tbody>
       <tr>
-        <td><span class="xref">Port</span></td>
+        <td><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/experimental/graphview/port">Port</a></td>
         <td><span class="parametername">startPort</span></td>
         <td></td>
       </tr>
       <tr>
-        <td><span class="xref">NodeAdapter</span></td>
+        <td><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/experimental/graphview/nodeadapter">NodeAdapter</a></td>
         <td><span class="parametername">nodeAdapter</span></td>
         <td></td>
       </tr>
     </tbody>
   </table>
   <h5 class="returns">Returns</h5>
-  <table class="table table-bordered table-striped table-condensed">
+  <table class="table table-bordered table-condensed">
     <thead>
       <tr>
         <th>Type</th>
@@ -233,24 +914,31 @@ and (3) has an empty constructor will automatically get its own context menu ent
     </thead>
     <tbody>
       <tr>
-        <td><span class="xref">List</span>&lt;<span class="xref">Port</span>&gt;</td>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/experimental/graphview/port">Port</a>&gt;</td>
         <td></td>
       </tr>
     </tbody>
   </table>
-  
-  
+  <h5 class="overrides">Overrides</h5>
+  <div><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/experimental/graphview/graphview/getcompatibleports">GraphView.GetCompatiblePorts(Port, NodeAdapter)</a></div>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_Editor_BehaviourTrees_BehaviourTreeView_PopulateView_i5_VirtualAgents_BehaviourTrees_Visual_BehaviourTreeAsset_.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.Editor.BehaviourTrees.BehaviourTreeView.PopulateView(i5.VirtualAgents.BehaviourTrees.Visual.BehaviourTreeAsset)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Editor/Scripts/Behaviour Tree/BehaviourTreeView.cs/#L66">View Source</a>
+  </span>
   <a id="i5_VirtualAgents_Editor_BehaviourTrees_BehaviourTreeView_PopulateView_" data-uid="i5.VirtualAgents.Editor.BehaviourTrees.BehaviourTreeView.PopulateView*"></a>
-  <h4 id="i5_VirtualAgents_Editor_BehaviourTrees_BehaviourTreeView_PopulateView_i5_VirtualAgents_BehaviourTrees_Visual_BehaviorTreeAsset_" data-uid="i5.VirtualAgents.Editor.BehaviourTrees.BehaviourTreeView.PopulateView(i5.VirtualAgents.BehaviourTrees.Visual.BehaviorTreeAsset)">PopulateView(BehaviorTreeAsset)</h4>
+  <h4 id="i5_VirtualAgents_Editor_BehaviourTrees_BehaviourTreeView_PopulateView_i5_VirtualAgents_BehaviourTrees_Visual_BehaviourTreeAsset_" data-uid="i5.VirtualAgents.Editor.BehaviourTrees.BehaviourTreeView.PopulateView(i5.VirtualAgents.BehaviourTrees.Visual.BehaviourTreeAsset)">PopulateView(BehaviourTreeAsset)</h4>
   <div class="markdown level1 summary"><p>Creates node views for all nodes in the tree and draws the necessary edges.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
-  <h5 class="decalaration">Declaration</h5>
+  <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public void PopulateView(BehaviorTreeAsset tree)</code></pre>
+    <pre><code class="lang-csharp hljs">public void PopulateView(BehaviourTreeAsset tree)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-striped table-condensed">
+  <table class="table table-bordered table-condensed">
     <thead>
       <tr>
         <th>Type</th>
@@ -260,25 +948,30 @@ and (3) has an empty constructor will automatically get its own context menu ent
     </thead>
     <tbody>
       <tr>
-        <td><a class="xref" href="i5.VirtualAgents.BehaviourTrees.Visual.BehaviorTreeAsset.html">BehaviorTreeAsset</a></td>
+        <td><a class="xref" href="i5.VirtualAgents.BehaviourTrees.Visual.BehaviourTreeAsset.html">BehaviourTreeAsset</a></td>
         <td><span class="parametername">tree</span></td>
         <td></td>
       </tr>
     </tbody>
   </table>
-  
-  
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_Editor_BehaviourTrees_BehaviourTreeView_SetupManipulators_System_Boolean_.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.Editor.BehaviourTrees.BehaviourTreeView.SetupManipulators(System.Boolean)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Editor/Scripts/Behaviour Tree/BehaviourTreeView.cs/#L50">View Source</a>
+  </span>
   <a id="i5_VirtualAgents_Editor_BehaviourTrees_BehaviourTreeView_SetupManipulators_" data-uid="i5.VirtualAgents.Editor.BehaviourTrees.BehaviourTreeView.SetupManipulators*"></a>
-  <h4 id="i5_VirtualAgents_Editor_BehaviourTrees_BehaviourTreeView_SetupManipulators_System_Boolean_" data-uid="i5.VirtualAgents.Editor.BehaviourTrees.BehaviourTreeView.SetupManipulators(System.Boolean)">SetupManipulators(Boolean)</h4>
-  <div class="markdown level1 summary"><p>Adds the ability to zoom in on the graph, to drag and drop nodes around, to drag and drop an entire selection and to select nodes using a rectangle selction</p>
+  <h4 id="i5_VirtualAgents_Editor_BehaviourTrees_BehaviourTreeView_SetupManipulators_System_Boolean_" data-uid="i5.VirtualAgents.Editor.BehaviourTrees.BehaviourTreeView.SetupManipulators(System.Boolean)">SetupManipulators(bool)</h4>
+  <div class="markdown level1 summary"><p>Adds the ability to zoom in on the graph, to drag and drop nodes around, to drag and drop an entire selection and to select nodes using a rectangle selection</p>
 </div>
   <div class="markdown level1 conceptual"></div>
-  <h5 class="decalaration">Declaration</h5>
+  <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">public void SetupManipulators(bool readOnly = false)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-striped table-condensed">
+  <table class="table table-bordered table-condensed">
     <thead>
       <tr>
         <th>Type</th>
@@ -288,30 +981,74 @@ and (3) has an empty constructor will automatically get its own context menu ent
     </thead>
     <tbody>
       <tr>
-        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">Boolean</a></td>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
         <td><span class="parametername">readOnly</span></td>
         <td></td>
       </tr>
     </tbody>
   </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_Editor_BehaviourTrees_BehaviourTreeView_UpdateNodeStates.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.Editor.BehaviourTrees.BehaviourTreeView.UpdateNodeStates%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Editor/Scripts/Behaviour Tree/BehaviourTreeView.cs/#L207">View Source</a>
+  </span>
+  <a id="i5_VirtualAgents_Editor_BehaviourTrees_BehaviourTreeView_UpdateNodeStates_" data-uid="i5.VirtualAgents.Editor.BehaviourTrees.BehaviourTreeView.UpdateNodeStates*"></a>
+  <h4 id="i5_VirtualAgents_Editor_BehaviourTrees_BehaviourTreeView_UpdateNodeStates" data-uid="i5.VirtualAgents.Editor.BehaviourTrees.BehaviourTreeView.UpdateNodeStates">UpdateNodeStates()</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void UpdateNodeStates()</code></pre>
+  </div>
+  <h3 id="implements">Implements</h3>
+  <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/ieventhandler">IEventHandler</a>
+  </div>
+  <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/iresolvedstyle">IResolvedStyle</a>
+  </div>
+  <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/itransform">ITransform</a>
+  </div>
+  <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/experimental/itransitionanimations">ITransitionAnimations</a>
+  </div>
+  <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/iexperimentalfeatures">IExperimentalFeatures</a>
+  </div>
+  <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/uielements/ivisualelementscheduler">IVisualElementScheduler</a>
+  </div>
+  <div>
+      <a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/experimental/graphview/iselection">ISelection</a>
+  </div>
+
 </article>
           </div>
-          
+
           <div class="hidden-sm col-md-2" role="complementary">
             <div class="sideaffix">
               <div class="contribution">
                 <ul class="nav">
+                  <li>
+                    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_Editor_BehaviourTrees_BehaviourTreeView.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.Editor.BehaviourTrees.BehaviourTreeView%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" class="contribution-link">Edit this page</a>
+                  </li>
+                  <li>
+                    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Editor/Scripts/Behaviour Tree/BehaviourTreeView.cs/#L17" class="contribution-link">View Source</a>
+                  </li>
                 </ul>
               </div>
               <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
-                <h5>In This Article</h5>
+                <h5>In this article</h5>
                 <div></div>
               </nav>
             </div>
           </div>
         </div>
       </div>
-      
+
       <footer>
         <div class="grad-bottom"></div>
         <div class="footer">
@@ -319,14 +1056,14 @@ and (3) has an empty constructor will automatically get its own context menu ent
             <span class="pull-right">
               <a href="#top">Back to top</a>
             </span>
-            Documentation of the Virtual Agents Framework
-            
+      Documentation of the Virtual Agents Framework
+      
           </div>
         </div>
       </footer>
     </div>
-    
-    <script type="text/javascript" src="../styles/docfx.vendor.js"></script>
+
+    <script type="text/javascript" src="../styles/docfx.vendor.min.js"></script>
     <script type="text/javascript" src="../styles/docfx.js"></script>
     <script type="text/javascript" src="../styles/main.js"></script>
   </body>

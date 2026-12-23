@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+
+  <head>
+    <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+      <title>Class AgentSittingTask | Documentation of the Virtual Agents Framework </title>
+      <meta name="viewport" content="width=device-width">
+      <meta name="title" content="Class AgentSittingTask | Documentation of the Virtual Agents Framework ">
+    
+    
+      <link rel="shortcut icon" href="../resources/Logos/Logo_whiteBg.svg">
+      <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
+      <link rel="stylesheet" href="../styles/docfx.css">
+      <link rel="stylesheet" href="../styles/main.css">
+      <meta property="docfx:navrel" content="../toc.html">
+      <meta property="docfx:tocrel" content="toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+
+              <a class="navbar-brand" href="../index.html">
+                <img id="logo" class="svg" src="../resources/Logos/Logo_whiteBg.svg" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first=First data-prev=Previous data-next=Next data-last=Last></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="i5.VirtualAgents.AgentTasks.AgentSittingTask">
+
+
+
+  <h1 id="i5_VirtualAgents_AgentTasks_AgentSittingTask" data-uid="i5.VirtualAgents.AgentTasks.AgentSittingTask" class="text-break">Class AgentSittingTask</h1>
+  <div class="markdown level0 summary"></div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="inheritance">
+    <h5>Inheritance</h5>
+    <div class="level0"><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+    <div class="level1"><a class="xref" href="i5.VirtualAgents.BaseTask.html">BaseTask</a></div>
+    <div class="level2"><a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBaseTask.html">AgentBaseTask</a></div>
+    <div class="level3"><span class="xref">AgentSittingTask</span></div>
+  </div>
+  <div class="implements">
+    <h5>Implements</h5>
+    <div><a class="xref" href="i5.VirtualAgents.AgentTasks.IAgentTask.html">IAgentTask</a></div>
+    <div><a class="xref" href="i5.VirtualAgents.ITask.html">ITask</a></div>
+    <div><a class="xref" href="i5.VirtualAgents.AgentTasks.ISerializable.html">ISerializable</a></div>
+  </div>
+  <div class="inheritedMembers">
+    <h5>Inherited Members</h5>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBaseTask.html#i5_VirtualAgents_AgentTasks_AgentBaseTask_DependsOnTasks">AgentBaseTask.DependsOnTasks</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBaseTask.html#i5_VirtualAgents_AgentTasks_AgentBaseTask_OnTaskFinished">AgentBaseTask.OnTaskFinished</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBaseTask.html#i5_VirtualAgents_AgentTasks_AgentBaseTask_OnTaskAborted">AgentBaseTask.OnTaskAborted</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBaseTask.html#i5_VirtualAgents_AgentTasks_AgentBaseTask_CanStart">AgentBaseTask.CanStart</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBaseTask.html#i5_VirtualAgents_AgentTasks_AgentBaseTask_HasFailedOrAbortedDependency">AgentBaseTask.HasFailedOrAbortedDependency</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBaseTask.html#i5_VirtualAgents_AgentTasks_AgentBaseTask_IsFinished">AgentBaseTask.IsFinished</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBaseTask.html#i5_VirtualAgents_AgentTasks_AgentBaseTask_FinishTask">AgentBaseTask.FinishTask()</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBaseTask.html#i5_VirtualAgents_AgentTasks_AgentBaseTask_FinishTaskAsFailed">AgentBaseTask.FinishTaskAsFailed()</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBaseTask.html#i5_VirtualAgents_AgentTasks_AgentBaseTask_WaitFor_i5_VirtualAgents_AgentTasks_AgentBaseTask___">AgentBaseTask.WaitFor(params AgentBaseTask[])</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBaseTask.html#i5_VirtualAgents_AgentTasks_AgentBaseTask_NotifyTaskAborted">AgentBaseTask.NotifyTaskAborted()</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.BaseTask.html#i5_VirtualAgents_BaseTask_State">BaseTask.State</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.BaseTask.html#i5_VirtualAgents_BaseTask_executingAgent">BaseTask.executingAgent</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.BaseTask.html#i5_VirtualAgents_BaseTask_description">BaseTask.description</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.BaseTask.html#i5_VirtualAgents_BaseTask_OnTaskStarted">BaseTask.OnTaskStarted</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.BaseTask.html#i5_VirtualAgents_BaseTask_StopAsFailed">BaseTask.StopAsFailed()</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.BaseTask.html#i5_VirtualAgents_BaseTask_StopAsAborted">BaseTask.StopAsAborted()</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.BaseTask.html#i5_VirtualAgents_BaseTask_StopAsSucceeded">BaseTask.StopAsSucceeded()</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.BaseTask.html#i5_VirtualAgents_BaseTask_Tick_i5_VirtualAgents_Agent_">BaseTask.Tick(Agent)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </div>
+  <h6><strong>Namespace</strong>: <a class="xref" href="i5.html">i5</a>.<a class="xref" href="i5.VirtualAgents.html">VirtualAgents</a>.<a class="xref" href="i5.VirtualAgents.AgentTasks.html">AgentTasks</a></h6>
+  <h6><strong>Assembly</strong>: .dll</h6>
+  <h5 id="i5_VirtualAgents_AgentTasks_AgentSittingTask_syntax">Syntax</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public class AgentSittingTask : AgentBaseTask, IAgentTask, ITask, ISerializable</code></pre>
+  </div>
+  <h3 id="constructors">Constructors
+</h3>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentSittingTask__ctor.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentSittingTask.%23ctor%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentSittingTask.cs/#L89">View Source</a>
+  </span>
+  <a id="i5_VirtualAgents_AgentTasks_AgentSittingTask__ctor_" data-uid="i5.VirtualAgents.AgentTasks.AgentSittingTask.#ctor*"></a>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentSittingTask__ctor" data-uid="i5.VirtualAgents.AgentTasks.AgentSittingTask.#ctor">AgentSittingTask()</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public AgentSittingTask()</code></pre>
+  </div>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentSittingTask__ctor_i5_VirtualAgents_Chair_i5_VirtualAgents_AgentTasks_SittingDirection_.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentSittingTask.%23ctor(i5.VirtualAgents.Chair%2Ci5.VirtualAgents.AgentTasks.SittingDirection)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentSittingTask.cs/#L98">View Source</a>
+  </span>
+  <a id="i5_VirtualAgents_AgentTasks_AgentSittingTask__ctor_" data-uid="i5.VirtualAgents.AgentTasks.AgentSittingTask.#ctor*"></a>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentSittingTask__ctor_i5_VirtualAgents_Chair_i5_VirtualAgents_AgentTasks_SittingDirection_" data-uid="i5.VirtualAgents.AgentTasks.AgentSittingTask.#ctor(i5.VirtualAgents.Chair,i5.VirtualAgents.AgentTasks.SittingDirection)">AgentSittingTask(Chair, SittingDirection)</h4>
+  <div class="markdown level1 summary"><p>Enables the agent to sit on a prepared chair GameObject</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public AgentSittingTask(Chair chair = null, SittingDirection direction = SittingDirection.TOGGLE)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="i5.VirtualAgents.Chair.html">Chair</a></td>
+        <td><span class="parametername">chair</span></td>
+        <td><p>The chair to be sat on. Needs to have at least &quot;FeetPosition&quot; and &quot;SitPosition&quot; child objects. If null, resolves from the agent's current chair.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="i5.VirtualAgents.AgentTasks.SittingDirection.html">SittingDirection</a></td>
+        <td><span class="parametername">direction</span></td>
+        <td><p>Either SITDOWN, STANDUP or TOGGLE. TOGGLE is equivalent to SITDOWN while standing and STANDUP while sitting.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="properties">Properties
+</h3>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentSittingTask_AnimationDurationSitDown.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentSittingTask.AnimationDurationSitDown%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentSittingTask.cs/#L40">View Source</a>
+  </span>
+  <a id="i5_VirtualAgents_AgentTasks_AgentSittingTask_AnimationDurationSitDown_" data-uid="i5.VirtualAgents.AgentTasks.AgentSittingTask.AnimationDurationSitDown*"></a>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentSittingTask_AnimationDurationSitDown" data-uid="i5.VirtualAgents.AgentTasks.AgentSittingTask.AnimationDurationSitDown">AnimationDurationSitDown</h4>
+  <div class="markdown level1 summary"><p>How long the sitting down animation takes, to synchronize the IK fade and task length with the animation (in seconds).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float AnimationDurationSitDown { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentSittingTask_AnimationDurationStandup.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentSittingTask.AnimationDurationStandup%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentSittingTask.cs/#L50">View Source</a>
+  </span>
+  <a id="i5_VirtualAgents_AgentTasks_AgentSittingTask_AnimationDurationStandup_" data-uid="i5.VirtualAgents.AgentTasks.AgentSittingTask.AnimationDurationStandup*"></a>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentSittingTask_AnimationDurationStandup" data-uid="i5.VirtualAgents.AgentTasks.AgentSittingTask.AnimationDurationStandup">AnimationDurationStandup</h4>
+  <div class="markdown level1 summary"><p>How long the standing up animation takes, to synchronize the IK fade and task length with the animation (in seconds).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float AnimationDurationStandup { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentSittingTask_AnimationSitDownHipStableReached.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentSittingTask.AnimationSitDownHipStableReached%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentSittingTask.cs/#L61">View Source</a>
+  </span>
+  <a id="i5_VirtualAgents_AgentTasks_AgentSittingTask_AnimationSitDownHipStableReached_" data-uid="i5.VirtualAgents.AgentTasks.AgentSittingTask.AnimationSitDownHipStableReached*"></a>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentSittingTask_AnimationSitDownHipStableReached" data-uid="i5.VirtualAgents.AgentTasks.AgentSittingTask.AnimationSitDownHipStableReached">AnimationSitDownHipStableReached</h4>
+  <div class="markdown level1 summary"><p>When does the animation reach the sitting pose i.e. the hip is stable (in percent).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float AnimationSitDownHipStableReached { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentSittingTask_AnimationStandUpHipMovingReached.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentSittingTask.AnimationStandUpHipMovingReached%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentSittingTask.cs/#L71">View Source</a>
+  </span>
+  <a id="i5_VirtualAgents_AgentTasks_AgentSittingTask_AnimationStandUpHipMovingReached_" data-uid="i5.VirtualAgents.AgentTasks.AgentSittingTask.AnimationStandUpHipMovingReached*"></a>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentSittingTask_AnimationStandUpHipMovingReached" data-uid="i5.VirtualAgents.AgentTasks.AgentSittingTask.AnimationStandUpHipMovingReached">AnimationStandUpHipMovingReached</h4>
+  <div class="markdown level1 summary"><p>When does the animation reach the standing pose i.e. the hip is starting to move (in percent).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float AnimationStandUpHipMovingReached { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentSittingTask_Chair.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentSittingTask.Chair%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentSittingTask.cs/#L29">View Source</a>
+  </span>
+  <a id="i5_VirtualAgents_AgentTasks_AgentSittingTask_Chair_" data-uid="i5.VirtualAgents.AgentTasks.AgentSittingTask.Chair*"></a>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentSittingTask_Chair" data-uid="i5.VirtualAgents.AgentTasks.AgentSittingTask.Chair">Chair</h4>
+  <div class="markdown level1 summary"><p>The chair the agent should sit on</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Chair Chair { get; protected set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="i5.VirtualAgents.Chair.html">Chair</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentSittingTask_Direction.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentSittingTask.Direction%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentSittingTask.cs/#L25">View Source</a>
+  </span>
+  <a id="i5_VirtualAgents_AgentTasks_AgentSittingTask_Direction_" data-uid="i5.VirtualAgents.AgentTasks.AgentSittingTask.Direction*"></a>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentSittingTask_Direction" data-uid="i5.VirtualAgents.AgentTasks.AgentSittingTask.Direction">Direction</h4>
+  <div class="markdown level1 summary"><p>The direction of the sitting task
+Can be sit down, stand up or toggle
+SITDOWN: the agent will sit down or stay sitting
+STANDUP: the agent will stand up or stay standing
+TOGGLE: if the agent is sitting, it will stand up; if the agent is standing, it will sit down</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SittingDirection Direction { get; protected set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="i5.VirtualAgents.AgentTasks.SittingDirection.html">SittingDirection</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="methods">Methods
+</h3>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentSittingTask_Abort.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentSittingTask.Abort%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentSittingTask.cs/#L438">View Source</a>
+  </span>
+  <a id="i5_VirtualAgents_AgentTasks_AgentSittingTask_Abort_" data-uid="i5.VirtualAgents.AgentTasks.AgentSittingTask.Abort*"></a>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentSittingTask_Abort" data-uid="i5.VirtualAgents.AgentTasks.AgentSittingTask.Abort">Abort()</h4>
+  <div class="markdown level1 summary"><p>Aborts the task and sets its state to aborted</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override void Abort()</code></pre>
+  </div>
+  <h5 class="overrides">Overrides</h5>
+  <div><a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBaseTask.html#i5_VirtualAgents_AgentTasks_AgentBaseTask_Abort">AgentBaseTask.Abort()</a></div>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentSittingTask_Deserialize_i5_VirtualAgents_AgentTasks_SerializationDataContainer_.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentSittingTask.Deserialize(i5.VirtualAgents.AgentTasks.SerializationDataContainer)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentSittingTask.cs/#L490">View Source</a>
+  </span>
+  <a id="i5_VirtualAgents_AgentTasks_AgentSittingTask_Deserialize_" data-uid="i5.VirtualAgents.AgentTasks.AgentSittingTask.Deserialize*"></a>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentSittingTask_Deserialize_i5_VirtualAgents_AgentTasks_SerializationDataContainer_" data-uid="i5.VirtualAgents.AgentTasks.AgentSittingTask.Deserialize(i5.VirtualAgents.AgentTasks.SerializationDataContainer)">Deserialize(SerializationDataContainer)</h4>
+  <div class="markdown level1 summary"><p>Deserializes the task to be used in the Behaviour Tree Editor</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Deserialize(SerializationDataContainer serializer)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="i5.VirtualAgents.AgentTasks.SerializationDataContainer.html">SerializationDataContainer</a></td>
+        <td><span class="parametername">serializer</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentSittingTask_EvaluateTaskState.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentSittingTask.EvaluateTaskState%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentSittingTask.cs/#L400">View Source</a>
+  </span>
+  <a id="i5_VirtualAgents_AgentTasks_AgentSittingTask_EvaluateTaskState_" data-uid="i5.VirtualAgents.AgentTasks.AgentSittingTask.EvaluateTaskState*"></a>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentSittingTask_EvaluateTaskState" data-uid="i5.VirtualAgents.AgentTasks.AgentSittingTask.EvaluateTaskState">EvaluateTaskState()</h4>
+  <div class="markdown level1 summary"><p>Called by the executing agent on running tasks
+Performs frame-to-frame task execution updates
+This is e.g. useful for tracking movements towards a target and determining when the agent has reached the target</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override TaskState EvaluateTaskState()</code></pre>
+  </div>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="i5.VirtualAgents.TaskState.html">TaskState</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="overrides">Overrides</h5>
+  <div><a class="xref" href="i5.VirtualAgents.BaseTask.html#i5_VirtualAgents_BaseTask_EvaluateTaskState">BaseTask.EvaluateTaskState()</a></div>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentSittingTask_Reset.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentSittingTask.Reset%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentSittingTask.cs/#L474">View Source</a>
+  </span>
+  <a id="i5_VirtualAgents_AgentTasks_AgentSittingTask_Reset_" data-uid="i5.VirtualAgents.AgentTasks.AgentSittingTask.Reset*"></a>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentSittingTask_Reset" data-uid="i5.VirtualAgents.AgentTasks.AgentSittingTask.Reset">Reset()</h4>
+  <div class="markdown level1 summary"><p>Resets the task to be started again</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override void Reset()</code></pre>
+  </div>
+  <h5 class="overrides">Overrides</h5>
+  <div><a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBaseTask.html#i5_VirtualAgents_AgentTasks_AgentBaseTask_Reset">AgentBaseTask.Reset()</a></div>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentSittingTask_Serialize_i5_VirtualAgents_AgentTasks_SerializationDataContainer_.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentSittingTask.Serialize(i5.VirtualAgents.AgentTasks.SerializationDataContainer)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentSittingTask.cs/#L484">View Source</a>
+  </span>
+  <a id="i5_VirtualAgents_AgentTasks_AgentSittingTask_Serialize_" data-uid="i5.VirtualAgents.AgentTasks.AgentSittingTask.Serialize*"></a>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentSittingTask_Serialize_i5_VirtualAgents_AgentTasks_SerializationDataContainer_" data-uid="i5.VirtualAgents.AgentTasks.AgentSittingTask.Serialize(i5.VirtualAgents.AgentTasks.SerializationDataContainer)">Serialize(SerializationDataContainer)</h4>
+  <div class="markdown level1 summary"><p>Serializes the task to be used in the Behaviour Tree Editor</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void Serialize(SerializationDataContainer serializer)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="i5.VirtualAgents.AgentTasks.SerializationDataContainer.html">SerializationDataContainer</a></td>
+        <td><span class="parametername">serializer</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentSittingTask_StartExecution_i5_VirtualAgents_Agent_.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentSittingTask.StartExecution(i5.VirtualAgents.Agent)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentSittingTask.cs/#L104">View Source</a>
+  </span>
+  <a id="i5_VirtualAgents_AgentTasks_AgentSittingTask_StartExecution_" data-uid="i5.VirtualAgents.AgentTasks.AgentSittingTask.StartExecution*"></a>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentSittingTask_StartExecution_i5_VirtualAgents_Agent_" data-uid="i5.VirtualAgents.AgentTasks.AgentSittingTask.StartExecution(i5.VirtualAgents.Agent)">StartExecution(Agent)</h4>
+  <div class="markdown level1 summary"><p>Gets the reference to the agent which will execute this task
+Starts the task's execution</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override void StartExecution(Agent agent)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="i5.VirtualAgents.Agent.html">Agent</a></td>
+        <td><span class="parametername">agent</span></td>
+        <td><p>The agent which should execute this task</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="overrides">Overrides</h5>
+  <div><a class="xref" href="i5.VirtualAgents.BaseTask.html#i5_VirtualAgents_BaseTask_StartExecution_i5_VirtualAgents_Agent_">BaseTask.StartExecution(Agent)</a></div>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentSittingTask_StopExecution.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentSittingTask.StopExecution%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentSittingTask.cs/#L416">View Source</a>
+  </span>
+  <a id="i5_VirtualAgents_AgentTasks_AgentSittingTask_StopExecution_" data-uid="i5.VirtualAgents.AgentTasks.AgentSittingTask.StopExecution*"></a>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentSittingTask_StopExecution" data-uid="i5.VirtualAgents.AgentTasks.AgentSittingTask.StopExecution">StopExecution()</h4>
+  <div class="markdown level1 summary"><p>Called when the task succeeds or fails</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override void StopExecution()</code></pre>
+  </div>
+  <h5 class="overrides">Overrides</h5>
+  <div><a class="xref" href="i5.VirtualAgents.BaseTask.html#i5_VirtualAgents_BaseTask_StopExecution">BaseTask.StopExecution()</a></div>
+  <h3 id="implements">Implements</h3>
+  <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.IAgentTask.html">IAgentTask</a>
+  </div>
+  <div>
+      <a class="xref" href="i5.VirtualAgents.ITask.html">ITask</a>
+  </div>
+  <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.ISerializable.html">ISerializable</a>
+  </div>
+
+</article>
+          </div>
+
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="contribution">
+                <ul class="nav">
+                  <li>
+                    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentSittingTask.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentSittingTask%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" class="contribution-link">Edit this page</a>
+                  </li>
+                  <li>
+                    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentSittingTask.cs/#L14" class="contribution-link">View Source</a>
+                  </li>
+                </ul>
+              </div>
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In this article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+      Documentation of the Virtual Agents Framework
+      
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="text/javascript" src="../styles/docfx.vendor.min.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+  </body>
+</html>

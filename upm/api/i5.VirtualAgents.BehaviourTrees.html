@@ -1,23 +1,21 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <!--[if IE]><![endif]-->
 <html>
-  
+
   <head>
     <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
-    <title>Namespace i5.VirtualAgents.BehaviourTrees
-   | Documentation of the Virtual Agents Framework </title>
-    <meta name="viewport" content="width=device-width">
-    <meta name="title" content="Namespace i5.VirtualAgents.BehaviourTrees
-   | Documentation of the Virtual Agents Framework ">
-    <meta name="generator" content="docfx 2.59.2.0">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+      <title>Namespace i5.VirtualAgents.BehaviourTrees | Documentation of the Virtual Agents Framework </title>
+      <meta name="viewport" content="width=device-width">
+      <meta name="title" content="Namespace i5.VirtualAgents.BehaviourTrees | Documentation of the Virtual Agents Framework ">
     
-    <link rel="shortcut icon" href="../resources/Logos/Logo_whiteBg.svg">
-    <link rel="stylesheet" href="../styles/docfx.vendor.css">
-    <link rel="stylesheet" href="../styles/docfx.css">
-    <link rel="stylesheet" href="../styles/main.css">
-    <meta property="docfx:navrel" content="../toc.html">
-    <meta property="docfx:tocrel" content="toc.html">
+    
+      <link rel="shortcut icon" href="../resources/Logos/Logo_whiteBg.svg">
+      <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
+      <link rel="stylesheet" href="../styles/docfx.css">
+      <link rel="stylesheet" href="../styles/main.css">
+      <meta property="docfx:navrel" content="../toc.html">
+      <meta property="docfx:tocrel" content="toc.html">
     
     <meta property="docfx:rel" content="../">
     
@@ -25,7 +23,7 @@
   <body data-spy="scroll" data-target="#affix" data-offset="120">
     <div id="wrapper">
       <header>
-        
+
         <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
           <div class="container">
             <div class="navbar-header">
@@ -35,7 +33,7 @@
                 <span class="icon-bar"></span>
                 <span class="icon-bar"></span>
               </button>
-              
+
               <a class="navbar-brand" href="../index.html">
                 <img id="logo" class="svg" src="../resources/Logos/Logo_whiteBg.svg" alt="">
               </a>
@@ -49,7 +47,7 @@
             </div>
           </div>
         </nav>
-        
+
         <div class="subnav navbar navbar-default">
           <div class="container hide-when-search" id="breadcrumb">
             <ul class="breadcrumb">
@@ -59,17 +57,17 @@
         </div>
       </header>
       <div class="container body-content">
-        
+
         <div id="search-results">
           <div class="search-list">Search Results for <span></span></div>
           <div class="sr-items">
             <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
           </div>
-          <ul id="pagination" data-first="First" data-prev="Previous" data-next="Next" data-last="Last"></ul>
+          <ul id="pagination" data-first=First data-prev=Previous data-next=Next data-last=Last></ul>
         </div>
       </div>
       <div role="main" class="container body-content hide-when-search">
-        
+
         <div class="sidenav hide-when-search">
           <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
           <div class="sidetoggle collapse" id="sidetoggle">
@@ -79,36 +77,62 @@
         <div class="article row grid-right">
           <div class="col-md-10">
             <article class="content wrap" id="_content" data-uid="i5.VirtualAgents.BehaviourTrees">
-  
-  <h1 id="i5_VirtualAgents_BehaviourTrees" data-uid="i5.VirtualAgents.BehaviourTrees" class="text-break">Namespace i5.VirtualAgents.BehaviourTrees
-  </h1>
+
+  <h1 id="i5_VirtualAgents_BehaviourTrees" data-uid="i5.VirtualAgents.BehaviourTrees" class="text-break">Namespace i5.VirtualAgents.BehaviourTrees</h1>
   <div class="markdown level0 summary"></div>
   <div class="markdown level0 conceptual"></div>
   <div class="markdown level0 remarks"></div>
-    <h3 id="classes">Classes
-  </h3>
-      <h4><a class="xref" href="i5.VirtualAgents.BehaviourTrees.BehaviorTreeRunner.html">BehaviorTreeRunner</a></h4>
-      <section><p>Executes a given behaviour tree until the root node reports sucess or failure. Can either be provided with a Behaviour Tree Asset or can be given an AbstractTree manually constructed using the ITask interface.</p>
+    <h3 id="classes">
+Classes
+</h3>
+      <h4><a class="xref" href="i5.VirtualAgents.BehaviourTrees.AlwaysSucceedNode.html">AlwaysSucceedNode</a></h4>
+      <section><p>Converts the child end state to Success or successes automatically when there is no child</p>
+</section>
+      <h4><a class="xref" href="i5.VirtualAgents.BehaviourTrees.BehaviourTreeRunner.html">BehaviourTreeRunner</a></h4>
+      <section><p>Executes a given Behaviour Tree until the root node reports success or failure. Can either be provided with a Behaviour Tree Asset or can be given an AbstractTree manually constructed using the ITask interface.</p>
+</section>
+      <h4><a class="xref" href="i5.VirtualAgents.BehaviourTrees.CompositeNode.html">CompositeNode</a></h4>
+      <section><p>Default implementation of the ICompositeNode interface</p>
+</section>
+      <h4><a class="xref" href="i5.VirtualAgents.BehaviourTrees.DecoratorNode.html">DecoratorNode</a></h4>
+      <section><p>Default implementation of the IDecoratorNode interface</p>
+</section>
+      <h4><a class="xref" href="i5.VirtualAgents.BehaviourTrees.InverterNode.html">InverterNode</a></h4>
+      <section><p>Inverts tasks end states</p>
 </section>
       <h4><a class="xref" href="i5.VirtualAgents.BehaviourTrees.NodesOverwriteData.html">NodesOverwriteData</a></h4>
       <section></section>
+      <h4><a class="xref" href="i5.VirtualAgents.BehaviourTrees.RandomNode.html">RandomNode</a></h4>
+      <section><p>Executes one of its child tasks at random</p>
+</section>
+      <h4><a class="xref" href="i5.VirtualAgents.BehaviourTrees.RepeatUntilSuccessNode.html">RepeatUntilSuccessNode</a></h4>
+      <section><p>Repeats its child until it succeeds</p>
+</section>
       <h4><a class="xref" href="i5.VirtualAgents.BehaviourTrees.SelectorNode.html">SelectorNode</a></h4>
-      <section><p>Executes its child one after another, until one succsedes</p>
+      <section><p>Executes its child one after another, until one succeeds</p>
 </section>
       <h4><a class="xref" href="i5.VirtualAgents.BehaviourTrees.SequencerNode.html">SequencerNode</a></h4>
       <section><p>Executes all its children one after another, but aborts if one child fails</p>
 </section>
-    <h3 id="interfaces">Interfaces
-  </h3>
+      <h4><a class="xref" href="i5.VirtualAgents.BehaviourTrees.TimeOutNode.html">TimeOutNode</a></h4>
+      <section><p>If its child doesn't finish in timeOutInSeconds, it fails</p>
+</section>
+    <h3 id="interfaces">
+Interfaces
+</h3>
       <h4><a class="xref" href="i5.VirtualAgents.BehaviourTrees.ICompositeNode.html">ICompositeNode</a></h4>
       <section><p>Nodes that execute other nodes</p>
 </section>
       <h4><a class="xref" href="i5.VirtualAgents.BehaviourTrees.IDecoratorNode.html">IDecoratorNode</a></h4>
-      <section><p>Nodes that change the execution behavior of attached nodes</p>
+      <section><p>Nodes that change the execution behaviour of attached nodes</p>
 </section>
+      <h4><a class="xref" href="i5.VirtualAgents.BehaviourTrees.IRootNode.html">IRootNode</a></h4>
+      <section></section>
+
+
 </article>
           </div>
-          
+
           <div class="hidden-sm col-md-2" role="complementary">
             <div class="sideaffix">
               <div class="contribution">
@@ -116,14 +140,14 @@
                 </ul>
               </div>
               <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
-                <h5>In This Article</h5>
+                <h5>In this article</h5>
                 <div></div>
               </nav>
             </div>
           </div>
         </div>
       </div>
-      
+
       <footer>
         <div class="grad-bottom"></div>
         <div class="footer">
@@ -131,14 +155,14 @@
             <span class="pull-right">
               <a href="#top">Back to top</a>
             </span>
-            Documentation of the Virtual Agents Framework
-            
+      Documentation of the Virtual Agents Framework
+      
           </div>
         </div>
       </footer>
     </div>
-    
-    <script type="text/javascript" src="../styles/docfx.vendor.js"></script>
+
+    <script type="text/javascript" src="../styles/docfx.vendor.min.js"></script>
     <script type="text/javascript" src="../styles/docfx.js"></script>
     <script type="text/javascript" src="../styles/main.js"></script>
   </body>

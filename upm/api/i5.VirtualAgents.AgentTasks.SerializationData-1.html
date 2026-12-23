@@ -9,7 +9,7 @@
       <meta name="viewport" content="width=device-width">
       <meta name="title" content="Class SerializationData&lt;T&gt; | Documentation of the Virtual Agents Framework ">
     
-    <meta name="description" content="Pseudo dictonary, that in contrast to actual dictonaries is serializable, but only offers search in linear time.">
+    <meta name="description" content="Pseudo dictionary, that in contrast to actual dictionaries is serializable, but only offers search in linear time.">
       <link rel="shortcut icon" href="../resources/Logos/Logo_whiteBg.svg">
       <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
       <link rel="stylesheet" href="../styles/docfx.css">
@@ -81,28 +81,57 @@
 
 
   <h1 id="i5_VirtualAgents_AgentTasks_SerializationData_1" data-uid="i5.VirtualAgents.AgentTasks.SerializationData`1" class="text-break">Class SerializationData&lt;T&gt;</h1>
-  <div class="markdown level0 summary"><p>Pseudo dictonary, that in contrast to actual dictonaries is serializable, but only offers search in linear time.</p>
+  <div class="markdown level0 summary"><p>Pseudo dictionary, that in contrast to actual dictionaries is serializable, but only offers search in linear time.</p>
 </div>
   <div class="markdown level0 conceptual"></div>
   <div class="inheritance">
     <h5>Inheritance</h5>
-    <div class="level0"><span class="xref">object</span></div>
+    <div class="level0"><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
     <div class="level1"><span class="xref">SerializationData&lt;T&gt;</span></div>
       <div class="level2"><a class="xref" href="i5.VirtualAgents.AgentTasks.SerializedAudioClips.html">SerializedAudioClips</a></div>
       <div class="level2"><a class="xref" href="i5.VirtualAgents.AgentTasks.SerializedAudioSources.html">SerializedAudioSources</a></div>
       <div class="level2"><a class="xref" href="i5.VirtualAgents.AgentTasks.SerializedBools.html">SerializedBools</a></div>
       <div class="level2"><a class="xref" href="i5.VirtualAgents.AgentTasks.SerializedFloats.html">SerializedFloats</a></div>
-      <div class="level2"><a class="xref" href="i5.VirtualAgents.AgentTasks.SerializedGameobjects.html">SerializedGameobjects</a></div>
+      <div class="level2"><a class="xref" href="i5.VirtualAgents.AgentTasks.SerializedGameObjects.html">SerializedGameObjects</a></div>
       <div class="level2"><a class="xref" href="i5.VirtualAgents.AgentTasks.SerializedInts.html">SerializedInts</a></div>
+      <div class="level2"><a class="xref" href="i5.VirtualAgents.AgentTasks.SerializedListFloats.html">SerializedListFloats</a></div>
       <div class="level2"><a class="xref" href="i5.VirtualAgents.AgentTasks.SerializedQuaternions.html">SerializedQuaternions</a></div>
       <div class="level2"><a class="xref" href="i5.VirtualAgents.AgentTasks.SerializedStrings.html">SerializedStrings</a></div>
+      <div class="level2"><a class="xref" href="i5.VirtualAgents.AgentTasks.SerializedTransform.html">SerializedTransform</a></div>
+      <div class="level2"><a class="xref" href="i5.VirtualAgents.AgentTasks.SerializedTrees.html">SerializedTrees</a></div>
       <div class="level2"><a class="xref" href="i5.VirtualAgents.AgentTasks.SerializedVectors.html">SerializedVectors</a></div>
+      <div class="level2"><a class="xref" href="i5.VirtualAgents.BehaviourTrees.NodesOverwriteData.html">NodesOverwriteData</a></div>
   </div>
-  <h6><strong>Namespace</strong>: <span class="xref">i5</span>.<a class="xref" href="i5.VirtualAgents.html">VirtualAgents</a>.<a class="xref" href="i5.VirtualAgents.AgentTasks.html">AgentTasks</a></h6>
-  <h6><strong>Assembly</strong>: cs.temp.dll.dll</h6>
+  <div class="inheritedMembers">
+    <h5>Inherited Members</h5>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </div>
+  <h6><strong>Namespace</strong>: <a class="xref" href="i5.html">i5</a>.<a class="xref" href="i5.VirtualAgents.html">VirtualAgents</a>.<a class="xref" href="i5.VirtualAgents.AgentTasks.html">AgentTasks</a></h6>
+  <h6><strong>Assembly</strong>: .dll</h6>
   <h5 id="i5_VirtualAgents_AgentTasks_SerializationData_1_syntax">Syntax</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public class SerializationData&lt;T&gt;</code></pre>
+    <pre><code class="lang-csharp hljs">[Serializable]
+public class SerializationData&lt;T&gt;</code></pre>
   </div>
   <h5 class="typeParameters">Type Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -121,14 +150,20 @@
   </table>
   <h3 id="fields">Fields
 </h3>
-
-
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_SerializationData_1_data.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.SerializationData%601.data%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/BehaviourTree/Visual Behaviour Tree/SerializationDataContainer.cs/#L53">View Source</a>
+  </span>
   <h4 id="i5_VirtualAgents_AgentTasks_SerializationData_1_data" data-uid="i5.VirtualAgents.AgentTasks.SerializationData`1.data">data</h4>
   <div class="markdown level1 summary"></div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public List&lt;SerializationEntry&lt;T&gt;&gt; data</code></pre>
+    <pre><code class="lang-csharp hljs">[SerializeField]
+public List&lt;SerializationEntry&lt;T&gt;&gt; data</code></pre>
   </div>
   <h5 class="fieldValue">Field Value</h5>
   <table class="table table-bordered table-condensed">
@@ -140,22 +175,27 @@
     </thead>
     <tbody>
       <tr>
-        <td><span class="xref">List</span>&lt;<a class="xref" href="i5.VirtualAgents.AgentTasks.SerializationEntry-1.html">SerializationEntry</a>&lt;T&gt;&gt;</td>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="i5.VirtualAgents.AgentTasks.SerializationEntry-1.html">SerializationEntry</a>&lt;T&gt;&gt;</td>
         <td></td>
       </tr>
     </tbody>
   </table>
   <h3 id="methods">Methods
 </h3>
-
-
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_SerializationData_1_Add_System_String__0_.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.SerializationData%601.Add(System.String%2C%600)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/BehaviourTree/Visual Behaviour Tree/SerializationDataContainer.cs/#L89">View Source</a>
+  </span>
   <a id="i5_VirtualAgents_AgentTasks_SerializationData_1_Add_" data-uid="i5.VirtualAgents.AgentTasks.SerializationData`1.Add*"></a>
   <h4 id="i5_VirtualAgents_AgentTasks_SerializationData_1_Add_System_String__0_" data-uid="i5.VirtualAgents.AgentTasks.SerializationData`1.Add(System.String,`0)">Add(string, T)</h4>
   <div class="markdown level1 summary"></div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public void Add(string key, T value)</code></pre>
+    <pre><code class="lang-csharp hljs">public bool Add(string key, T value)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -168,7 +208,7 @@
     </thead>
     <tbody>
       <tr>
-        <td><span class="xref">string</span></td>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
         <td><span class="parametername">key</span></td>
         <td></td>
       </tr>
@@ -179,8 +219,29 @@
       </tr>
     </tbody>
   </table>
-
-
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
+        <td><p>Returns true if key was added, returns false when key was already presents and not added again</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_SerializationData_1_Clear.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.SerializationData%601.Clear%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/BehaviourTree/Visual Behaviour Tree/SerializationDataContainer.cs/#L97">View Source</a>
+  </span>
   <a id="i5_VirtualAgents_AgentTasks_SerializationData_1_Clear_" data-uid="i5.VirtualAgents.AgentTasks.SerializationData`1.Clear*"></a>
   <h4 id="i5_VirtualAgents_AgentTasks_SerializationData_1_Clear" data-uid="i5.VirtualAgents.AgentTasks.SerializationData`1.Clear">Clear()</h4>
   <div class="markdown level1 summary"></div>
@@ -189,8 +250,13 @@
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">public void Clear()</code></pre>
   </div>
-
-
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_SerializationData_1_Get_System_Int32_.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.SerializationData%601.Get(System.Int32)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/BehaviourTree/Visual Behaviour Tree/SerializationDataContainer.cs/#L78">View Source</a>
+  </span>
   <a id="i5_VirtualAgents_AgentTasks_SerializationData_1_Get_" data-uid="i5.VirtualAgents.AgentTasks.SerializationData`1.Get*"></a>
   <h4 id="i5_VirtualAgents_AgentTasks_SerializationData_1_Get_System_Int32_" data-uid="i5.VirtualAgents.AgentTasks.SerializationData`1.Get(System.Int32)">Get(int)</h4>
   <div class="markdown level1 summary"></div>
@@ -210,7 +276,7 @@
     </thead>
     <tbody>
       <tr>
-        <td><span class="xref">int</span></td>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></td>
         <td><span class="parametername">index</span></td>
         <td></td>
       </tr>
@@ -231,8 +297,13 @@
       </tr>
     </tbody>
   </table>
-
-
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_SerializationData_1_Get_System_String_.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.SerializationData%601.Get(System.String)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/BehaviourTree/Visual Behaviour Tree/SerializationDataContainer.cs/#L55">View Source</a>
+  </span>
   <a id="i5_VirtualAgents_AgentTasks_SerializationData_1_Get_" data-uid="i5.VirtualAgents.AgentTasks.SerializationData`1.Get*"></a>
   <h4 id="i5_VirtualAgents_AgentTasks_SerializationData_1_Get_System_String_" data-uid="i5.VirtualAgents.AgentTasks.SerializationData`1.Get(System.String)">Get(string)</h4>
   <div class="markdown level1 summary"></div>
@@ -252,7 +323,7 @@
     </thead>
     <tbody>
       <tr>
-        <td><span class="xref">string</span></td>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
         <td><span class="parametername">key</span></td>
         <td></td>
       </tr>
@@ -273,8 +344,13 @@
       </tr>
     </tbody>
   </table>
-
-
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_SerializationData_1_KeyExists_System_String_.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.SerializationData%601.KeyExists(System.String)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/BehaviourTree/Visual Behaviour Tree/SerializationDataContainer.cs/#L102">View Source</a>
+  </span>
   <a id="i5_VirtualAgents_AgentTasks_SerializationData_1_KeyExists_" data-uid="i5.VirtualAgents.AgentTasks.SerializationData`1.KeyExists*"></a>
   <h4 id="i5_VirtualAgents_AgentTasks_SerializationData_1_KeyExists_System_String_" data-uid="i5.VirtualAgents.AgentTasks.SerializationData`1.KeyExists(System.String)">KeyExists(string)</h4>
   <div class="markdown level1 summary"></div>
@@ -294,7 +370,7 @@
     </thead>
     <tbody>
       <tr>
-        <td><span class="xref">string</span></td>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
         <td><span class="parametername">key</span></td>
         <td></td>
       </tr>
@@ -310,7 +386,44 @@
     </thead>
     <tbody>
       <tr>
-        <td><span class="xref">bool</span></td>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_SerializationData_1_SetValue_System_String__0_.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.SerializationData%601.SetValue(System.String%2C%600)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/BehaviourTree/Visual Behaviour Tree/SerializationDataContainer.cs/#L67">View Source</a>
+  </span>
+  <a id="i5_VirtualAgents_AgentTasks_SerializationData_1_SetValue_" data-uid="i5.VirtualAgents.AgentTasks.SerializationData`1.SetValue*"></a>
+  <h4 id="i5_VirtualAgents_AgentTasks_SerializationData_1_SetValue_System_String__0_" data-uid="i5.VirtualAgents.AgentTasks.SerializationData`1.SetValue(System.String,`0)">SetValue(string, T)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetValue(string key, T value)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><span class="parametername">key</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><span class="xref">T</span></td>
+        <td><span class="parametername">value</span></td>
         <td></td>
       </tr>
     </tbody>
@@ -323,6 +436,12 @@
             <div class="sideaffix">
               <div class="contribution">
                 <ul class="nav">
+                  <li>
+                    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_SerializationData_1.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.SerializationData%601%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" class="contribution-link">Edit this page</a>
+                  </li>
+                  <li>
+                    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/BehaviourTree/Visual Behaviour Tree/SerializationDataContainer.cs/#L50" class="contribution-link">View Source</a>
+                  </li>
                 </ul>
               </div>
               <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">

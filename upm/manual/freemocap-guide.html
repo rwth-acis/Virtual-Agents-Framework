@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+
+  <head>
+    <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+      <title>FreeMocap Recordings | Documentation of the Virtual Agents Framework </title>
+      <meta name="viewport" content="width=device-width">
+      <meta name="title" content="FreeMocap Recordings | Documentation of the Virtual Agents Framework ">
+    
+    
+      <link rel="shortcut icon" href="../resources/Logos/Logo_whiteBg.svg">
+      <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
+      <link rel="stylesheet" href="../styles/docfx.css">
+      <link rel="stylesheet" href="../styles/main.css">
+      <meta property="docfx:navrel" content="../toc.html">
+      <meta property="docfx:tocrel" content="toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+
+              <a class="navbar-brand" href="../index.html">
+                <img id="logo" class="svg" src="../resources/Logos/Logo_whiteBg.svg" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first=First data-prev=Previous data-next=Next data-last=Last></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="">
+<h1 id="freemocap-recordings">FreeMocap Recordings</h1>
+
+<p>FreeMocap allows the creation of motion-capture animations from real-life camera recordings. In theory, the animations should be ready to use in Unity, but in practice, they very likely need to be touched up. For this reason, if you want to do this, you should at least know the very basics of Blender, i.e., how to navigate the viewport, how to rotate, scale and move objects, and how to switch between different modes and windows, etc.</p>
+<h2 id="setup-of-the-recording">Setup of the Recording</h2>
+<ol>
+<li>To download and install FreeMocap, you can follow the <a href="https://docs.freemocap.org/">guide</a>. The following points are tips and tricks we found to be important when creating previous recordings:</li>
+<li>In our experience you need to use the multi camera setup for usable full body animations</li>
+<li>The ChArUco board must be visible from at least two cameras at all times</li>
+<li>The ChArUco board works better when printed on A3 format.</li>
+<li>Record outside or with lots of light</li>
+<li>All cameras should film the whole body at all times, do not try to have cameras for certain body parts and details, it confuses the model</li>
+<li>Our best setup was using six cameras. All positioned in a half circle in front of the actor. We had no cameras in the back, because the cameras have to be close enough to one another for the calibration to work.</li>
+<li>With no camera in the back, the animation will be tilted forwards, but that can be fixed later.</li>
+<li>Clap in the recording to sync the videos, as you cannot start them all at exactly the same time.</li>
+</ol>
+<h2 id="setup-for-the-freemocap-software">Setup for the FreeMocap Software</h2>
+<ol>
+<li>For FreeMocap to work with the clips they must all be the same length, down to the frame.</li>
+<li>FreeMocap offers ways to sync the clips, but in our experience they were unreliable</li>
+<li>Use a video editing software of your choice, e.g., kdenlive, to cut the videos to the same length manually</li>
+<li>Sync up the frames where the actor's hands touch while clapping. Syncing up the sound may not work as different cameras have a different delay between video and sound.</li>
+<li>In kdenlive there is a multitrack view in the monitor menu that allows you to see all videos side by side.</li>
+<li>If the videos have different frame rates re-encode the smoother videos to have the same frame rate as the video with the lowest frame rate.</li>
+<li>Now you can input the files in the FreeMocap software and follow the guide to create the animations.</li>
+</ol>
+<h2 id="clean-up-in-blender">Clean-up in Blender</h2>
+<p>Clean-up removes noise, but it can't repair a bad recording. If limbs are swapped, the body is tilted differently throughout the clip or the tracking is lost for longer than a few frames, record the motion again. This is usually faster and looks better.</p>
+<p>Avoid correcting the animation frame by frame. It takes long and creates new jitter, because neighboring frames no longer fit together. Use filters on the whole curves instead, in the following order.</p>
+<h3 id="1-prepare-the-animation">1. Prepare the animation</h3>
+<ol>
+<li>Open the Blender file from FreeMocap. If you recorded multiple animations or takes in one go, choose one and set its start and end frame in the timeline.</li>
+<li>Bake the animation in pose mode with <code>Pose</code> -&gt; <code>Animation</code> -&gt; <code>Bake Action...</code>. Activate <code>Visual Keying</code> and <code>Clear Constraints</code>. Without this step, the movement only exists as constraints to empties and can't be edited.</li>
+</ol>
+<h3 id="2-retarget-to-your-character">2. Retarget to your character</h3>
+<p>FreeMocap outputs a rig in a T-pose. If your character has a different default pose (e.g. the A-pose of MakeHuman/MPFB) or a very different bone setup, retarget the animation in Blender first:</p>
+<ol>
+<li>Import your character and install the <a href="https://support.rokoko.com/hc/en-us/articles/4410463492241-How-to-install-the-Blender-plugin">Rokoko Blender add-on</a>. It may ask you to install dependencies and to create an account. You only need its &quot;Retargeting&quot; section, in the sidebar of the 3D viewport.</li>
+<li>Select the animation's rig as source and your character's rig as target. Click <code>Build Bone List</code> and check that all bones are assigned correctly.</li>
+<li>In pose mode, move the animation's rig into exactly the same pose as your character's rig. <code>Pose</code> -&gt; <code>Clear Transform</code> -&gt; <code>All</code> resets it to the T-pose, which is a good starting point. To mirror your changes, activate the <code>X</code> next to the butterfly icon in the top right of the viewport.</li>
+<li>Click <code>Current</code> next to <code>Use Pose</code> and then <code>Retarget Animation</code>.</li>
+</ol>
+<h3 id="3-remove-bone-shifts">3. Remove bone shifts</h3>
+<p>Only the hips may change their location, all other bones should only rotate. Unity discards the location of all other bones in humanoid animations, so a clip that relies on them looks right in Blender but wrong in Unity, e.g. with sliding feet.</p>
+<p>Delete the location channels of all bones except the hips in the Graph Editor. Then reset the location of these bones with <code>Pose</code> -&gt; <code>Clear Transform</code> -&gt; <code>Location</code>.</p>
+<h3 id="4-remove-jitter">4. Remove jitter</h3>
+<p>Select the bones in pose mode and their keyframes in the Graph Editor.</p>
+<ol>
+<li>If there isn't a keyframe on every frame, add them with <code>Key</code> -&gt; <code>Density</code> -&gt; <code>Bake Keyframes</code>.</li>
+<li>If the bones use Euler rotations, run <code>Key</code> -&gt; <code>Discontinuity (Euler) Filter</code>. It removes jumps between -180 and 180 degrees, which smoothing would turn into spins.</li>
+<li>Remove spikes. Delete the keyframes of the bad frames, so that Blender interpolates between the good ones. Do this before smoothing, which only turns a spike into a bump. <code>Normalize</code> makes it easier to find spikes in curves with different value ranges.</li>
+<li>Smooth the curves with <code>Key</code> -&gt; <code>Smooth</code> -&gt; <code>Smooth (Gaussian)</code>. Start with the default values and increase the filter width if the jitter is still visible. <code>Butterworth Smooth</code> is an alternative that preserves fast movements better.</li>
+</ol>
+<p>Hands and feet are tracked worst and may need stronger smoothing than the rest of the body. Too much smoothing makes movements look soft and floating.</p>
+<h3 id="5-correct-hands-and-feet">5. Correct hands and feet</h3>
+<ul>
+<li><strong>Fingers:</strong> The finger tracking is usually not usable. Give the fingers one relaxed, slightly curled pose and delete all their other keyframes.</li>
+<li><strong>Palms:</strong> Check that they face the body while the character is standing.</li>
+<li><strong>Feet:</strong> Keep the balls of the feet in place while they are on the ground. The heels may lift. For this, add an <code>Inverse Kinematics</code> constraint with a chain length of 2 to each lower leg and use an empty at the ankle as its target. Then bake the action again as in step 1. If a knee snaps when the leg is almost straight, lower the hips slightly.</li>
+</ul>
+<h3 id="6-fix-constant-offsets">6. Fix constant offsets</h3>
+<p>Offsets such as a tilt of the whole body can be fixed without changing the original animation:</p>
+<ol>
+<li>Open the <code>Nonlinear Animation</code> editor and turn the animation into a strip with <code>Push Down Action</code>.</li>
+<li>Add a track above it. Set the blending of its strip to <code>Combine</code> and the extrapolation to <code>Hold Forward</code>.</li>
+<li>Correct the pose in the first frame. The correction applies to the whole animation.</li>
+<li>Bake the action again before exporting, as the export settings below don't include NLA strips.</li>
+</ol>
+<p>A common case is a body that leans forward in the whole clip, which happens without a camera behind the actor. Look at the character from the side while it is standing: the hips should be above the ankles. Otherwise, rotate the hips back around the ankles by the same angle in all frames (5 degrees in our crouching animation). Keep the feet in place with the inverse kinematics from step 5, so that they don't tilt as well.</p>
+<h3 id="example-scripts">Example scripts</h3>
+<p>The sitting and crouching animations of the framework were cleaned up with Python scripts that automate steps 3 to 5, and the crouching script also corrects a forward lean: <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Tools/Animation/clean_sitting_animation.py">clean_sitting_animation.py</a> and <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Tools/Animation/clean_crouch_animation.py">clean_crouch_animation.py</a>. They are written for these two clips and don't work for others without changes, but they can serve as a starting point.</p>
+<h2 id="import-to-unity">Import to Unity</h2>
+<ol>
+<li>Make sure that scale is set to 1 and location is set to the origin. First export from Blender as an <code>.fbx</code>.  In the export options do the following:
+<ol>
+<li>Enable <code>Selected Objects</code></li>
+<li>Set <code>Object Types</code> to <code>Armature</code> and <code>Mesh</code></li>
+<li>Set <code>Forward</code> to <code>Z Forward</code></li>
+<li>Enable <code>Apply Transform</code></li>
+<li>Under <code>Armature</code>, disable <code>Add Leaf Bones</code>, enable <code>Only Deform Bones</code></li>
+<li>Enable <code>Animation</code></li>
+<li>Disable <code>NLA Strips</code></li>
+<li>Disable <code>All Actions</code></li>
+</ol>
+</li>
+<li>Import in Unity as new asset.</li>
+<li>In the <code>Rig</code> tab, set the animation type to <code>Humanoid</code>. Open <code>Configure...</code> and check the T-pose: the arms should be horizontal, the palms should face down and the legs should be vertical. Unity adds every deviation to all poses of the animation, e.g. as turned hands. If the legs are spread, which is common for MPFB models, select the model and use the menu entry <code>Virtual Agents Framework</code> -&gt; <code>Custom Agent Model Import</code> -&gt; <code>Straighten Legs of Humanoid Model</code>.</li>
+<li>In the <code>Animation</code> tab, activate <code>Bake Into Pose</code> for the root transform rotation, position (Y) and position (XZ) if the agent stays in place during the animation. Otherwise, an agent that crouches down can end up in mid-air.</li>
+<li>Check the animation on multiple agents, e.g. on the mannequin and on an MPFB agent. Clips can look right on one model and wrong on another, because the proportions differ.</li>
+</ol>
+
+</article>
+          </div>
+
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="contribution">
+                <ul class="nav">
+                  <li>
+                    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Documentation/manual/freemocap-guide.md/#L1" class="contribution-link">Edit this page</a>
+                  </li>
+                </ul>
+              </div>
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In this article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+      Documentation of the Virtual Agents Framework
+      
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="text/javascript" src="../styles/docfx.vendor.min.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+  </body>
+</html>

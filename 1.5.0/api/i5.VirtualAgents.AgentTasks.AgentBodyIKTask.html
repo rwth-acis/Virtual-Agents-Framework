@@ -1,0 +1,2610 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+
+  <head>
+    <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+      <title>Class AgentBodyIKTask | Documentation of the Virtual Agents Framework </title>
+      <meta name="viewport" content="width=device-width">
+      <meta name="title" content="Class AgentBodyIKTask | Documentation of the Virtual Agents Framework ">
+    
+    <meta name="description" content="Base class for tasks requiring full-body IK coordination (arm reaching, leg pinning, hip dropping, and spine aiming). Provides shared rigging discovery, ground-reach adaptation, leg stabilization, and smooth retraction routines.">
+      <link rel="shortcut icon" href="../resources/Logos/Logo_whiteBg.svg">
+      <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
+      <link rel="stylesheet" href="../styles/docfx.css">
+      <link rel="stylesheet" href="../styles/main.css">
+      <meta property="docfx:navrel" content="../toc.html">
+      <meta property="docfx:tocrel" content="toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+
+              <a class="navbar-brand" href="../index.html">
+                <img id="logo" class="svg" src="../resources/Logos/Logo_whiteBg.svg" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first=First data-prev=Previous data-next=Next data-last=Last></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask">
+
+
+
+  <h1 id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask" class="text-break">Class AgentBodyIKTask</h1>
+  <div class="markdown level0 summary"><p>Base class for tasks requiring full-body IK coordination (arm reaching, leg pinning, hip dropping, and spine aiming).
+Provides shared rigging discovery, ground-reach adaptation, leg stabilization, and smooth retraction routines.</p>
+</div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="inheritance">
+    <h5>Inheritance</h5>
+    <div class="level0"><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+    <div class="level1"><a class="xref" href="i5.VirtualAgents.BaseTask.html">BaseTask</a></div>
+    <div class="level2"><a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBaseTask.html">AgentBaseTask</a></div>
+    <div class="level3"><span class="xref">AgentBodyIKTask</span></div>
+      <div class="level4"><a class="xref" href="i5.VirtualAgents.AgentTasks.AgentInteractionTask.html">AgentInteractionTask</a></div>
+      <div class="level4"><a class="xref" href="i5.VirtualAgents.AgentTasks.AgentPickUpTask.html">AgentPickUpTask</a></div>
+      <div class="level4"><a class="xref" href="i5.VirtualAgents.AgentTasks.AgentPutItemDownTask.html">AgentPutItemDownTask</a></div>
+  </div>
+  <div class="implements">
+    <h5>Implements</h5>
+    <div><a class="xref" href="i5.VirtualAgents.AgentTasks.IAgentTask.html">IAgentTask</a></div>
+    <div><a class="xref" href="i5.VirtualAgents.ITask.html">ITask</a></div>
+    <div><a class="xref" href="i5.VirtualAgents.AgentTasks.ISerializable.html">ISerializable</a></div>
+  </div>
+  <div class="inheritedMembers">
+    <h5>Inherited Members</h5>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBaseTask.html#i5_VirtualAgents_AgentTasks_AgentBaseTask_DependsOnTasks">AgentBaseTask.DependsOnTasks</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBaseTask.html#i5_VirtualAgents_AgentTasks_AgentBaseTask_OnTaskFinished">AgentBaseTask.OnTaskFinished</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBaseTask.html#i5_VirtualAgents_AgentTasks_AgentBaseTask_OnTaskAborted">AgentBaseTask.OnTaskAborted</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBaseTask.html#i5_VirtualAgents_AgentTasks_AgentBaseTask_CanStart">AgentBaseTask.CanStart</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBaseTask.html#i5_VirtualAgents_AgentTasks_AgentBaseTask_HasFailedOrAbortedDependency">AgentBaseTask.HasFailedOrAbortedDependency</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBaseTask.html#i5_VirtualAgents_AgentTasks_AgentBaseTask_IsFinished">AgentBaseTask.IsFinished</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBaseTask.html#i5_VirtualAgents_AgentTasks_AgentBaseTask_FinishTask">AgentBaseTask.FinishTask()</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBaseTask.html#i5_VirtualAgents_AgentTasks_AgentBaseTask_FinishTaskAsFailed">AgentBaseTask.FinishTaskAsFailed()</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBaseTask.html#i5_VirtualAgents_AgentTasks_AgentBaseTask_WaitFor_i5_VirtualAgents_AgentTasks_AgentBaseTask___">AgentBaseTask.WaitFor(params AgentBaseTask[])</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBaseTask.html#i5_VirtualAgents_AgentTasks_AgentBaseTask_NotifyTaskAborted">AgentBaseTask.NotifyTaskAborted()</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBaseTask.html#i5_VirtualAgents_AgentTasks_AgentBaseTask_Abort">AgentBaseTask.Abort()</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBaseTask.html#i5_VirtualAgents_AgentTasks_AgentBaseTask_Reset">AgentBaseTask.Reset()</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.BaseTask.html#i5_VirtualAgents_BaseTask_State">BaseTask.State</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.BaseTask.html#i5_VirtualAgents_BaseTask_executingAgent">BaseTask.executingAgent</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.BaseTask.html#i5_VirtualAgents_BaseTask_description">BaseTask.description</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.BaseTask.html#i5_VirtualAgents_BaseTask_OnTaskStarted">BaseTask.OnTaskStarted</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.BaseTask.html#i5_VirtualAgents_BaseTask_EvaluateTaskState">BaseTask.EvaluateTaskState()</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.BaseTask.html#i5_VirtualAgents_BaseTask_StartExecution_i5_VirtualAgents_Agent_">BaseTask.StartExecution(Agent)</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.BaseTask.html#i5_VirtualAgents_BaseTask_StopAsFailed">BaseTask.StopAsFailed()</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.BaseTask.html#i5_VirtualAgents_BaseTask_StopAsAborted">BaseTask.StopAsAborted()</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.BaseTask.html#i5_VirtualAgents_BaseTask_StopAsSucceeded">BaseTask.StopAsSucceeded()</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.BaseTask.html#i5_VirtualAgents_BaseTask_Tick_i5_VirtualAgents_Agent_">BaseTask.Tick(Agent)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </div>
+  <h6><strong>Namespace</strong>: <a class="xref" href="i5.html">i5</a>.<a class="xref" href="i5.VirtualAgents.html">VirtualAgents</a>.<a class="xref" href="i5.VirtualAgents.AgentTasks.html">AgentTasks</a></h6>
+  <h6><strong>Assembly</strong>: .dll</h6>
+  <h5 id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_syntax">Syntax</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public abstract class AgentBodyIKTask : AgentBaseTask, IAgentTask, ITask, ISerializable</code></pre>
+  </div>
+  <h3 id="constructors">Constructors
+</h3>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentBodyIKTask__ctor.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentBodyIKTask.%23ctor%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentBodyIKTask.cs/#L232">View Source</a>
+  </span>
+  <a id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask__ctor_" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.#ctor*"></a>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask__ctor" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.#ctor">AgentBodyIKTask()</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public AgentBodyIKTask()</code></pre>
+  </div>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentBodyIKTask__ctor_System_Single_System_Nullable_System_Single__System_Nullable_System_Single__System_Nullable_System_Single__System_Nullable_System_Single__System_Nullable_System_Single__System_Nullable_System_Single__System_Nullable_System_Single__.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentBodyIKTask.%23ctor(System.Single%2CSystem.Nullable%7BSystem.Single%7D%2CSystem.Nullable%7BSystem.Single%7D%2CSystem.Nullable%7BSystem.Single%7D%2CSystem.Nullable%7BSystem.Single%7D%2CSystem.Nullable%7BSystem.Single%7D%2CSystem.Nullable%7BSystem.Single%7D%2CSystem.Nullable%7BSystem.Single%7D)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentBodyIKTask.cs/#L236">View Source</a>
+  </span>
+  <a id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask__ctor_" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.#ctor*"></a>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask__ctor_System_Single_System_Nullable_System_Single__System_Nullable_System_Single__System_Nullable_System_Single__System_Nullable_System_Single__System_Nullable_System_Single__System_Nullable_System_Single__System_Nullable_System_Single__" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.#ctor(System.Single,System.Nullable{System.Single},System.Nullable{System.Single},System.Nullable{System.Single},System.Nullable{System.Single},System.Nullable{System.Single},System.Nullable{System.Single},System.Nullable{System.Single})">AgentBodyIKTask(float, float?, float?, float?, float?, float?, float?, float?)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public AgentBodyIKTask(float animationSpeed = 2, float? maxHipDrop = null, float? maxSpineWeight = null, float? groundReachThreshold = null, float? maxHipForwardShift = null, float? maxHipBackwardShift = null, float? comfortableArmReach = null, float? maxArcHeight = null)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></td>
+        <td><span class="parametername">animationSpeed</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>?</td>
+        <td><span class="parametername">maxHipDrop</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>?</td>
+        <td><span class="parametername">maxSpineWeight</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>?</td>
+        <td><span class="parametername">groundReachThreshold</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>?</td>
+        <td><span class="parametername">maxHipForwardShift</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>?</td>
+        <td><span class="parametername">maxHipBackwardShift</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>?</td>
+        <td><span class="parametername">comfortableArmReach</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>?</td>
+        <td><span class="parametername">maxArcHeight</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="fields">Fields
+</h3>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentBodyIKTask_MovementReleaseAngle.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentBodyIKTask.MovementReleaseAngle%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentBodyIKTask.cs/#L19">View Source</a>
+  </span>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_MovementReleaseAngle" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.MovementReleaseAngle">MovementReleaseAngle</h4>
+  <div class="markdown level1 summary"><p>The agent has moved if it is turned further than this (in degrees) from where the body IK started.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public const float MovementReleaseAngle = 15</code></pre>
+  </div>
+  <h5 class="fieldValue">Field Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentBodyIKTask_MovementReleaseDistance.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentBodyIKTask.MovementReleaseDistance%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentBodyIKTask.cs/#L17">View Source</a>
+  </span>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_MovementReleaseDistance" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.MovementReleaseDistance">MovementReleaseDistance</h4>
+  <div class="markdown level1 summary"><p>The agent has moved if it is further than this (in meters) from where the body IK started.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public const float MovementReleaseDistance = 0.05</code></pre>
+  </div>
+  <h5 class="fieldValue">Field Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentBodyIKTask_MovementReleaseDuration.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentBodyIKTask.MovementReleaseDuration%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentBodyIKTask.cs/#L27">View Source</a>
+  </span>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_MovementReleaseDuration" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.MovementReleaseDuration">MovementReleaseDuration</h4>
+  <div class="markdown level1 summary"><p>Time in seconds in which legs and hips fade out after the agent started to move.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public const float MovementReleaseDuration = 0.25</code></pre>
+  </div>
+  <h5 class="fieldValue">Field Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentBodyIKTask_ReachAngleFadeSpeed.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentBodyIKTask.ReachAngleFadeSpeed%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentBodyIKTask.cs/#L25">View Source</a>
+  </span>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_ReachAngleFadeSpeed" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.ReachAngleFadeSpeed">ReachAngleFadeSpeed</h4>
+  <div class="markdown level1 summary"><p>How fast the reach angle factor follows its target value (per second).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public const float ReachAngleFadeSpeed = 4</code></pre>
+  </div>
+  <h5 class="fieldValue">Field Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentBodyIKTask_ReachAngleFullDegrees.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentBodyIKTask.ReachAngleFullDegrees%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentBodyIKTask.cs/#L21">View Source</a>
+  </span>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_ReachAngleFullDegrees" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.ReachAngleFullDegrees">ReachAngleFullDegrees</h4>
+  <div class="markdown level1 summary"><p>Angle (in degrees) between the agent's forward direction and the target up to which spine and arm reach fully.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public const float ReachAngleFullDegrees = 70</code></pre>
+  </div>
+  <h5 class="fieldValue">Field Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentBodyIKTask_ReachAngleZeroDegrees.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentBodyIKTask.ReachAngleZeroDegrees%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentBodyIKTask.cs/#L23">View Source</a>
+  </span>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_ReachAngleZeroDegrees" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.ReachAngleZeroDegrees">ReachAngleZeroDegrees</h4>
+  <div class="markdown level1 summary"><p>Angle (in degrees) between the agent's forward direction and the target from which spine and arm don't reach at all.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public const float ReachAngleZeroDegrees = 110</code></pre>
+  </div>
+  <h5 class="fieldValue">Field Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentBodyIKTask_activeIKCoroutine.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentBodyIKTask.activeIKCoroutine%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentBodyIKTask.cs/#L201">View Source</a>
+  </span>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_activeIKCoroutine" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.activeIKCoroutine">activeIKCoroutine</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected Coroutine activeIKCoroutine</code></pre>
+  </div>
+  <h5 class="fieldValue">Field Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/coroutine">Coroutine</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentBodyIKTask_armConstraint.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentBodyIKTask.armConstraint%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentBodyIKTask.cs/#L182">View Source</a>
+  </span>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_armConstraint" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.armConstraint">armConstraint</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected TwoBoneIKConstraint armConstraint</code></pre>
+  </div>
+  <h5 class="fieldValue">Field Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">TwoBoneIKConstraint</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentBodyIKTask_hipConstraint.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentBodyIKTask.hipConstraint%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentBodyIKTask.cs/#L185">View Source</a>
+  </span>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_hipConstraint" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.hipConstraint">hipConstraint</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected MultiParentConstraint hipConstraint</code></pre>
+  </div>
+  <h5 class="fieldValue">Field Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">MultiParentConstraint</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentBodyIKTask_hipIKTarget.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentBodyIKTask.hipIKTarget%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentBodyIKTask.cs/#L187">View Source</a>
+  </span>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_hipIKTarget" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.hipIKTarget">hipIKTarget</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected Transform hipIKTarget</code></pre>
+  </div>
+  <h5 class="fieldValue">Field Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/transform">Transform</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentBodyIKTask_initialHipPos.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentBodyIKTask.initialHipPos%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentBodyIKTask.cs/#L189">View Source</a>
+  </span>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_initialHipPos" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.initialHipPos">initialHipPos</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected Vector3 initialHipPos</code></pre>
+  </div>
+  <h5 class="fieldValue">Field Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentBodyIKTask_initialHipRot.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentBodyIKTask.initialHipRot%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentBodyIKTask.cs/#L190">View Source</a>
+  </span>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_initialHipRot" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.initialHipRot">initialHipRot</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected Quaternion initialHipRot</code></pre>
+  </div>
+  <h5 class="fieldValue">Field Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/quaternion">Quaternion</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentBodyIKTask_initialHipWeight.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentBodyIKTask.initialHipWeight%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentBodyIKTask.cs/#L193">View Source</a>
+  </span>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_initialHipWeight" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.initialHipWeight">initialHipWeight</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected float initialHipWeight</code></pre>
+  </div>
+  <h5 class="fieldValue">Field Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentBodyIKTask_initialLeftLegWeight.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentBodyIKTask.initialLeftLegWeight%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentBodyIKTask.cs/#L194">View Source</a>
+  </span>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_initialLeftLegWeight" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.initialLeftLegWeight">initialLeftLegWeight</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected float initialLeftLegWeight</code></pre>
+  </div>
+  <h5 class="fieldValue">Field Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentBodyIKTask_initialRightLegWeight.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentBodyIKTask.initialRightLegWeight%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentBodyIKTask.cs/#L195">View Source</a>
+  </span>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_initialRightLegWeight" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.initialRightLegWeight">initialRightLegWeight</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected float initialRightLegWeight</code></pre>
+  </div>
+  <h5 class="fieldValue">Field Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentBodyIKTask_isInitialHipPoseSaved.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentBodyIKTask.isInitialHipPoseSaved%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentBodyIKTask.cs/#L191">View Source</a>
+  </span>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_isInitialHipPoseSaved" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.isInitialHipPoseSaved">isInitialHipPoseSaved</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected bool isInitialHipPoseSaved</code></pre>
+  </div>
+  <h5 class="fieldValue">Field Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentBodyIKTask_isSitting.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentBodyIKTask.isSitting%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentBodyIKTask.cs/#L192">View Source</a>
+  </span>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_isSitting" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.isSitting">isSitting</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected bool isSitting</code></pre>
+  </div>
+  <h5 class="fieldValue">Field Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentBodyIKTask_leftFootPinnedPos.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentBodyIKTask.leftFootPinnedPos%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentBodyIKTask.cs/#L197">View Source</a>
+  </span>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_leftFootPinnedPos" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.leftFootPinnedPos">leftFootPinnedPos</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected Vector3 leftFootPinnedPos</code></pre>
+  </div>
+  <h5 class="fieldValue">Field Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentBodyIKTask_leftFootPinnedRot.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentBodyIKTask.leftFootPinnedRot%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentBodyIKTask.cs/#L198">View Source</a>
+  </span>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_leftFootPinnedRot" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.leftFootPinnedRot">leftFootPinnedRot</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected Quaternion leftFootPinnedRot</code></pre>
+  </div>
+  <h5 class="fieldValue">Field Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/quaternion">Quaternion</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentBodyIKTask_leftLegIK.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentBodyIKTask.leftLegIK%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentBodyIKTask.cs/#L183">View Source</a>
+  </span>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_leftLegIK" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.leftLegIK">leftLegIK</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected TwoBoneIKConstraint leftLegIK</code></pre>
+  </div>
+  <h5 class="fieldValue">Field Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">TwoBoneIKConstraint</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentBodyIKTask_meshSockets.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentBodyIKTask.meshSockets%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentBodyIKTask.cs/#L181">View Source</a>
+  </span>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_meshSockets" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.meshSockets">meshSockets</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected MeshSockets meshSockets</code></pre>
+  </div>
+  <h5 class="fieldValue">Field Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="i5.VirtualAgents.MeshSockets.html">MeshSockets</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentBodyIKTask_rightFootPinnedPos.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentBodyIKTask.rightFootPinnedPos%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentBodyIKTask.cs/#L199">View Source</a>
+  </span>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_rightFootPinnedPos" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.rightFootPinnedPos">rightFootPinnedPos</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected Vector3 rightFootPinnedPos</code></pre>
+  </div>
+  <h5 class="fieldValue">Field Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentBodyIKTask_rightFootPinnedRot.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentBodyIKTask.rightFootPinnedRot%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentBodyIKTask.cs/#L200">View Source</a>
+  </span>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_rightFootPinnedRot" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.rightFootPinnedRot">rightFootPinnedRot</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected Quaternion rightFootPinnedRot</code></pre>
+  </div>
+  <h5 class="fieldValue">Field Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/quaternion">Quaternion</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentBodyIKTask_rightLegIK.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentBodyIKTask.rightLegIK%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentBodyIKTask.cs/#L184">View Source</a>
+  </span>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_rightLegIK" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.rightLegIK">rightLegIK</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected TwoBoneIKConstraint rightLegIK</code></pre>
+  </div>
+  <h5 class="fieldValue">Field Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">TwoBoneIKConstraint</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentBodyIKTask_spineAimTarget.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentBodyIKTask.spineAimTarget%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentBodyIKTask.cs/#L188">View Source</a>
+  </span>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_spineAimTarget" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.spineAimTarget">spineAimTarget</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected Transform spineAimTarget</code></pre>
+  </div>
+  <h5 class="fieldValue">Field Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/transform">Transform</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentBodyIKTask_spineConstraint.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentBodyIKTask.spineConstraint%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentBodyIKTask.cs/#L186">View Source</a>
+  </span>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_spineConstraint" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.spineConstraint">spineConstraint</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected MultiAimConstraint spineConstraint</code></pre>
+  </div>
+  <h5 class="fieldValue">Field Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">MultiAimConstraint</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="properties">Properties
+</h3>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentBodyIKTask_AnimationSpeed.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentBodyIKTask.AnimationSpeed%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentBodyIKTask.cs/#L51">View Source</a>
+  </span>
+  <a id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_AnimationSpeed_" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.AnimationSpeed*"></a>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_AnimationSpeed" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.AnimationSpeed">AnimationSpeed</h4>
+  <div class="markdown level1 summary"><p>Speed of IK reaching and retracting animations</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float AnimationSpeed { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentBodyIKTask_ComfortableArmReach.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentBodyIKTask.ComfortableArmReach%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentBodyIKTask.cs/#L143">View Source</a>
+  </span>
+  <a id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_ComfortableArmReach_" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.ComfortableArmReach*"></a>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_ComfortableArmReach" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.ComfortableArmReach">ComfortableArmReach</h4>
+  <div class="markdown level1 summary"><p>Horizontal distance from the agent within which the arm can reach without requiring torso leaning.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float ComfortableArmReach { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentBodyIKTask_FreezeAtPeak.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentBodyIKTask.FreezeAtPeak%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentBodyIKTask.cs/#L174">View Source</a>
+  </span>
+  <a id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_FreezeAtPeak_" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.FreezeAtPeak*"></a>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_FreezeAtPeak" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.FreezeAtPeak">FreezeAtPeak</h4>
+  <div class="markdown level1 summary"><p>Whether the task should freeze when reaching the peak of the IK animation.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool FreezeAtPeak { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentBodyIKTask_GroundReachThreshold.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentBodyIKTask.GroundReachThreshold%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentBodyIKTask.cs/#L104">View Source</a>
+  </span>
+  <a id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_GroundReachThreshold_" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.GroundReachThreshold*"></a>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_GroundReachThreshold" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.GroundReachThreshold">GroundReachThreshold</h4>
+  <div class="markdown level1 summary"><p>Height threshold above ground (in meters) below which the agent starts adjusting hips and spine to get closer to the ground.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float GroundReachThreshold { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentBodyIKTask_HasCustomIKLimits.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentBodyIKTask.HasCustomIKLimits%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentBodyIKTask.cs/#L179">View Source</a>
+  </span>
+  <a id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_HasCustomIKLimits_" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.HasCustomIKLimits*"></a>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_HasCustomIKLimits" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.HasCustomIKLimits">HasCustomIKLimits</h4>
+  <div class="markdown level1 summary"><p>Whether custom body IK limits were explicitly assigned, bypassing MeshSockets defaults.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool HasCustomIKLimits { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentBodyIKTask_IsFrozenAtPeak.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentBodyIKTask.IsFrozenAtPeak%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentBodyIKTask.cs/#L169">View Source</a>
+  </span>
+  <a id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_IsFrozenAtPeak_" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.IsFrozenAtPeak*"></a>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_IsFrozenAtPeak" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.IsFrozenAtPeak">IsFrozenAtPeak</h4>
+  <div class="markdown level1 summary"><p>Whether the task is currently frozen at the peak of the IK animation.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsFrozenAtPeak { get; protected set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentBodyIKTask_LegsAndHipsReleased.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentBodyIKTask.LegsAndHipsReleased%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentBodyIKTask.cs/#L225">View Source</a>
+  </span>
+  <a id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_LegsAndHipsReleased_" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.LegsAndHipsReleased*"></a>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_LegsAndHipsReleased" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.LegsAndHipsReleased">LegsAndHipsReleased</h4>
+  <div class="markdown level1 summary"><p>Whether legs and hips were released because the agent moved during the body IK.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool LegsAndHipsReleased { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentBodyIKTask_MaxArcHeight.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentBodyIKTask.MaxArcHeight%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentBodyIKTask.cs/#L156">View Source</a>
+  </span>
+  <a id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_MaxArcHeight_" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.MaxArcHeight*"></a>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_MaxArcHeight" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.MaxArcHeight">MaxArcHeight</h4>
+  <div class="markdown level1 summary"><p>Maximum vertical elevation of the reach trajectory arc for horizontal clearance.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float MaxArcHeight { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentBodyIKTask_MaxHipBackwardShift.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentBodyIKTask.MaxHipBackwardShift%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentBodyIKTask.cs/#L130">View Source</a>
+  </span>
+  <a id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_MaxHipBackwardShift_" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.MaxHipBackwardShift*"></a>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_MaxHipBackwardShift" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.MaxHipBackwardShift">MaxHipBackwardShift</h4>
+  <div class="markdown level1 summary"><p>Maximum distance in meters the hips can shift backward (counterbalance) for close, low targets.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float MaxHipBackwardShift { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentBodyIKTask_MaxHipDrop.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentBodyIKTask.MaxHipDrop%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentBodyIKTask.cs/#L78">View Source</a>
+  </span>
+  <a id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_MaxHipDrop_" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.MaxHipDrop*"></a>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_MaxHipDrop" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.MaxHipDrop">MaxHipDrop</h4>
+  <div class="markdown level1 summary"><p>Maximum distance in meters the hips can drop to get closer to the ground when reaching down.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float MaxHipDrop { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentBodyIKTask_MaxHipForwardShift.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentBodyIKTask.MaxHipForwardShift%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentBodyIKTask.cs/#L117">View Source</a>
+  </span>
+  <a id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_MaxHipForwardShift_" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.MaxHipForwardShift*"></a>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_MaxHipForwardShift" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.MaxHipForwardShift">MaxHipForwardShift</h4>
+  <div class="markdown level1 summary"><p>Maximum distance in meters the hips can shift horizontally forward towards distant targets.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float MaxHipForwardShift { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentBodyIKTask_MaxSpineWeight.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentBodyIKTask.MaxSpineWeight%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentBodyIKTask.cs/#L91">View Source</a>
+  </span>
+  <a id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_MaxSpineWeight_" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.MaxSpineWeight*"></a>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_MaxSpineWeight" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.MaxSpineWeight">MaxSpineWeight</h4>
+  <div class="markdown level1 summary"><p>Maximum weight of the Spine Multi-Aim Constraint when bending down towards the ground.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float MaxSpineWeight { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentBodyIKTask_ProximityThreshold.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentBodyIKTask.ProximityThreshold%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentBodyIKTask.cs/#L69">View Source</a>
+  </span>
+  <a id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_ProximityThreshold_" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.ProximityThreshold*"></a>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_ProximityThreshold" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.ProximityThreshold">ProximityThreshold</h4>
+  <div class="markdown level1 summary"><p>How near an IK target has to be to the actual target position to be considered reached</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float ProximityThreshold { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentBodyIKTask_ReachAngleFactor.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentBodyIKTask.ReachAngleFactor%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentBodyIKTask.cs/#L230">View Source</a>
+  </span>
+  <a id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_ReachAngleFactor_" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.ReachAngleFactor*"></a>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_ReachAngleFactor" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.ReachAngleFactor">ReachAngleFactor</h4>
+  <div class="markdown level1 summary"><p>Smoothed factor (0 to 1) by which spine and arm weights are reduced when the target is to the side of or behind the agent.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected float ReachAngleFactor { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentBodyIKTask_animationSpeed.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentBodyIKTask.animationSpeed%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentBodyIKTask.cs/#L60">View Source</a>
+  </span>
+  <a id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_animationSpeed_" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.animationSpeed*"></a>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_animationSpeed" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.animationSpeed">animationSpeed</h4>
+  <div class="markdown level1 summary"><p>Speed of IK animations (backwards-compatible alias)</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float animationSpeed { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="methods">Methods
+</h3>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentBodyIKTask_ApplyMeshSocketsDefaults_i5_VirtualAgents_MeshSockets_.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentBodyIKTask.ApplyMeshSocketsDefaults(i5.VirtualAgents.MeshSockets)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentBodyIKTask.cs/#L703">View Source</a>
+  </span>
+  <a id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_ApplyMeshSocketsDefaults_" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.ApplyMeshSocketsDefaults*"></a>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_ApplyMeshSocketsDefaults_i5_VirtualAgents_MeshSockets_" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.ApplyMeshSocketsDefaults(i5.VirtualAgents.MeshSockets)">ApplyMeshSocketsDefaults(MeshSockets)</h4>
+  <div class="markdown level1 summary"><p>Synchronizes body IK limits and thresholds from the agent's MeshSockets component if custom limits were not explicitly assigned.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public virtual void ApplyMeshSocketsDefaults(MeshSockets sockets)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="i5.VirtualAgents.MeshSockets.html">MeshSockets</a></td>
+        <td><span class="parametername">sockets</span></td>
+        <td><p>The MeshSockets component to read defaults from.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentBodyIKTask_ApplyPeakBodyWeights_UnityEngine_Vector3_System_Single_System_Single_.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentBodyIKTask.ApplyPeakBodyWeights(UnityEngine.Vector3%2CSystem.Single%2CSystem.Single)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentBodyIKTask.cs/#L558">View Source</a>
+  </span>
+  <a id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_ApplyPeakBodyWeights_" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.ApplyPeakBodyWeights*"></a>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_ApplyPeakBodyWeights_UnityEngine_Vector3_System_Single_System_Single_" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.ApplyPeakBodyWeights(UnityEngine.Vector3,System.Single,System.Single)">ApplyPeakBodyWeights(Vector3, float, float)</h4>
+  <div class="markdown level1 summary"><p>Applies the weights of a pose immediately (used at the peak of a reach).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected void ApplyPeakBodyWeights(Vector3 spineTargetPos, float desiredHipWeight, float desiredSpineWeight)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></td>
+        <td><span class="parametername">spineTargetPos</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></td>
+        <td><span class="parametername">desiredHipWeight</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></td>
+        <td><span class="parametername">desiredSpineWeight</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentBodyIKTask_BeginBodyIKTracking_i5_VirtualAgents_Agent_.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentBodyIKTask.BeginBodyIKTracking(i5.VirtualAgents.Agent)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentBodyIKTask.cs/#L462">View Source</a>
+  </span>
+  <a id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_BeginBodyIKTracking_" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.BeginBodyIKTracking*"></a>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_BeginBodyIKTracking_i5_VirtualAgents_Agent_" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.BeginBodyIKTracking(i5.VirtualAgents.Agent)">BeginBodyIKTracking(Agent)</h4>
+  <div class="markdown level1 summary"><p>Remembers the agent's pose and the hip pose relative to the agent and resets the movement release and the
+reach angle fade. Called by <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.html#i5_VirtualAgents_AgentTasks_AgentBodyIKTask_SetupBodyRig_i5_VirtualAgents_Agent_i5_VirtualAgents_MeshSockets_SocketId_UnityEngine_Animations_Rigging_TwoBoneIKConstraint__">SetupBodyRig(Agent, SocketId, out TwoBoneIKConstraint)</a>, and by tasks that don't use it.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected void BeginBodyIKTracking(Agent agent)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="i5.VirtualAgents.Agent.html">Agent</a></td>
+        <td><span class="parametername">agent</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentBodyIKTask_CalculateArcOffset_System_Single_System_Single_.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentBodyIKTask.CalculateArcOffset(System.Single%2CSystem.Single)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentBodyIKTask.cs/#L837">View Source</a>
+  </span>
+  <a id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_CalculateArcOffset_" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.CalculateArcOffset*"></a>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_CalculateArcOffset_System_Single_System_Single_" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.CalculateArcOffset(System.Single,System.Single)">CalculateArcOffset(float, float)</h4>
+  <div class="markdown level1 summary"><p>Calculates the vertical arc clearance offset for arm trajectories based on progress and horizontal distance.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected float CalculateArcOffset(float progress, float horizontalDist)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></td>
+        <td><span class="parametername">progress</span></td>
+        <td><p>Normalized reach progress (0 to 1).</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></td>
+        <td><span class="parametername">horizontalDist</span></td>
+        <td><p>Planar horizontal distance from agent to target.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></td>
+        <td><p>Vertical offset in meters to lift the hand above obstacles and body parts.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentBodyIKTask_CalculateBodyIKFactors_UnityEngine_Vector3_UnityEngine_Vector3_System_Single_System_Single_System_Single_System_Single_System_Single_System_Single_System_Boolean_System_Single_UnityEngine_Vector3__System_Single__System_Single__.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentBodyIKTask.CalculateBodyIKFactors(UnityEngine.Vector3%2CUnityEngine.Vector3%2CSystem.Single%2CSystem.Single%2CSystem.Single%2CSystem.Single%2CSystem.Single%2CSystem.Single%2CSystem.Boolean%2CSystem.Single%2CUnityEngine.Vector3%40%2CSystem.Single%40%2CSystem.Single%40)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentBodyIKTask.cs/#L754">View Source</a>
+  </span>
+  <a id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_CalculateBodyIKFactors_" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.CalculateBodyIKFactors*"></a>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_CalculateBodyIKFactors_UnityEngine_Vector3_UnityEngine_Vector3_System_Single_System_Single_System_Single_System_Single_System_Single_System_Single_System_Boolean_System_Single_UnityEngine_Vector3__System_Single__System_Single__" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.CalculateBodyIKFactors(UnityEngine.Vector3,UnityEngine.Vector3,System.Single,System.Single,System.Single,System.Single,System.Single,System.Single,System.Boolean,System.Single,UnityEngine.Vector3@,System.Single@,System.Single@)">CalculateBodyIKFactors(Vector3, Vector3, float, float, float, float, float, float, bool, float, out Vector3, out float, out float)</h4>
+  <div class="markdown level1 summary"><p>Calculates desired 3D hip offset, hip constraint weight, and spine aim weight from explicit Body IK limits.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void CalculateBodyIKFactors(Vector3 agentPosition, Vector3 targetHandPos, float maxHipDrop, float maxSpineWeight, float groundReachThreshold, float maxHipForwardShift, float maxHipBackwardShift, float comfortableArmReach, bool isSitting, float initialHipWeight, out Vector3 desiredHipOffset, out float desiredHipWeight, out float desiredSpineWeight)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></td>
+        <td><span class="parametername">agentPosition</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></td>
+        <td><span class="parametername">targetHandPos</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></td>
+        <td><span class="parametername">maxHipDrop</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></td>
+        <td><span class="parametername">maxSpineWeight</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></td>
+        <td><span class="parametername">groundReachThreshold</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></td>
+        <td><span class="parametername">maxHipForwardShift</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></td>
+        <td><span class="parametername">maxHipBackwardShift</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></td>
+        <td><span class="parametername">comfortableArmReach</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
+        <td><span class="parametername">isSitting</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></td>
+        <td><span class="parametername">initialHipWeight</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></td>
+        <td><span class="parametername">desiredHipOffset</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></td>
+        <td><span class="parametername">desiredHipWeight</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></td>
+        <td><span class="parametername">desiredSpineWeight</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentBodyIKTask_CalculateBodyIKFactors_UnityEngine_Vector3_UnityEngine_Vector3_UnityEngine_Vector3__System_Single__System_Single__.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentBodyIKTask.CalculateBodyIKFactors(UnityEngine.Vector3%2CUnityEngine.Vector3%2CUnityEngine.Vector3%40%2CSystem.Single%40%2CSystem.Single%40)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentBodyIKTask.cs/#L728">View Source</a>
+  </span>
+  <a id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_CalculateBodyIKFactors_" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.CalculateBodyIKFactors*"></a>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_CalculateBodyIKFactors_UnityEngine_Vector3_UnityEngine_Vector3_UnityEngine_Vector3__System_Single__System_Single__" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.CalculateBodyIKFactors(UnityEngine.Vector3,UnityEngine.Vector3,UnityEngine.Vector3@,System.Single@,System.Single@)">CalculateBodyIKFactors(Vector3, Vector3, out Vector3, out float, out float)</h4>
+  <div class="markdown level1 summary"><p>Dynamically calculates desired 3D hip offset, hip constraint weight, and spine aim weight
+incorporating both vertical height and planar horizontal distance.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected void CalculateBodyIKFactors(Vector3 agentPosition, Vector3 targetHandPos, out Vector3 desiredHipOffset, out float desiredHipWeight, out float desiredSpineWeight)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></td>
+        <td><span class="parametername">agentPosition</span></td>
+        <td><p>The world position of the agent.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></td>
+        <td><span class="parametername">targetHandPos</span></td>
+        <td><p>The target position for the hand.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></td>
+        <td><span class="parametername">desiredHipOffset</span></td>
+        <td><p>The combined 3D translation offset for the hip IK target.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></td>
+        <td><span class="parametername">desiredHipWeight</span></td>
+        <td><p>The target weight for the hip multi-parent constraint.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></td>
+        <td><span class="parametername">desiredSpineWeight</span></td>
+        <td><p>The target weight for the spine multi-aim constraint.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentBodyIKTask_CalculatePickupHandRotation_UnityEngine_Vector3_UnityEngine_Vector3_UnityEngine_Quaternion_.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentBodyIKTask.CalculatePickupHandRotation(UnityEngine.Vector3%2CUnityEngine.Vector3%2CUnityEngine.Quaternion)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentBodyIKTask.cs/#L815">View Source</a>
+  </span>
+  <a id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_CalculatePickupHandRotation_" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.CalculatePickupHandRotation*"></a>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_CalculatePickupHandRotation_UnityEngine_Vector3_UnityEngine_Vector3_UnityEngine_Quaternion_" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.CalculatePickupHandRotation(UnityEngine.Vector3,UnityEngine.Vector3,UnityEngine.Quaternion)">CalculatePickupHandRotation(Vector3, Vector3, Quaternion)</h4>
+  <div class="markdown level1 summary"><p>Calculates the hand target orientation when reaching from <code class="paramref">fromPosition</code> toward <code class="paramref">targetPosition</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Quaternion CalculatePickupHandRotation(Vector3 fromPosition, Vector3 targetPosition, Quaternion fallbackRotation)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></td>
+        <td><span class="parametername">fromPosition</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></td>
+        <td><span class="parametername">targetPosition</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/quaternion">Quaternion</a></td>
+        <td><span class="parametername">fallbackRotation</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/quaternion">Quaternion</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentBodyIKTask_CalculateReachAngleFactor_UnityEngine_Vector3_UnityEngine_Vector3_UnityEngine_Vector3_.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentBodyIKTask.CalculateReachAngleFactor(UnityEngine.Vector3%2CUnityEngine.Vector3%2CUnityEngine.Vector3)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentBodyIKTask.cs/#L484">View Source</a>
+  </span>
+  <a id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_CalculateReachAngleFactor_" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.CalculateReachAngleFactor*"></a>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_CalculateReachAngleFactor_UnityEngine_Vector3_UnityEngine_Vector3_UnityEngine_Vector3_" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.CalculateReachAngleFactor(UnityEngine.Vector3,UnityEngine.Vector3,UnityEngine.Vector3)">CalculateReachAngleFactor(Vector3, Vector3, Vector3)</h4>
+  <div class="markdown level1 summary"><p>Calculates how much spine and arm may reach towards a target depending on the horizontal angle between the
+agent's forward direction and the target: 1 up to <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.html#i5_VirtualAgents_AgentTasks_AgentBodyIKTask_ReachAngleFullDegrees">ReachAngleFullDegrees</a>, 0 from
+<a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.html#i5_VirtualAgents_AgentTasks_AgentBodyIKTask_ReachAngleZeroDegrees">ReachAngleZeroDegrees</a>, smooth in between. Heights are ignored.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static float CalculateReachAngleFactor(Vector3 agentPosition, Vector3 agentForward, Vector3 targetPosition)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></td>
+        <td><span class="parametername">agentPosition</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></td>
+        <td><span class="parametername">agentForward</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></td>
+        <td><span class="parametername">targetPosition</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentBodyIKTask_Deserialize_i5_VirtualAgents_AgentTasks_SerializationDataContainer_.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentBodyIKTask.Deserialize(i5.VirtualAgents.AgentTasks.SerializationDataContainer)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentBodyIKTask.cs/#L1123">View Source</a>
+  </span>
+  <a id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_Deserialize_" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.Deserialize*"></a>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_Deserialize_i5_VirtualAgents_AgentTasks_SerializationDataContainer_" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.Deserialize(i5.VirtualAgents.AgentTasks.SerializationDataContainer)">Deserialize(SerializationDataContainer)</h4>
+  <div class="markdown level1 summary"><p>Deserializes the task to be used in the Behaviour Tree Editor</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public abstract void Deserialize(SerializationDataContainer serializer)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="i5.VirtualAgents.AgentTasks.SerializationDataContainer.html">SerializationDataContainer</a></td>
+        <td><span class="parametername">serializer</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentBodyIKTask_DeserializeBodyIK_i5_VirtualAgents_AgentTasks_SerializationDataContainer_.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentBodyIKTask.DeserializeBodyIK(i5.VirtualAgents.AgentTasks.SerializationDataContainer)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentBodyIKTask.cs/#L1086">View Source</a>
+  </span>
+  <a id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_DeserializeBodyIK_" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.DeserializeBodyIK*"></a>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_DeserializeBodyIK_i5_VirtualAgents_AgentTasks_SerializationDataContainer_" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.DeserializeBodyIK(i5.VirtualAgents.AgentTasks.SerializationDataContainer)">DeserializeBodyIK(SerializationDataContainer)</h4>
+  <div class="markdown level1 summary"><p>Deserializes common body IK properties if present.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected void DeserializeBodyIK(SerializationDataContainer serializer)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="i5.VirtualAgents.AgentTasks.SerializationDataContainer.html">SerializationDataContainer</a></td>
+        <td><span class="parametername">serializer</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentBodyIKTask_FreezeAtPeakRoutine_i5_VirtualAgents_Agent_System_Func_UnityEngine_Vector3__System_Func_UnityEngine_Quaternion__System_Func_UnityEngine_Vector3__System_Func_System_Boolean__System_Single_.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentBodyIKTask.FreezeAtPeakRoutine(i5.VirtualAgents.Agent%2CSystem.Func%7BUnityEngine.Vector3%7D%2CSystem.Func%7BUnityEngine.Quaternion%7D%2CSystem.Func%7BUnityEngine.Vector3%7D%2CSystem.Func%7BSystem.Boolean%7D%2CSystem.Single)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentBodyIKTask.cs/#L918">View Source</a>
+  </span>
+  <a id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_FreezeAtPeakRoutine_" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.FreezeAtPeakRoutine*"></a>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_FreezeAtPeakRoutine_i5_VirtualAgents_Agent_System_Func_UnityEngine_Vector3__System_Func_UnityEngine_Quaternion__System_Func_UnityEngine_Vector3__System_Func_System_Boolean__System_Single_" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.FreezeAtPeakRoutine(i5.VirtualAgents.Agent,System.Func{UnityEngine.Vector3},System.Func{UnityEngine.Quaternion},System.Func{UnityEngine.Vector3},System.Func{System.Boolean},System.Single)">FreezeAtPeakRoutine(Agent, Func&lt;Vector3&gt;, Func&lt;Quaternion&gt;, Func&lt;Vector3&gt;, Func&lt;bool&gt;, float)</h4>
+  <div class="markdown level1 summary"><p>Holds the agent at peak IK pose while <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.html#i5_VirtualAgents_AgentTasks_AgentBodyIKTask_FreezeAtPeak">FreezeAtPeak</a> is enabled,
+live-syncing body IK limits from <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.html#i5_VirtualAgents_AgentTasks_AgentBodyIKTask_meshSockets">meshSockets</a> each frame when custom limits are not forced.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected IEnumerator FreezeAtPeakRoutine(Agent agent, Func&lt;Vector3&gt; getArmTargetPos, Func&lt;Quaternion&gt; getArmTargetRot, Func&lt;Vector3&gt; getSpineTargetPos, Func&lt;bool&gt; isTargetValid, float armWeight = 1)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="i5.VirtualAgents.Agent.html">Agent</a></td>
+        <td><span class="parametername">agent</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-1">Func</a>&lt;<a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a>&gt;</td>
+        <td><span class="parametername">getArmTargetPos</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-1">Func</a>&lt;<a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/quaternion">Quaternion</a>&gt;</td>
+        <td><span class="parametername">getArmTargetRot</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-1">Func</a>&lt;<a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a>&gt;</td>
+        <td><span class="parametername">getSpineTargetPos</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-1">Func</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;</td>
+        <td><span class="parametername">isTargetValid</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></td>
+        <td><span class="parametername">armWeight</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.ienumerator">IEnumerator</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentBodyIKTask_HasMovedFromStart_UnityEngine_Vector3_UnityEngine_Quaternion_UnityEngine_Vector3_UnityEngine_Quaternion_.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentBodyIKTask.HasMovedFromStart(UnityEngine.Vector3%2CUnityEngine.Quaternion%2CUnityEngine.Vector3%2CUnityEngine.Quaternion)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentBodyIKTask.cs/#L503">View Source</a>
+  </span>
+  <a id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_HasMovedFromStart_" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.HasMovedFromStart*"></a>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_HasMovedFromStart_UnityEngine_Vector3_UnityEngine_Quaternion_UnityEngine_Vector3_UnityEngine_Quaternion_" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.HasMovedFromStart(UnityEngine.Vector3,UnityEngine.Quaternion,UnityEngine.Vector3,UnityEngine.Quaternion)">HasMovedFromStart(Vector3, Quaternion, Vector3, Quaternion)</h4>
+  <div class="markdown level1 summary"><p>Whether the agent is further than <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.html#i5_VirtualAgents_AgentTasks_AgentBodyIKTask_MovementReleaseDistance">MovementReleaseDistance</a> or turned further than
+<a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.html#i5_VirtualAgents_AgentTasks_AgentBodyIKTask_MovementReleaseAngle">MovementReleaseAngle</a> away from the given start pose.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool HasMovedFromStart(Vector3 startPosition, Quaternion startRotation, Vector3 currentPosition, Quaternion currentRotation)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></td>
+        <td><span class="parametername">startPosition</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/quaternion">Quaternion</a></td>
+        <td><span class="parametername">startRotation</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></td>
+        <td><span class="parametername">currentPosition</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/quaternion">Quaternion</a></td>
+        <td><span class="parametername">currentRotation</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentBodyIKTask_PinLegs_i5_VirtualAgents_Agent_.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentBodyIKTask.PinLegs(i5.VirtualAgents.Agent)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentBodyIKTask.cs/#L668">View Source</a>
+  </span>
+  <a id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_PinLegs_" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.PinLegs*"></a>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_PinLegs_i5_VirtualAgents_Agent_" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.PinLegs(i5.VirtualAgents.Agent)">PinLegs(Agent)</h4>
+  <div class="markdown level1 summary"><p>Pins Left Leg IK and Right Leg IK to the ground at their current contact positions.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected void PinLegs(Agent agent)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="i5.VirtualAgents.Agent.html">Agent</a></td>
+        <td><span class="parametername">agent</span></td>
+        <td><p>The agent executing the task.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentBodyIKTask_ResetConstraintWeights.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentBodyIKTask.ResetConstraintWeights%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentBodyIKTask.cs/#L1014">View Source</a>
+  </span>
+  <a id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_ResetConstraintWeights_" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.ResetConstraintWeights*"></a>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_ResetConstraintWeights" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.ResetConstraintWeights">ResetConstraintWeights()</h4>
+  <div class="markdown level1 summary"><p>Resets temporary constraint weights and restores initial poses and weights.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected void ResetConstraintWeights()</code></pre>
+  </div>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentBodyIKTask_RetractBodyIKRoutine_System_Single_.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentBodyIKTask.RetractBodyIKRoutine(System.Single)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentBodyIKTask.cs/#L959">View Source</a>
+  </span>
+  <a id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_RetractBodyIKRoutine_" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.RetractBodyIKRoutine*"></a>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_RetractBodyIKRoutine_System_Single_" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.RetractBodyIKRoutine(System.Single)">RetractBodyIKRoutine(float)</h4>
+  <div class="markdown level1 summary"><p>Smoothly interpolates arm and spine constraint weights back to 0, and restores hip and leg constraint weights.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected IEnumerator RetractBodyIKRoutine(float speed)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></td>
+        <td><span class="parametername">speed</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.ienumerator">IEnumerator</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentBodyIKTask_Serialize_i5_VirtualAgents_AgentTasks_SerializationDataContainer_.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentBodyIKTask.Serialize(i5.VirtualAgents.AgentTasks.SerializationDataContainer)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentBodyIKTask.cs/#L1122">View Source</a>
+  </span>
+  <a id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_Serialize_" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.Serialize*"></a>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_Serialize_i5_VirtualAgents_AgentTasks_SerializationDataContainer_" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.Serialize(i5.VirtualAgents.AgentTasks.SerializationDataContainer)">Serialize(SerializationDataContainer)</h4>
+  <div class="markdown level1 summary"><p>Serializes the task to be used in the Behaviour Tree Editor</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public abstract void Serialize(SerializationDataContainer serializer)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="i5.VirtualAgents.AgentTasks.SerializationDataContainer.html">SerializationDataContainer</a></td>
+        <td><span class="parametername">serializer</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentBodyIKTask_SerializeBodyIK_i5_VirtualAgents_AgentTasks_SerializationDataContainer_.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentBodyIKTask.SerializeBodyIK(i5.VirtualAgents.AgentTasks.SerializationDataContainer)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentBodyIKTask.cs/#L1071">View Source</a>
+  </span>
+  <a id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_SerializeBodyIK_" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.SerializeBodyIK*"></a>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_SerializeBodyIK_i5_VirtualAgents_AgentTasks_SerializationDataContainer_" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.SerializeBodyIK(i5.VirtualAgents.AgentTasks.SerializationDataContainer)">SerializeBodyIK(SerializationDataContainer)</h4>
+  <div class="markdown level1 summary"><p>Serializes common body IK properties.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected void SerializeBodyIK(SerializationDataContainer serializer)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="i5.VirtualAgents.AgentTasks.SerializationDataContainer.html">SerializationDataContainer</a></td>
+        <td><span class="parametername">serializer</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentBodyIKTask_SetupBodyRig_i5_VirtualAgents_Agent_i5_VirtualAgents_MeshSockets_SocketId_UnityEngine_Animations_Rigging_TwoBoneIKConstraint__.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentBodyIKTask.SetupBodyRig(i5.VirtualAgents.Agent%2Ci5.VirtualAgents.MeshSockets.SocketId%2CUnityEngine.Animations.Rigging.TwoBoneIKConstraint%40)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentBodyIKTask.cs/#L263">View Source</a>
+  </span>
+  <a id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_SetupBodyRig_" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.SetupBodyRig*"></a>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_SetupBodyRig_i5_VirtualAgents_Agent_i5_VirtualAgents_MeshSockets_SocketId_UnityEngine_Animations_Rigging_TwoBoneIKConstraint__" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.SetupBodyRig(i5.VirtualAgents.Agent,i5.VirtualAgents.MeshSockets.SocketId,UnityEngine.Animations.Rigging.TwoBoneIKConstraint@)">SetupBodyRig(Agent, SocketId, out TwoBoneIKConstraint)</h4>
+  <div class="markdown level1 summary"><p>Resolves and auto-configures the arm, leg, hip, and spine constraints on the agent's MeshSockets component.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected bool SetupBodyRig(Agent agent, MeshSockets.SocketId socketId, out TwoBoneIKConstraint selectedArmConstraint)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="i5.VirtualAgents.Agent.html">Agent</a></td>
+        <td><span class="parametername">agent</span></td>
+        <td><p>The agent executing the task.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="i5.VirtualAgents.MeshSockets.html">MeshSockets</a>.<a class="xref" href="i5.VirtualAgents.MeshSockets.SocketId.html">SocketId</a></td>
+        <td><span class="parametername">socketId</span></td>
+        <td><p>Socket identifying which arm (Left or Right) should be used.</p>
+</td>
+      </tr>
+      <tr>
+        <td><span class="xref">TwoBoneIKConstraint</span></td>
+        <td><span class="parametername">selectedArmConstraint</span></td>
+        <td><p>The resolved TwoBoneIKConstraint for the arm.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
+        <td><p>True if the required arm constraint exists; otherwise, false.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentBodyIKTask_StopExecution.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentBodyIKTask.StopExecution%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentBodyIKTask.cs/#L1053">View Source</a>
+  </span>
+  <a id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_StopExecution_" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.StopExecution*"></a>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_StopExecution" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.StopExecution">StopExecution()</h4>
+  <div class="markdown level1 summary"><p>Stops execution of the task, cancelling any active IK routines and resetting weights.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override void StopExecution()</code></pre>
+  </div>
+  <h5 class="overrides">Overrides</h5>
+  <div><a class="xref" href="i5.VirtualAgents.BaseTask.html#i5_VirtualAgents_BaseTask_StopExecution">BaseTask.StopExecution()</a></div>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentBodyIKTask_UpdateArmIKHint_i5_VirtualAgents_Agent_.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentBodyIKTask.UpdateArmIKHint(i5.VirtualAgents.Agent)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentBodyIKTask.cs/#L635">View Source</a>
+  </span>
+  <a id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_UpdateArmIKHint_" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.UpdateArmIKHint*"></a>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_UpdateArmIKHint_i5_VirtualAgents_Agent_" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.UpdateArmIKHint(i5.VirtualAgents.Agent)">UpdateArmIKHint(Agent)</h4>
+  <div class="markdown level1 summary"><p>Updates the active arm IK hint position so it follows the shoulder as the agent crouches and leans.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected void UpdateArmIKHint(Agent agent)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="i5.VirtualAgents.Agent.html">Agent</a></td>
+        <td><span class="parametername">agent</span></td>
+        <td><p>The agent executing the task.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentBodyIKTask_UpdateBodyConstraints_UnityEngine_Vector3_System_Single_System_Single_System_Single_.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentBodyIKTask.UpdateBodyConstraints(UnityEngine.Vector3%2CSystem.Single%2CSystem.Single%2CSystem.Single)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentBodyIKTask.cs/#L849">View Source</a>
+  </span>
+  <a id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_UpdateBodyConstraints_" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.UpdateBodyConstraints*"></a>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_UpdateBodyConstraints_UnityEngine_Vector3_System_Single_System_Single_System_Single_" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.UpdateBodyConstraints(UnityEngine.Vector3,System.Single,System.Single,System.Single)">UpdateBodyConstraints(Vector3, float, float, float)</h4>
+  <div class="markdown level1 summary"><p>Updates the body constraints: keeps the legs pinned and lerps the hip and spine weights, as long as the agent
+stands still. Once the agent moved, legs and hips are released and fade out. The spine weight is reduced
+by <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.html#i5_VirtualAgents_AgentTasks_AgentBodyIKTask_ReachAngleFactor">ReachAngleFactor</a> for targets to the side of or behind the agent.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected void UpdateBodyConstraints(Vector3 spineTargetPos, float desiredHipWeight, float desiredSpineWeight, float speedDelta)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></td>
+        <td><span class="parametername">spineTargetPos</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></td>
+        <td><span class="parametername">desiredHipWeight</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></td>
+        <td><span class="parametername">desiredSpineWeight</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></td>
+        <td><span class="parametername">speedDelta</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentBodyIKTask_UpdateReachAngleFactor_i5_VirtualAgents_Agent_UnityEngine_Vector3_.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentBodyIKTask.UpdateReachAngleFactor(i5.VirtualAgents.Agent%2CUnityEngine.Vector3)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentBodyIKTask.cs/#L513">View Source</a>
+  </span>
+  <a id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_UpdateReachAngleFactor_" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.UpdateReachAngleFactor*"></a>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_UpdateReachAngleFactor_i5_VirtualAgents_Agent_UnityEngine_Vector3_" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.UpdateReachAngleFactor(i5.VirtualAgents.Agent,UnityEngine.Vector3)">UpdateReachAngleFactor(Agent, Vector3)</h4>
+  <div class="markdown level1 summary"><p>Moves the smoothed reach angle factor towards the factor for the current agent pose and the given target.
+The first call after <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.html#i5_VirtualAgents_AgentTasks_AgentBodyIKTask_BeginBodyIKTracking_i5_VirtualAgents_Agent_">BeginBodyIKTracking(Agent)</a> takes the factor directly.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected void UpdateReachAngleFactor(Agent agent, Vector3 targetPosition)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="i5.VirtualAgents.Agent.html">Agent</a></td>
+        <td><span class="parametername">agent</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></td>
+        <td><span class="parametername">targetPosition</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentBodyIKTask_WriteHipTarget_UnityEngine_Vector3_.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentBodyIKTask.WriteHipTarget(UnityEngine.Vector3)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentBodyIKTask.cs/#L536">View Source</a>
+  </span>
+  <a id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_WriteHipTarget_" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.WriteHipTarget*"></a>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentBodyIKTask_WriteHipTarget_UnityEngine_Vector3_" data-uid="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.WriteHipTarget(UnityEngine.Vector3)">WriteHipTarget(Vector3)</h4>
+  <div class="markdown level1 summary"><p>Writes the hip IK target for the given offset. The hip pose is kept relative to the agent. Does nothing
+after the legs and hips were released.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected void WriteHipTarget(Vector3 hipOffset)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></td>
+        <td><span class="parametername">hipOffset</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="implements">Implements</h3>
+  <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.IAgentTask.html">IAgentTask</a>
+  </div>
+  <div>
+      <a class="xref" href="i5.VirtualAgents.ITask.html">ITask</a>
+  </div>
+  <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.ISerializable.html">ISerializable</a>
+  </div>
+
+</article>
+          </div>
+
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="contribution">
+                <ul class="nav">
+                  <li>
+                    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentBodyIKTask.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentBodyIKTask%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" class="contribution-link">Edit this page</a>
+                  </li>
+                  <li>
+                    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentBodyIKTask.cs/#L14" class="contribution-link">View Source</a>
+                  </li>
+                </ul>
+              </div>
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In this article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+      Documentation of the Virtual Agents Framework
+      
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="text/javascript" src="../styles/docfx.vendor.min.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+
+  <head>
+    <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+      <title>Items | Documentation of the Virtual Agents Framework </title>
+      <meta name="viewport" content="width=device-width">
+      <meta name="title" content="Items | Documentation of the Virtual Agents Framework ">
+    
+    
+      <link rel="shortcut icon" href="../resources/Logos/Logo_whiteBg.svg">
+      <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
+      <link rel="stylesheet" href="../styles/docfx.css">
+      <link rel="stylesheet" href="../styles/main.css">
+      <meta property="docfx:navrel" content="../toc.html">
+      <meta property="docfx:tocrel" content="toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+
+              <a class="navbar-brand" href="../index.html">
+                <img id="logo" class="svg" src="../resources/Logos/Logo_whiteBg.svg" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first=First data-prev=Previous data-next=Next data-last=Last></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="">
+<h1 id="items">Items</h1>
+
+<p>Objects that an agent can interact with in any way, should get the <a class="xref" href="../api/i5.VirtualAgents.Item.html">Item</a> component.
+Currently, this allows items to be picked up and dropped.</p>
+<h2 id="picking-up-and-dropping-items">Picking Up and Dropping Items</h2>
+<p>Items can be picked up with a <a class="xref" href="../api/i5.VirtualAgents.AgentTasks.AgentPickUpTask.html">AgentPickUpTask</a> or <a class="xref" href="../api/i5.VirtualAgents.ScheduleBasedExecution.TaskActions.html#i5_VirtualAgents_ScheduleBasedExecution_TaskActions_PickUp_">PickUp</a> when they are close enough; the task will fail if the object is not near enough or if <a class="xref" href="../api/i5.VirtualAgents.Item.html#i5_VirtualAgents_Item_CanBePickedUp">CanBePickedUp</a> of the item returns false.
+To bring an agent easily in reach of an item, the shortcut <a class="xref" href="../api/i5.VirtualAgents.ScheduleBasedExecution.TaskActions.html#i5_VirtualAgents_ScheduleBasedExecution_TaskActions_GoToAndPickUp_">GoToAndPickUp</a> can be used. If the item defines an <a class="xref" href="../api/i5.VirtualAgents.Item.html#i5_VirtualAgents_Item_ApproachPosition">ApproachPosition</a> (or an <code>approachTransform</code> is specified), the agent walks to that designated position and automatically adjusts the pickup proximity threshold to avoid false distance failures.
+With all methods, a socket can be specified to which the item will be attached after it is picked up.
+Currently, the following sockets are supported:</p>
+<ol>
+<li><code>MeshSockets.SocketId.RightHand</code></li>
+<li><code>MeshSockets.SocketId.LeftHand</code></li>
+<li><code>MeshSockets.SocketId.RightLowerArm</code></li>
+<li><code>MeshSockets.SocketId.LeftLowerArm</code></li>
+<li><code>MeshSockets.SocketId.RightUpperArm</code></li>
+<li><code>MeshSockets.SocketId.LeftUpperArm</code></li>
+<li><code>MeshSockets.SocketId.RightBack</code></li>
+<li><code>MeshSockets.SocketId.LeftBack</code></li>
+<li><code>MeshSockets.SocketId.HipsFrontLeft</code></li>
+<li><code>MeshSockets.SocketId.HipsFrontRight</code></li>
+<li><code>MeshSockets.SocketId.HipsBackLeft</code></li>
+<li><code>MeshSockets.SocketId.HipsBackRight</code></li>
+<li><code>MeshSockets.SocketId.AdditionalSocket1</code> to <code>MeshSockets.SocketId.AdditionalSocket10</code></li>
+</ol>
+<p>The position and rotation of existing sockets can be changed by modifying the corresponding game objects in the Agent Prefab under <code>Agent &gt; AnimationRigging &gt; MeshSockets</code>. Up to 10 additional Sockets can also be added there, by creating a new game object with a <code>Multi-Parent Constraint</code> and the <a class="xref" href="../api/i5.VirtualAgents.MeshSocket.html">MeshSocket</a> component. In the <a class="xref" href="../api/i5.VirtualAgents.MeshSocket.html">MeshSocket</a> component one of the 10 <code>MeshSockets.SocketId.AdditionalSocketX</code> can be selected and then also be used in the code.</p>
+<p>When the LeftHand or RightHand socket is selected, a full-body <a href="https://docs.unity3d.com/Packages/com.unity.animation.rigging@1.3/manual/constraints/TwoBoneIKConstraint.html">inverse kinematics</a> (IK) animation will be played using arm IK, leg pinning, hip dropping, and spine aiming to naturally reach objects at any height; for all other sockets the arm animation will be played on the right hand.
+The item can also specify a <a class="xref" href="../api/i5.VirtualAgents.Item.html#i5_VirtualAgents_Item_GrabTarget">GrabTarget</a>; this is where the reach IK animation will aim for and how the item is aligned with the socket. The socket attachment deterministically aligns the <a class="xref" href="../api/i5.VirtualAgents.Item.html#i5_VirtualAgents_Item_GrabTarget">GrabTarget</a> to the socket in position and orientation while correctly accounting for non-uniform object scale, and upon grasping the object, the agent smoothly retracts its arm and posture back to the resting pose.</p>
+<p>Items can be dropped with a <a class="xref" href="../api/i5.VirtualAgents.AgentTasks.AgentDropTask.html">AgentDropTask</a> or the shortcut <a class="xref" href="../api/i5.VirtualAgents.ScheduleBasedExecution.TaskActions.html#i5_VirtualAgents_ScheduleBasedExecution_TaskActions_DropItem_">DropItem</a>.
+This will detach the item from the agent and invoke the <a class="xref" href="../api/i5.VirtualAgents.Item.html#i5_VirtualAgents_Item_dropEvent">dropEvent</a> of the Item.
+When an item with a <code>Rigidbody</code> is attached or detached, <a class="xref" href="../api/i5.VirtualAgents.MeshSocket.html">MeshSocket</a> automatically manages its kinematic state (<code>isKinematic = true</code> with zeroed velocities while held, <code>isKinematic = false</code> upon detachment).</p>
+<p>Items can also be placed specifically at a target transform using <a class="xref" href="../api/i5.VirtualAgents.AgentTasks.AgentPutItemDownTask.html">AgentPutItemDownTask</a> or the shortcuts <a class="xref" href="../api/i5.VirtualAgents.ScheduleBasedExecution.TaskActions.html#i5_VirtualAgents_ScheduleBasedExecution_TaskActions_PutItemDown_">PutItemDown</a> and <a class="xref" href="../api/i5.VirtualAgents.ScheduleBasedExecution.TaskActions.html#i5_VirtualAgents_ScheduleBasedExecution_TaskActions_GoToAndPutItemDown_">GoToAndPutItemDown</a>.
+This acts as the reverse of the pickup task: the agent smoothly reaches with inverse kinematics (IK) to position the carried item at the target transform, detaches it, and retracts the arm back to the resting pose. If the agent is not currently holding an item, the task completes gracefully without failing.</p>
+<h3 id="tuning-body-ik-settings">Tuning Body IK Settings</h3>
+<p>Each agent model has slightly different proportions, so the default Body IK parameters (<code>Default Max Hip Drop</code>, <code>Default Max Spine Weight</code>, <code>Default Ground Reach Threshold</code>, hip shifts, arm reach, and arc height) can be adjusted directly on the agent's <a class="xref" href="../api/i5.VirtualAgents.MeshSockets.html">MeshSockets</a> component. To preview and tune these values interactively in Edit Mode:</p>
+<ol>
+<li>Select an agent instance in a Scene (or open its prefab in Prefab Mode) and inspect its <a class="xref" href="../api/i5.VirtualAgents.MeshSockets.html">MeshSockets</a> component.</li>
+<li>In the <strong>Body IK Edit Mode Preview</strong> section, choose <strong>Preview Task</strong> (<code>PickUp</code> or <code>PutDown</code>) and <strong>Preview Arm</strong> (<code>RightHand</code> or <code>LeftHand</code>), then click <strong>Start Edit Mode Preview</strong>.</li>
+<li>Adjust the <code>Default Body IK Settings</code> sliders, scrub <strong>Reach Progress</strong>, or drag the cyan <strong>Body IK Target</strong> handle in the Scene View (or use the <code>Floor</code> / <code>Table</code> / <code>Far</code> presets or assign a scene target Transform / <a class="xref" href="../api/i5.VirtualAgents.Item.html">Item</a>) to inspect the reach pose live. Note that <code>Default Max Arc Height</code> applies only to curved reach trajectories during Play Mode.</li>
+<li>Click <strong>Stop Preview</strong> when done—your tuned <code>Default Body IK Settings</code> stay saved directly on the component/prefab, while all temporary bone poses and rig weights automatically reset.</li>
+</ol>
+<h2 id="requirements">Requirements</h2>
+<ol>
+<li>The agent needs the <code>MeshSockets</code> and <code>RigBuilder</code> components, as well as everything that is part of the <code>AnimationRigging</code> child object in the agent prefab, in which the Sockets for the item positions are defined as well as the inverse kinematics animation for the grab animation.
+For more information on the used Unity Package see <a href="https://docs.unity3d.com/Packages/com.unity.animation.rigging@1.3/manual/index.html">animation rigging package</a>.</li>
+<li>Items that should be picked up need the <a class="xref" href="../api/i5.VirtualAgents.Item.html">Item</a> component.
+<ol>
+<li>The Item's <a class="xref" href="../api/i5.VirtualAgents.Item.html#i5_VirtualAgents_Item_CanBePickedUp">CanBePickedUp</a> property needs to be true.</li>
+<li>(optional) A <a class="xref" href="../api/i5.VirtualAgents.Item.html#i5_VirtualAgents_Item_GrabTarget">GrabTarget</a> can be defined; that's where the agent will aim its reach IK and what attaches to the specified socket when picking the object up. The default is the local zero coordinates of the item.</li>
+<li>(optional) An <a class="xref" href="../api/i5.VirtualAgents.Item.html#i5_VirtualAgents_Item_ApproachPosition">ApproachPosition</a> can be defined; when using <a class="xref" href="../api/i5.VirtualAgents.ScheduleBasedExecution.TaskActions.html#i5_VirtualAgents_ScheduleBasedExecution_TaskActions_GoToAndPickUp_">GoToAndPickUp</a>, the agent will navigate to this transform instead of walking directly to the item.</li>
+</ol>
+</li>
+</ol>
+<h2 id="example-scenes">Example Scenes</h2>
+<p>The framework contains an example scene that demonstrates the ability to pick up and drop items.</p>
+<p>The samples contain a <code>ItemController</code> that controls the movement of the items in the scene, moving them in squares as long as there are not picked up.
+It also listens to the items <a class="xref" href="../api/i5.VirtualAgents.Item.html#i5_VirtualAgents_Item_dropEvent">dropEvent</a> and activates the Rigidbody physics of the sword item when the event is invoked.
+The <code>ItemPickUpSampleController</code> schedules pickup, put-down, and drop tasks for the items in the scene, as defined in the controller object:</p>
+<ol>
+<li>The first item (a sword) is picked up into the <code>RightHand</code> socket and then placed down at a target transform via <a class="xref" href="../api/i5.VirtualAgents.ScheduleBasedExecution.TaskActions.html#i5_VirtualAgents_ScheduleBasedExecution_TaskActions_GoToAndPutItemDown_">GoToAndPutItemDown</a>.</li>
+<li>The second item is picked up and attached to the <code>LeftBack</code> socket.</li>
+<li>The third item is picked up and attached to the <code>RightLowerArm</code> socket.</li>
+<li>Any remaining items are picked up into the <code>RightHand</code> socket.</li>
+<li>Next, the second item is dropped at a specified point via <a class="xref" href="../api/i5.VirtualAgents.ScheduleBasedExecution.TaskActions.html#i5_VirtualAgents_ScheduleBasedExecution_TaskActions_GoToAndDropItem_">GoToAndDropItem</a>.</li>
+<li>Finally, all remaining held items are dropped at another point before the agent walks away.</li>
+</ol>
+<h2 id="adaptive-gaze"><a href="adaptive-gaze.html">Adaptive Gaze</a></h2>
+<p>To make an agent appear more life-like it can automatically look at objects and items in front of him, swerve between the objects, idle in between and pick up on sudden interest changes, like objects that start to move.
+To make the agent look at objects that are about to be picked up the <a class="xref" href="../api/i5.VirtualAgents.AdaptiveGazeTarget.html">AdaptiveGazeTarget</a> component can be added to the object.
+It will automatically be deactivated when the object is picked up.</p>
+<p>See <a href="adaptive-gaze.html">adaptive gaze</a> for more information.</p>
+
+</article>
+          </div>
+
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="contribution">
+                <ul class="nav">
+                  <li>
+                    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Documentation/manual/items.md/#L1" class="contribution-link">Edit this page</a>
+                  </li>
+                </ul>
+              </div>
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In this article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+      Documentation of the Virtual Agents Framework
+      
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="text/javascript" src="../styles/docfx.vendor.min.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+  </body>
+</html>

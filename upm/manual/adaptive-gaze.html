@@ -83,35 +83,34 @@
 To get this functionally the <a class="xref" href="../api/i5.VirtualAgents.AdaptiveGaze.html">AdaptiveGaze</a> component needs to be added to the agent.
 The automatic gaze is automatically overwritten if a <a class="xref" href="../api/i5.VirtualAgents.AgentTasks.AgentAnimationTask.html">AgentAnimationTask</a> is played on the head layer of the agent and will be reactivated when the animation ends. The selection of a gaze Target can also be overwritten, so that the agent looks constantly at the object specified in <a class="xref" href="../api/i5.VirtualAgents.AdaptiveGaze.html#i5_VirtualAgents_AdaptiveGaze_OverwriteGazeTarget">OverwriteGazeTarget</a>.</p>
 <h2 id="algorithm">Algorithm</h2>
-<p>The agent scans for objects ahead that are on the specified <code>seeLayers</code> and checks if they have the <a class="xref" href="../api/i5.VirtualAgents.AdaptiveGazeTarget.html">AdaptiveGazeTarget</a> component. Then, it assesses their visibility using the <code>occlusionLayers</code>. To determine the relevance to the agent, several factors are considered, including distance to the target, target-defined importance, duration of the agent's gaze, and perceived novelty.</p>
+<p>The agent scans for active targets in front of it that have the <a class="xref" href="../api/i5.VirtualAgents.AdaptiveGazeTarget.html">AdaptiveGazeTarget</a> component and match the agent's <code>seeCategories</code> (or all targets if <code>seeCategories</code> is empty). Then, it assesses their visibility within its vision cone and checks for obstructions using the <code>occlusionLayers</code>. To determine the relevance to the agent, several factors are considered, including distance to the target, target-defined importance, duration of the agent's gaze, and perceived novelty.</p>
 <p><code>timeLookedAt</code> is modified in two ways:</p>
 <ul>
 <li><code>timeLookedAt</code> increases every time that the item is looked at.</li>
 <li><code>timeLookedAt</code> decreases every time that the item is not looked at.</li>
 </ul>
-<p><code>novelty</code> is modified in two ways:</p>
+<p><code>novelty</code> is modified in three ways:</p>
 <ul>
-<li><code>novelty</code> increases by 5 if the item has not been looked at before.</li>
-<li><code>novelty</code> increases by 10 if the importance of the item increased since last seeing it.</li>
-<li><code>novelty</code> decreases by 1 every time that the item is looked at.</li>
+<li><code>novelty</code> increases by <code>5 / detectionInterval</code> when the selected gaze target changes.</li>
+<li><code>novelty</code> increases by <code>10 / detectionInterval</code> if the <code>importance</code> of the item increased since the previous check.</li>
+<li><code>novelty</code> decreases by <code>1 / detectionInterval</code> (clamped at <code>0</code>) on each evaluation while the item is looked at.</li>
 </ul>
 <h2 id="setup-requirements">Setup Requirements</h2>
 <ul>
 <li>The agent needs the <a class="xref" href="../api/i5.VirtualAgents.AdaptiveGaze.html">AdaptiveGaze</a> component.
 <ul>
-<li>Targets that can be looked at need to be on specific layers, specified in <code>seeLayers</code>.</li>
-<li>Objects that should obstruct the view of the agent need to be on specific layers, specified in <code>occlusionLayers</code>.</li>
+<li>(Optional) Specific gaze categories to look for can be set in <code>seeCategories</code>. Leaving it empty means the agent looks at all targets regardless of category.</li>
+<li>Objects that should obstruct the view of the agent need to be on specific layers, specified in <code>occlusionLayers</code> (default is <code>Default</code>).</li>
 </ul>
 </li>
 <li>Objects that should be looked at need the <a class="xref" href="../api/i5.VirtualAgents.AdaptiveGazeTarget.html">AdaptiveGazeTarget</a> component.
 <ul>
-<li><a class="xref" href="../api/i5.VirtualAgents.AdaptiveGazeTarget.html">AdaptiveGazeTarget</a> needs to be on one of the <code>seeLayers</code> that was specified in the agent.
-The layer can be changed in the top right corner of the inspector.</li>
-<li>(optional) A collider that makes sense for the Target, if no target is added a standard collider will be added, see <code>ExampleOfAutoCollider</code> in the sample scene.</li>
+<li>(Optional) A <code>gazeCategory</code> can be assigned on the target (default is <code>&quot;Default&quot;</code>).</li>
+<li>Targets do not require colliders to be detected by the agent.</li>
 </ul>
 </li>
 </ul>
-<p>The standard for <code>seeLayers</code> is <code>Everything</code> and the standard for <code>occlusionLayers</code> is <code>Default</code>. <strong>It is very much recommended that one or more layers are created (as explained <a href="https://docs.unity3d.com/Manual/create-layers.html">here</a>) and set as <code>seeLayers</code> for the purpose of identifying possible gaze targets as that drastically reduces the computation load.</strong></p>
+<p>Targets automatically register with a central static registry upon being enabled and unregister when disabled, so no scene layers or colliders need to be configured for targets to be discovered.</p>
 <h2 id="starting-and-stopping-adaptive-gazing">Starting and stopping adaptive gazing</h2>
 <p><a class="xref" href="../api/i5.VirtualAgents.AdaptiveGaze.html#i5_VirtualAgents_AdaptiveGaze_Activate">Activate()</a> and <a class="xref" href="../api/i5.VirtualAgents.AdaptiveGaze.html#i5_VirtualAgents_AdaptiveGaze_Deactivate">Deactivate()</a> can be used to start and stop the adaptive gazing directly on the <a class="xref" href="../api/i5.VirtualAgents.AdaptiveGaze.html">AdaptiveGaze</a> component.</p>
 <p>The following shortcuts that are part of the task actions are also available to schedule adaptive gazing as a <a href="task-system.html">task</a> :</p>
@@ -123,22 +122,28 @@ The layer can be changed in the top right corner of the inspector.</li>
 <h2 id="options---">Options - <a class="xref" href="../api/i5.VirtualAgents.AdaptiveGaze.html">AdaptiveGaze</a></h2>
 <p>The <a class="xref" href="../api/i5.VirtualAgents.AdaptiveGaze.html">AdaptiveGaze</a> component has several options that can be modified to fit the agents purpose or personality:</p>
 <ul>
-<li><code>detectionRadius</code> defines how big the detection cube in which items can be seen in front of the agent is.
-Use Window &gt; Analysis &gt; Physics Debug &gt; Queries to see the detection radius, decrease detection Interval to see the cube on every frame.</li>
-<li><code>maxNumberOfTargetsInRange</code> should be an upper limit of how many items can be in front of the agent, otherwise undefined behaviour.</li>
-<li><code>detectionIntervalWhenWalking</code> and <code>detectionIntervalWhenIdle</code> is the detection interval in which the detection cube is checked for items in seconds.
-Longer intervals allow the agent to look after items that move, even when they move outside the detection cube.</li>
+<li><code>debugMode</code> enables or disables console logs and gizmos. When enabled, a 3D vision cone Gizmo and an occlusion-aware planar vision slice are drawn in the Scene view.</li>
+<li><code>detectionRadius</code> defines how far the vision cone extends in front of the agent.</li>
+<li><code>detectionAngle</code> defines the field of view angle (in degrees) of the vision cone.</li>
+<li><code>seeCategories</code> defines which gaze categories the agent considers. If empty, all categories are considered.</li>
+<li><code>occlusionLayers</code> defines the layers that can obstruct the view between the agent and a gaze target. Default is <code>Default</code>.</li>
+<li><code>maxNumberOfTargetsInRange</code> should be an upper limit of how many items can be considered at once.</li>
+<li><code>detectionIntervalWhenWalking</code> and <code>detectionIntervalWhenIdle</code> is the detection interval in which targets are checked for items in seconds.
+Longer intervals allow the agent to look after items that move, even when they move outside the detection cone.</li>
 <li><code>chanceHighestRankedTarget</code>, <code>chanceSecondHighestTarget</code>, <code>chanceThirdHighestTarget</code> define the chances for looking at the most interesting, second interesting and third interesting item based on the calculated interest value.</li>
 <li><code>chanceRandomTarget</code> defines the chance for looking at a random item in sight.</li>
-<li><code>chanceIdleTarget</code> defines the chance for the agent to not look at anything specific and to play the ideal animation instead.</li>
+<li><code>chanceIdleTarget</code> defines the chance for the agent to not look at anything specific and to play the idle animation instead.</li>
+<li><code>lookSpeed</code> defines the speed at which the agent looks at and switches between targets.</li>
 <li><a class="xref" href="../api/i5.VirtualAgents.AdaptiveGaze.html#i5_VirtualAgents_AdaptiveGaze_OverwriteGazeTarget">OverwriteGazeTarget</a> defines a target that the agent will look at as long is it is set</li>
 </ul>
 <h2 id="options----1">Options - <a class="xref" href="../api/i5.VirtualAgents.AdaptiveGazeTarget.html">AdaptiveGazeTarget</a></h2>
 <ul>
-<li><code>Importance</code> defines how important the object is to any agent from 1-10.
-If the <code>Importance</code> increases since the agent last looked at it, the <code>novelty</code> for that target will also be increased for that agent.</li>
-<li><code>CanCurrentlyBeLookedAt</code> can be used to switch the objects perceivability off.
+<li><code>gazeCategory</code> defines the category of this target (e.g., <code>&quot;Default&quot;</code>, <code>&quot;Item&quot;</code>, <code>&quot;Agent&quot;</code>).</li>
+<li><code>importance</code> defines how important the object is to any agent from 1-10.
+If the <code>importance</code> increases since the agent last looked at it, the <code>novelty</code> for that target will also be increased for that agent.</li>
+<li><code>canCurrentlyBeLookedAt</code> can be used to switch the object's perceivability off.
 This is used by the <code>Item</code> component when the item is picked up or dropped.</li>
+<li><code>targetObject</code> optional object or transform where the gaze should be directed (e.g. an agent's head). If not set, the object's root transform is used.</li>
 </ul>
 <h2 id="example-scenes">Example Scenes</h2>
 <p>The framework contains one example scene that demonstrates the adaptive gaze functionality.
@@ -156,7 +161,7 @@ Alternatively, while in play mode any object can be dragged into the <a class="x
               <div class="contribution">
                 <ul class="nav">
                   <li>
-                    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/master/Documentation/manual/adaptive-gaze.md/#L1" class="contribution-link">Edit this page</a>
+                    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Documentation/manual/adaptive-gaze.md/#L1" class="contribution-link">Edit this page</a>
                   </li>
                 </ul>
               </div>

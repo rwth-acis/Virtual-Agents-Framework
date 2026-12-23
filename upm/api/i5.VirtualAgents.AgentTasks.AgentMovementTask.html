@@ -87,7 +87,7 @@ Uses the NavMeshAgent component</p>
   <div class="markdown level0 conceptual"></div>
   <div class="inheritance">
     <h5>Inheritance</h5>
-    <div class="level0"><span class="xref">object</span></div>
+    <div class="level0"><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
     <div class="level1"><a class="xref" href="i5.VirtualAgents.BaseTask.html">BaseTask</a></div>
     <div class="level2"><a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBaseTask.html">AgentBaseTask</a></div>
     <div class="level3"><span class="xref">AgentMovementTask</span></div>
@@ -107,7 +107,13 @@ Uses the NavMeshAgent component</p>
       <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBaseTask.html#i5_VirtualAgents_AgentTasks_AgentBaseTask_OnTaskFinished">AgentBaseTask.OnTaskFinished</a>
     </div>
     <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBaseTask.html#i5_VirtualAgents_AgentTasks_AgentBaseTask_OnTaskAborted">AgentBaseTask.OnTaskAborted</a>
+    </div>
+    <div>
       <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBaseTask.html#i5_VirtualAgents_AgentTasks_AgentBaseTask_CanStart">AgentBaseTask.CanStart</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBaseTask.html#i5_VirtualAgents_AgentTasks_AgentBaseTask_HasFailedOrAbortedDependency">AgentBaseTask.HasFailedOrAbortedDependency</a>
     </div>
     <div>
       <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBaseTask.html#i5_VirtualAgents_AgentTasks_AgentBaseTask_IsFinished">AgentBaseTask.IsFinished</a>
@@ -122,7 +128,16 @@ Uses the NavMeshAgent component</p>
       <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBaseTask.html#i5_VirtualAgents_AgentTasks_AgentBaseTask_WaitFor_i5_VirtualAgents_AgentTasks_AgentBaseTask___">AgentBaseTask.WaitFor(params AgentBaseTask[])</a>
     </div>
     <div>
+      <a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBaseTask.html#i5_VirtualAgents_AgentTasks_AgentBaseTask_NotifyTaskAborted">AgentBaseTask.NotifyTaskAborted()</a>
+    </div>
+    <div>
       <a class="xref" href="i5.VirtualAgents.BaseTask.html#i5_VirtualAgents_BaseTask_State">BaseTask.State</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.BaseTask.html#i5_VirtualAgents_BaseTask_executingAgent">BaseTask.executingAgent</a>
+    </div>
+    <div>
+      <a class="xref" href="i5.VirtualAgents.BaseTask.html#i5_VirtualAgents_BaseTask_description">BaseTask.description</a>
     </div>
     <div>
       <a class="xref" href="i5.VirtualAgents.BaseTask.html#i5_VirtualAgents_BaseTask_OnTaskStarted">BaseTask.OnTaskStarted</a>
@@ -139,17 +154,43 @@ Uses the NavMeshAgent component</p>
     <div>
       <a class="xref" href="i5.VirtualAgents.BaseTask.html#i5_VirtualAgents_BaseTask_Tick_i5_VirtualAgents_Agent_">BaseTask.Tick(Agent)</a>
     </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
   </div>
-  <h6><strong>Namespace</strong>: <span class="xref">i5</span>.<a class="xref" href="i5.VirtualAgents.html">VirtualAgents</a>.<a class="xref" href="i5.VirtualAgents.AgentTasks.html">AgentTasks</a></h6>
-  <h6><strong>Assembly</strong>: cs.temp.dll.dll</h6>
+  <h6><strong>Namespace</strong>: <a class="xref" href="i5.html">i5</a>.<a class="xref" href="i5.VirtualAgents.html">VirtualAgents</a>.<a class="xref" href="i5.VirtualAgents.AgentTasks.html">AgentTasks</a></h6>
+  <h6><strong>Assembly</strong>: .dll</h6>
   <h5 id="i5_VirtualAgents_AgentTasks_AgentMovementTask_syntax">Syntax</h5>
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">public class AgentMovementTask : AgentBaseTask, IAgentTask, ITask, ISerializable</code></pre>
   </div>
   <h3 id="constructors">Constructors
 </h3>
-
-
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentMovementTask__ctor.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentMovementTask.%23ctor%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentMovementTask.cs/#L75">View Source</a>
+  </span>
   <a id="i5_VirtualAgents_AgentTasks_AgentMovementTask__ctor_" data-uid="i5.VirtualAgents.AgentTasks.AgentMovementTask.#ctor*"></a>
   <h4 id="i5_VirtualAgents_AgentTasks_AgentMovementTask__ctor" data-uid="i5.VirtualAgents.AgentTasks.AgentMovementTask.#ctor">AgentMovementTask()</h4>
   <div class="markdown level1 summary"></div>
@@ -158,10 +199,15 @@ Uses the NavMeshAgent component</p>
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">public AgentMovementTask()</code></pre>
   </div>
-
-
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentMovementTask__ctor_UnityEngine_GameObject_System_Single_System_Boolean_.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentMovementTask.%23ctor(UnityEngine.GameObject%2CSystem.Single%2CSystem.Boolean)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentMovementTask.cs/#L98">View Source</a>
+  </span>
   <a id="i5_VirtualAgents_AgentTasks_AgentMovementTask__ctor_" data-uid="i5.VirtualAgents.AgentTasks.AgentMovementTask.#ctor*"></a>
-  <h4 id="i5_VirtualAgents_AgentTasks_AgentMovementTask__ctor_GameObject_System_Single_System_Boolean_" data-uid="i5.VirtualAgents.AgentTasks.AgentMovementTask.#ctor(GameObject,System.Single,System.Boolean)">AgentMovementTask(GameObject, float, bool)</h4>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentMovementTask__ctor_UnityEngine_GameObject_System_Single_System_Boolean_" data-uid="i5.VirtualAgents.AgentTasks.AgentMovementTask.#ctor(UnityEngine.GameObject,System.Single,System.Boolean)">AgentMovementTask(GameObject, float, bool)</h4>
   <div class="markdown level1 summary"><p>Create an AgentMovementTask using a destination object</p>
 </div>
   <div class="markdown level1 conceptual"></div>
@@ -180,29 +226,86 @@ Uses the NavMeshAgent component</p>
     </thead>
     <tbody>
       <tr>
-        <td><span class="xref">GameObject</span></td>
+        <td><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/gameobject">GameObject</a></td>
         <td><span class="parametername">destinationObject</span></td>
         <td><p>The object that the agent should move to or follow</p>
 </td>
       </tr>
       <tr>
-        <td><span class="xref">float</span></td>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></td>
         <td><span class="parametername">targetSpeed</span></td>
         <td><p>The target speed of the agent, e.g. to set running or walking; if not set, the default value in the NavMeshAgent is taken</p>
 </td>
       </tr>
       <tr>
-        <td><span class="xref">bool</span></td>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
         <td><span class="parametername">followGameObject</span></td>
         <td><p>Determines if the agent should follow the DestinationObject automatically, even when path is noncomplete</p>
 </td>
       </tr>
     </tbody>
   </table>
-
-
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentMovementTask__ctor_UnityEngine_GameObject_UnityEngine_Vector3_System_Single_System_Boolean_.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentMovementTask.%23ctor(UnityEngine.GameObject%2CUnityEngine.Vector3%2CSystem.Single%2CSystem.Boolean)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentMovementTask.cs/#L112">View Source</a>
+  </span>
   <a id="i5_VirtualAgents_AgentTasks_AgentMovementTask__ctor_" data-uid="i5.VirtualAgents.AgentTasks.AgentMovementTask.#ctor*"></a>
-  <h4 id="i5_VirtualAgents_AgentTasks_AgentMovementTask__ctor_Vector3_System_Single_" data-uid="i5.VirtualAgents.AgentTasks.AgentMovementTask.#ctor(Vector3,System.Single)">AgentMovementTask(Vector3, float)</h4>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentMovementTask__ctor_UnityEngine_GameObject_UnityEngine_Vector3_System_Single_System_Boolean_" data-uid="i5.VirtualAgents.AgentTasks.AgentMovementTask.#ctor(UnityEngine.GameObject,UnityEngine.Vector3,System.Single,System.Boolean)">AgentMovementTask(GameObject, Vector3, float, bool)</h4>
+  <div class="markdown level1 summary"><p>Create an AgentMovementTask using a destination object and offset</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public AgentMovementTask(GameObject destinationObject, Vector3 destinationOffset, float targetSpeed = -1, bool followGameObject = false)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/gameobject">GameObject</a></td>
+        <td><span class="parametername">destinationObject</span></td>
+        <td><p>The object that the agent should move to or follow</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></td>
+        <td><span class="parametername">destinationOffset</span></td>
+        <td><p>Offset to apply to the object position</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></td>
+        <td><span class="parametername">targetSpeed</span></td>
+        <td><p>The target speed of the agent, e.g. to set running or walking; if not set, the default value in the NavMeshAgent is taken</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
+        <td><span class="parametername">followGameObject</span></td>
+        <td><p>Determines if the agent should follow the DestinationObject automatically, even when path is noncomplete</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentMovementTask__ctor_UnityEngine_Vector3_System_Single_.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentMovementTask.%23ctor(UnityEngine.Vector3%2CSystem.Single)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentMovementTask.cs/#L85">View Source</a>
+  </span>
+  <a id="i5_VirtualAgents_AgentTasks_AgentMovementTask__ctor_" data-uid="i5.VirtualAgents.AgentTasks.AgentMovementTask.#ctor*"></a>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentMovementTask__ctor_UnityEngine_Vector3_System_Single_" data-uid="i5.VirtualAgents.AgentTasks.AgentMovementTask.#ctor(UnityEngine.Vector3,System.Single)">AgentMovementTask(Vector3, float)</h4>
   <div class="markdown level1 summary"><p>Create an AgentMovementTask using destination coordinates</p>
 </div>
   <div class="markdown level1 conceptual"></div>
@@ -221,13 +324,13 @@ Uses the NavMeshAgent component</p>
     </thead>
     <tbody>
       <tr>
-        <td><span class="xref">Vector3</span></td>
+        <td><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></td>
         <td><span class="parametername">destinationCoordinates</span></td>
         <td><p>The position to which the agent should move</p>
 </td>
       </tr>
       <tr>
-        <td><span class="xref">float</span></td>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></td>
         <td><span class="parametername">targetSpeed</span></td>
         <td><p>The target speed of the agent, e.g. to set running or walking; if not set, the default value in the NavMeshAgent is taken</p>
 </td>
@@ -236,8 +339,13 @@ Uses the NavMeshAgent component</p>
   </table>
   <h3 id="fields">Fields
 </h3>
-
-
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentMovementTask_navMeshAgent.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentMovementTask.navMeshAgent%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentMovementTask.cs/#L16">View Source</a>
+  </span>
   <h4 id="i5_VirtualAgents_AgentTasks_AgentMovementTask_navMeshAgent" data-uid="i5.VirtualAgents.AgentTasks.AgentMovementTask.navMeshAgent">navMeshAgent</h4>
   <div class="markdown level1 summary"><p>Reference to the NavMeshAgent component</p>
 </div>
@@ -256,15 +364,51 @@ Uses the NavMeshAgent component</p>
     </thead>
     <tbody>
       <tr>
-        <td><span class="xref">NavMeshAgent</span></td>
+        <td><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/ai/navmeshagent">NavMeshAgent</a></td>
         <td></td>
       </tr>
     </tbody>
   </table>
   <h3 id="properties">Properties
 </h3>
-
-
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentMovementTask_AutoStandUpIfSeated.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentMovementTask.AutoStandUpIfSeated%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentMovementTask.cs/#L67">View Source</a>
+  </span>
+  <a id="i5_VirtualAgents_AgentTasks_AgentMovementTask_AutoStandUpIfSeated_" data-uid="i5.VirtualAgents.AgentTasks.AgentMovementTask.AutoStandUpIfSeated*"></a>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentMovementTask_AutoStandUpIfSeated" data-uid="i5.VirtualAgents.AgentTasks.AgentMovementTask.AutoStandUpIfSeated">AutoStandUpIfSeated</h4>
+  <div class="markdown level1 summary"><p>Determines whether the agent should automatically stand up from a non-mobile chair before beginning movement.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool AutoStandUpIfSeated { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentMovementTask_Destination.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentMovementTask.Destination%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentMovementTask.cs/#L36">View Source</a>
+  </span>
   <a id="i5_VirtualAgents_AgentTasks_AgentMovementTask_Destination_" data-uid="i5.VirtualAgents.AgentTasks.AgentMovementTask.Destination*"></a>
   <h4 id="i5_VirtualAgents_AgentTasks_AgentMovementTask_Destination" data-uid="i5.VirtualAgents.AgentTasks.AgentMovementTask.Destination">Destination</h4>
   <div class="markdown level1 summary"><p>Destination coordinates of the movement task</p>
@@ -284,13 +428,18 @@ Uses the NavMeshAgent component</p>
     </thead>
     <tbody>
       <tr>
-        <td><span class="xref">Vector3</span></td>
+        <td><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></td>
         <td></td>
       </tr>
     </tbody>
   </table>
-
-
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentMovementTask_DestinationObject.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentMovementTask.DestinationObject%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentMovementTask.cs/#L41">View Source</a>
+  </span>
   <a id="i5_VirtualAgents_AgentTasks_AgentMovementTask_DestinationObject_" data-uid="i5.VirtualAgents.AgentTasks.AgentMovementTask.DestinationObject*"></a>
   <h4 id="i5_VirtualAgents_AgentTasks_AgentMovementTask_DestinationObject" data-uid="i5.VirtualAgents.AgentTasks.AgentMovementTask.DestinationObject">DestinationObject</h4>
   <div class="markdown level1 summary"><p>Destination Object of the movement task</p>
@@ -310,13 +459,80 @@ Uses the NavMeshAgent component</p>
     </thead>
     <tbody>
       <tr>
-        <td><span class="xref">GameObject</span></td>
+        <td><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/gameobject">GameObject</a></td>
         <td></td>
       </tr>
     </tbody>
   </table>
-
-
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentMovementTask_DestinationOffset.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentMovementTask.DestinationOffset%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentMovementTask.cs/#L46">View Source</a>
+  </span>
+  <a id="i5_VirtualAgents_AgentTasks_AgentMovementTask_DestinationOffset_" data-uid="i5.VirtualAgents.AgentTasks.AgentMovementTask.DestinationOffset*"></a>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentMovementTask_DestinationOffset" data-uid="i5.VirtualAgents.AgentTasks.AgentMovementTask.DestinationOffset">DestinationOffset</h4>
+  <div class="markdown level1 summary"><p>Optional offset that is applied to the destination object position.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Vector3 DestinationOffset { get; protected set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/vector3">Vector3</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentMovementTask_FollowRepathDistanceThreshold.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentMovementTask.FollowRepathDistanceThreshold%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentMovementTask.cs/#L62">View Source</a>
+  </span>
+  <a id="i5_VirtualAgents_AgentTasks_AgentMovementTask_FollowRepathDistanceThreshold_" data-uid="i5.VirtualAgents.AgentTasks.AgentMovementTask.FollowRepathDistanceThreshold*"></a>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentMovementTask_FollowRepathDistanceThreshold" data-uid="i5.VirtualAgents.AgentTasks.AgentMovementTask.FollowRepathDistanceThreshold">FollowRepathDistanceThreshold</h4>
+  <div class="markdown level1 summary"><p>Minimum positional delta required before a follow target triggers a new SetDestination call in the next PathUpdateInterval</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public float FollowRepathDistanceThreshold { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentMovementTask_MinDistance.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentMovementTask.MinDistance%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentMovementTask.cs/#L21">View Source</a>
+  </span>
   <a id="i5_VirtualAgents_AgentTasks_AgentMovementTask_MinDistance_" data-uid="i5.VirtualAgents.AgentTasks.AgentMovementTask.MinDistance*"></a>
   <h4 id="i5_VirtualAgents_AgentTasks_AgentMovementTask_MinDistance" data-uid="i5.VirtualAgents.AgentTasks.AgentMovementTask.MinDistance">MinDistance</h4>
   <div class="markdown level1 summary"><p>Minimum distance of the agent to the target so that the task is considered finished</p>
@@ -336,13 +552,18 @@ Uses the NavMeshAgent component</p>
     </thead>
     <tbody>
       <tr>
-        <td><span class="xref">float</span></td>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></td>
         <td></td>
       </tr>
     </tbody>
   </table>
-
-
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentMovementTask_PathUpdateInterval.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentMovementTask.PathUpdateInterval%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentMovementTask.cs/#L57">View Source</a>
+  </span>
   <a id="i5_VirtualAgents_AgentTasks_AgentMovementTask_PathUpdateInterval_" data-uid="i5.VirtualAgents.AgentTasks.AgentMovementTask.PathUpdateInterval*"></a>
   <h4 id="i5_VirtualAgents_AgentTasks_AgentMovementTask_PathUpdateInterval" data-uid="i5.VirtualAgents.AgentTasks.AgentMovementTask.PathUpdateInterval">PathUpdateInterval</h4>
   <div class="markdown level1 summary"><p>Number of seconds after which the path will be recalculated</p>
@@ -362,13 +583,18 @@ Uses the NavMeshAgent component</p>
     </thead>
     <tbody>
       <tr>
-        <td><span class="xref">float</span></td>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></td>
         <td></td>
       </tr>
     </tbody>
   </table>
-
-
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentMovementTask_TargetSpeed.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentMovementTask.TargetSpeed%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentMovementTask.cs/#L52">View Source</a>
+  </span>
   <a id="i5_VirtualAgents_AgentTasks_AgentMovementTask_TargetSpeed_" data-uid="i5.VirtualAgents.AgentTasks.AgentMovementTask.TargetSpeed*"></a>
   <h4 id="i5_VirtualAgents_AgentTasks_AgentMovementTask_TargetSpeed" data-uid="i5.VirtualAgents.AgentTasks.AgentMovementTask.TargetSpeed">TargetSpeed</h4>
   <div class="markdown level1 summary"><p>The target movement speed of the agent
@@ -389,15 +615,20 @@ If negative, the default value set in the NavMeshAgent is taken</p>
     </thead>
     <tbody>
       <tr>
-        <td><span class="xref">float</span></td>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></td>
         <td></td>
       </tr>
     </tbody>
   </table>
   <h3 id="methods">Methods
 </h3>
-
-
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentMovementTask_Abort.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentMovementTask.Abort%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentMovementTask.cs/#L317">View Source</a>
+  </span>
   <a id="i5_VirtualAgents_AgentTasks_AgentMovementTask_Abort_" data-uid="i5.VirtualAgents.AgentTasks.AgentMovementTask.Abort*"></a>
   <h4 id="i5_VirtualAgents_AgentTasks_AgentMovementTask_Abort" data-uid="i5.VirtualAgents.AgentTasks.AgentMovementTask.Abort">Abort()</h4>
   <div class="markdown level1 summary"><p>Aborts the movement task and sets its state to aborted</p>
@@ -409,11 +640,17 @@ If negative, the default value set in the NavMeshAgent is taken</p>
   </div>
   <h5 class="overrides">Overrides</h5>
   <div><a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBaseTask.html#i5_VirtualAgents_AgentTasks_AgentBaseTask_Abort">AgentBaseTask.Abort()</a></div>
-
-
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentMovementTask_Deserialize_i5_VirtualAgents_AgentTasks_SerializationDataContainer_.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentMovementTask.Deserialize(i5.VirtualAgents.AgentTasks.SerializationDataContainer)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentMovementTask.cs/#L305">View Source</a>
+  </span>
   <a id="i5_VirtualAgents_AgentTasks_AgentMovementTask_Deserialize_" data-uid="i5.VirtualAgents.AgentTasks.AgentMovementTask.Deserialize*"></a>
   <h4 id="i5_VirtualAgents_AgentTasks_AgentMovementTask_Deserialize_i5_VirtualAgents_AgentTasks_SerializationDataContainer_" data-uid="i5.VirtualAgents.AgentTasks.AgentMovementTask.Deserialize(i5.VirtualAgents.AgentTasks.SerializationDataContainer)">Deserialize(SerializationDataContainer)</h4>
-  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 summary"><p>Deserializes the task to be used in the Behaviour Tree Editor</p>
+</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
@@ -436,8 +673,13 @@ If negative, the default value set in the NavMeshAgent is taken</p>
       </tr>
     </tbody>
   </table>
-
-
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentMovementTask_EvaluateTaskState.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentMovementTask.EvaluateTaskState%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentMovementTask.cs/#L150">View Source</a>
+  </span>
   <a id="i5_VirtualAgents_AgentTasks_AgentMovementTask_EvaluateTaskState_" data-uid="i5.VirtualAgents.AgentTasks.AgentMovementTask.EvaluateTaskState*"></a>
   <h4 id="i5_VirtualAgents_AgentTasks_AgentMovementTask_EvaluateTaskState" data-uid="i5.VirtualAgents.AgentTasks.AgentMovementTask.EvaluateTaskState">EvaluateTaskState()</h4>
   <div class="markdown level1 summary"><p>Checks every frame whether the agent has reached the target</p>
@@ -464,11 +706,35 @@ If negative, the default value set in the NavMeshAgent is taken</p>
   </table>
   <h5 class="overrides">Overrides</h5>
   <div><a class="xref" href="i5.VirtualAgents.BaseTask.html#i5_VirtualAgents_BaseTask_EvaluateTaskState">BaseTask.EvaluateTaskState()</a></div>
-
-
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentMovementTask_Reset.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentMovementTask.Reset%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentMovementTask.cs/#L337">View Source</a>
+  </span>
+  <a id="i5_VirtualAgents_AgentTasks_AgentMovementTask_Reset_" data-uid="i5.VirtualAgents.AgentTasks.AgentMovementTask.Reset*"></a>
+  <h4 id="i5_VirtualAgents_AgentTasks_AgentMovementTask_Reset" data-uid="i5.VirtualAgents.AgentTasks.AgentMovementTask.Reset">Reset()</h4>
+  <div class="markdown level1 summary"><p>Resets the movement task</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override void Reset()</code></pre>
+  </div>
+  <h5 class="overrides">Overrides</h5>
+  <div><a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBaseTask.html#i5_VirtualAgents_AgentTasks_AgentBaseTask_Reset">AgentBaseTask.Reset()</a></div>
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentMovementTask_Serialize_i5_VirtualAgents_AgentTasks_SerializationDataContainer_.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentMovementTask.Serialize(i5.VirtualAgents.AgentTasks.SerializationDataContainer)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentMovementTask.cs/#L296">View Source</a>
+  </span>
   <a id="i5_VirtualAgents_AgentTasks_AgentMovementTask_Serialize_" data-uid="i5.VirtualAgents.AgentTasks.AgentMovementTask.Serialize*"></a>
   <h4 id="i5_VirtualAgents_AgentTasks_AgentMovementTask_Serialize_i5_VirtualAgents_AgentTasks_SerializationDataContainer_" data-uid="i5.VirtualAgents.AgentTasks.AgentMovementTask.Serialize(i5.VirtualAgents.AgentTasks.SerializationDataContainer)">Serialize(SerializationDataContainer)</h4>
-  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 summary"><p>Serializes the task to be used in the Behaviour Tree Editor</p>
+</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
@@ -491,8 +757,13 @@ If negative, the default value set in the NavMeshAgent is taken</p>
       </tr>
     </tbody>
   </table>
-
-
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentMovementTask_StartExecution_i5_VirtualAgents_Agent_.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentMovementTask.StartExecution(i5.VirtualAgents.Agent)%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentMovementTask.cs/#L122">View Source</a>
+  </span>
   <a id="i5_VirtualAgents_AgentTasks_AgentMovementTask_StartExecution_" data-uid="i5.VirtualAgents.AgentTasks.AgentMovementTask.StartExecution*"></a>
   <h4 id="i5_VirtualAgents_AgentTasks_AgentMovementTask_StartExecution_i5_VirtualAgents_Agent_" data-uid="i5.VirtualAgents.AgentTasks.AgentMovementTask.StartExecution(i5.VirtualAgents.Agent)">StartExecution(Agent)</h4>
   <div class="markdown level1 summary"><p>Starts the movement task</p>
@@ -522,8 +793,13 @@ If negative, the default value set in the NavMeshAgent is taken</p>
   </table>
   <h5 class="overrides">Overrides</h5>
   <div><a class="xref" href="i5.VirtualAgents.BaseTask.html#i5_VirtualAgents_BaseTask_StartExecution_i5_VirtualAgents_Agent_">BaseTask.StartExecution(Agent)</a></div>
-
-
+  <span class="small pull-right mobile-hide">
+    <span class="divider">|</span>
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentMovementTask_StopExecution.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentMovementTask.StopExecution%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">Edit this page</a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentMovementTask.cs/#L284">View Source</a>
+  </span>
   <a id="i5_VirtualAgents_AgentTasks_AgentMovementTask_StopExecution_" data-uid="i5.VirtualAgents.AgentTasks.AgentMovementTask.StopExecution*"></a>
   <h4 id="i5_VirtualAgents_AgentTasks_AgentMovementTask_StopExecution" data-uid="i5.VirtualAgents.AgentTasks.AgentMovementTask.StopExecution">StopExecution()</h4>
   <div class="markdown level1 summary"><p>Finish the task</p>
@@ -553,6 +829,12 @@ If negative, the default value set in the NavMeshAgent is taken</p>
             <div class="sideaffix">
               <div class="contribution">
                 <ul class="nav">
+                  <li>
+                    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/new/develop/apiSpec/new?filename=i5_VirtualAgents_AgentTasks_AgentMovementTask.md&amp;value=---%0Auid%3A%20i5.VirtualAgents.AgentTasks.AgentMovementTask%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" class="contribution-link">Edit this page</a>
+                  </li>
+                  <li>
+                    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Assets/Virtual Agents Framework/Runtime/Scripts/FundamentalAgentTasks/AgentMovementTask.cs/#L11" class="contribution-link">View Source</a>
+                  </li>
                 </ul>
               </div>
               <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">

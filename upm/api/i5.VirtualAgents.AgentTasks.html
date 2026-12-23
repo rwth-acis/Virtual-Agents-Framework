@@ -97,17 +97,32 @@ Classes
       <section><p>Base class which provides default implementations for the interface methods
 Using this class avoids repeatedly implementing empty interface classes if they are not needed</p>
 </section>
+      <h4><a class="xref" href="i5.VirtualAgents.AgentTasks.AgentBodyIKTask.html">AgentBodyIKTask</a></h4>
+      <section><p>Base class for tasks requiring full-body IK coordination (arm reaching, leg pinning, hip dropping, and spine aiming).
+Provides shared rigging discovery, ground-reach adaptation, leg stabilization, and smooth retraction routines.</p>
+</section>
       <h4><a class="xref" href="i5.VirtualAgents.AgentTasks.AgentDropTask.html">AgentDropTask</a></h4>
-      <section><p>Defines pick up tasks for picking up objects that are near to the agent
-Uses the NavMeshAgent component</p>
+      <section><p>Defines tasks for dropping one carried object or all objects carried by the agent.</p>
+</section>
+      <h4><a class="xref" href="i5.VirtualAgents.AgentTasks.AgentInteractionTask.html">AgentInteractionTask</a></h4>
+      <section><p>Enables an agent to interact with objects in its proximity in the background.
+Supports custom animations via AnimatorOverrideController, full-body IK targeting (spine bending, hip drop/lean, leg pinning),
+lightweight arm-only IK, or LookAt targeting.</p>
 </section>
       <h4><a class="xref" href="i5.VirtualAgents.AgentTasks.AgentMovementTask.html">AgentMovementTask</a></h4>
       <section><p>Defines movement tasks for walking and running
 Uses the NavMeshAgent component</p>
 </section>
       <h4><a class="xref" href="i5.VirtualAgents.AgentTasks.AgentPickUpTask.html">AgentPickUpTask</a></h4>
-      <section><p>Defines pick up tasks for picking up objects that are near to the agent
-Uses the NavMeshAgent component</p>
+      <section><p>Defines pick up tasks for picking up objects that are near to the agent.
+Utilizes full-body inverse kinematics (IK) animations with adaptive ground crouching, spine bending, and leg pinning.</p>
+</section>
+      <h4><a class="xref" href="i5.VirtualAgents.AgentTasks.AgentPutItemDownTask.html">AgentPutItemDownTask</a></h4>
+      <section><p>Defines a task for putting down an item currently held by an agent onto a specified target Transform.
+Acts as the reverse of AgentPickUpTask using inverse kinematics (IK) animations.
+Pins Left Leg IK and Right Leg IK to the ground and dynamically adjusts the Hip Constraint and Spine Multi-Aim-Constraint
+as necessary to naturally reach targets on the floor/ground.
+If the agent is not holding any item, the task completes gracefully.</p>
 </section>
       <h4><a class="xref" href="i5.VirtualAgents.AgentTasks.AgentRotationTask.html">AgentRotationTask</a></h4>
       <section><p>Defines rotation tasks for rotating the agent to a specific direction.
@@ -118,11 +133,25 @@ The direction can be given as a target, coordinates or angle.</p>
       <h4><a class="xref" href="i5.VirtualAgents.AgentTasks.AgentWaitTask.html">AgentWaitTask</a></h4>
       <section><p>Makes the agent wait for a given amount of time</p>
 </section>
-      <h4><a class="xref" href="i5.VirtualAgents.AgentTasks.SerializationData-1.html">SerializationData&lt;T&gt;</a></h4>
-      <section><p>Pseudo dictonary, that in contrast to actual dictonaries is serializable, but only offers search in linear time.</p>
+      <h4><a class="xref" href="i5.VirtualAgents.AgentTasks.BehaviourTreeTask.html">BehaviourTreeTask</a></h4>
+      <section><p>Executes a given Behaviour Tree</p>
+</section>
+      <h4><a class="xref" href="i5.VirtualAgents.AgentTasks.CheckBaseTask.html">CheckBaseTask</a></h4>
+      <section></section>
+      <h4><a class="xref" href="i5.VirtualAgents.AgentTasks.CheckForProximityTask.html">CheckForProximityTask</a></h4>
+      <section><p>Succeeds if the target is less than distance units away from the executing agent, otherwise fails</p>
+</section>
+      <h4><a class="xref" href="i5.VirtualAgents.AgentTasks.CheckForValidPath.html">CheckForValidPath</a></h4>
+      <section><p>Succeeds if there is a NavMesh path from the agent to the target</p>
+</section>
+      <h4><a class="xref" href="i5.VirtualAgents.AgentTasks.DebugTask.html">DebugTask</a></h4>
+      <section><p>A task which logs a message to the debug console on execution</p>
 </section>
       <h4><a class="xref" href="i5.VirtualAgents.AgentTasks.SerializationDataContainer.html">SerializationDataContainer</a></h4>
       <section></section>
+      <h4><a class="xref" href="i5.VirtualAgents.AgentTasks.SerializationData-1.html">SerializationData&lt;T&gt;</a></h4>
+      <section><p>Pseudo dictionary, that in contrast to actual dictionaries is serializable, but only offers search in linear time.</p>
+</section>
       <h4><a class="xref" href="i5.VirtualAgents.AgentTasks.SerializationEntry-1.html">SerializationEntry&lt;T&gt;</a></h4>
       <section><p>Serialized data identified by a key.</p>
 </section>
@@ -134,16 +163,25 @@ The direction can be given as a target, coordinates or angle.</p>
       <section></section>
       <h4><a class="xref" href="i5.VirtualAgents.AgentTasks.SerializedFloats.html">SerializedFloats</a></h4>
       <section></section>
-      <h4><a class="xref" href="i5.VirtualAgents.AgentTasks.SerializedGameobjects.html">SerializedGameobjects</a></h4>
+      <h4><a class="xref" href="i5.VirtualAgents.AgentTasks.SerializedGameObjects.html">SerializedGameObjects</a></h4>
       <section></section>
       <h4><a class="xref" href="i5.VirtualAgents.AgentTasks.SerializedInts.html">SerializedInts</a></h4>
+      <section></section>
+      <h4><a class="xref" href="i5.VirtualAgents.AgentTasks.SerializedListFloats.html">SerializedListFloats</a></h4>
       <section></section>
       <h4><a class="xref" href="i5.VirtualAgents.AgentTasks.SerializedQuaternions.html">SerializedQuaternions</a></h4>
       <section></section>
       <h4><a class="xref" href="i5.VirtualAgents.AgentTasks.SerializedStrings.html">SerializedStrings</a></h4>
       <section></section>
+      <h4><a class="xref" href="i5.VirtualAgents.AgentTasks.SerializedTransform.html">SerializedTransform</a></h4>
+      <section></section>
+      <h4><a class="xref" href="i5.VirtualAgents.AgentTasks.SerializedTrees.html">SerializedTrees</a></h4>
+      <section></section>
       <h4><a class="xref" href="i5.VirtualAgents.AgentTasks.SerializedVectors.html">SerializedVectors</a></h4>
       <section></section>
+      <h4><a class="xref" href="i5.VirtualAgents.AgentTasks.TaskSerializer.html">TaskSerializer</a></h4>
+      <section><p>Allows to serialize tasks that implement the ISerializable interface.</p>
+</section>
     <h3 id="interfaces">
 Interfaces
 </h3>
@@ -151,7 +189,7 @@ Interfaces
       <section><p>A task that directly manipualtes an agent</p>
 </section>
       <h4><a class="xref" href="i5.VirtualAgents.AgentTasks.ISerializable.html">ISerializable</a></h4>
-      <section><p>Allows a task be be serialized. Neccessary in order to use them with the visual Behaviour Tree editor.</p>
+      <section><p>Allows a task be be serialized. Necessary in order to use them with the visual Behaviour Tree Editor.</p>
 </section>
     <h3 id="enums">
 Enums

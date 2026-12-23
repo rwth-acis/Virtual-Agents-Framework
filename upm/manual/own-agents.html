@@ -81,7 +81,7 @@
 
 <p>The framework already provides a standard agent which can be added as a prefab.
 However, if you want to add your own character, for example from a 3D scan, this is also possible. The following explains how to create a new agent from scratch or as an alternative example how to <a href="own-agents.html#importing-custom-models-from-ready-player-me">import models created with the service called Ready Player Me.</a> Own characters can also be modeled using the <a href="own-agents.html#creating-custom-models-from-mpfb">MPFB Blender Extension.</a>
-If you already have a rigged character or use one from an online library you can follow the steps in the section <a href="own-agents.html#importing-custom-models">&quot;Importing Custom Models&quot;</a>.</p>
+If you already have a rigged character or use one from an online library you can follow the steps in the section <a href="own-agents.html#importing-custom-models">&quot;Importing Custom Models&quot;</a>. A guide for creating custom motion-captured animations using <a href="https://freemocap.org/">FreeMocap</a> can be found <a href="freemocap-guide.html">here</a>.</p>
 <h2 id="preparing-the-character">Preparing the Character</h2>
 <p>To create a new agent from scratch, first add a humanoid character to your project.
 The character needs to be rigged.
@@ -93,9 +93,9 @@ Check the configuration of the rig mapping to make sure that bones are correctly
 In this configuration, there are also more advanced settings for the muscles.
 Usually, you do not need to worry about them but if you want your agent to be more or less flexible than defined in the animations, you can accomplish this with the muscle settings.</p>
 <h2 id="setup-in-the-scene">Setup in the Scene</h2>
-<p>After finishing the setup, you can add the character to your scene. The character should now be similar to the standard agent's 3D model that the framework provides in <code>Virtual Agents Framework/Runtime/3D Models/AgentStandard.fbx</code>. To configure the character correctly to work as an agent the Virtual Agents Framework provides an automatic import functionality. After that your character should be similar to the prefab of the working standard agent that can be found in <code>Assets/Virtual Agents Framework/Runtime/Prefabs/AgentStandard.prefab</code>.</p>
-<p>Select the parent GameObject of your character in the scene and in the top menu of Unity click <code>Virtual Agents Framework</code> &gt; <code>Custom Model Agent Import</code> &gt; <code>Create Agent from Humanoid Model</code>.
-Now a GameObject called <code>AgentBasedOnCharacterObjectName</code> should be selected in the scene. The character is now ready to be used as an agent with all functionalities.</p>
+<p>After finishing the setup, you can add the character to your scene. The character should now be similar to the standard agent's 3D model that the framework provides in <code>Packages/com.i5.virtualagents/Runtime/3D Models/AgentStandard.fbx</code>. To configure the character correctly to work as an agent the Virtual Agents Framework provides an automatic import functionality. After that your character should be similar to the prefab of the working standard agent that can be found in <code>Packages/com.i5.virtualagents/Runtime/Prefabs/AgentStandard.prefab</code>.</p>
+<p>Select the parent GameObject of your character in the scene and in the top menu of Unity click <code>Virtual Agents Framework</code> &gt; <code>Custom Agent Model Import</code> &gt; <code>Create Agent from Humanoid Model</code>.
+Now a GameObject called <code>AgentBasedOnCharacterObjectName</code> should be selected in the scene. The character is now ready to be used as an agent with all functionalities (including Animation Rigging IK and automatic assignment of the Head bone to the <code>AdaptiveGazeTarget</code>).</p>
 <p>The automatic import function uses an agent prefab without a model found at <code>Packages/com.i5.virtualagents/Runtime/Prefabs/AgentWithoutModel.prefab</code>. To make the import of multiple agents that all need the same changes easier, the <code>AgentWithoutModel.prefab</code> can be copied and named <code>CustomAgentWithoutModel.prefab</code>. If that prefab is anywhere in the project the import function always uses the <code>CustomAgentWithoutModel.prefab</code> to configure the new agents.</p>
 <h2 id="optional-adjust-animation-controller">Optional: Adjust Animation Controller</h2>
 <p>Usually, it suffices to take the existing standard controller as a basis.
@@ -103,7 +103,7 @@ To extend the animation range of the agent, it is recommended to copy the existi
 However, to create a controller from scratch, it needs to follow these guidelines:
 There needs to be a blend tree that mixes an idle and a walking animation so that the agent can walk.
 The blend tree is driven by an input parameter called &quot;Speed&quot;.
-If you choose a different name, also adapt the parameter name on the AnimationSynchronizer component.</p>
+If you choose a different name, also adapt the <code>forwardSpeed</code> parameter name on the <a class="xref" href="../api/i5.VirtualAgents.AgentAnimationUpdater.html">AgentAnimationUpdater</a> component.</p>
 <h3 id="replacing-existing-animations-with-own-ones">Replacing Existing Animations with Own Ones</h3>
 <p>If you just want to substitute the standard animations but keep the general structure of the controller, you can also copy the controller and substitute the animations with your own imported ones.</p>
 <p>If you choose a different walking animation for the blend tree, make sure to recalculate the threshold values according to the speed value of the animation.
@@ -177,7 +177,7 @@ The official video tutorial can be found <a href="https://www.youtube.com/watch?
 <li>Select the <code>.fbx</code> file in the project window.</li>
 <li>In the Inspector, under <code>Rig</code> &gt; <code>Animation Type</code>, change <code>Generic</code> to <code>Humanoid</code> and click <code>Apply</code>.</li>
 <li>Drag and drop the asset file from the project window into a scene.</li>
-<li>Select the loaded asset in the scene and in the top menu of Unity click <code>Virtual Agents Framework</code> &gt; <code>Custom Model Agent Import</code> &gt; <code>Create Agent from Humanoid Model</code>.
+<li>Select the loaded asset in the scene and in the top menu of Unity click <code>Virtual Agents Framework</code> &gt; <code>Custom Agent Model Import</code> &gt; <code>Create Agent from Humanoid Model</code>.
 An agent called AgentBasedOnAssetName will appear in the scene next to the original asset. This avatar should now be ready to function as an agent.</li>
 <li>Remove the original asset from the scene.</li>
 </ol>
@@ -186,10 +186,17 @@ An agent called AgentBasedOnAssetName will appear in the scene next to the origi
 <li>Install the <a href="https://docs.unity3d.com/Packages/com.unity.cloud.gltfast@6.16//manual/index.html">Unity GLTF Importer</a> package from the Unity Package Manager by following the instructions <a href="https://docs.unity3d.com/Packages/com.unity.cloud.gltfast@6.16//manual/installation.html">here</a>.</li>
 <li>Move or copy the <code>.glb</code> asset files into your project's Assets folder or subfolder.</li>
 <li>Drag and drop the asset file from the project window into a scene.</li>
-<li>Select the loaded asset in the scene and in the top menu of Unity click <code>Virtual Agents Framework</code> &gt; <code>Custom Model Agent Import</code> &gt; <code> Create Agent from Humanoid Model</code>.
+<li>Select the loaded asset in the scene and in the top menu of Unity click <code>Virtual Agents Framework</code> &gt; <code>Custom Agent Model Import</code> &gt; <code>Create Agent from Humanoid Model</code>.
 An agent called AgentBasedOnAssetName will appear in the scene next to the original asset. This avatar should now be ready to function as an agent.</li>
 <li>Remove the original asset from the scene.</li>
 </ol>
+<h3 id="straightening-the-legs">Straightening the Legs</h3>
+<p>Unity uses the T-pose of a model as the neutral pose when it applies animations to it.
+If the legs are spread in this pose, which is the case for models created with MPFB, the agent walks, stands and sits bowlegged.
+Unity's <code>Enforce T-Pose</code> button in the avatar configuration does not fix this because it tolerates slightly spread legs.</p>
+<p><code>Create Agent from Humanoid Model</code> checks the legs and offers to straighten them.
+For agents that you have already created, select the agent in the scene or the model in the project window and click <code>Virtual Agents Framework</code> &gt; <code>Custom Agent Model Import</code> &gt; <code>Straighten Legs of Humanoid Model</code>.
+Both change the import settings of the model, so all agents that use the model are fixed at once. The model file itself is not changed.</p>
 <h3 id="importing-rocketbox-avatars">Importing Rocketbox Avatars</h3>
 <p>The <a href="https://github.com/microsoft/Microsoft-Rocketbox">Microsoft Rocketbox Avatar library</a> consists of 115  high definition avatars in several profession categories. Rocketbox avatars can be imported and converted into agents with a small additional editor helper.</p>
 <ol>
@@ -198,7 +205,7 @@ An agent called AgentBasedOnAssetName will appear in the scene next to the origi
 <li>Open the <code>Export</code> folder inside the avatar folder (for example <code>Female_Adult_01/Export</code>) and select the <code>.fbx</code> file (for example <code>Female_Adult_01.fbx</code>).</li>
 <li>In the Inspector, under <code>Rig</code> &gt; <code>Animation Type</code>, change <code>Generic</code> to <code>Humanoid</code> and click <code>Apply</code>. The setting may revert to <code>Generic</code> afterward, but it needs to be set to <code>Humanoid</code> once for the import to work, as that creates the necessary humanoid animation avatar for the model.</li>
 <li>Drag and drop the <code>.fbx</code> into your scene.</li>
-<li>Select the model in your scene and in the menu ribbon select <code>Virtual Agents Framework</code> &gt; <code>Custom Model Agent Import</code> &gt; <code>Create Agent from Humanoid Model</code>.</li>
+<li>Select the model in your scene and in the menu ribbon select <code>Virtual Agents Framework</code> &gt; <code>Custom Agent Model Import</code> &gt; <code>Create Agent from Humanoid Model</code>.</li>
 <li>A warning about &quot;Wrong rigging&quot; appears, click <code>Continue anyway</code>.</li>
 <li>If a &quot;Manual Avatar Mapping&quot; window opens, close it and repeat step 4.</li>
 </ol>
@@ -214,6 +221,7 @@ An agent called AgentBasedOnAssetName will appear in the scene next to the origi
 <li>In the <code>Materials</code> tab, click on <code>Extract Textures</code> and choose a folder to save the textures. Repeat this with <code>Extract Materials</code> to save the materials as well.</li>
 <li>Now you need to reassign the textures to the corresponding materials. To do this, drag each texture on to the <code>Albedo</code> slot of the right material. For eyebrows, eyelashes and hair you likely have to change the <code>Rendering Mode</code> of the material to <code>Cutout</code>.</li>
 <li>If you drag the model into the scene, it should now be correctly textured and ready to be set up as an agent by following the steps described in the previous sections.</li>
+<li>When you create the agent, a dialog tells you that the legs of the model are spread. Click <code>Straighten (recommended)</code>, see <a href="own-agents.html#straightening-the-legs">Straightening the Legs</a>.</li>
 </ol>
 <h3 id="importing-custom-models-from-ready-player-me">Importing Custom Models from Ready Player Me</h3>
 <p><strong>Ready Player Me has shut down its services in January 2026, so this section is only relevant for users who have already created and saved avatars with Ready Player Me and want to use them as agents in their project.</strong> The steps might not work anymore.
@@ -224,7 +232,7 @@ To easily import the avatar, the Ready Player Me SDK for Unity can be used. Opti
 <li>Copy the provided .glb URL after avatar creation</li>
 <li>Follow the first step <a href="https://docs.readyplayer.me/ready-player-me/integration-guides/unity/quickstart">here</a> to import the Ready Player Me Unity SDK into your package. Optionally, the other steps of the installation guide can be followed but there are not needed here. Close the Setup Guide menu.</li>
 <li>In the top menu of Unity click <code>Ready Player Me</code> &gt; <code>Avatar Loaded</code>. In the new window copy the .glb URL of step 2 and load the avatar.</li>
-<li>Select the loaded avatar in the scene and in the top menu of Unity click <code>Virtual Agents Framework</code> &gt; <code>Custom Model Agent Import</code> &gt; <code> Create Agent from Humanoid Model</code>.
+<li>Select the loaded avatar in the scene and in the top menu of Unity click <code>Virtual Agents Framework</code> &gt; <code>Custom Agent Model Import</code> &gt; <code>Create Agent from Humanoid Model</code>.
 The avatar should now be ready to function as an agent.</li>
 </ol>
 
@@ -236,7 +244,7 @@ The avatar should now be ready to function as an agent.</li>
               <div class="contribution">
                 <ul class="nav">
                   <li>
-                    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/master/Documentation/manual/own-agents.md/#L1" class="contribution-link">Edit this page</a>
+                    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Documentation/manual/own-agents.md/#L1" class="contribution-link">Edit this page</a>
                   </li>
                 </ul>
               </div>

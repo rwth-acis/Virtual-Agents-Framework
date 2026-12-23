@@ -79,31 +79,31 @@
             <article class="content wrap" id="_content" data-uid="">
 <h1 id="behaviour-tree">Behaviour Tree</h1>
 
-<p>The Behaviour Tree provides an alternative, user-friendly way to schedule tasks on an agent using a graphical interface, eliminating the need for code. An agent can either use the <a class="xref" href="../api/i5.VirtualAgents.ScheduleBasedExecution.ScheduleBasedTaskSystem.html">ScheduleBasedTaskSystem</a> component with an associated script, as seen in the <a href="quickstart-guide.html#setting-up-the-scene">quickstart guide</a>, or the &lt;xref:i5.VirtualAgents.BehaviourTrees.BehaviourTreeRunner&gt; component with a Behaviour Tree, which will be explained here.</p>
+<p>The Behaviour Tree provides an alternative, user-friendly way to schedule tasks on an agent using a graphical interface, eliminating the need for code. An agent can either use the <a class="xref" href="../api/i5.VirtualAgents.ScheduleBasedExecution.ScheduleBasedTaskSystem.html">ScheduleBasedTaskSystem</a> component with an associated script, as seen in the <a href="quickstart-guide.html#setting-up-the-scene">quickstart guide</a>, or the <a class="xref" href="../api/i5.VirtualAgents.BehaviourTrees.BehaviourTreeRunner.html">BehaviourTreeRunner</a> component with a Behaviour Tree, which will be explained here.</p>
 <p>The framework comes with a Behaviour Tree Editor window that can be used to create Behaviour Trees. The following image shows a tree in the editor.</p>
 <p><img src="../resources/BehaviourTree.png" alt="Image of Behaviour Tree"></p>
-<p>A tree can be read from top to bottom and then from left to right. The RootNode is always connected to one node that is executed first. Every leaf node (green) represents a task for the agent to execute. The blue nodes are composite nodes that execute multiple children nodes in specific ways, here e.g. the &lt;xref:i5.VirtualAgents.BehaviourTrees.SequencerNode&gt;. The yellow nodes are decorator nodes that offer different functionality for traversing the tree, here e.g. the &lt;xref:i5.VirtualAgents.BehaviourTrees.RepeatUntilSuccessNode&gt;.
+<p>A tree can be read from top to bottom and then from left to right. The RootNode is always connected to one node that is executed first. Every leaf node (green) represents a task for the agent to execute. The blue nodes are composite nodes that execute multiple children nodes in specific ways, here e.g. the <a class="xref" href="../api/i5.VirtualAgents.BehaviourTrees.SequencerNode.html">SequencerNode</a>. The yellow nodes are decorator nodes that offer different functionality for traversing the tree, here e.g. the <a class="xref" href="../api/i5.VirtualAgents.BehaviourTrees.RepeatUntilSuccessNode.html">RepeatUntilSuccessNode</a>.
 Try to understand what the agent would do with this tree before continuing to read.</p>
 <p>With this tree, the agent would first walk somewhere, then try to pick up an object. Ideally, the walking destination is the object to be picked up. If either walking or picking up fails, the agent will retry both actions. When both actions are successful, the agent will perform an animation and then drop the item.</p>
 <h2 id="node-types">Node types</h2>
 <p>Nodes are categorized into three types. Refer to the documentation of each node to understand how they work.</p>
-<h3 id="s">&lt;xref:i5.VirtualAgents.BehaviourTrees.CompositeNode&gt;s</h3>
+<h3 id="s"><a class="xref" href="../api/i5.VirtualAgents.BehaviourTrees.CompositeNode.html">CompositeNode</a>s</h3>
 <ul>
-<li>&lt;xref:i5.VirtualAgents.BehaviourTrees.SequencerNode&gt;</li>
-<li>&lt;xref:i5.VirtualAgents.BehaviourTrees.SelectorNode&gt;</li>
-<li>&lt;xref:i5.VirtualAgents.BehaviourTrees.RandomNode&gt;</li>
+<li><a class="xref" href="../api/i5.VirtualAgents.BehaviourTrees.SequencerNode.html">SequencerNode</a></li>
+<li><a class="xref" href="../api/i5.VirtualAgents.BehaviourTrees.SelectorNode.html">SelectorNode</a></li>
+<li><a class="xref" href="../api/i5.VirtualAgents.BehaviourTrees.RandomNode.html">RandomNode</a></li>
 </ul>
-<h3 id="s-1">&lt;xref:i5.VirtualAgents.BehaviourTrees.DecoratorNode&gt;s</h3>
+<h3 id="s-1"><a class="xref" href="../api/i5.VirtualAgents.BehaviourTrees.DecoratorNode.html">DecoratorNode</a>s</h3>
 <ul>
-<li>&lt;xref:i5.VirtualAgents.BehaviourTrees.AlwaysSucceedNode&gt;</li>
-<li>&lt;xref:i5.VirtualAgents.BehaviourTrees.InverterNode&gt;</li>
-<li>&lt;xref:i5.VirtualAgents.BehaviourTrees.RepeatUntilSuccessNode&gt;</li>
-<li>&lt;xref:i5.VirtualAgents.BehaviourTrees.TimeOutNode&gt;</li>
+<li><a class="xref" href="../api/i5.VirtualAgents.BehaviourTrees.AlwaysSucceedNode.html">AlwaysSucceedNode</a></li>
+<li><a class="xref" href="../api/i5.VirtualAgents.BehaviourTrees.InverterNode.html">InverterNode</a></li>
+<li><a class="xref" href="../api/i5.VirtualAgents.BehaviourTrees.RepeatUntilSuccessNode.html">RepeatUntilSuccessNode</a></li>
+<li><a class="xref" href="../api/i5.VirtualAgents.BehaviourTrees.TimeOutNode.html">TimeOutNode</a></li>
 </ul>
 <h3 id="-nodes"><a class="xref" href="../api/i5.VirtualAgents.AgentTasks.AgentBaseTask.html">AgentBaseTask</a> Nodes</h3>
 <p>The tree can use all task that implement <a class="xref" href="../api/i5.VirtualAgents.AgentTasks.IAgentTask.html">IAgentTask</a> and <a class="xref" href="../api/i5.VirtualAgents.AgentTasks.ISerializable.html">ISerializable</a>. Each attribute that should be available in the tree editor needs to be serialized and deserialized in the methods of <a class="xref" href="../api/i5.VirtualAgents.AgentTasks.ISerializable.html">ISerializable</a>. See <a href="behaviour-tree.html#integrating-custom-tasks-into-the-behaviour-tree">here</a> for more.</p>
-<h5 id="section">&lt;xref:i5.VirtualAgents.AgentTasks.BehaviourTreeTask&gt;</h5>
-<p>There is one specific task for the Behaviour Tree, the &lt;xref:i5.VirtualAgents.AgentTasks.BehaviourTreeTask&gt; which allows subtrees to be added to a tree.</p>
+<h5 id="section"><a class="xref" href="../api/i5.VirtualAgents.AgentTasks.BehaviourTreeTask.html">BehaviourTreeTask</a></h5>
+<p>There is one specific task for the Behaviour Tree, the <a class="xref" href="../api/i5.VirtualAgents.AgentTasks.BehaviourTreeTask.html">BehaviourTreeTask</a> which allows subtrees to be added to a tree.</p>
 <div class="NOTE">
 <h5>Note</h5>
 <p>Subtrees can only have static changes to the node attributes, e.g. no GameObjects from a scene.</p>
@@ -114,7 +114,7 @@ Try to understand what the agent would do with this tree before continuing to re
 <ol>
 <li>Insert the agent prefab or an <a href="own-agents.html">imported agent</a> into your scene, to set up the scene correctly follow the <a href="quickstart-guide.html#setting-up-the-scene">scene setup in the quickstart guide</a></li>
 <li>Remove the <a class="xref" href="../api/i5.VirtualAgents.ScheduleBasedExecution.ScheduleBasedTaskSystem.html">ScheduleBasedTaskSystem</a> component from the agent</li>
-<li>Add the &lt;xref:i5.VirtualAgents.BehaviourTrees.BehaviourTreeRunner&gt; to replace the ScheduleBasedTaskSystem as the TaskSystem</li>
+<li>Add the <a class="xref" href="../api/i5.VirtualAgents.BehaviourTrees.BehaviourTreeRunner.html">BehaviourTreeRunner</a> to replace the ScheduleBasedTaskSystem as the TaskSystem</li>
 </ol>
 <div class="NOTE">
 <h5>Note</h5>
@@ -123,20 +123,20 @@ Try to understand what the agent would do with this tree before continuing to re
 <h3 id="creating-trees">Creating Trees</h3>
 <ol start="4">
 <li>Create a new Tree by right-clicking in the project window and then <code>Create  &gt; Virtual Agents Framework &gt; Behaviour Tree</code></li>
-<li>Double-Click the newly created &lt;xref:i5.VirtualAgents.BehaviourTrees.Visual.BehaviourTreeAsset&gt; to open the tree in the tree editor</li>
+<li>Double-Click the newly created <a class="xref" href="../api/i5.VirtualAgents.BehaviourTrees.Visual.BehaviourTreeAsset.html">BehaviourTreeAsset</a> to open the tree in the tree editor</li>
 <li>Follow the manual on the left of the editor to create a few nodes and connect them to the RootNode</li>
 <li>When clicking on a node, you can change attributes in the inspector on the left that is included within the tree editor window</li>
 <li>You can use the auto layout button and then press the save button, move the tree editor window to the side</li>
 </ol>
 <h3 id="connecting-tree-with-scene">Connecting Tree with Scene</h3>
 <ol start="9">
-<li>Drag and drop the tree asset file into the added &lt;xref:i5.VirtualAgents.BehaviourTrees.BehaviourTreeRunner&gt; of the Agent</li>
+<li>Drag and drop the tree asset file into the added <a class="xref" href="../api/i5.VirtualAgents.BehaviourTrees.BehaviourTreeRunner.html">BehaviourTreeRunner</a> of the Agent</li>
 <li>In the editor that opens as part of the component, click on a node to change attributes here</li>
 <li>Do agent or scene specific changes to node attributes here. Any changes in the inspector will overwrite the values from the file, but not change the file.</li>
 </ol>
 <div class="NOTE">
 <h5>Note</h5>
-<p>The tree editor window only allows static changes to be made to a tree file, so they are independent of a scene. That means that, for example to set a GameObject as a destination of a movement task, the GameObject needs to be added to the node when editing the node as part of the &lt;xref:i5.VirtualAgents.BehaviourTrees.BehaviourTreeRunner&gt; component in the inspector view of the agent.</p>
+<p>The tree editor window only allows static changes to be made to a tree file, so they are independent of a scene. That means that, for example to set a GameObject as a destination of a movement task, the GameObject needs to be added to the node when editing the node as part of the <a class="xref" href="../api/i5.VirtualAgents.BehaviourTrees.BehaviourTreeRunner.html">BehaviourTreeRunner</a> component in the inspector view of the agent.</p>
 </div>
 <h2 id="debugging-a-tree">Debugging a tree</h2>
 <p>When playing a scene while the tree editor is open the nodes in the tree show their current state with a colored outline.</p>
@@ -157,7 +157,7 @@ When there is no outline the task hasn't started yet.</p>
 </ol>
 <h2 id="integrating-custom-tasks-into-the-behaviour-tree">Integrating Custom Tasks into the Behaviour Tree</h2>
 <p>To make custom tasks usable within the Behaviour Tree Editor, they must implement both the <a class="xref" href="../api/i5.VirtualAgents.AgentTasks.IAgentTask.html">IAgentTask</a> and <a class="xref" href="../api/i5.VirtualAgents.AgentTasks.ISerializable.html">ISerializable</a> interfaces.</p>
-<p>For a general guide on implementing the <a class="xref" href="../api/i5.VirtualAgents.AgentTasks.IAgentTask.html">IAgentTask</a> interface, refer to the <a href="task-system.html#adding-own-tasks">Adding Own Tasks</a> section. The small description shown in the Behaviour Tree Editor can be change by changing &lt;xref:i5.VirtualAgents.BaseTask.description&gt; in the constructor of the new task.</p>
+<p>For a general guide on implementing the <a class="xref" href="../api/i5.VirtualAgents.AgentTasks.IAgentTask.html">IAgentTask</a> interface, refer to the <a href="task-system.html#adding-own-tasks">Adding Own Tasks</a> section. The small description shown in the Behaviour Tree Editor can be change by changing <a class="xref" href="../api/i5.VirtualAgents.BaseTask.html#i5_VirtualAgents_BaseTask_description">description</a> in the constructor of the new task.</p>
 <p>In addition to <a class="xref" href="../api/i5.VirtualAgents.AgentTasks.IAgentTask.html">IAgentTask</a>, the Behaviour Tree requires the implementation of <a class="xref" href="../api/i5.VirtualAgents.AgentTasks.ISerializable.html">ISerializable</a>'s <a class="xref" href="../api/i5.VirtualAgents.AgentTasks.ISerializable.html#i5_VirtualAgents_AgentTasks_ISerializable_Serialize_">Serialize</a> and <a class="xref" href="../api/i5.VirtualAgents.AgentTasks.ISerializable.html#i5_VirtualAgents_AgentTasks_ISerializable_Deserialize_">Deserialize</a> methods.</p>
 <p>Below is an example from the <a class="xref" href="../api/i5.VirtualAgents.AgentTasks.AgentMovementTask.html">AgentMovementTask</a> demonstrating how these methods can be implemented.</p>
 <pre><code class="lang-csharp">public void Serialize(SerializationDataContainer serializer)
@@ -198,7 +198,7 @@ public void Deserialize(SerializationDataContainer serializer)
               <div class="contribution">
                 <ul class="nav">
                   <li>
-                    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/master/Documentation/manual/behaviour-tree.md/#L1" class="contribution-link">Edit this page</a>
+                    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Documentation/manual/behaviour-tree.md/#L1" class="contribution-link">Edit this page</a>
                   </li>
                 </ul>
               </div>

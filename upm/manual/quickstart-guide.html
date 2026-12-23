@@ -80,6 +80,10 @@
 <h1 id="quickstart-guide">Quickstart Guide</h1>
 
 <p>After importing the package, this page is meant to get you going and introduce basic functionality.</p>
+<div class="TIP">
+<h5>Tip</h5>
+<p>Want to explore the framework interactively before building a scene from scratch? Import the <strong>Framework Playground</strong> (<code>0_FrameworkPlayground</code>) sample from the Package Manager (see <a href="#samples">Samples</a> below) and open <code>FrameworkPlayground.unity</code>.</p>
+</div>
 <h2 id="setting-up-the-scene">Setting up the scene</h2>
 <ol>
 <li>Have or add a ground to your scene that the agent will walk on, e.g. by right-clicking in the <a href="https://docs.unity3d.com/Manual/Hierarchy.html">Hierarchy window</a> and selecting <code>3D Object &gt; Plane</code>.</li>
@@ -131,20 +135,31 @@ Here, you can find a list of available examples.</li>
 They are saved in your Assets folder in a folder <code>Samples/Virtual Agents Framework/{version}</code>.</li>
 <li>Every sample provides one or more documentation objects that explains how the scene and the functions behind that scene work, and also links to recommended manual pages here.</li>
 </ol>
-<p>Going from least to most complex, it is recommended to look at the samples in the following order:</p>
-<ol>
+<p>Starting with the interactive playground overview (<code>0.</code>) and then going from least to most complex, it is recommended to look at the samples in the following order:</p>
+<ol start="0">
+<li>Framework Playground (<code>0_FrameworkPlayground</code> — interactive all-in-one playground; see <a href="interaction.html#trying-the-framework-playground-sample">interaction manual</a>)</li>
 <li>Navigation Sample</li>
 <li>Wait Sample</li>
 <li>Dynamic Navigation Sample</li>
 <li>Rotation Sample (<a href="rotation.html">manual page</a>)</li>
 <li>Audio Sample (<a href="audio.html">manual page</a>)</li>
-<li>TaskBundle Sample (<a href="task-bundle.html">manual page</a>)</li>
-<li>Parallel Task Sample (<a href="parallel-tasks.html">manual page</a>)</li>
+<li>Task Bundle Sample (<a href="task-bundle.html">manual page</a>)</li>
+<li>Parallel Tasks Sample (<a href="parallel-tasks.html">manual page</a>)</li>
 <li>Aiming Sample (<a href="aiming.html">manual page</a>)</li>
 <li>Sitting Sample (<a href="sitting.html">manual page</a>)</li>
 <li>Adaptive Gaze Sample (<a href="adaptive-gaze.html">manual page</a>)</li>
 <li>Item Pickup Sample (<a href="items.html">manual page</a>)</li>
+<li>Multiple Agents Sample</li>
+<li>Behaviour Tree Samples (<a href="behaviour-tree.html">manual page</a>)</li>
 </ol>
+<h3 id="framework-playground">Framework Playground</h3>
+<p>If you prefer to explore features together in one scene, <strong>Framework Playground</strong> (<code>FrameworkPlayground.unity</code>) provides an interactive playground with:</p>
+<ul>
+<li>A guided 4-step introduction and a <strong>Run Full Sequence</strong> demo showing multi-layer scheduling across interactions, navigation, item pickup and placement, sitting, and desk tasks.</li>
+<li>Direct 3D click-to-interact controls with hover labels (click the ground to walk, objects/chairs/items to interact, sit, or pick up, or an agent to switch control).</li>
+<li>An <strong>Action Playground</strong> (<code>Interact &amp; Sit</code>, <code>Move &amp; Items</code>, and <code>Gaze &amp; Queues</code> tabs) with queue controls (<code>Pause</code>, <code>Abort</code>, <code>Clear</code>) and live <a class="xref" href="../api/i5.VirtualAgents.ScheduleBasedExecution.TaskActions.html">TaskActions</a> C# code hints for every button.</li>
+<li>A live per-layer <strong>Task Queue</strong> inspector displaying running and queued tasks across Animator layers, including nested <a class="xref" href="../api/i5.VirtualAgents.TaskBundle.html">TaskBundle</a> hierarchies.</li>
+</ul>
 <h2 id="alternative-to-code">Alternative to Code</h2>
 <p>Instead of relying on dedicated code to schedule tasks for the agent, a newer feature allows tasks to be scheduled by creating a behaviour tree through a user-friendly interface. To learn more about this, visit the Behaviour Tree <a href="behaviour-tree.html">manual page</a>.</p>
 <p><img src="../resources/BehaviourTree.png" alt="Image of Behaviour Tree"></p>
@@ -159,7 +174,7 @@ They are saved in your Assets folder in a folder <code>Samples/Virtual Agents Fr
               <div class="contribution">
                 <ul class="nav">
                   <li>
-                    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/master/Documentation/manual/quickstart-guide.md/#L1" class="contribution-link">Edit this page</a>
+                    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Documentation/manual/quickstart-guide.md/#L1" class="contribution-link">Edit this page</a>
                   </li>
                 </ul>
               </div>

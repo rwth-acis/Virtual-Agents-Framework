@@ -74,11 +74,11 @@
 
 <p><img src="https://raw.githubusercontent.com/rwth-acis/Virtual-Agents-Framework/master/Logos/Logo_wide.png" alt="Virtual Agents Framework"></p>
 <p>A Unity package for creating virtual agents.</p>
-<p><img src="https://img.shields.io/badge/version-1.4.0-blue" alt="1.4.0"></p>
+<p><img src="https://img.shields.io/badge/version-1.5.0-blue" alt="1.5.0"></p>
 <p><a href="https://openupm.com/packages/com.i5.virtualagents/"><img src="https://img.shields.io/npm/v/com.i5.virtualagents?label=openupm&amp;registry_uri=https://package.openupm.com" alt="openupm"></a></p>
 <p>This framework provides the architecture, assets and samples for creating own virtual agents, also called non-player characters (NPCs), in Unity.</p>
 <h2 id="setup">Setup</h2>
-<p>Minimum Unity version: 2022.3.</p>
+<p>Minimum Unity version: 6000.3.</p>
 <p>There are different ways to add the package to a project.</p>
 <h3 id="alternative-1-openupm-using-the-package-manager-ui">Alternative 1: OpenUPM using the Package Manager UI</h3>
 <p>The first option to install the package is to include it via Unity's package manager.
@@ -117,7 +117,7 @@ After that, we can add the package in Unity's package manager window.</p>
 <li>Click the small plus button at the left top of the window.
 Select &quot;Add package by name...&quot; or &quot;Add package from git URL...&quot; depending on your Unity version.</li>
 <li>Enter <code>com.i5.virtualagents</code> in the text field.</li>
-<li>If the package manager asks for a version number, enter the latest one, so <code>1.4.0</code>.</li>
+<li>If the package manager asks for a version number, enter the latest one, so <code>1.5.0</code>.</li>
 <li>Click the add button and wait for the download to finish.</li>
 </ol>
 <p>As an alternative to steps 7 - 8, the package should also be available in the list under &quot;My Registries&quot;.
@@ -142,14 +142,14 @@ Then, navigate into the &quot;Packages&quot; folder and open the &quot;manifest.
         }
     ],
     &quot;dependencies&quot;: {
-        &quot;com.i5.virtualagents&quot;: &quot;1.4.0&quot;
+        &quot;com.i5.virtualagents&quot;: &quot;1.5.0&quot;
     }
 }
 </code></pre>
 <p>If your manifest.json file already contains a scopedRegistries array, make sure to add the entry to the existing one.
 If your scopedRegistries array already contains an entry with the name &quot;package.openupm.com&quot;, just add the given scopes to that list.
 In that case, there is no need to create a second &quot;package.openupm.com&quot; entry.</p>
-<p>The entry <code>&quot;com.i5.virtualagents&quot;: &quot;1.4.0&quot;</code> can be inserted anywhere in the dependencies object with the other installed packages that are already listed there.</p>
+<p>The entry <code>&quot;com.i5.virtualagents&quot;: &quot;1.5.0&quot;</code> can be inserted anywhere in the dependencies object with the other installed packages that are already listed there.</p>
 <h3 id="alternative-3-git-package">Alternative 3: Git Package</h3>
 <p>You can also directly include the package as a Git repository.</p>
 <p>First, you need to install the <a href="https://github.com/rwth-acis/i5-Toolkit-for-Unity">i5 Toolkit for Unity</a> by following one of its <a href="https://github.com/rwth-acis/i5-Toolkit-for-Unity">installation instructions in the readme file</a>.
@@ -157,14 +157,15 @@ This step needs to happen first - otherwise there is an error message as Unity c
 <ol>
 <li>In Unity, go to &quot;Window &gt; Package Manager&quot; to open the package manager window.</li>
 <li>Click the plus button in the top left corner and select &quot;Add package from git URL...&quot;.</li>
-<li>Enter <a href="https://github.com/rwth-acis/Virtual-Agents-Framework.git#%5Bversion%5D">https://github.com/rwth-acis/Virtual-Agents-Framework.git#[version]</a> into the text field where [version] is replaced with &quot;v&quot;, followed by the release number, e.g. &quot;v1.4.0&quot; or upm for the latest version.
+<li>Enter <a href="https://github.com/rwth-acis/Virtual-Agents-Framework.git#%5Bversion%5D">https://github.com/rwth-acis/Virtual-Agents-Framework.git#[version]</a> into the text field where [version] is replaced with &quot;v&quot;, followed by the release number, e.g. &quot;v1.5.0&quot; or upm for the latest version.
 Confirm the download by clicking on the &quot;add&quot; button.</li>
 </ol>
 <p>If you specify &quot;upm&quot; to get the latest version, be aware that the package is not automatically updated and you will not be notified about updates automatically.
 This command just pulls the latest version which is available at that time.
 To update to the newest current version, remove the package again and re-download it.</p>
 <h2 id="quickstart-guide">Quickstart Guide</h2>
-<p>As part of the documentation a quickstart guide can be found <a href="https://rwth-acis.github.io/Virtual-Agents-Framework/1.2.1/manual/task-system.html">here</a>.</p>
+<p>As part of the documentation a quickstart guide can be found <a href="manual/quickstart-guide.html">here</a>.
+If you want to try out the framework right away in an interactive scene, import the <strong>Framework Playground</strong> (<code>0_FrameworkPlayground</code>) sample described below.</p>
 <h2 id="documentation">Documentation</h2>
 <p>Check out the <a href="https://rwth-acis.github.io/Virtual-Agents-Framework/">documentation pages</a> and select the version that you are using.</p>
 <p>You can also find practical examples of features in the package's samples.
@@ -176,14 +177,18 @@ To access them, follow these steps:</p>
 <li>On the right side, expand the samples section.
 Here, you can find a list of available examples.</li>
 <li>Click the import button to download the samples.
-They are saved in your Assets folder in a folder &quot;Samples/Virtual Agents Framework/1.4.0&quot;.</li>
+They are saved in your Assets folder in a folder &quot;Samples/Virtual Agents Framework/1.5.0&quot;.</li>
 </ol>
 <p>Usually, each sample contains a sample scene as the starting point.
 Within the scene, there is a documentation object, indicated by an information icon.
 If you click on it, there are further descriptions about the scene in the inspector.</p>
+<h3 id="framework-playground">Framework Playground</h3>
+<p>For an all-in-one interactive overview of the framework, import the <strong>Framework Playground</strong> sample (<code>0_FrameworkPlayground</code>) and open <code>FrameworkPlayground.unity</code>. It provides a guided 4-step walkthrough, direct 3D click-to-interact controls, an Action Playground with live <code>TaskActions</code> C# code hints, a live per-layer Task Queue inspector, and a <strong>Run Full Sequence</strong> demo showcasing interactions, navigation, item pickup and placement, sitting, aiming, adaptive gaze, audio, task bundles, and multi-agent switching.</p>
 <h2 id="licensing">Licensing</h2>
 <p>The package's code is distributed under the <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/master/LICENSE">MIT license</a>.</p>
-<p>All art assets (e.g. files located in the folders &quot;3D Models&quot; and &quot;Animations&quot; in the package's root folder) are distributed under the <a href="http://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International</a> license and are attributed to Benedikt Hensen unless stated otherwise.</p>
+<p>Art assets created by the project's contributors, such as the mannequin agent and its animations, are distributed under the <a href="http://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International</a> license. Please attribute them to &quot;Virtual Agents Framework, RWTH Aachen University&quot;.</p>
+<p>The human character models were created with <a href="https://static.makehumancommunity.org/mpfb.html">MPFB</a> from CC0-licensed MakeHuman assets. Their clothes were adapted by the project's contributors.</p>
+<p>Some sample assets, such as props, textures and sounds, include third-party content. It is not covered by the licenses above and remains subject to the terms of its respective authors.</p>
 <h2 id="contributors">Contributors</h2>
 <h3 id="code--documentation">Code &amp; Documentation:</h3>
 <ul>
@@ -199,7 +204,6 @@ If you click on it, there are further descriptions about the scene in the inspec
 <li>David Terhürne</li>
 <li>Lena Linke</li>
 </ul>
-<p>The provided realistic human character models are created based on CC0-licensed <a href="https://static.makehumancommunity.org/mpfb.html">MPFB</a> assets.</p>
 <h2 id="related-projects">Related Projects</h2>
 <p>This framework uses the <a href="https://github.com/rwth-acis/i5-Toolkit-for-Unity">i5 Toolkit for Unity</a> which provides building blocks and modules for general development with the Unity 3D engine.</p>
 
@@ -211,7 +215,7 @@ If you click on it, there are further descriptions about the scene in the inspec
               <div class="contribution">
                 <ul class="nav">
                   <li>
-                    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/master/Documentation/index.md/#L1" class="contribution-link">Edit this page</a>
+                    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Documentation/index.md/#L1" class="contribution-link">Edit this page</a>
                   </li>
                 </ul>
               </div>

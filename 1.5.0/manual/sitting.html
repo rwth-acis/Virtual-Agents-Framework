@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+
+  <head>
+    <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+      <title>Sitting | Documentation of the Virtual Agents Framework </title>
+      <meta name="viewport" content="width=device-width">
+      <meta name="title" content="Sitting | Documentation of the Virtual Agents Framework ">
+    
+    
+      <link rel="shortcut icon" href="../resources/Logos/Logo_whiteBg.svg">
+      <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
+      <link rel="stylesheet" href="../styles/docfx.css">
+      <link rel="stylesheet" href="../styles/main.css">
+      <meta property="docfx:navrel" content="../toc.html">
+      <meta property="docfx:tocrel" content="toc.html">
+    
+    <meta property="docfx:rel" content="../">
+    
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+
+              <a class="navbar-brand" href="../index.html">
+                <img id="logo" class="svg" src="../resources/Logos/Logo_whiteBg.svg" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first=First data-prev=Previous data-next=Next data-last=Last></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="">
+<h1 id="sitting">Sitting</h1>
+
+<p>The agent can sit down on a <a class="xref" href="../api/i5.VirtualAgents.Chair.html">Chair</a> using <a class="xref" href="../api/i5.VirtualAgents.AgentTasks.AgentSittingTask.html">AgentSittingTask</a>, or use the convenience shortcut <a class="xref" href="../api/i5.VirtualAgents.ScheduleBasedExecution.TaskActions.html#i5_VirtualAgents_ScheduleBasedExecution_TaskActions_GoToAndSit_">GoToAndSit</a> from <a class="xref" href="../api/i5.VirtualAgents.ScheduleBasedExecution.TaskActions.html">TaskActions</a> to first walk to the chair and then sit.</p>
+<h2 id="requirements">Requirements</h2>
+<p>The sitting implementation relies on the <a class="xref" href="../api/i5.VirtualAgents.Chair.html">Chair</a> component on a game object in the scene that represents the chair. You should add the chair component to the root of the chair and assign at least the following two transforms to the chair component. You can add empty game objects as children of the chair to assign these transforms:</p>
+<ol>
+<li><a class="xref" href="../api/i5.VirtualAgents.Chair.html#i5_VirtualAgents_Chair_StandingFeetPosition">StandingFeetPosition</a> - This is the position the agent will initially walk to and stand on when sitting down and to where it will return when standing up. Ideally it should be positioned right in front of the chair.</li>
+<li><a class="xref" href="../api/i5.VirtualAgents.Chair.html#i5_VirtualAgents_Chair_SeatedHipPosition">SeatedHipPosition</a> - This is the position the agent will move its hips to when sitting down. Ideally it should be positioned slightly above the chair seat.</li>
+</ol>
+<p>Additional chair settings:</p>
+<ul>
+<li><a class="xref" href="../api/i5.VirtualAgents.Chair.html#i5_VirtualAgents_Chair_CanMove">CanMove</a> - Determines whether the agent can move while seated on this chair (e.g. a wheelchair or skateboard). When <code>false</code> (default for stationary chairs), the agent will automatically stand up from the chair before executing a movement or rotation task. When <code>true</code>, the agent moves with the chair.</li>
+<li><a class="xref" href="../api/i5.VirtualAgents.Chair.html#i5_VirtualAgents_Chair_AutoParentToAgent">AutoParentToAgent</a> - When <code>true</code> and <code>CanMove</code> is <code>true</code>, the chair automatically parents to the agent upon sitting down and unparents upon standing up.</li>
+<li><a class="xref" href="../api/i5.VirtualAgents.Chair.html#i5_VirtualAgents_Chair_SeatedFeetPosition">SeatedFeetPosition</a> - Used as the seated foot target, this could be a footrest on the chair. When it is not set, the <a class="xref" href="../api/i5.VirtualAgents.Chair.html">Chair</a> falls back to <a class="xref" href="../api/i5.VirtualAgents.Chair.html#i5_VirtualAgents_Chair_StandingFeetPosition">StandingFeetPosition</a>.</li>
+<li><a class="xref" href="../api/i5.VirtualAgents.Chair.html#i5_VirtualAgents_Chair_distanceBetweenFeet">distanceBetweenFeet</a> - Controls how far apart the left and right foot are placed apart while seated. The default value should work for most agents and chairs.</li>
+</ul>
+<h2 id="using--recommended">Using <a class="xref" href="../api/i5.VirtualAgents.ScheduleBasedExecution.TaskActions.html#i5_VirtualAgents_ScheduleBasedExecution_TaskActions_GoToAndSit_">GoToAndSit</a> (recommended)</h2>
+<p>You can use convenience shortcuts from <a class="xref" href="../api/i5.VirtualAgents.ScheduleBasedExecution.TaskActions.html">TaskActions</a> to easily schedule sitting tasks. If you want the agent to walk to the <a class="xref" href="../api/i5.VirtualAgents.Chair.html">Chair</a> before sitting, use <a class="xref" href="../api/i5.VirtualAgents.ScheduleBasedExecution.TaskActions.html#i5_VirtualAgents_ScheduleBasedExecution_TaskActions_GoToAndSit_">GoToAndSit</a>. Similarly, you can use <a class="xref" href="../api/i5.VirtualAgents.ScheduleBasedExecution.TaskActions.html#i5_VirtualAgents_ScheduleBasedExecution_TaskActions_StandUp_">StandUp</a> to make the agent stand up from the chair (passing the chair is optional if the agent is currently seated):</p>
+<pre><code class="lang-csharp">taskSystem.Tasks.GoToAndSit(chair); // chair is a reference to a game object with the Chair component, see sample scene for an example
+taskSystem.Tasks.WaitForSeconds(3);
+taskSystem.Tasks.StandUp(); // automatically uses the agent's current chair
+</code></pre>
+<h3 id="contextual-reaction-to-subsequent-tasks">Contextual Reaction to Subsequent Tasks</h3>
+<p>When an agent is seated on a chair with <code>CanMove == false</code> (e.g. a standard dining chair or stool) and receives a locomotion task like <code>GoTo(...)</code> or <code>AgentMovementTask</code>, the agent <strong>automatically stands up</strong> from the chair before walking to the destination. There is no need to manually schedule <code>StandUp()</code> before moving:</p>
+<pre><code class="lang-csharp">taskSystem.Tasks.GoToAndSit(chair);
+taskSystem.Tasks.WaitForSeconds(3);
+taskSystem.Tasks.GoTo(waypoint); // Automatically stands up first because CanMove is false!
+</code></pre>
+<h2 id="using-">Using <a class="xref" href="../api/i5.VirtualAgents.AgentTasks.AgentSittingTask.html">AgentSittingTask</a></h2>
+<p><a class="xref" href="../api/i5.VirtualAgents.AgentTasks.AgentSittingTask.html">AgentSittingTask</a> takes a <a class="xref" href="../api/i5.VirtualAgents.Chair.html">Chair</a> instance (optional when standing up while already seated) and a <a class="xref" href="../api/i5.VirtualAgents.AgentTasks.SittingDirection.html">SittingDirection</a>:</p>
+<ul>
+<li><a class="xref" href="../api/i5.VirtualAgents.AgentTasks.SittingDirection.html#i5_VirtualAgents_AgentTasks_SittingDirection_SITDOWN">SITDOWN</a> makes the agent sit if it is standing.</li>
+<li><a class="xref" href="../api/i5.VirtualAgents.AgentTasks.SittingDirection.html#i5_VirtualAgents_AgentTasks_SittingDirection_STANDUP">STANDUP</a> makes the agent stand if it is sitting.</li>
+<li><a class="xref" href="../api/i5.VirtualAgents.AgentTasks.SittingDirection.html#i5_VirtualAgents_AgentTasks_SittingDirection_TOGGLE">TOGGLE</a> switches between both states depending on the current animation state.</li>
+</ul>
+<pre><code class="lang-csharp">AgentSittingTask sittingTask = new AgentSittingTask(chair, SittingDirection.SITDOWN);
+AgentSittingTask standingTask = new AgentSittingTask(chair, SittingDirection.STANDUP);
+
+taskSystem.ScheduleTask(sittingTask);
+taskSystem.Tasks.WaitForSeconds(3);
+taskSystem.ScheduleTask(standingTask);
+</code></pre>
+<h3 id="chair-occupancy-reservation--mutual-exclusion">Chair Occupancy, Reservation &amp; Mutual Exclusion</h3>
+<p>When multiple agents interact with chairs in the scene:</p>
+<ol>
+<li><strong>Precondition &amp; Chair Reservation</strong>: When <a class="xref" href="../api/i5.VirtualAgents.ScheduleBasedExecution.TaskActions.html#i5_VirtualAgents_ScheduleBasedExecution_TaskActions_GoToAndSit_">GoToAndSit</a> is called, a precondition checks <a class="xref" href="../api/i5.VirtualAgents.Chair.html#i5_VirtualAgents_Chair_IsAvailable_">IsAvailable</a> before the agent begins walking. If another agent is already seated on or has reserved the chair, the task fails immediately before the agent starts moving. While an agent is walking to or sitting down on the chair, the chair is reserved via <a class="xref" href="../api/i5.VirtualAgents.Chair.html#i5_VirtualAgents_Chair_ReservedBy">ReservedBy</a>.</li>
+<li><strong>Physical Push Prevention (NavMesh Locking)</strong>: While an agent is seated, the agent's <a class="xref" href="../api/i5.VirtualAgents.Agent.html#i5_VirtualAgents_Agent_LockNavMeshForSitting">LockNavMeshForSitting()</a> sets <code>NavMeshAgent.updatePosition = false</code> and <code>NavMeshAgent.avoidancePriority = 0</code> (highest obstacle priority). This prevents other moving agents on the NavMesh from physically displacing or sliding the seated agent across the floor.</li>
+<li><strong>Exact Value Restoration</strong>: When the agent stands up or begins moving in a mobile chair, <a class="xref" href="../api/i5.VirtualAgents.Agent.html#i5_VirtualAgents_Agent_RestoreNavMeshAfterSitting">RestoreNavMeshAfterSitting()</a> explicitly restores <code>NavMeshAgent.updatePosition</code> and <code>NavMeshAgent.avoidancePriority</code> to whatever values they had before sitting down.</li>
+<li><strong>Direct Sitting Safeguard</strong>: If an agent attempts to execute <a class="xref" href="../api/i5.VirtualAgents.AgentTasks.AgentSittingTask.html">AgentSittingTask</a> on a chair that is occupied or reserved by another agent, the task logs an informative warning and fails gracefully, preventing character mesh overlap or state corruption.</li>
+</ol>
+<h2 id="interacting-with-mobile-seats-eg-wheelchairs--skateboards">Interacting with Mobile Seats (e.g. Wheelchairs &amp; Skateboards)</h2>
+<p>You can combine sitting with agent movement to implement mobile seats such as wheelchairs or skateboards by setting <a class="xref" href="../api/i5.VirtualAgents.Chair.html#i5_VirtualAgents_Chair_CanMove">CanMove</a> to <code>true</code>. When <code>CanMove</code> is <code>true</code>, the agent does not stand up upon receiving movement tasks; instead, the agent remains seated and navigates using the chair.</p>
+<p>With <code>AutoParentToAgent</code> enabled (default for mobile chairs), the chair automatically parents to the agent upon sitting down. You can still subscribe to the task events of <a class="xref" href="../api/i5.VirtualAgents.ScheduleBasedExecution.TaskActions.html#i5_VirtualAgents_ScheduleBasedExecution_TaskActions_GoToAndSit_">GoToAndSit</a> to activate custom components such as wheel animations or custom movement dynamics:</p>
+<div class="NOTE">
+<h5>Note</h5>
+<p><a class="xref" href="../api/i5.VirtualAgents.AgentTasks.AgentMovementTask.html">AgentMovementTask</a> relies on Unity's NavMesh system which allows in-place rotation. It is suitable for simple prototyping and works well for wheelchair movement, but not for realistic vehicle steering physics.</p>
+</div>
+<h3 id="wheelchair-example">Wheelchair Example</h3>
+<p>For a wheelchair, <code>CanMove</code> is set to <code>true</code>:</p>
+<pre><code class="lang-csharp">// Sit on the wheelchair
+TaskBundle wheelChairTask = (TaskBundle) taskSystem.Tasks.GoToAndSit(wheelchair);
+
+// Connect custom wheel animation script when seated
+wheelChairTask.OnTaskFinished += () =&gt;
+{
+    if (wheelChairTask.State != TaskState.Success) return;
+    wheelchair.GetComponent&lt;TireAnimation&gt;().agent = agent.GetComponent&lt;NavMeshAgent&gt;();
+};
+
+// Instruct the agent to move to a waypoint (the agent remains seated and the wheelchair moves with it)
+taskSystem.Tasks.GoTo(waypoint1);
+
+// Stand up from/leave the wheelchair
+AgentBaseTask wheelChairTaskEnd = taskSystem.Tasks.StandUp(wheelchair);
+
+wheelChairTaskEnd.OnTaskFinished += () =&gt;
+{
+    if (wheelChairTaskEnd.State != TaskState.Success) return;
+    wheelchair.GetComponent&lt;TireAnimation&gt;().agent = null;
+};
+</code></pre>
+<h2 id="example-scenes">Example Scenes</h2>
+<p>The framework contains an example scene that demonstrates sitting on different chairs, stools, and mobile seats.</p>
+<p>During execution of the scene in the <code>AgentSittingController</code>:</p>
+<ol>
+<li>The agent walks to a static chair, sits down, waits for 3 seconds, and then stands up.</li>
+<li>The agent sits on a stool, waits, and stands up.</li>
+<li>The agent sits on a wheelchair (<code>CanMove == true</code>), moves with it to a waypoint while seated, and then leaves the wheelchair.</li>
+<li>The agent sits on a skateboard (<code>CanMove == true</code>), alters velocity/rotation attributes, picks up an item while riding, travels to a waypoint, and then steps off.</li>
+</ol>
+<p>Check out the <code>Chair</code>, <code>Stool</code>, <code>Wheelchair</code>, and <code>Skateboard</code> GameObjects in the scene to see how the <a class="xref" href="../api/i5.VirtualAgents.Chair.html">Chair</a> component is set up and how the different transforms are assigned.</p>
+<h2 id="related">Related</h2>
+<p>The <a class="xref" href="../api/i5.VirtualAgents.Chair.html">Chair</a> component is a subclass of <a class="xref" href="../api/i5.VirtualAgents.Item.html">Item</a> component, so it can also be picked up and dropped like any other item. Learn more about items in the <a href="items.html">items documentation</a>.</p>
+
+</article>
+          </div>
+
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="contribution">
+                <ul class="nav">
+                  <li>
+                    <a href="https://github.com/rwth-acis/Virtual-Agents-Framework/blob/develop/Documentation/manual/sitting.md/#L1" class="contribution-link">Edit this page</a>
+                  </li>
+                </ul>
+              </div>
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In this article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+      Documentation of the Virtual Agents Framework
+      
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="text/javascript" src="../styles/docfx.vendor.min.js"></script>
+    <script type="text/javascript" src="../styles/docfx.js"></script>
+    <script type="text/javascript" src="../styles/main.js"></script>
+  </body>
+</html>
