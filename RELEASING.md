@@ -98,14 +98,15 @@ The README links to the documentation of the new version, so publish it soon aft
 
 1. Install or update [DocFX](https://dotnet.github.io/docfx/): `dotnet tool update -g docfx`. Version 2.66.0 or newer is required.
 2. Delete the output of earlier builds: `_site`, `Documentation/api` and `Documentation/obj`. Otherwise pages of removed files are published again, and problems with the API documentation stay hidden.
-3. Build the documentation and look at it on http://localhost:8080:
+3. Check that the Unity path under `references` in `Documentation/docfx.json` matches the installed Unity version, and open the project in Unity once so that `Library/ScriptAssemblies` is up to date. DocFX needs these assemblies to resolve the Unity types.
+4. Build the documentation and look at it on http://localhost:8080:
    ```
    cd Documentation
    docfx docfx.json --serve
    ```
-   Warnings about unknown Unity types are expected, because DocFX doesn't know Unity's assemblies.
-4. Check that the API documentation contains the classes that are new in this version.
-5. On the `gh-pages` branch:
+   There should be no `CS0246` warnings about unknown types. If there are, check the paths under `references`.
+5. Check that the API documentation contains the classes that are new in this version.
+6. On the `gh-pages` branch:
    - Copy the content of `_site` to a new folder `1.5.0`.
    - Replace the content of the folder `upm` with it.
    - Add the version with its most important changes to the list in `index.html`.
@@ -114,5 +115,6 @@ The README links to the documentation of the new version, so publish it soon aft
 ## Known pitfalls
 
 - **Outdated API documentation:** Newer DocFX versions stop generating the API metadata if they can't resolve types, and then build the pages from old files in `Documentation/api`. This is why the API documentation of 1.4.0 is the one of 1.3.0. The option `allowCompilationErrors` in `docfx.json` prevents this.
+- **Empty API documentation:** `No .NET API detected` means that `Documentation/filterConfig.yml` excludes everything. DocFX only includes a namespace if all of its parents are included, so `i5` and the global namespace need an include rule as well.
 - **PlayMode tests that affect each other:** Tests of sample scenes have to unload their scene. Otherwise its NavMesh and objects stay loaded for the following tests. `TestAllSamples` does this in `UnloadSampleScene`.
 - **Test callbacks:** Callbacks of the `TestRunnerApi` stay registered after a run. `PackageExporter` unregisters them, because otherwise any later successful test run would continue `Prepare for release`.

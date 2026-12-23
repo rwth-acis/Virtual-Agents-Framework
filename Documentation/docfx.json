@@ -5,12 +5,22 @@
         {
           "src": "..",
           "files": [
-                        "Assets/**/*.cs"
+                        "Assets/Virtual Agents Framework/**/*.cs"
                     ],
                     "exclude": [
-                        "Assets/Plugins/**",
                         "Assets/Virtual Agents Framework/Tests/**"
                     ]
+        }
+      ],
+      "references": [
+        {
+          "src": "C:/Program Files/Unity/Hub/Editor/6000.4.6f1/Editor/Data/Managed/UnityEngine",
+          "files": [ "*.dll" ]
+        },
+        {
+          "src": "../Library/ScriptAssemblies",
+          "files": [ "*.dll" ],
+          "exclude": [ "i5.VirtualAgents.*" ]
         }
       ],
       "globalNamespaceId": "Global",

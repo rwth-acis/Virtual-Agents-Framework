@@ -52,7 +52,7 @@ MyTask myTask = new MyTask();
 ```
 
 Configure the task as required, e.g., by passing arguments to the constructor or by setting properties.
-After that, call <xref:i5.VirtualAgents.ScheduleBasedExecution.ScheduleBasedTaskSystem.ScheduleTask(IAgentTask,System.Int32,System.String)> to schedule the task on a specific agent.
+After that, call <xref:i5.VirtualAgents.ScheduleBasedExecution.ScheduleBasedTaskSystem.ScheduleTask(i5.VirtualAgents.AgentTasks.IAgentTask,System.Int32,System.String)> to schedule the task on a specific agent.
 Optionally, you can set the priority of the task.
 By default, it is set to 0, so negative values will be executed after all other tasks and positive values take priority over default tasks.
 The higher the number the earlier the task will be executed.

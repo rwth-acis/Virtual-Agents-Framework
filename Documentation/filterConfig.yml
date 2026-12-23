@@ -11,8 +11,9 @@ apiRules:
 - include:
     uidRegex: ^i5.VirtualAgents.*
     type: Namespace
-- exclude:
-    uidRegex: ^Global
+# DocFX only includes a namespace if all of its parents are included, too
+- include:
+    uidRegex: ^(i5|Global)$
     type: Namespace
 - exclude:
     uidRegex: .*

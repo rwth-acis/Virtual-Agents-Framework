@@ -1,6 +1,6 @@
 # Aiming
 The framework provides the capabilities to have an agent point or aim at something in the scene.
-The provided aiming capabilities are used by the [adaptive gaze](adaptive-gaze.md) and the inverse kinematics pointing/aiming animation, that can be used by specifying a target in the <xref:i5.VirtualAgents.AgentTasks.AgentAnimationTask> or in the shortcut <xref:i5.VirtualAgents.ScheduleBasedExecution.TaskActions.PlayAnimation(System.String,System.Single,System.String,System.Int32,System.String,GameObject)>.
+The provided aiming capabilities are used by the [adaptive gaze](adaptive-gaze.md) and the inverse kinematics pointing/aiming animation, that can be used by specifying a target in the <xref:i5.VirtualAgents.AgentTasks.AgentAnimationTask> or in the shortcut <xref:i5.VirtualAgents.ScheduleBasedExecution.TaskActions.PlayAnimation(System.String,System.Single,System.String,System.Int32,System.String,UnityEngine.GameObject)>.
 All of these automatically add a <xref:i5.VirtualAgents.AimAt> to the agent.
 
 ## <xref:i5.VirtualAgents.AimAt> Script
